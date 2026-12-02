@@ -1,0 +1,148 @@
+{
+ "100939": {
+  "how": "get_transfermarkt_id('jonathan gradit', France, center back)",
+  "name": "Jonathan Gradit",
+  "nation": "france",
+  "note": "no senior national numbers (citizenship France)",
+  "pos": "CB",
+  "status": "no_numbers",
+  "t": "2026-12-01",
+  "tm_id": "126557"
+ },
+ "109579": {
+  "how": "get_transfermarkt_id('axel disasi', France, center back)",
+  "name": "Axel Disasi",
+  "nation": "france",
+  "note": "scraped",
+  "numbers": [
+   "3"
+  ],
+  "pos": "CB",
+  "status": "numbers",
+  "t": "2026-12-01",
+  "tm_id": "386047"
+ },
+ "139795": {
+  "how": "get_transfermarkt_id('e. bitshiabu', France, center back)",
+  "name": "E. Bitshiabu",
+  "nation": "france",
+  "note": "no senior national numbers (citizenship France)",
+  "pos": "CB",
+  "status": "no_numbers",
+  "t": "2026-12-01",
+  "tm_id": "787912"
+ },
+ "147546": {
+  "how": "get_transfermarkt_id('arda kurtulan', Albania, right back)",
+  "name": "Arda Kurtulan",
+  "nation": "albania",
+  "note": "id 700031 citizenship Türkiye, not Albania",
+  "pos": "RB",
+  "status": "unresolved",
+  "t": "2026-12-01",
+  "tm_id": "700031"
+ },
+ "155191": {
+  "how": "get_transfermarkt_id('eraldo cinari', Albania, right wing forward)",
+  "name": "Eraldo Çinari",
+  "nation": "albania",
+  "note": "no senior national numbers (citizenship Albania)",
+  "pos": "RWF",
+  "status": "no_numbers",
+  "t": "2026-12-01",
+  "tm_id": "312932"
+ },
+ "157596": {
+  "how": "get_transfermarkt_id('arbnor muja', Albania, right wing forward)",
+  "name": "Arbnor Muja",
+  "nation": "albania",
+  "note": "reused Transfermarkt rows in pes.db",
+  "numbers": [
+   "16",
+   "19",
+   "22"
+  ],
+  "pos": "RWF",
+  "status": "numbers",
+  "t": "2026-12-01",
+  "tm_id": "606967"
+ },
+ "168367": {
+  "how": "get_transfermarkt_id('aleksandar cavric', Serbia, center forward)",
+  "name": "Aleksandar Čavrić",
+  "nation": "serbia",
+  "note": "id 189839 citizenship Slovakia, not Serbia",
+  "pos": "CF",
+  "status": "unresolved",
+  "t": "2026-12-02",
+  "tm_id": "189839"
+ },
+ "16943609": {
+  "how": "get_transfermarkt_id('jasir asani', Albania, right wing forward)",
+  "name": "Jasir Asani",
+  "nation": "albania",
+  "note": "reused Transfermarkt rows in pes.db",
+  "numbers": [
+   "9"
+  ],
+  "pos": "RWF",
+  "status": "numbers",
+  "t": "2026-12-01",
+  "tm_id": "288597"
+ },
+ "16945583": {
+  "how": "get_transfermarkt_id('aleksandar cavric', Serbia, center forward)",
+  "name": "Aleksandar Čavrić",
+  "nation": "serbia",
+  "note": "id 189839 citizenship Slovakia, not Serbia",
+  "pos": "CF",
+  "status": "unresolved",
+  "t": "2026-12-01",
+  "tm_id": "189839"
+ },
+ "176702": {
+  "how": "get_transfermarkt_id('mihajlo cvetkovic', Serbia, center forward)",
+  "name": "Mihajlo Cvetković",
+  "nation": "serbia",
+  "note": "scraped from Transfermarkt (Transfermarkt rows were missing)",
+  "numbers": [
+   "7",
+   "14",
+   "18"
+  ],
+  "pos": "CF",
+  "status": "numbers",
+  "t": "2026-12-02",
+  "tm_id": "897510"
+ },
+ "179129": {
+  "how": "get_transfermarkt_id('nikola mituljikic', Serbia, right wing forward)",
+  "name": "Nikola Mituljikić",
+  "nation": "serbia",
+  "note": "no senior national numbers (citizenship Serbia)",
+  "pos": "RWF",
+  "status": "no_numbers",
+  "t": "2026-12-01",
+  "tm_id": "706554"
+ },
+ "185698": {
+  "how": "get_transfermarkt_id('lazar jovanovic', Serbia, right wing forward)",
+  "name": "Lazar Jovanović",
+  "nation": "serbia",
+  "note": "no senior national numbers (citizenship Serbia)",
+  "pos": "RWF",
+  "status": "no_numbers",
+  "t": "2026-12-01",
+  "tm_id": "897505"
+ },
+ "186477": {
+  "how": "get_transfermarkt_id('dusan zagar', Serbia, left wing forward)",
+  "name": "Dušan Žagar",
+  "nation": "serbia",
+  "note": "no senior national numbers (citizenship Serbia)",
+  "pos": "LWF",
+  "status": "no_numbers",
+  "t": "2026-12-01",
+  "tm_id": "999057"
+ }
+}

@@ -190,6 +190,46 @@ def _display_width(text):
     return sum(0 if unicodedata.combining(ch) else 2 if unicodedata.east_asian_width(ch) in "WF" else 1 for ch in text)
 
 
+def draft_squads(conn, roles_by_pos, group):
+    squad_count = SQUADS_PER_GROUP.get(group, 1)
+    primary_formation = choose_formation(conn, roles_by_pos)
+    formation.FORMATION[:] = primary_formation
+    starter_asg, sub_asg, wildcard_asgs = _plan(conn, roles_by_pos, primary_formation)
+
+    if squad_count > 1:
+        squads = [(primary_formation, starter_asg, sub_asg, wildcard_asgs)]
+        remaining = roles_by_pos
+        while len(squads) < squad_count:
+            _slots, _st, _sb, _wc = squads[-1]
+            remaining = _exclude_cards(remaining, _squad_card_keys(_st, _sb, _wc))
+            slots = choose_formation(conn, remaining)
+            formation.FORMATION[:] = slots
+            st, sb, wc = _plan(conn, remaining, slots)
+            squads.append((slots, st, sb, wc))
+        return squads
+
+    if group == "backup":
+        sub_asg, wildcard_asgs = compact_backup(conn, roles_by_pos, starter_asg)
+    return [(primary_formation, starter_asg, sub_asg, wildcard_asgs)]
+
+
+def squad_lines(squads, group):
+    if len(squads) > 1:
+        lines = []
+        for i, (slots, st, sb, wc) in enumerate(squads):
+            if i:
+                lines.append("")
+            lines.extend([f"{SQUAD_NAMES[i]} Squad", ""])
+            lines.extend(format_squad(st, sb, wc, slots))
+        return lines
+    slots, st, sb, wc = squads[0]
+    return format_squad(
+        st, sb, wc, slots,
+        starters_only=group == "reserve",
+        compact_bench=group == "backup",
+    )
+
+
 def render_lines(lines):
     width = max((_display_width(x[1]) for x in lines if isinstance(x, tuple) and x[1]), default=0)
     width = max(width, len("PLAYER"))
@@ -223,35 +263,9 @@ def main():
                 file=sys.stderr,
             )
 
-        primary_formation = choose_formation(conn, roles_by_pos)
-        formation.FORMATION[:] = primary_formation
-        starter_asg, sub_asg, wildcard_asgs = _plan(conn, roles_by_pos, primary_formation)
-
-        if _squad_count(out_path) > 1:
-            squads = [(primary_formation, starter_asg, sub_asg, wildcard_asgs)]
-            remaining = roles_by_pos
-            while len(squads) < _squad_count(out_path):
-                _slots, _st, _sb, _wc = squads[-1]
-                remaining = _exclude_cards(remaining, _squad_card_keys(_st, _sb, _wc))
-                slots = choose_formation(conn, remaining)
-                formation.FORMATION[:] = slots
-                st, sb, wc = _plan(conn, remaining, slots)
-                squads.append((slots, st, sb, wc))
-
-            lines = []
-            for i, (slots, st, sb, wc) in enumerate(squads):
-                if i:
-                    lines.append("")
-                lines.extend([f"{SQUAD_NAMES[i]} Squad", ""])
-                lines.extend(format_squad(st, sb, wc, slots))
-        else:
-            if _country_group(out_path) == "backup":
-                sub_asg, wildcard_asgs = compact_backup(conn, roles_by_pos, starter_asg)
-            lines = format_squad(
-                starter_asg, sub_asg, wildcard_asgs, primary_formation,
-                starters_only=_country_group(out_path) == "reserve",
-                compact_bench=_country_group(out_path) == "backup",
-            )
+        group = _country_group(out_path)
+        squads = draft_squads(conn, roles_by_pos, group)
+        lines = squad_lines(squads, group)
 
         rendered = render_lines(lines)
         text = "\n".join(rendered) + "\n"

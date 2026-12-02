@@ -1,0 +1,11205 @@
+{
+ "search|standard|darko lazovic|LMF": {
+  "cards": [],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197299.040411
+ },
+ "search|standard|darko|LMF": {
+  "cards": [],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197311.089231
+ },
+ "search|standard|despotovic|CF": {
+  "cards": [
+   {
+    "id": "185148",
+    "name": "Ilija Despotovic",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197265.283444
+ },
+ "search|standard|djordje despotovic|CF": {
+  "cards": [],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197259.1949792
+ },
+ "search|standard|djordje|CF": {
+  "cards": [],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197271.259213
+ },
+ "search|standard|lazovic|LMF": {
+  "cards": [],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197305.1813629
+ },
+ "search|standard|notaplayer|CB": {
+  "cards": [],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796193620.292158
+ },
+ "search|standard|zzyzx notaplayer|CB": {
+  "cards": [],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796193607.5152059
+ },
+ "search|standard|zzyzx|CB": {
+  "cards": [],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796193629.887121
+ },
+ "search|unavailable|darko lazovic|LMF": {
+  "cards": [
+   {
+    "id": "16817420",
+    "name": "Darko Lazović",
+    "type": "Standard",
+    "pos": "LMF",
+    "ovr": 73,
+    "max": 73
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197317.029835
+ },
+ "search|unavailable|despotovic|CF": {
+  "cards": [
+   {
+    "id": "16904156",
+    "name": "Đorđe Despotović",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "126940",
+    "name": "Đorđe Despotović",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 71,
+    "max": 71
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197779.655495
+ },
+ "search|unavailable|djordje despotovic|CF": {
+  "cards": [],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197277.32538
+ },
+ "standard|albania|*": {
+  "cards": [
+   {
+    "id": "16896822",
+    "name": "Nedim Bajrami",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "16964047",
+    "name": "Valon Ahmedi",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "186267",
+    "name": "Gabriel Kulla",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "186278",
+    "name": "Mattia Huqi",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "186049",
+    "name": "Bujar Pllana",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "139908",
+    "name": "Mario Mitaj",
+    "type": "Standard",
+    "pos": "LB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "153920",
+    "name": "Armand Rada",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "136524",
+    "name": "Denis Simani",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "155191",
+    "name": "Eraldo Çinari",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "169932",
+    "name": "Simon Simoni",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "184827",
+    "name": "Arman Durmiši",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "107688",
+    "name": "Qazim Laci",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "178106",
+    "name": "Sabah Kerjota",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "178337",
+    "name": "Serxho Ujka",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "175974",
+    "name": "Joi Nuredini",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "175591",
+    "name": "Alain Taho",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "16943609",
+    "name": "Jasir Asani",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "153664",
+    "name": "Cristian Shpendi",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "146401",
+    "name": "Alen Sherri",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "168453",
+    "name": "Ernest Muçi",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "141030",
+    "name": "Anis Mehmeti",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "165014",
+    "name": "Luis Hasa",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "153922",
+    "name": "Silvio Merkaj",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "153665",
+    "name": "Stiven Shpendi",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "153157",
+    "name": "Kleis Bozhanaj",
+    "type": "Standard",
+    "pos": "SS",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "136026",
+    "name": "Armando Broja",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 74,
+    "max": 88
+   },
+   {
+    "id": "130464",
+    "name": "Myrto Uzuni",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "130461",
+    "name": "Ardian Ismajli",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "157596",
+    "name": "Arbnor Muja",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "147546",
+    "name": "Arda Kurtulan",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "130462",
+    "name": "Enea Mihaj",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "118332",
+    "name": "Marash Kumbulla",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "60732",
+    "name": "Ivan Balliu",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "157694",
+    "name": "Medon Berisha",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "123196",
+    "name": "Ylber Ramadani",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "102105",
+    "name": "Amir Abrashi",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 68,
+    "max": 68
+   }
+  ],
+  "pages": 2,
+  "truncated": false,
+  "fetched_at": 1796194192.433839,
+  "nation_id": "191"
+ },
+ "standard|albania|AMF": {
+  "cards": [
+   {
+    "id": "16896822",
+    "name": "Nedim Bajrami",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "16964047",
+    "name": "Valon Ahmedi",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "168453",
+    "name": "Ernest Muçi",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "165014",
+    "name": "Luis Hasa",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 70,
+    "max": 70
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796194120.211231,
+  "nation_id": "191"
+ },
+ "standard|albania|CB": {
+  "cards": [
+   {
+    "id": "186049",
+    "name": "Bujar Pllana",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "136524",
+    "name": "Denis Simani",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "130461",
+    "name": "Ardian Ismajli",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "130462",
+    "name": "Enea Mihaj",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "118332",
+    "name": "Marash Kumbulla",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796194144.3400261,
+  "nation_id": "191"
+ },
+ "standard|albania|CF": {
+  "cards": [
+   {
+    "id": "186267",
+    "name": "Gabriel Kulla",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "184827",
+    "name": "Arman Durmiši",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "175974",
+    "name": "Joi Nuredini",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "153664",
+    "name": "Cristian Shpendi",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "153922",
+    "name": "Silvio Merkaj",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "153665",
+    "name": "Stiven Shpendi",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "136026",
+    "name": "Armando Broja",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 74,
+    "max": 88
+   },
+   {
+    "id": "130464",
+    "name": "Myrto Uzuni",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 74,
+    "max": 74
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796194092.640542,
+  "nation_id": "191"
+ },
+ "standard|albania|CMF": {
+  "cards": [
+   {
+    "id": "153920",
+    "name": "Armand Rada",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "107688",
+    "name": "Qazim Laci",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "178337",
+    "name": "Serxho Ujka",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "157694",
+    "name": "Medon Berisha",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 70,
+    "max": 70
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796194132.461107,
+  "nation_id": "191"
+ },
+ "standard|albania|DMF": {
+  "cards": [
+   {
+    "id": "186278",
+    "name": "Mattia Huqi",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "123196",
+    "name": "Ylber Ramadani",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "102105",
+    "name": "Amir Abrashi",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 68,
+    "max": 68
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796194138.414358,
+  "nation_id": "191"
+ },
+ "standard|albania|GK": {
+  "cards": [
+   {
+    "id": "169932",
+    "name": "Simon Simoni",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "175591",
+    "name": "Alain Taho",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "146401",
+    "name": "Alen Sherri",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 70,
+    "max": 70
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796194168.6079009,
+  "nation_id": "191"
+ },
+ "standard|albania|LB": {
+  "cards": [
+   {
+    "id": "139908",
+    "name": "Mario Mitaj",
+    "type": "Standard",
+    "pos": "LB",
+    "ovr": 70,
+    "max": 70
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796188119.861119,
+  "nation_id": "191"
+ },
+ "standard|albania|LWF": {
+  "cards": [
+   {
+    "id": "141030",
+    "name": "Anis Mehmeti",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 71,
+    "max": 71
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796194108.3183,
+  "nation_id": "191"
+ },
+ "standard|albania|RB": {
+  "cards": [
+   {
+    "id": "147546",
+    "name": "Arda Kurtulan",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "60732",
+    "name": "Ivan Balliu",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 71,
+    "max": 71
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796194162.375626,
+  "nation_id": "191"
+ },
+ "standard|albania|RWF": {
+  "cards": [
+   {
+    "id": "155191",
+    "name": "Eraldo Çinari",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "178106",
+    "name": "Sabah Kerjota",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "16943609",
+    "name": "Jasir Asani",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "157596",
+    "name": "Arbnor Muja",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 72,
+    "max": 72
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796187986.9006562,
+  "nation_id": "191"
+ },
+ "standard|chile|AMF": {
+  "cards": [
+   {
+    "id": "186640",
+    "name": "Pablo Valero",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "184509",
+    "name": "Joaquín Rojas",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 59,
+    "max": 59
+   },
+   {
+    "id": "183359",
+    "name": "Diego Chávez",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182702",
+    "name": "Joaquin Oñate",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "182700",
+    "name": "Vicente Lehue",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182688",
+    "name": "Matías Riquelme",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182698",
+    "name": "Alvaro Cardenas",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "181714",
+    "name": "Antonio Riquelme",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182614",
+    "name": "Byron Torres",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "168597",
+    "name": "Joan Orellana",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "133390",
+    "name": "Luis Rojas",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "181995",
+    "name": "Pablo Rodríguez",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "143685",
+    "name": "Jeison Fuentealba",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "132033",
+    "name": "Ethan Espinoza",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "160889",
+    "name": "Martín Maturana",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "181290",
+    "name": "Paulo Rojas",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "179230",
+    "name": "Justin Poblete",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "138591",
+    "name": "Nils Reichmuth",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "177286",
+    "name": "Joaquín Muñoz",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "176606",
+    "name": "Vicente Belmar",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "168598",
+    "name": "Vasco León",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "175376",
+    "name": "Cristóbal Sepúlveda",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "174409",
+    "name": "Gonzalo Tapia",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "157100",
+    "name": "Agustín Arce",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "174844",
+    "name": "Gustavo Saavedra",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "169745",
+    "name": "Lautaro Millán",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "168691",
+    "name": "Benjamín Ampuero",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "153025",
+    "name": "Matías Plaza",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "118699",
+    "name": "Carlos Palacios",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "105245",
+    "name": "Luciano Cabral",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "164550",
+    "name": "Francisco Marchant",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "160453",
+    "name": "Ignacio Vásquez",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "59196",
+    "name": "Diego Valdés",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "105480",
+    "name": "Jorge Henríquez",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "105413",
+    "name": "Jeisson Vargas",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "59364",
+    "name": "Léo Valencia",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "116611",
+    "name": "Javier Altamirano",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "115357",
+    "name": "Matías Marín",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "112667",
+    "name": "Joe Abrigo",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "60817",
+    "name": "César Pinares",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "41464",
+    "name": "Bryan Rabello",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "143689",
+    "name": "Lucas Assadi",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "105563",
+    "name": "Bryan Carvallo",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "118493",
+    "name": "Ariel Uribe",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "140063",
+    "name": "Felipe Chamorro",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "114715",
+    "name": "Carlo Villanueva",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "135030",
+    "name": "Joan Cruz",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 67,
+    "max": 67
+   }
+  ],
+  "pages": 2,
+  "truncated": false,
+  "fetched_at": 1796193266.3472252,
+  "nation_id": "147"
+ },
+ "standard|chile|CB": {
+  "cards": [
+   {
+    "id": "187752",
+    "name": "Salvador Muñoz",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "187724",
+    "name": "Antonio Cannoni",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "187024",
+    "name": "Claudio Gutiérrez",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "186006",
+    "name": "Joaquin Zambra",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "185734",
+    "name": "Jaime Poblete",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "185735",
+    "name": "Giovanni Fernández",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "185591",
+    "name": "Juan Poblete",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "185105",
+    "name": "Alonso Olguín",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "151385",
+    "name": "Vicente Lavín",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "184496",
+    "name": "Benjamín Contreras",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "184458",
+    "name": "Tomás González",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 59,
+    "max": 59
+   },
+   {
+    "id": "159915",
+    "name": "Iván Román",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "183506",
+    "name": "Ángel Solís",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "183442",
+    "name": "Francisco Daza",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "168996",
+    "name": "Dilan Varas",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "182691",
+    "name": "Agustin Korn",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182687",
+    "name": "Andrés Torres",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182699",
+    "name": "Vicente Silva",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "182436",
+    "name": "Maximiliano Osorio",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "182435",
+    "name": "Benjamín Leiva",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182434",
+    "name": "Sebastián Urzúa",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182433",
+    "name": "José Cáceres",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182322",
+    "name": "Tomás Cayuqueo",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182319",
+    "name": "Martín González",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182190",
+    "name": "Bruno Torres",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "182189",
+    "name": "Matías Moya",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182168",
+    "name": "Felipe Reyes",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182204",
+    "name": "Gaspar Ruz",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "182200",
+    "name": "Benjamín Villarroel",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 59,
+    "max": 59
+   },
+   {
+    "id": "182173",
+    "name": "Marcos Álvarez",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 59,
+    "max": 59
+   },
+   {
+    "id": "182172",
+    "name": "Julio Núñez",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 59,
+    "max": 59
+   },
+   {
+    "id": "43377",
+    "name": "Osvaldo González",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "158966",
+    "name": "Nicolás Palma",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "126954",
+    "name": "Carlos Salomón",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "112660",
+    "name": "Diego Carrasco",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "143688",
+    "name": "Bastián Ubal",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "180601",
+    "name": "Martín Ramírez",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "181996",
+    "name": "Joshua Arancibia",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "178041",
+    "name": "Matías Pérez",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "103121",
+    "name": "Enzo Roco",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "176148",
+    "name": "Mateo Cienfuegos",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "175757",
+    "name": "Nickolas Pino",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "126470",
+    "name": "Lucas Alarcón",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "105532",
+    "name": "Nicolás Ramírez",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "144585",
+    "name": "Nicolás Garrido",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "174751",
+    "name": "José Movillo",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "168998",
+    "name": "Benjamín Mellado",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "169013",
+    "name": "Vicente Torres",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "169012",
+    "name": "Anibal Gajardo",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "168519",
+    "name": "Benjamín Molina",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "114821",
+    "name": "Sebastián Valencia",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "134303",
+    "name": "José Tiznado",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "134122",
+    "name": "Cristián Toro",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "144638",
+    "name": "Antonio Ceza",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "160624",
+    "name": "Vicente Espinoza",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "160459",
+    "name": "Diego Monreal",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "160463",
+    "name": "David Retamal",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "61012",
+    "name": "Guillermo Maripán",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "104635",
+    "name": "Benjamin Kuščević",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "60167",
+    "name": "Matías Catalán",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "59356",
+    "name": "Paulo Díaz",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "134370",
+    "name": "Benjamín Gazzolo",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "45670",
+    "name": "Igor Lichnovsky",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "39699",
+    "name": "Gary Medel",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "135216",
+    "name": "Jonathan Villagra",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "134139",
+    "name": "Daniel Gónzalez",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "105364",
+    "name": "Branco Ampuero",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "63347",
+    "name": "Rafael Caroca",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "60583",
+    "name": "Nicolás Vargas",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "59354",
+    "name": "Felipe Campos",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "47813",
+    "name": "Matías Zaldivia",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "108620",
+    "name": "Francisco Sierralta",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "60891",
+    "name": "Diego Oyarzún",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "60587",
+    "name": "Juan Fuentes",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "59418",
+    "name": "Tomás Asta-Buruaga",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "59200",
+    "name": "Osvaldo Bosso",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "156837",
+    "name": "Valentín Vidal",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "143976",
+    "name": "Daniel Gutiérrez",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "130504",
+    "name": "Enzo Ferrario",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "117068",
+    "name": "Moisés González",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "63426",
+    "name": "Alfonso Parot",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "105570",
+    "name": "José Bizama",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "128763",
+    "name": "Cristóbal Muñoz",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   }
+  ],
+  "pages": 4,
+  "truncated": false,
+  "fetched_at": 1796193339.056812,
+  "nation_id": "147"
+ },
+ "standard|chile|CF": {
+  "cards": [
+   {
+    "id": "187742",
+    "name": "Javier Cataldo",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "187751",
+    "name": "Gaspar Chaura",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "186005",
+    "name": "Diego Calderon",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "184549",
+    "name": "Pierre Allende",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "184495",
+    "name": "Santiago Reinoso",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "184490",
+    "name": "Martín Araneda",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "184489",
+    "name": "Bastian Muñoz",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "184507",
+    "name": "Martin Suazo",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "184511",
+    "name": "Francisco Moreno",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 59,
+    "max": 59
+   },
+   {
+    "id": "183855",
+    "name": "Franco Garrido",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "183854",
+    "name": "Felipe Raipán",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "183435",
+    "name": "Amaro Pérez",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "183431",
+    "name": "Pablo Bohle",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182880",
+    "name": "Danilo Saavedra",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182696",
+    "name": "Vicente Ramírez",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182580",
+    "name": "Javier Gutiérrez",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "182191",
+    "name": "Yastin Cuevas",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "182167",
+    "name": "Francisco Chavarría",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182187",
+    "name": "Ángel Carvajal",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182185",
+    "name": "Bastian Sandoval",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182182",
+    "name": "Martín Ramírez",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182205",
+    "name": "Albert Gómez",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "59339",
+    "name": "Carlos Escobar",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "168851",
+    "name": "Dixon Pereira",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "180504",
+    "name": "Diego Sabando",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "180371",
+    "name": "Bastián Tapia",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "181187",
+    "name": "Ezequel Morales",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "179392",
+    "name": "Jerall Astudillo",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "59405",
+    "name": "Ronnie Fernández",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "173223",
+    "name": "Bastián Contreras",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "176142",
+    "name": "Martín Espinoza",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "45667",
+    "name": "Ángelo Henríquez",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "175876",
+    "name": "José Hernández",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "175782",
+    "name": "Leonardo Diaz",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "175550",
+    "name": "Guido Segura",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "122824",
+    "name": "Daniel Castro",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "175353",
+    "name": "Benjamín Guzmán",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "175345",
+    "name": "Pablo Toledo",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "170781",
+    "name": "Matias Contreras",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "167420",
+    "name": "Zidane Yáñez",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "168651",
+    "name": "Yair Guzmán",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "168516",
+    "name": "Esteban Calderón",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "142004",
+    "name": "Alejandro Azócar",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "126558",
+    "name": "Steffan Pino",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "160465",
+    "name": "Juan Rossel",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "111001",
+    "name": "Fernando Zampedri",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "59188",
+    "name": "Felipe Mora",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "36718",
+    "name": "Alexis Sánchez",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "43686",
+    "name": "Diego Rubio",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "114325",
+    "name": "Iván Morales",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "126048",
+    "name": "M. Rodríguez",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "121968",
+    "name": "Diego Valencia",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "117984",
+    "name": "Nicolás Guerra",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "102977",
+    "name": "Ignacio Jeraldino",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "136025",
+    "name": "Esteban Moreira",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "135031",
+    "name": "Luciano Arriagada",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "108879",
+    "name": "Matías Campos López",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "148971",
+    "name": "Damián Pizarro",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "143855",
+    "name": "Sergio Carrasco",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 66,
+    "max": 66
+   }
+  ],
+  "pages": 3,
+  "truncated": false,
+  "fetched_at": 1796193123.0714948,
+  "nation_id": "147"
+ },
+ "standard|chile|CMF": {
+  "cards": [
+   {
+    "id": "185737",
+    "name": "Rafael Villegas",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "185733",
+    "name": "Lucas Muñoz",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "184552",
+    "name": "Mathias Contreras",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "184674",
+    "name": "Facundo Vergara",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "184673",
+    "name": "Edgar Nava",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "184539",
+    "name": "Darío Martínez",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "184518",
+    "name": "Matías Bordón",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "184505",
+    "name": "Giovanni Hernández",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 59,
+    "max": 59
+   },
+   {
+    "id": "184270",
+    "name": "Cristian Díaz",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "160476",
+    "name": "Christian Mansilla",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "183756",
+    "name": "Franco Oyarzún",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "183360",
+    "name": "Rodrigo Catalán",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182875",
+    "name": "Martín Torrejón",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "182704",
+    "name": "Camilo Rojel",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182693",
+    "name": "Benjamín Salas",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182703",
+    "name": "Christopher Salvo",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182701",
+    "name": "Martin Cardenas",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182619",
+    "name": "Dennis Leyton",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182437",
+    "name": "Agustín Salazar",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "182323",
+    "name": "Ricardo Rebolledo",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "182321",
+    "name": "Vicente Zenteno",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "153181",
+    "name": "Cristóbal López",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182186",
+    "name": "Cristian Michea",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182188",
+    "name": "Vicente Cisternas",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "182181",
+    "name": "Francisco Herrera",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "182169",
+    "name": "Martín Muñoz",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "105539",
+    "name": "Yerko Leiva",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "132445",
+    "name": "Mario Sandoval",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "126229",
+    "name": "Carlos Herrera",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "122814",
+    "name": "Fabrizio Manzo",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "181994",
+    "name": "Milovan Velásquez",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "180596",
+    "name": "Nicolás Fuentes",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "180511",
+    "name": "Esteban Páez",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "134918",
+    "name": "Felipe Villagrán",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "181222",
+    "name": "C. Montecinos",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "179453",
+    "name": "Lucas Barrera",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "176139",
+    "name": "Elias Rojas",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "176048",
+    "name": "Gonzalo Poblete",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "176018",
+    "name": "Sebastián Vega",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "175872",
+    "name": "Amaro León",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "114822",
+    "name": "Misael Llantén",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "175378",
+    "name": "Martin Zepeda",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "115121",
+    "name": "Víctor Méndez",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "174857",
+    "name": "Martín Guzmán",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "174652",
+    "name": "Sebastián Melgarejo",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "61010",
+    "name": "Pablo Galdames",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "173102",
+    "name": "Benjamin Valenzuela",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "172403",
+    "name": "Mario Sandoval",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "170201",
+    "name": "Matías Zepeda",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "153183",
+    "name": "Joaquín Soto",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "168584",
+    "name": "Milán Roki",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "168500",
+    "name": "Francisco Montes",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "168468",
+    "name": "Nicolás Cárcamo",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "152646",
+    "name": "Felipe Ogaz",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "168303",
+    "name": "Flavio Moya",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "105425",
+    "name": "Joaquín Moya",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "160160",
+    "name": "Felipe Loyola",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "125022",
+    "name": "Williams Alarcón",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "60337",
+    "name": "Leonardo Gil",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "41451",
+    "name": "Charles Aránguiz",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "151214",
+    "name": "César Pérez",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "135033",
+    "name": "Marcelino Núñez",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "60719",
+    "name": "Álvaro Madrid",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "113436",
+    "name": "Juan Leiva",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "47757",
+    "name": "Misael Dávila",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "36714",
+    "name": "Arturo Vidal",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 72,
+    "max": 85
+   },
+   {
+    "id": "127779",
+    "name": "Jimmy Martínez",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "60815",
+    "name": "Israel Poblete",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "144587",
+    "name": "Lucas Soto",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "128678",
+    "name": "Cristhofer Mesías",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "105432",
+    "name": "Manuel Rivera",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "59270",
+    "name": "Ariel Martínez",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "60977",
+    "name": "Nicolás Orellana",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   }
+  ],
+  "pages": 4,
+  "truncated": false,
+  "fetched_at": 1796193294.435956,
+  "nation_id": "147"
+ },
+ "standard|chile|GK": {
+  "cards": [
+   {
+    "id": "186663",
+    "name": "Benjamín Sepúlveda",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "186004",
+    "name": "Martin Miranda",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "185530",
+    "name": "Camilo Sepúlveda",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "134092",
+    "name": "Matias Olguín",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "184462",
+    "name": "Máximo Hernández",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "182874",
+    "name": "Martins Smith",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182690",
+    "name": "Matías Oteiza",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182616",
+    "name": "Vicente Villegas",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182583",
+    "name": "José Parraguez",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "152742",
+    "name": "Esteban Kirkman",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "182192",
+    "name": "Gabriel Maureira",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "182194",
+    "name": "Santiago Tapia",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182180",
+    "name": "Ignacio Cruzat",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182203",
+    "name": "Maximiliano Mateluna",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "182170",
+    "name": "Samuel Córdova",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "182206",
+    "name": "Renato Canto",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 59,
+    "max": 59
+   },
+   {
+    "id": "105360",
+    "name": "Nicolás Araya",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "60898",
+    "name": "Nelson Espinoza",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "129381",
+    "name": "José Sanhueza",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "101697",
+    "name": "Hernán Muñoz",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "158982",
+    "name": "Diego Matamala",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "39791",
+    "name": "Nery Veloso",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "144213",
+    "name": "Diego Carreño",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "176143",
+    "name": "José Alburquenque",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "175873",
+    "name": "Exequiel Bustamante",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "176015",
+    "name": "Renato González",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "59353",
+    "name": "Darío Melo",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "161255",
+    "name": "Joaquín Ríos",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "108875",
+    "name": "Eryin Sanhueza",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "115379",
+    "name": "Matías Bórquez",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "152953",
+    "name": "José Tapia",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "150914",
+    "name": "Gonzalo Flores",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "154251",
+    "name": "Ignacio Sáez",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "158812",
+    "name": "Sebastián Salas",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "174679",
+    "name": "Matías Vásquez",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "148546",
+    "name": "Vicente Reyes",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "168662",
+    "name": "Francisco Valdés",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "168688",
+    "name": "Christian Bravo",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "168593",
+    "name": "Cristóbal Piña",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "168484",
+    "name": "Cristóbal Dorador",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "168469",
+    "name": "Sebastián Mella",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "160588",
+    "name": "Martín Contreras",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "132290",
+    "name": "Jorge Peña",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "130306",
+    "name": "Lawrence Vigouroux",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "144592",
+    "name": "Thomas Gillier",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "143977",
+    "name": "Vicente Bernedo",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "160458",
+    "name": "Benjamín Astudillo",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "60982",
+    "name": "Gabriel Castellón",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "128762",
+    "name": "Tomás Ahumada",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "102214",
+    "name": "Gabriel Arias",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "59415",
+    "name": "Diego Sánchez",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "47959",
+    "name": "Brayan Cortés",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "113432",
+    "name": "Sebastián Pérez",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "106815",
+    "name": "Fernando De Paul",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "63348",
+    "name": "Ignacio González",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "113343",
+    "name": "Claudio González",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "37862",
+    "name": "Cristopher Toselli",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "143679",
+    "name": "Pedro Garrido",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "143849",
+    "name": "Alejandro Santander",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "154246",
+    "name": "Isaac Esquenazi",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "156790",
+    "name": "Claudio Chandía",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "152392",
+    "name": "Eduardo Villanueva",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   }
+  ],
+  "pages": 3,
+  "truncated": false,
+  "fetched_at": 1796193415.7991521,
+  "nation_id": "147"
+ },
+ "standard|chile|LWF": {
+  "cards": [
+   {
+    "id": "186647",
+    "name": "Ythans Blanco",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "186646",
+    "name": "Lucas Saavedra",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "185736",
+    "name": "Jesús Mora",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "47951",
+    "name": "Martín Rodríguez",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "166767",
+    "name": "Iam González",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "183698",
+    "name": "Vicente Vargas",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182694",
+    "name": "Jhon Cortés",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "160044",
+    "name": "Alex Valdés",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "180506",
+    "name": "Cristóbal Zambrano",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "175352",
+    "name": "Josué Ovalle",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "143880",
+    "name": "Harol Salgado",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "135217",
+    "name": "Bruno Barticciotto",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "154248",
+    "name": "Lautaro Pastran",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "168650",
+    "name": "M. Said Sepúlveda",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "175786",
+    "name": "Ian Alegría",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "174750",
+    "name": "Rodrigo Godoy",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "157009",
+    "name": "Dylan Salgado",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "170199",
+    "name": "Martín Valdes",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "169003",
+    "name": "Martín Mundaca",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "146209",
+    "name": "Lucas Cepeda",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "113993",
+    "name": "Mario Briceño",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "167062",
+    "name": "Leandro Hernández",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "160585",
+    "name": "Martín Hiriart",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "114984",
+    "name": "Ben Brereton Díaz",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "106838",
+    "name": "Jean Meneses",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "126310",
+    "name": "Bastián Yáñez",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "133392",
+    "name": "Clemente Montes",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "123234",
+    "name": "César Munder",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "59326",
+    "name": "Pablo Parra",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "122318",
+    "name": "Michael Vadulli",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "152245",
+    "name": "Alexander Oroz",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "140887",
+    "name": "Nicolás Aedo",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "154249",
+    "name": "Emiliano Ramos",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 65,
+    "max": 65
+   }
+  ],
+  "pages": 2,
+  "truncated": false,
+  "fetched_at": 1796193168.786453,
+  "nation_id": "147"
+ },
+ "standard|chile|RB": {
+  "cards": [
+   {
+    "id": "185732",
+    "name": "Matías Ruiz",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "184497",
+    "name": "Gabriel Roco",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "184459",
+    "name": "Franco Fernández",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "183507",
+    "name": "Benjamín Zamorano",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182689",
+    "name": "Benjamín Garcés",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "135483",
+    "name": "Benjamín Rojas",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "108867",
+    "name": "Matías Fernández",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "130502",
+    "name": "Yerko González",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "143959",
+    "name": "Joaquín González",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "125674",
+    "name": "Ariel Cáceres",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "180508",
+    "name": "Benjamín Sáez",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "177986",
+    "name": "Mateo González",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "164548",
+    "name": "Victor Campos",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "172217",
+    "name": "Simón Pinto",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "175760",
+    "name": "Sebastián Arancibia",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "175375",
+    "name": "Martín Jiménez",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "134372",
+    "name": "Francisco Salinas",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "164621",
+    "name": "Diego Sanhueza",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "115914",
+    "name": "Cristopher Diaz",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "134302",
+    "name": "Lukas Soza",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "144551",
+    "name": "Guillermo Guaiquil",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "173038",
+    "name": "Cristián Morales",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "172578",
+    "name": "Felipe Faúndez",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "144086",
+    "name": "Paolo Guajardo",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "168502",
+    "name": "Ian Garguez",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "134155",
+    "name": "Jorge Espejo",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "148977",
+    "name": "Matías Pinto",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "106822",
+    "name": "Guillermo Pacheco",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "105584",
+    "name": "Fabián Hormazábal",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "105411",
+    "name": "Guillermo Soto",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "59443",
+    "name": "Bernardo Cerezo",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "122818",
+    "name": "Yonathan Andía",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "117982",
+    "name": "Nicolás Fernández",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "59407",
+    "name": "Óscar Opazo",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "146942",
+    "name": "Nayel Mehssatou",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "136002",
+    "name": "Jeyson Rojas",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "128860",
+    "name": "Joaquín Gutiérrez",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "108643",
+    "name": "Raimundo Rebolledo",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "47952",
+    "name": "Brayan Véjar",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "143857",
+    "name": "Maicol León",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "134134",
+    "name": "Cristopher Barrera",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "123231",
+    "name": "Óliver Rojas",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "141611",
+    "name": "Bruno Gutiérrez",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "132291",
+    "name": "Dylan Escobar",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "155731",
+    "name": "Vicente Vega",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 65,
+    "max": 65
+   }
+  ],
+  "pages": 2,
+  "truncated": false,
+  "fetched_at": 1796193386.0929432,
+  "nation_id": "147"
+ },
+ "standard|chile|RWF": {
+  "cards": [
+   {
+    "id": "166735",
+    "name": "Tomás Roco",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "184500",
+    "name": "Claudio Toro",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "184494",
+    "name": "Renato Medina",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "183769",
+    "name": "Gino Alfaro",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "136007",
+    "name": "Gonzalo Tapia",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "183434",
+    "name": "Vicente Olivares",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "166666",
+    "name": "Bastián Escobar",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "182615",
+    "name": "Damian Jara",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "110491",
+    "name": "Thomas Rodríguez",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "182171",
+    "name": "M. Fernández",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "181985",
+    "name": "Vicente Álvarez",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "134145",
+    "name": "Aldrix Jara",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "121198",
+    "name": "Matías Cavalleri",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "127116",
+    "name": "Julián Alfaro",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "160492",
+    "name": "Juan Figueroa",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "143863",
+    "name": "Claudio Torres",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "170194",
+    "name": "Giovanny Ávalos",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "168586",
+    "name": "Daniel Saavedra",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "168517",
+    "name": "Joaquín Tapía",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "134351",
+    "name": "Maximiliano Guerrero",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "160122",
+    "name": "Renato Huerta",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "160466",
+    "name": "Diego Corral",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "159396",
+    "name": "Favian Loyola",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "143687",
+    "name": "Darío Osorio",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "156830",
+    "name": "M. Gutiérrez",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "136006",
+    "name": "Alexander Aravena",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "127734",
+    "name": "Joaquín Montecinos",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "63462",
+    "name": "Bryan Carrasco",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "128542",
+    "name": "Cristián Zavala",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "152173",
+    "name": "Vásquez Byron",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "105441",
+    "name": "Bayron Oyarzo",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "60711",
+    "name": "Marcos Bolados",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 69,
+    "max": 69
+   }
+  ],
+  "pages": 2,
+  "truncated": false,
+  "fetched_at": 1796193241.3774981,
+  "nation_id": "147"
+ },
+ "standard|france|CB": {
+  "cards": [
+   {
+    "id": "187518",
+    "name": "Ibrahim Fomba",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "186545",
+    "name": "Lassana Simakha",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "139795",
+    "name": "E. Bitshiabu",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "167219",
+    "name": "Mohamed Sylla",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "186366",
+    "name": "Gabin Secrétant",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 59,
+    "max": 59
+   },
+   {
+    "id": "157115",
+    "name": "Maël de Gevigney",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "186260",
+    "name": "Mohamed Coulibaly",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 59,
+    "max": 59
+   },
+   {
+    "id": "167736",
+    "name": "Joane Gadou",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "186093",
+    "name": "Hermann Diandaga",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "186061",
+    "name": "Noe Tagne",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "169082",
+    "name": "Jean Grillot",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "144111",
+    "name": "J. Philippe Celestin",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "185865",
+    "name": "Abdoulaye Nassoko",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "185812",
+    "name": "Chaib Lahmer",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "185799",
+    "name": "Nathan Kasia",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "135942",
+    "name": "Anthony Correia",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "118187",
+    "name": "Maxime Leverbe",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "147534",
+    "name": "Rudy Kohon",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "100974",
+    "name": "Quentin Bernard",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "152318",
+    "name": "Arthur Vitelli",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "40987",
+    "name": "Mathieu Peybernes",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "134793",
+    "name": "Lenny Lacroix",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "181263",
+    "name": "Noah Ukwuije",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "157169",
+    "name": "Yoni Gomis",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "184989",
+    "name": "Axel Bargain",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "184988",
+    "name": "Anass Benyahya",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "127540",
+    "name": "Giulian Biancone",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "121322",
+    "name": "Andy Pelmard",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "185226",
+    "name": "Laurent Mendy",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "184636",
+    "name": "Abdelnour Soualhia",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "184715",
+    "name": "Elyaz Zidane",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "184593",
+    "name": "Théo Brusco",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "184594",
+    "name": "Antoine Kerriou",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "172269",
+    "name": "Nohim Chibani",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "184526",
+    "name": "Sacha Lima",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "168073",
+    "name": "Enzo Mongo",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "183797",
+    "name": "Samba Coulibaly",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "183726",
+    "name": "Nathan Fondja",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "182841",
+    "name": "Adama Timera",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182559",
+    "name": "Mamedi Doucouré",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "119452",
+    "name": "Julien Célestine",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "16936688",
+    "name": "Younes El Hannach",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "168858",
+    "name": "Aboubaka Soumahoro",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "182387",
+    "name": "Yoann Becker",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "181494",
+    "name": "Maël Gernigon",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "180383",
+    "name": "Axel Dodote",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "180388",
+    "name": "Rayan Ouro Bang Na",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "179715",
+    "name": "Yvan Maye",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "157966",
+    "name": "Teo Allix",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "16894939",
+    "name": "Gabriel Mutombo",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "158694",
+    "name": "Siad Gourville",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "143111",
+    "name": "Adrien Pinot",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "16955444",
+    "name": "Leygley Adou",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "179544",
+    "name": "Louis Siliadin",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "179540",
+    "name": "Jonathan Kapenga",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "179440",
+    "name": "Alvin Petit Dol",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "147951",
+    "name": "Ahmed Sidibé",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "167650",
+    "name": "Arthur Tchaptchet",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "179211",
+    "name": "Elikya Legros",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "178582",
+    "name": "Tylel Tati",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "178553",
+    "name": "Abdel Medroub",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "109536",
+    "name": "Samuel Yohou",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "176475",
+    "name": "Théo Eyoum",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "151951",
+    "name": "Djibril Lamego",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "178417",
+    "name": "Seny Koumbassa",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "176478",
+    "name": "Harold Voyer",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "61141",
+    "name": "Nicolas Saint-Ruf",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "164343",
+    "name": "Steven Baseya",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "177941",
+    "name": "Mattéo Commaret",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "176483",
+    "name": "Noa Boissé",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "172320",
+    "name": "Victor Mayela",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "164962",
+    "name": "Ousmane Touré",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "160745",
+    "name": "Julien Lomboto",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "141378",
+    "name": "Mattéo Veillon",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "178416",
+    "name": "Gaetan Bakhouche",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "177786",
+    "name": "Dylan Vangi",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "178435",
+    "name": "Maxima Goffi",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "176342",
+    "name": "Telli Siwe",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "176341",
+    "name": "Noham Kamara",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "175954",
+    "name": "Stephan Zagadou",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "152270",
+    "name": "Jeanuël Belocian",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "133022",
+    "name": "Anthony Rouault",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "124248",
+    "name": "Maxime Bernauer",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "126707",
+    "name": "Lucas Perrin",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "137781",
+    "name": "Tristan Crama",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "164944",
+    "name": "Joachim Kayi Sanda",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "121389",
+    "name": "Oumar Solet",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 76,
+    "max": 76
+   },
+   {
+    "id": "173986",
+    "name": "Raphaël Le Guen",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "173571",
+    "name": "Axel Tape",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "173064",
+    "name": "Kyllian Antonio",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "173066",
+    "name": "Isaac Cossier",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "16903935",
+    "name": "Mohamed Simakan",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 77,
+    "max": 77
+   },
+   {
+    "id": "125802",
+    "name": "Maxence Lacroix",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 77,
+    "max": 77
+   },
+   {
+    "id": "143340",
+    "name": "Marvin Elimbi",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "157420",
+    "name": "Dylan Durivaux",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "126815",
+    "name": "Maxime Soulas",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "170501",
+    "name": "Jaydee Canvot",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "170536",
+    "name": "Loni Laurent",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "170578",
+    "name": "Axel Drouhin",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "170577",
+    "name": "Julien Kouadio",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "170901",
+    "name": "Sankhoun Diawara",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "170870",
+    "name": "Massamba Sow",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "153328",
+    "name": "Nicksoen Gomis",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "145915",
+    "name": "Albin Demouchy",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "164852",
+    "name": "Willy Kambwala",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "151961",
+    "name": "Yael Mouanga",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "166193",
+    "name": "Siaka Bakayoko",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "113124",
+    "name": "François Lajugie",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "157803",
+    "name": "Gaby Jean",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "166162",
+    "name": "Thibault Delphis",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "133743",
+    "name": "Billy Koumetio",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "146884",
+    "name": "Soumaïla Coulibaly",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "147716",
+    "name": "É. Youté Kinkoué",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "160308",
+    "name": "Raphael Lipinski",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "165130",
+    "name": "Bastien Meupiyou",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "159563",
+    "name": "Emmanuel Biumla",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "164840",
+    "name": "Josué Escartin",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "146783",
+    "name": "N. Fernandez-Veliz",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "160978",
+    "name": "Aurélien Pelon",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "165107",
+    "name": "Matys Donavin",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "126689",
+    "name": "William Saliba",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 83,
+    "max": 94
+   },
+   {
+    "id": "116655",
+    "name": "Dayot Upamecano",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 80,
+    "max": 92
+   },
+   {
+    "id": "114975",
+    "name": "Ibrahima Konaté",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 79,
+    "max": 91
+   },
+   {
+    "id": "104717",
+    "name": "Lucas Hernández",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 78,
+    "max": 88
+   },
+   {
+    "id": "135501",
+    "name": "Pierre Kalulu",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 77,
+    "max": 90
+   },
+   {
+    "id": "134412",
+    "name": "Loïc Badé",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 77,
+    "max": 77
+   },
+   {
+    "id": "104752",
+    "name": "Benjamin Pavard",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 77,
+    "max": 91
+   },
+   {
+    "id": "127315",
+    "name": "Bafodé Diakité",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 76,
+    "max": 76
+   },
+   {
+    "id": "126724",
+    "name": "Jean-Clair Todibo",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 76,
+    "max": 89
+   },
+   {
+    "id": "109579",
+    "name": "Axel Disasi",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 76,
+    "max": 76
+   },
+   {
+    "id": "47524",
+    "name": "Florian Lejeune",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 76,
+    "max": 76
+   },
+   {
+    "id": "154889",
+    "name": "Leny Yoro",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "127206",
+    "name": "Benoît Badiashile",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "106403",
+    "name": "Olivier Boscagli",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "104418",
+    "name": "Clément Lenglet",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 75,
+    "max": 88
+   },
+   {
+    "id": "100939",
+    "name": "Jonathan Gradit",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 75,
+    "max": 88
+   },
+   {
+    "id": "139965",
+    "name": "Ismaël Doukouré",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "132341",
+    "name": "Lilian Brassier",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "121373",
+    "name": "Wesley Fofana",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 74,
+    "max": 87
+   },
+   {
+    "id": "100780",
+    "name": "Brendan Chardonnet",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "159480",
+    "name": "Jérémy Jacquet",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "158577",
+    "name": "Christian Mawissa",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "132559",
+    "name": "Tanguy Nianzou",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "104693",
+    "name": "Gautier Lloris",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "158576",
+    "name": "Ismaëlo Ganiou",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "145990",
+    "name": "Julien Le Cardinal",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "141954",
+    "name": "Adilson Malanda",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "47210",
+    "name": "Vincent Sasso",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "140066",
+    "name": "Isaak Touré",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "119476",
+    "name": "Rudy Camacho",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "100841",
+    "name": "Adrien-Mehdi Monfray",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "113900",
+    "name": "Jean Ruiz",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "107400",
+    "name": "Julien Laporte",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "153737",
+    "name": "Bryan Goncalves",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "151784",
+    "name": "Yllan Okou",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "126644",
+    "name": "Clément Vidal",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "116606",
+    "name": "Bradley Danger",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "113930",
+    "name": "Yoan Severin",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "112508",
+    "name": "Yoann Salmier",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "110773",
+    "name": "Gaëtan Paquiez",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "104433",
+    "name": "Pierre Lemonnier",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "101490",
+    "name": "Anthony Briançon",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "157976",
+    "name": "Tanguy Zoukrou",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "147366",
+    "name": "Noé Sow",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "117842",
+    "name": "William Bianda",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "154920",
+    "name": "Yannis Nahounou",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 65,
+    "max": 65
+   }
+  ],
+  "pages": 7,
+  "truncated": false,
+  "fetched_at": 1796188028.6874828,
+  "nation_id": "208"
+ },
+ "standard|france|CF": {
+  "cards": [
+   {
+    "id": "187684",
+    "name": "Massaoly Diarra",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "187610",
+    "name": "Antoine Valero",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "187474",
+    "name": "Samir Haribou",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "16837677",
+    "name": "Wesley Saïd",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "16904395",
+    "name": "Matthias Phaëton",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "16962791",
+    "name": "Mahamadou Sangaré",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "186565",
+    "name": "Ronny Song",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "16889246",
+    "name": "Béni Nkololo",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "186546",
+    "name": "Hakim Dongopandji",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "186540",
+    "name": "Enzo Monchatre",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "137389",
+    "name": "Luderic Etonde",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "186474",
+    "name": "Noah Nemorin",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "186363",
+    "name": "Benoît Sida",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "128642",
+    "name": "Jordan Gele",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "186244",
+    "name": "Mamadou Diallo",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 56,
+    "max": 56
+   },
+   {
+    "id": "173899",
+    "name": "Joan Tincrès",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "185790",
+    "name": "Christ Okou",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "185744",
+    "name": "Laciné Megnan Pave",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "185889",
+    "name": "Kyliann Fofana",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "185800",
+    "name": "Jean-Yves Djegou",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "185783",
+    "name": "Cheikh Ibrahim Dia",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "185816",
+    "name": "Noa K. Kotto Mouyema",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "107927",
+    "name": "Thierry Ambrose",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "159566",
+    "name": "Kapit Djoco",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "121374",
+    "name": "Samy Baghdadi",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "159460",
+    "name": "Alexis N'Tamack",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "138479",
+    "name": "Walid Jarmouni",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "168669",
+    "name": "Enzo Mayilla",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "185012",
+    "name": "Ethan Cortes",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "183976",
+    "name": "Tyris Dong",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "184050",
+    "name": "Victor Monthieu",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "146745",
+    "name": "Killian Corredor",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "184706",
+    "name": "Kenny Mixtur",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "184680",
+    "name": "Babacar Leye",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "184634",
+    "name": "Joris Manquant",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "153421",
+    "name": "Elias Filet",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "140441",
+    "name": "Alexandre Parsemain",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "184045",
+    "name": "Solomon Loubao",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "183786",
+    "name": "Pape Dieng",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "175996",
+    "name": "Adam Yahi",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "167151",
+    "name": "Arthur Saintorens",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "161497",
+    "name": "Amadou Ba-Sy",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "182770",
+    "name": "Enzo Célestine",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "16936542",
+    "name": "George Ilenikhena",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "16950554",
+    "name": "Mohamed Meïté",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "122869",
+    "name": "Ugo Bonnet",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "182341",
+    "name": "Lenny Sylla",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "151906",
+    "name": "Mathis Clairicia",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "181894",
+    "name": "Arthur Lallias",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "174593",
+    "name": "Henrick Do Marcolino",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "163000",
+    "name": "Martin Lecolier",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "181571",
+    "name": "Doumbia Koné",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "181455",
+    "name": "Christ Batola",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "172194",
+    "name": "Noam Obougou",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "179517",
+    "name": "Ruben Akalé",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "176854",
+    "name": "Corentin Fatou",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "167718",
+    "name": "Mohamed Bechikh",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "172272",
+    "name": "Stanislas Kielt",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "179212",
+    "name": "Ryan Rodin",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "178549",
+    "name": "Arthylio Nade",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "178474",
+    "name": "Zakaria Ztouti",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "139679",
+    "name": "Hugo Ekitiké",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 80,
+    "max": 92
+   },
+   {
+    "id": "45405",
+    "name": "Alassane Pléa",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "170535",
+    "name": "Fally Mayulu",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "110940",
+    "name": "Antoine Rabillard",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "161578",
+    "name": "Jovany Ikanga",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "159682",
+    "name": "Erwan Colas",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "132793",
+    "name": "Thibault Rambaud",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "109239",
+    "name": "Adrian Dabasse",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "139798",
+    "name": "Kenny Nagera",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "144214",
+    "name": "Hermann Tebily",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "178354",
+    "name": "William Harhouz",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "161496",
+    "name": "Freddy Mbemba",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "176656",
+    "name": "Lanroy Machine",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "176585",
+    "name": "Prosper Peter",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "175796",
+    "name": "Rayan Fofana",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "175425",
+    "name": "Zoumana Diallo",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "167300",
+    "name": "Robinio Vaz",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "173578",
+    "name": "Lima Joseph Mangondo",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "173122",
+    "name": "Amine Moussaoui",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "172442",
+    "name": "Enzo Molébé",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "172428",
+    "name": "Quentin Paris",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "130559",
+    "name": "Timothé Nkada",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "160979",
+    "name": "Nesta Elphege",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "113503",
+    "name": "Ludovic Ajorque",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "168623",
+    "name": "Trévis Dago",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "162332",
+    "name": "Esteban Lepaul",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "161828",
+    "name": "Thierno Barry",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "164963",
+    "name": "Sidiki Chérif",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "107897",
+    "name": "Thomas Robinet",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "164739",
+    "name": "Jérémy Sebas",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "161810",
+    "name": "Evans Maurin",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "117682",
+    "name": "Brighton Labeau",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "165242",
+    "name": "Omar Sissoko",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "164941",
+    "name": "Mathis Lambourde",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "110718",
+    "name": "Kylian Mbappé",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 85,
+    "max": 95
+   },
+   {
+    "id": "110626",
+    "name": "Ousmane Dembélé",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 83,
+    "max": 94
+   },
+   {
+    "id": "108069",
+    "name": "Marcus Thuram",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 80,
+    "max": 91
+   },
+   {
+    "id": "115254",
+    "name": "Randal Kolo Muani",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 78,
+    "max": 90
+   },
+   {
+    "id": "114577",
+    "name": "Jean-Philippe Mateta",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 78,
+    "max": 78
+   },
+   {
+    "id": "133464",
+    "name": "Arnaud Kalimuendo",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "108985",
+    "name": "Odsonne Édouard",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "144620",
+    "name": "Matthis Abline",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "38627",
+    "name": "Olivier Giroud",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 74,
+    "max": 86
+   },
+   {
+    "id": "47429",
+    "name": "Neal Maupay",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "118687",
+    "name": "Willem Geubbels",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "158499",
+    "name": "Rémy Labeau Lascary",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "143646",
+    "name": "Taïryk Arconte",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "140038",
+    "name": "Sékou Mara",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "139918",
+    "name": "Jérémy Le Douaron",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "109243",
+    "name": "Florian Ayé",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "128900",
+    "name": "Aurélien Scheidler",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "152462",
+    "name": "Amine Salama",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "147452",
+    "name": "Ibrahima Baldé",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "101502",
+    "name": "Renaud Ripart",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "127177",
+    "name": "Mounaïm El Idrissy",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "140652",
+    "name": "Florian Bianchini",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "60621",
+    "name": "Adrien Hunou",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "157415",
+    "name": "Steve Ngoura",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 65,
+    "max": 65
+   }
+  ],
+  "pages": 5,
+  "truncated": false,
+  "fetched_at": 1796194462.2843451,
+  "nation_id": "208"
+ },
+ "standard|france|CMF": {
+  "cards": [
+   {
+    "id": "187781",
+    "name": "Joao Visentin",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "187475",
+    "name": "Firas Belabdelli",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 59,
+    "max": 59
+   },
+   {
+    "id": "16878089",
+    "name": "Anthony Belmonte",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "186733",
+    "name": "Yassine El Ouatki",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "16954566",
+    "name": "Ibrahima Diaby",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "186144",
+    "name": "Kassoum Koné",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "186382",
+    "name": "Aymen Amaaouch",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "100873",
+    "name": "Anthony Belmonte",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "186243",
+    "name": "Jules Bouffandeau",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 56,
+    "max": 56
+   },
+   {
+    "id": "186030",
+    "name": "Chamsedin Kouranfal",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "130015",
+    "name": "Mickaël Cuisance",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "129521",
+    "name": "Iron Gomis",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "117580",
+    "name": "Lorenzo Rajot",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "185746",
+    "name": "Hichem Abderrebi",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "174723",
+    "name": "J.Emmanuel Coulibaly",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "185830",
+    "name": "Anis Soubeir",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "185776",
+    "name": "Sacha Mellier",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "132859",
+    "name": "Steven Luyambula",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "185827",
+    "name": "Aymen Assab",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "185782",
+    "name": "Tom Dupont",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "185775",
+    "name": "Théo Deflorenne",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "185784",
+    "name": "Mohamed Soumah",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 59,
+    "max": 59
+   },
+   {
+    "id": "118568",
+    "name": "Rayane Aabid",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "100946",
+    "name": "Jordan Marié",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "108988",
+    "name": "Jonathan Mexique",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "170839",
+    "name": "Naïm Byar",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "135185",
+    "name": "Brandon Nsimba Ndezi",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "183975",
+    "name": "Hugo Vargas-Ríos",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "185551",
+    "name": "Jordan Morel",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "184103",
+    "name": "Ethan Apkakou",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "183974",
+    "name": "Ylan Aka",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "113892",
+    "name": "Quentin Daubin",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "184679",
+    "name": "Sambaly Keïta",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "142310",
+    "name": "Florent Da Silva",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "134035",
+    "name": "Samuel Renel",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "166546",
+    "name": "Manga Foe Ondoa",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "102237",
+    "name": "Hugo Boumous",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "169365",
+    "name": "Gaël Lafont",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "182326",
+    "name": "Nabil Homssa",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "157375",
+    "name": "Daouda Traoré",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "182251",
+    "name": "Tyrese Noubissie",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "154919",
+    "name": "Tom Moustier",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "138628",
+    "name": "Lucas Bernadou",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "182109",
+    "name": "Eddy Doué",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "181697",
+    "name": "C. André Raux Yao",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "181464",
+    "name": "Joël Matondo",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "181470",
+    "name": "Lamfia Dioubaté",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "181448",
+    "name": "Mathis Lainé",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "181265",
+    "name": "Marco Decherf",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "180455",
+    "name": "Paul Eymard",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "179742",
+    "name": "Believe Munongo",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "179530",
+    "name": "Pape Cabral",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "157252",
+    "name": "Alexis Casadei",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "179209",
+    "name": "Tidiane Devernois",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "178484",
+    "name": "Luan Gadegbeku",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "178550",
+    "name": "Roman Murcy",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "157413",
+    "name": "Simon Ebonog",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "178419",
+    "name": "Alexis Vossah",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "176485",
+    "name": "Edwin Quarshie",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "139857",
+    "name": "Darly N'Landu",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "176849",
+    "name": "Jean Vercruysse",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "177787",
+    "name": "Octave Joly",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "176462",
+    "name": "Teddy Bouriaud",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "176482",
+    "name": "Martin Rossignol",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "147096",
+    "name": "Théo Le Normand",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "177809",
+    "name": "Paul Venot",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "177363",
+    "name": "Ryan Merlen",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "176179",
+    "name": "Rudy Matondo",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "136010",
+    "name": "Alexis Trouillet",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "162670",
+    "name": "Mamadou Coulibaly",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "174158",
+    "name": "Djibril Coulibaly",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "128338",
+    "name": "Manu Koné",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 78,
+    "max": 78
+   },
+   {
+    "id": "161571",
+    "name": "Ryad Hachem",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "169823",
+    "name": "Milan Robin",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "140366",
+    "name": "Bandiougou Fadiga",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "170582",
+    "name": "Antoine Mille",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "167299",
+    "name": "Allan Ackra",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "170783",
+    "name": "Moussa Baradji",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "168543",
+    "name": "Djaoui Cissé",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "168072",
+    "name": "Dehmaine Tabibou",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "167737",
+    "name": "Senny Mayulu",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "167655",
+    "name": "Théo Chennahi",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "155216",
+    "name": "Theo Zidane",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "159565",
+    "name": "Arthur Atta",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "164337",
+    "name": "Adama Camara",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "164305",
+    "name": "Tim Jabol-Folcarelli",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "152463",
+    "name": "Enzo Bardeli",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "136613",
+    "name": "Noah Cadiou",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "113842",
+    "name": "Antoine Bernède",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "164306",
+    "name": "Mathis Amougou",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "142068",
+    "name": "Naouirou Ahamada",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "164692",
+    "name": "Mahamadou Diawara",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "165243",
+    "name": "Mohamadou Kanté",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "47051",
+    "name": "Adrien Rabiot",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 79,
+    "max": 90
+   },
+   {
+    "id": "157339",
+    "name": "Warren Zaïre-Emery",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 78,
+    "max": 78
+   },
+   {
+    "id": "126720",
+    "name": "Youssouf Fofana",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 78,
+    "max": 91
+   },
+   {
+    "id": "114638",
+    "name": "Matteo Guendouzi",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 78,
+    "max": 91
+   },
+   {
+    "id": "128078",
+    "name": "Eduardo Camavinga",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 77,
+    "max": 89
+   },
+   {
+    "id": "60906",
+    "name": "Corentin Tolisso",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 77,
+    "max": 90
+   },
+   {
+    "id": "127386",
+    "name": "Khéphren Thuram",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 76,
+    "max": 91
+   },
+   {
+    "id": "104277",
+    "name": "Valentin Rongier",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 76,
+    "max": 89
+   },
+   {
+    "id": "47046",
+    "name": "Adrien Thomasson",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 76,
+    "max": 89
+   },
+   {
+    "id": "44527",
+    "name": "Benjamin André",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 76,
+    "max": 88
+   },
+   {
+    "id": "132964",
+    "name": "Lucas da Cunha",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "127500",
+    "name": "Enzo Le Fée",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "102840",
+    "name": "Maxime Lopez",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "126567",
+    "name": "Maxence Caqueret",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "119877",
+    "name": "Mahdi Camara",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "114724",
+    "name": "Hugo Magnetti",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "100967",
+    "name": "Thomas Lemar",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 74,
+    "max": 86
+   },
+   {
+    "id": "147299",
+    "name": "Kévin Danois",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "114873",
+    "name": "Timothé Cognat",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "59842",
+    "name": "Morgan Sanson",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "144619",
+    "name": "Andy Diouf",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "124283",
+    "name": "Enzo Loiodice",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "121372",
+    "name": "Dylan Chambost",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "100870",
+    "name": "Florian Tardieu",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "152269",
+    "name": "Louis Mouton",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "148096",
+    "name": "Owen Gene",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "128794",
+    "name": "Léo Leroy",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "123716",
+    "name": "Michel Adopo",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "118641",
+    "name": "Jessy Deminguet",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "110687",
+    "name": "Jean-Victor Makengo",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "104437",
+    "name": "Jessy Benet",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "108110",
+    "name": "Vincent Marchetti",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "45099",
+    "name": "Jonas Martin",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "155651",
+    "name": "Noé Lebreton",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "153744",
+    "name": "Julien Maggiotti",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "138543",
+    "name": "Koba Koindredi",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "131953",
+    "name": "Sam Sanna",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "108983",
+    "name": "Yohan Demoncy",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "157651",
+    "name": "Daouda Weidmann",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "139797",
+    "name": "Édouard Michut",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "157592",
+    "name": "Antoine Hainaut",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "147535",
+    "name": "Derek Mazou-Sacko",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 66,
+    "max": 66
+   }
+  ],
+  "pages": 6,
+  "truncated": false,
+  "fetched_at": 1796194322.4309142,
+  "nation_id": "208"
+ },
+ "standard|france|GK": {
+  "cards": [
+   {
+    "id": "187769",
+    "name": "Grégory Hoareau",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "187770",
+    "name": "Arthur Bar",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "187604",
+    "name": "Ibrahim Meïté",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "16960118",
+    "name": "Yann Llahona",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "186560",
+    "name": "Théo Collin",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "185576",
+    "name": "Max-Edgar Chabot",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "164691",
+    "name": "Mathieu Patouillet",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "114950",
+    "name": "Romain Cagnon",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "164693",
+    "name": "Justin Bengui",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "185832",
+    "name": "Yanel Zézé",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "184579",
+    "name": "Noé Poillion",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "155010",
+    "name": "Lucas Lavallée",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "185778",
+    "name": "Enzo Ketterle",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "185860",
+    "name": "Martin Ponsot",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "101208",
+    "name": "Thomas Didillon",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "100971",
+    "name": "Paul Delecroix",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "157600",
+    "name": "Théo Borne",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "185200",
+    "name": "Léo-Paul Bouyer",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "184048",
+    "name": "M. Schübler-Lecart",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "183970",
+    "name": "Ylann Marie-Rose",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "184515",
+    "name": "Maxime Adam",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "183773",
+    "name": "Georges Grimaud",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "45106",
+    "name": "Mathieu Gorgelin",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "176053",
+    "name": "Alex Teixeira",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "181283",
+    "name": "Zadig Lanssade",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "180433",
+    "name": "Gaspard F. Ambassa",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "179648",
+    "name": "Ayoube Akabou",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "104390",
+    "name": "Xavier Lenogue",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "179335",
+    "name": "Joan Raynaud",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "126892",
+    "name": "Théo Vermot",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "179210",
+    "name": "Louis Mezerette",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "179187",
+    "name": "Lucas Droyaux",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "178562",
+    "name": "Mathis Ntessa",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "111150",
+    "name": "Nicolas Kocik",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "103414",
+    "name": "Esteban Salles",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "101507",
+    "name": "Mathieu Michel",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "138546",
+    "name": "Lucas Margueron",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "178436",
+    "name": "Thomas Sajous",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "134428",
+    "name": "Ewan Hatfout",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "178162",
+    "name": "Gabriel Kerckaert",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "157117",
+    "name": "Augustin Delbecque",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "176657",
+    "name": "Almami Touré",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "176457",
+    "name": "Kenzo Noel",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "176633",
+    "name": "Ilan Jourdren",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "171589",
+    "name": "Jules Stawiecki",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "173099",
+    "name": "Mathys Niflore",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "109355",
+    "name": "Théo Guivarch",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "170903",
+    "name": "Matéo Gonzalez",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "111147",
+    "name": "Florian Escales",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "126625",
+    "name": "Thomas Callens",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "106739",
+    "name": "Bobby Allain",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "164932",
+    "name": "Noah Marec",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "164285",
+    "name": "Enzo Crombez",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "60447",
+    "name": "Mike Maignan",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 80,
+    "max": 91
+   },
+   {
+    "id": "103498",
+    "name": "Jean Butez",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 78,
+    "max": 89
+   },
+   {
+    "id": "47529",
+    "name": "Brice Samba",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 78,
+    "max": 90
+   },
+   {
+    "id": "139898",
+    "name": "Lucas Chevalier",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 77,
+    "max": 77
+   },
+   {
+    "id": "157251",
+    "name": "Robin Risser",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 76,
+    "max": 76
+   },
+   {
+    "id": "8574",
+    "name": "Hugo Lloris",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 76,
+    "max": 76
+   },
+   {
+    "id": "147464",
+    "name": "Guillaume Restes",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "42825",
+    "name": "Alphonse Aréola",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "110083",
+    "name": "Gautier Larsonneur",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "108980",
+    "name": "Rémy Descamps",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "42821",
+    "name": "Benjamin Lecomte",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "157858",
+    "name": "Ewen Jaouen",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "135053",
+    "name": "Obed Nkambadio",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "126390",
+    "name": "Illan Meslier",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "118111",
+    "name": "Grégoire Coudert",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "57255",
+    "name": "Maxime Dupé",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "46988",
+    "name": "Paul Nardi",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "118149",
+    "name": "Gaëtan Poussin",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "110719",
+    "name": "Quentin Braat",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "102547",
+    "name": "Enzo Basilio",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "33301",
+    "name": "Regis Gurtner",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "108566",
+    "name": "Nicolas Lemaître",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "101506",
+    "name": "Gauthier Gallon",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "100925",
+    "name": "Benjamin Leroy",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "40579",
+    "name": "Brice Maubleu",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "157417",
+    "name": "Noah Raveyre",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "110376",
+    "name": "Alexandre Olliero",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "107924",
+    "name": "Maxence Prévot",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "157601",
+    "name": "Melvin Zinga",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "112829",
+    "name": "Alexis Sauvage",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "147622",
+    "name": "Yann Lienard",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "127286",
+    "name": "T.Bartouche Selbonne",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "101480",
+    "name": "Maxime Hautbois",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "61044",
+    "name": "Zacharie Boucher",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "158469",
+    "name": "Alexis Mirbach",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 64,
+    "max": 64
+   }
+  ],
+  "pages": 4,
+  "truncated": false,
+  "fetched_at": 1796194346.378659,
+  "nation_id": "208"
+ },
+ "standard|france|LWF": {
+  "cards": [
+   {
+    "id": "187774",
+    "name": "Yéli Traoré",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "187517",
+    "name": "Mohamed Souaré",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "187449",
+    "name": "Omar El Manssouri",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "117079",
+    "name": "Gaetan Robail",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "16962543",
+    "name": "Elias Sagna",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "103677",
+    "name": "Jean-Luc Dompe",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "161862",
+    "name": "Amine Kashi",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "185796",
+    "name": "Alan Mondesir",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "113908",
+    "name": "Mounir Chouiar",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "164961",
+    "name": "Aaron Malouda",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "131068",
+    "name": "Boubacar Fofana",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "159200",
+    "name": "Julien Vetro",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "137354",
+    "name": "Lorng Nomel",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "157879",
+    "name": "Moussa Faty",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "183971",
+    "name": "Florian Rombogouera",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "132799",
+    "name": "Adrien Lebeau",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "160706",
+    "name": "Stredair Appuah",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "184656",
+    "name": "Beni Souza",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "162706",
+    "name": "Mathis Touho",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "159567",
+    "name": "Tom Saettel",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "184761",
+    "name": "Ismaïl Seydi",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "164857",
+    "name": "Sabri Guendouz",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "151975",
+    "name": "Junior Kadile",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "110801",
+    "name": "Gaëtan Perrin",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "151461",
+    "name": "Amadou Samoura",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "118662",
+    "name": "Lenny Pintor",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "181272",
+    "name": "Mamoudou Cissokho",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "181232",
+    "name": "Noah Vidal-Cartoux",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "180468",
+    "name": "Adil Hamdani",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "180449",
+    "name": "Arone Gadou",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "180324",
+    "name": "Tadjidine Mmadi",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "157602",
+    "name": "Jean-Mattéo Bahoya",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "179545",
+    "name": "Amine El Farissi",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "176850",
+    "name": "Souleymane Keita",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "147421",
+    "name": "Ilyes Hamache",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "179250",
+    "name": "Nordan Mukiele",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "162999",
+    "name": "Alex Daho",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "135986",
+    "name": "Gauthier Ott",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "178453",
+    "name": "Rémi Himbert",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "176844",
+    "name": "Théo Epailly",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "134425",
+    "name": "Kelian Nsona",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "177836",
+    "name": "Oumar Camara",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "161857",
+    "name": "Zakaria Fdaouch",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "176673",
+    "name": "Quentin Ndjantou",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "176636",
+    "name": "Ilyas Azizi",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "175515",
+    "name": "Soriba Diaoune",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "174143",
+    "name": "Mathys Detourbet",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "163057",
+    "name": "Matteo D'Antona",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "172548",
+    "name": "Jérémy Hatchi",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "161577",
+    "name": "Damien Durand",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "172048",
+    "name": "Herba Guirassy",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "169420",
+    "name": "Darryl Bakola",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "144503",
+    "name": "Lamine Cissé",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "171560",
+    "name": "Ibrahim Kanté",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "169460",
+    "name": "İlhan Fakılı",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "168261",
+    "name": "Lucas Michal",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "167898",
+    "name": "Anthony Bermont",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "166190",
+    "name": "Yanis Issoufou",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "164864",
+    "name": "Tidjany Touré",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "159748",
+    "name": "Antoine Joujou",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "162329",
+    "name": "Yonis Njoh",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "147955",
+    "name": "Bradley Barcola",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 79,
+    "max": 92
+   },
+   {
+    "id": "123726",
+    "name": "Armand Laurienté",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 76,
+    "max": 89
+   },
+   {
+    "id": "60550",
+    "name": "Allan Saint-Maximin",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 76,
+    "max": 76
+   },
+   {
+    "id": "147455",
+    "name": "Mathys Tel",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "126714",
+    "name": "Yann Gboho",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "152412",
+    "name": "Pablo Pagis",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "158695",
+    "name": "Hugo Picard",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "138568",
+    "name": "Yoann Cathline",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "110461",
+    "name": "Mathieu Cafaro",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "114177",
+    "name": "Yann Karamoh",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "134922",
+    "name": "Maxence Rivera",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 67,
+    "max": 67
+   }
+  ],
+  "pages": 3,
+  "truncated": false,
+  "fetched_at": 1796194282.5871072,
+  "nation_id": "208"
+ },
+ "standard|france|RB": {
+  "cards": [
+   {
+    "id": "187473",
+    "name": "Tom Teillol",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 58,
+    "max": 58
+   },
+   {
+    "id": "126284",
+    "name": "Colin Dagba",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "135409",
+    "name": "Yvann Maçon",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "186454",
+    "name": "Enisio Carneiro",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "186347",
+    "name": "Théo Amorim",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 59,
+    "max": 59
+   },
+   {
+    "id": "186248",
+    "name": "Djibril Ouziad",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 58,
+    "max": 58
+   },
+   {
+    "id": "151966",
+    "name": "Johaneko Louis-Jean",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "185745",
+    "name": "Mathis Chambon",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "183972",
+    "name": "Ismail Diallo",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "142354",
+    "name": "Ismail Bouleghcha",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "184046",
+    "name": "Élie N'Gatta",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "184823",
+    "name": "Sakhalou Niakaté",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "184683",
+    "name": "Esteban Mouton",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "184525",
+    "name": "Esteban Marre",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "172208",
+    "name": "Héliohdino Tavares",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "182740",
+    "name": "Steeve Kango",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "182221",
+    "name": "Zoran Moco",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "181469",
+    "name": "Ilane Touré",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "180390",
+    "name": "Mathis Clement",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "180385",
+    "name": "David Boly",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "180287",
+    "name": "Noah Donkor",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 61,
+    "max": 61
+   },
+   {
+    "id": "136261",
+    "name": "Demba Thiam",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "16938543",
+    "name": "Kevin Pham Ba",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "151922",
+    "name": "Aurélien Platret",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "176841",
+    "name": "Sonny Duflos",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "173148",
+    "name": "Morgan Costarelli",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "168107",
+    "name": "Côme Bianay Balcot",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "134930",
+    "name": "Kiliann Sildillia",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "113092",
+    "name": "Erwin Koffi",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "169083",
+    "name": "Rayan Bamba",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "118725",
+    "name": "Thomas Carrique",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "165856",
+    "name": "Yvann Titi",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "176479",
+    "name": "Jérémie Matumona",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "176461",
+    "name": "Enzo Tacafred",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "140039",
+    "name": "Brandon Soppy",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "108969",
+    "name": "Nordi Mukiele",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 76,
+    "max": 76
+   },
+   {
+    "id": "127509",
+    "name": "Allan Linguet",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "173580",
+    "name": "Ibrahim Coulibaly",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "173123",
+    "name": "Marius Louër",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "172209",
+    "name": "Kévin Pedro",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "172055",
+    "name": "Gady Beyuku",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "46498",
+    "name": "Djibril Sidibé",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "168419",
+    "name": "Tom Meynadier",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "157120",
+    "name": "Tom Pouilly",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "166516",
+    "name": "Hamza Abdallah",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "45120",
+    "name": "Kenny Lala",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "159789",
+    "name": "Lilian Raolisoa",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "138481",
+    "name": "Timothée Pembélé",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "160584",
+    "name": "Thérence Koudou",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "159557",
+    "name": "Ali Dembélé",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "152317",
+    "name": "Lucas Maronnier",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "110784",
+    "name": "Jules Koundé",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 79,
+    "max": 90
+   },
+   {
+    "id": "140940",
+    "name": "Malo Gusto",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "117644",
+    "name": "Jonathan Clauss",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 75,
+    "max": 87
+   },
+   {
+    "id": "104391",
+    "name": "Ruben Aguilar",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "45113",
+    "name": "Dimitri Foulquier",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "113443",
+    "name": "Valentin Rosier",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "122855",
+    "name": "Jérémy Mellot",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "110460",
+    "name": "Kelvin Amian",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "107516",
+    "name": "Frédéric Guilbert",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "151972",
+    "name": "Brayann Pereira",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "142598",
+    "name": "Paul Marie",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "109226",
+    "name": "Fabien Centonze",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "108981",
+    "name": "Alec Georgen",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "47419",
+    "name": "Maxime Colin",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "151590",
+    "name": "Nolan Galves",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "133015",
+    "name": "Hugo Vandermersch",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "130656",
+    "name": "Shaquil Delos",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "118659",
+    "name": "Alpha Sissoko",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "114533",
+    "name": "Clément Michelin",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "152606",
+    "name": "Lamine Sy",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "147395",
+    "name": "Yoan Koré",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "146716",
+    "name": "Thierno Baldé",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 65,
+    "max": 65
+   }
+  ],
+  "pages": 4,
+  "truncated": false,
+  "fetched_at": 1796194370.3537369,
+  "nation_id": "208"
+ },
+ "standard|france|SS": {
+  "cards": [
+   {
+    "id": "119107",
+    "name": "Yanis Barka",
+    "type": "Standard",
+    "pos": "SS",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "165108",
+    "name": "Mohamed Bouchenna",
+    "type": "Standard",
+    "pos": "SS",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "178091",
+    "name": "Yael Trepy",
+    "type": "Standard",
+    "pos": "SS",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "179528",
+    "name": "Mathis Jangéal",
+    "type": "Standard",
+    "pos": "SS",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "114016",
+    "name": "Martin Terrier",
+    "type": "Standard",
+    "pos": "SS",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "160977",
+    "name": "Éli Junior Kroupi",
+    "type": "Standard",
+    "pos": "SS",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "126822",
+    "name": "Georginio Rutter",
+    "type": "Standard",
+    "pos": "SS",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "42316",
+    "name": "Antoine Griezmann",
+    "type": "Standard",
+    "pos": "SS",
+    "ovr": 79,
+    "max": 79
+   },
+   {
+    "id": "107604",
+    "name": "Florian Sotoca",
+    "type": "Standard",
+    "pos": "SS",
+    "ovr": 73,
+    "max": 73
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796194264.591555,
+  "nation_id": "208"
+ },
+ "standard|serbia|*": {
+  "cards": [
+   {
+    "id": "186122",
+    "name": "Aleksa Cvetković",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "186477",
+    "name": "Dušan Žagar",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "16945583",
+    "name": "Aleksandar Čavrić",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "16907122",
+    "name": "Jovan Đokić",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "16824624",
+    "name": "Uroš Radaković",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "16903344",
+    "name": "Vladan Dekić",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "16964073",
+    "name": "Bojan Ciger",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "16961817",
+    "name": "Marko Nikolić",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "16948454",
+    "name": "Zoran Marušić",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "16962634",
+    "name": "Đorđe Skoko",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "16950000",
+    "name": "Nikola Vukić",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "16964096",
+    "name": "Vuk Butulija",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "157720",
+    "name": "Strahinja Eraković",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "174212",
+    "name": "Marko Ivezić",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "185698",
+    "name": "Lazar Jovanović",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "168520",
+    "name": "Jovan Milošević",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "132758",
+    "name": "Dejan Kerkez",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "184601",
+    "name": "Marko Nikolić",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "186287",
+    "name": "Dejan Tumbas",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 59,
+    "max": 59
+   },
+   {
+    "id": "132338",
+    "name": "Aleksa Terzić",
+    "type": "Standard",
+    "pos": "LB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "186046",
+    "name": "Stefan Golubović",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "170390",
+    "name": "Kosta Nedeljković",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "172524",
+    "name": "Miodrag Pivaš",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "42378",
+    "name": "Dušan Tadić",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 77,
+    "max": 77
+   },
+   {
+    "id": "140424",
+    "name": "Marko Ilić",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "119672",
+    "name": "Dejan Sorgić",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "174870",
+    "name": "Ognjen Mimović",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "185042",
+    "name": "Đorđe Gordić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "185215",
+    "name": "Vanja Dragojević",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "138458",
+    "name": "Damjan Pavlović",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "159247",
+    "name": "Branislav Knežević",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "122840",
+    "name": "Aleksandar Paločević",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "182383",
+    "name": "Vojin Serafimović",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "182373",
+    "name": "Andrej Popović",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "182225",
+    "name": "Stefan Bukinac",
+    "type": "Standard",
+    "pos": "LB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "169921",
+    "name": "Petar Ratkov",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "16889277",
+    "name": "Nemanja Maksimović",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "16936669",
+    "name": "Jan-Carlo Simić",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "16882290",
+    "name": "Predrag Rajković",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "16837063",
+    "name": "Uroš Spajić",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "178099",
+    "name": "Mateja Djordjević",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "179278",
+    "name": "Viktor Radojević",
+    "type": "Standard",
+    "pos": "LB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "179353",
+    "name": "Veljko Milosavljević",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "179129",
+    "name": "Nikola Mituljikić",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "178480",
+    "name": "Lazar Romanić",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "168003",
+    "name": "Mihajlo Ilić",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "178486",
+    "name": "Viktor Džodić",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "116359",
+    "name": "Aleksandar Jovanović",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "177976",
+    "name": "Mateja Stjepanović",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "178388",
+    "name": "Andrej Bacanin",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "177256",
+    "name": "Matija Mitrović",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "176702",
+    "name": "Mihajlo Cvetković",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "175417",
+    "name": "Jovan Lukić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "165716",
+    "name": "Stefan Leković",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "172386",
+    "name": "Bojan Kovačević",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "164272",
+    "name": "Vanja Vlahović",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "172210",
+    "name": "Stefan Džodić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "138392",
+    "name": "Strahinja Pavlović",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 76,
+    "max": 76
+   },
+   {
+    "id": "168527",
+    "name": "Nikola Petković",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "168367",
+    "name": "Aleksandar Čavrić",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "16886591",
+    "name": "S. Milinković-Savić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 78,
+    "max": 89
+   },
+   {
+    "id": "16891525",
+    "name": "Goran Čaušić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "164335",
+    "name": "Mirko Topić",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "160890",
+    "name": "Novak Mićović",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "160367",
+    "name": "Mihailo Ivanović",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "160192",
+    "name": "Nikola Štulić",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "153835",
+    "name": "Aljosa Vasić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "139849",
+    "name": "Mihailo Stevanović",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "160722",
+    "name": "Luka Radotić",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "117373",
+    "name": "Mile Svilar",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 79,
+    "max": 79
+   },
+   {
+    "id": "118240",
+    "name": "V. Milinković-Savić",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 78,
+    "max": 91
+   },
+   {
+    "id": "111486",
+    "name": "Dušan Vlahović",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 78,
+    "max": 89
+   },
+   {
+    "id": "112583",
+    "name": "Nikola Milenković",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 77,
+    "max": 90
+   },
+   {
+    "id": "143823",
+    "name": "Đorđe Petrović",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 76,
+    "max": 76
+   },
+   {
+    "id": "142215",
+    "name": "Lazar Samardžić",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 76,
+    "max": 91
+   },
+   {
+    "id": "135416",
+    "name": "Dejan Joveljić",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "103820",
+    "name": "Saša Lukić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "40429",
+    "name": "Nemanja Gudelj",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "142953",
+    "name": "Ranko Veselinović",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "46864",
+    "name": "Filip Kostić",
+    "type": "Standard",
+    "pos": "LMF",
+    "ovr": 74,
+    "max": 85
+   },
+   {
+    "id": "40240",
+    "name": "Nemanja Matić",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "135365",
+    "name": "Filip Stanković",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "43211",
+    "name": "Marko Dmitrović",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 73,
+    "max": 86
+   },
+   {
+    "id": "157305",
+    "name": "Marko Milovanović",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "136672",
+    "name": "Ivan Ilić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "114309",
+    "name": "Goran Čaušić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "109144",
+    "name": "Boris Radunović",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "158628",
+    "name": "Aleksandar Stanković",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "109296",
+    "name": "Marko Jevtović",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "47408",
+    "name": "Uroš Radaković",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "140755",
+    "name": "Boris Popović",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   }
+  ],
+  "pages": 4,
+  "truncated": false,
+  "fetched_at": 1796198350.08185,
+  "nation_id": "303"
+ },
+ "standard|serbia|AMF": {
+  "cards": [
+   {
+    "id": "42378",
+    "name": "Dušan Tadić",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 77,
+    "max": 77
+   },
+   {
+    "id": "122840",
+    "name": "Aleksandar Paločević",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "142215",
+    "name": "Lazar Samardžić",
+    "type": "Standard",
+    "pos": "AMF",
+    "ovr": 76,
+    "max": 91
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197283.480572,
+  "nation_id": "303"
+ },
+ "standard|serbia|CB": {
+  "cards": [
+   {
+    "id": "16824624",
+    "name": "Uroš Radaković",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "16964073",
+    "name": "Bojan Ciger",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "16961817",
+    "name": "Marko Nikolić",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "16962634",
+    "name": "Đorđe Skoko",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "157720",
+    "name": "Strahinja Eraković",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "174212",
+    "name": "Marko Ivezić",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "132758",
+    "name": "Dejan Kerkez",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "184601",
+    "name": "Marko Nikolić",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "172524",
+    "name": "Miodrag Pivaš",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "182383",
+    "name": "Vojin Serafimović",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "182373",
+    "name": "Andrej Popović",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 64,
+    "max": 64
+   },
+   {
+    "id": "16936669",
+    "name": "Jan-Carlo Simić",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "16837063",
+    "name": "Uroš Spajić",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "178099",
+    "name": "Mateja Djordjević",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "179353",
+    "name": "Veljko Milosavljević",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "168003",
+    "name": "Mihajlo Ilić",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "165716",
+    "name": "Stefan Leković",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "172386",
+    "name": "Bojan Kovačević",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "138392",
+    "name": "Strahinja Pavlović",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 76,
+    "max": 76
+   },
+   {
+    "id": "112583",
+    "name": "Nikola Milenković",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 77,
+    "max": 90
+   },
+   {
+    "id": "142953",
+    "name": "Ranko Veselinović",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "47408",
+    "name": "Uroš Radaković",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "140755",
+    "name": "Boris Popović",
+    "type": "Standard",
+    "pos": "CB",
+    "ovr": 68,
+    "max": 68
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197344.978994,
+  "nation_id": "303"
+ },
+ "standard|serbia|CF": {
+  "cards": [
+   {
+    "id": "16945583",
+    "name": "Aleksandar Čavrić",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "16948454",
+    "name": "Zoran Marušić",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "168520",
+    "name": "Jovan Milošević",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "186287",
+    "name": "Dejan Tumbas",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 59,
+    "max": 59
+   },
+   {
+    "id": "186046",
+    "name": "Stefan Golubović",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 63,
+    "max": 63
+   },
+   {
+    "id": "119672",
+    "name": "Dejan Sorgić",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "169921",
+    "name": "Petar Ratkov",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "178480",
+    "name": "Lazar Romanić",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "176702",
+    "name": "Mihajlo Cvetković",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "164272",
+    "name": "Vanja Vlahović",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "168367",
+    "name": "Aleksandar Čavrić",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "160367",
+    "name": "Mihailo Ivanović",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "160192",
+    "name": "Nikola Štulić",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "111486",
+    "name": "Dušan Vlahović",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 78,
+    "max": 89
+   },
+   {
+    "id": "135416",
+    "name": "Dejan Joveljić",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "157305",
+    "name": "Marko Milovanović",
+    "type": "Standard",
+    "pos": "CF",
+    "ovr": 72,
+    "max": 72
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197249.7276201,
+  "nation_id": "303"
+ },
+ "standard|serbia|CMF": {
+  "cards": [
+   {
+    "id": "185042",
+    "name": "Đorđe Gordić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 60,
+    "max": 60
+   },
+   {
+    "id": "159247",
+    "name": "Branislav Knežević",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "16889277",
+    "name": "Nemanja Maksimović",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "177256",
+    "name": "Matija Mitrović",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "175417",
+    "name": "Jovan Lukić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "172210",
+    "name": "Stefan Džodić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "16886591",
+    "name": "S. Milinković-Savić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 78,
+    "max": 89
+   },
+   {
+    "id": "16891525",
+    "name": "Goran Čaušić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "153835",
+    "name": "Aljosa Vasić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "103820",
+    "name": "Saša Lukić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "136672",
+    "name": "Ivan Ilić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "114309",
+    "name": "Goran Čaušić",
+    "type": "Standard",
+    "pos": "CMF",
+    "ovr": 72,
+    "max": 72
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197323.2757409,
+  "nation_id": "303"
+ },
+ "standard|serbia|DMF": {
+  "cards": [
+   {
+    "id": "186122",
+    "name": "Aleksa Cvetković",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "16907122",
+    "name": "Jovan Đokić",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "16950000",
+    "name": "Nikola Vukić",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "185215",
+    "name": "Vanja Dragojević",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "138458",
+    "name": "Damjan Pavlović",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "177976",
+    "name": "Mateja Stjepanović",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "178388",
+    "name": "Andrej Bacanin",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 66,
+    "max": 66
+   },
+   {
+    "id": "168527",
+    "name": "Nikola Petković",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 70,
+    "max": 70
+   },
+   {
+    "id": "164335",
+    "name": "Mirko Topić",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 72,
+    "max": 72
+   },
+   {
+    "id": "139849",
+    "name": "Mihailo Stevanović",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "40429",
+    "name": "Nemanja Gudelj",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "40240",
+    "name": "Nemanja Matić",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 74,
+    "max": 74
+   },
+   {
+    "id": "158628",
+    "name": "Aleksandar Stanković",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "109296",
+    "name": "Marko Jevtović",
+    "type": "Standard",
+    "pos": "DMF",
+    "ovr": 69,
+    "max": 69
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197339.087083,
+  "nation_id": "303"
+ },
+ "standard|serbia|GK": {
+  "cards": [
+   {
+    "id": "16903344",
+    "name": "Vladan Dekić",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "16964096",
+    "name": "Vuk Butulija",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 62,
+    "max": 62
+   },
+   {
+    "id": "140424",
+    "name": "Marko Ilić",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "16882290",
+    "name": "Predrag Rajković",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 75,
+    "max": 75
+   },
+   {
+    "id": "178486",
+    "name": "Viktor Džodić",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "116359",
+    "name": "Aleksandar Jovanović",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 69,
+    "max": 69
+   },
+   {
+    "id": "160890",
+    "name": "Novak Mićović",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "160722",
+    "name": "Luka Radotić",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 65,
+    "max": 65
+   },
+   {
+    "id": "117373",
+    "name": "Mile Svilar",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 79,
+    "max": 79
+   },
+   {
+    "id": "118240",
+    "name": "V. Milinković-Savić",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 78,
+    "max": 91
+   },
+   {
+    "id": "143823",
+    "name": "Đorđe Petrović",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 76,
+    "max": 76
+   },
+   {
+    "id": "135365",
+    "name": "Filip Stanković",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "43211",
+    "name": "Marko Dmitrović",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 73,
+    "max": 86
+   },
+   {
+    "id": "109144",
+    "name": "Boris Radunović",
+    "type": "Standard",
+    "pos": "GK",
+    "ovr": 72,
+    "max": 72
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197424.673407,
+  "nation_id": "303"
+ },
+ "standard|serbia|LB": {
+  "cards": [
+   {
+    "id": "132338",
+    "name": "Aleksa Terzić",
+    "type": "Standard",
+    "pos": "LB",
+    "ovr": 73,
+    "max": 73
+   },
+   {
+    "id": "182225",
+    "name": "Stefan Bukinac",
+    "type": "Standard",
+    "pos": "LB",
+    "ovr": 67,
+    "max": 67
+   },
+   {
+    "id": "179278",
+    "name": "Viktor Radojević",
+    "type": "Standard",
+    "pos": "LB",
+    "ovr": 69,
+    "max": 69
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197368.948856,
+  "nation_id": "303"
+ },
+ "standard|serbia|LMF": {
+  "cards": [
+   {
+    "id": "46864",
+    "name": "Filip Kostić",
+    "type": "Standard",
+    "pos": "LMF",
+    "ovr": 74,
+    "max": 85
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197293.239989,
+  "nation_id": "303"
+ },
+ "standard|serbia|LWF": {
+  "cards": [
+   {
+    "id": "186477",
+    "name": "Dušan Žagar",
+    "type": "Standard",
+    "pos": "LWF",
+    "ovr": 67,
+    "max": 67
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197491.266069,
+  "nation_id": "303"
+ },
+ "standard|serbia|RB": {
+  "cards": [
+   {
+    "id": "170390",
+    "name": "Kosta Nedeljković",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 71,
+    "max": 71
+   },
+   {
+    "id": "174870",
+    "name": "Ognjen Mimović",
+    "type": "Standard",
+    "pos": "RB",
+    "ovr": 69,
+    "max": 69
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197412.262789,
+  "nation_id": "303"
+ },
+ "standard|serbia|RWF": {
+  "cards": [
+   {
+    "id": "185698",
+    "name": "Lazar Jovanović",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 68,
+    "max": 68
+   },
+   {
+    "id": "179129",
+    "name": "Nikola Mituljikić",
+    "type": "Standard",
+    "pos": "RWF",
+    "ovr": 65,
+    "max": 65
+   }
+  ],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796197442.364189,
+  "nation_id": "303"
+ }
+}

@@ -1,7 +1,6 @@
-#!/usr/bin/env python3
-
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -21,6 +20,14 @@ POSITIONS = ["GK", "CB", "LB", "RB", "DMF", "CMF", "LMF", "RMF", "AMF", "LWF", "
 MAX_PAGES = 6
 RATE_LIMIT_RETRIES = 3
 RATE_LIMIT_MAX_WAIT = 180
+AVAILABILITY = ("standard", "unavailable")
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIST_CACHE_PATH = os.path.join(ROOT, "data", "pesdb_list_cache.json")
+LIST_TTL_HOURS = float(os.environ.get("EFOOTBALL_PESDB_LIST_TTL_HOURS", "24"))
+LIST_MIN_INTERVAL = float(os.environ.get("EFOOTBALL_PESDB_MIN_INTERVAL", "6"))
+LIST_MAX_PAGES = int(os.environ.get("EFOOTBALL_PESDB_LIST_MAX_PAGES", "60"))
+REQUEST_LOG = []
 
 TYPE_LABELS = {
     "standard": "Standard",
@@ -80,7 +87,6 @@ def norm(s):
 
 
 def _phonetic_token(token):
-    """A conservative key for common vowel and consonant spelling variants."""
     token = token.replace("y", "i")
     token = re.sub(r"[aeiou]", "a", token)
     return re.sub(r"(.)\1+", r"\1", token)
@@ -101,6 +107,7 @@ def base_id(card_id):
 def _fetch(url, timeout=30):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
     for attempt in range(RATE_LIMIT_RETRIES + 1):
+        REQUEST_LOG.append(time.time())
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read().decode("utf-8", "replace")
@@ -144,8 +151,12 @@ def nation_id(country):
     return _nations.get(norm(NATION_LABELS.get(country, country.replace("-", " ")))), fetched
 
 
-def search(name, pos, page=1, as_of=None, nation=None, ovr=None):
+def search(name, pos, page=1, as_of=None, nation=None, ovr=None, availability=None):
     params = [("name", name)] if name else []
+    if availability:
+        if availability not in AVAILABILITY:
+            raise ValueError(f"availability must be one of {AVAILABILITY}")
+        params.append(("availability", availability))
     if pos:
         params.append(("pos[]", str(POSITIONS.index(pos))))
     if nation:
@@ -162,6 +173,93 @@ def search(name, pos, page=1, as_of=None, nation=None, ovr=None):
         raise Unavailable("unexpected page layout")
     has_next = 'rel="next"' in text
     return parse_results(text), has_next
+
+
+def _pace(min_interval):
+    if REQUEST_LOG:
+        wait = REQUEST_LOG[-1] + min_interval - time.time()
+        if wait > 0:
+            time.sleep(wait)
+
+
+def _load_list_cache():
+    try:
+        with open(LIST_CACHE_PATH) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_list_cache(cache):
+    os.makedirs(os.path.dirname(LIST_CACHE_PATH), exist_ok=True)
+    tmp = LIST_CACHE_PATH + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(dict(sorted(cache.items())), f, ensure_ascii=False, indent=1)
+    os.replace(tmp, LIST_CACHE_PATH)
+
+
+def standard_cards(country, pos=None, availability="standard", min_interval=None, refresh=False):
+    if availability not in AVAILABILITY:
+        raise ValueError(f"availability must be one of {AVAILABILITY}")
+    if pos is not None and pos not in POSITIONS:
+        raise ValueError(f"unknown position {pos!r}")
+    interval = LIST_MIN_INTERVAL if min_interval is None else min_interval
+    key = f"{availability}|{norm(country)}|{pos or '*'}"
+    cache = _load_list_cache()
+    hit = cache.get(key)
+    if hit and not refresh and time.time() - hit["fetched_at"] < LIST_TTL_HOURS * 3600:
+        info = {k: hit[k] for k in ("pages", "truncated", "fetched_at", "nation_id")}
+        return list(hit["cards"]), {**info, "requests": 0, "cached": True}
+
+    requests = 0
+    if _nations is None:
+        _pace(interval)
+    nation, fetched = nation_id(country)
+    requests += fetched
+    if not nation:
+        raise ValueError(f"no pesdb nationality id for {country!r}")
+    cards, seen, page, has_next = [], set(), 0, True
+    while has_next and page < LIST_MAX_PAGES:
+        page += 1
+        _pace(interval)
+        found, has_next = search(None, pos, page, nation=nation, availability=availability)
+        requests += 1
+        for c in found:
+            if c["id"] not in seen:
+                seen.add(c["id"])
+                cards.append(c)
+    entry = {"cards": cards, "pages": page, "truncated": has_next, "fetched_at": time.time(),
+             "nation_id": nation}
+    cache = _load_list_cache()
+    cache[key] = entry
+    _save_list_cache(cache)
+    info = {k: entry[k] for k in ("pages", "truncated", "fetched_at", "nation_id")}
+    return list(cards), {**info, "requests": requests, "cached": False}
+
+
+def cached_search(name, pos, availability="standard", min_interval=None, refresh=False):
+    if availability not in AVAILABILITY:
+        raise ValueError(f"availability must be one of {AVAILABILITY}")
+    interval = LIST_MIN_INTERVAL if min_interval is None else min_interval
+    key = f"search|{availability}|{norm(name)}|{pos or '*'}"
+    hit = _load_list_cache().get(key)
+    if hit and not refresh and time.time() - hit["fetched_at"] < LIST_TTL_HOURS * 3600:
+        return list(hit["cards"]), {"pages": hit["pages"], "truncated": hit["truncated"],
+                                    "requests": 0, "cached": True}
+    cards, seen, page, has_next, requests = [], set(), 0, True, 0
+    while has_next and page < MAX_PAGES:
+        page += 1
+        _pace(interval)
+        found, has_next = search(name, pos, page, availability=availability)
+        requests += 1
+        for c in found:
+            if c["id"] not in seen:
+                seen.add(c["id"])
+                cards.append(c)
+    cache = _load_list_cache()
+    cache[key] = {"cards": cards, "pages": page, "truncated": has_next, "fetched_at": time.time()}
+    _save_list_cache(cache)
+    return list(cards), {"pages": page, "truncated": has_next, "requests": requests, "cached": False}
 
 
 def _edit_distance(a, b):
@@ -208,9 +306,6 @@ def name_score(want, got):
     if len(a) == len(b) == 2 and a[1] == b[1] and a[0][0] == b[0][0]:
         return 2
 
-    # Transliteration often changes vowels or doubles a consonant (for example,
-    # Ateya/Attia). Use this weaker match only when the complete token sequence
-    # agrees phonetically; pick() requires it to identify one player uniquely.
     phonetic_a = [_phonetic_token(token) for token in a]
     phonetic_b = [_phonetic_token(token) for token in b]
     if len(phonetic_a) == len(phonetic_b) and phonetic_a == phonetic_b:

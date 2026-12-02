@@ -284,8 +284,6 @@ def build_gameplan(conn, roles_by_pos, candidate_observer=None):
                         best_number = num
                         best_rating = r.rating
 
-            # Cards that were evaluated but rejected on their number (and not simply outranked
-            # by the eventual pick) still count as considered.
             for failed_role, failed_slot in number_failed:
                 if failed_role.rating >= best_rating:
                     report_candidates(
@@ -298,8 +296,6 @@ def build_gameplan(conn, roles_by_pos, candidate_observer=None):
             if best_player is None:
                 break
 
-            # The pick is the best-rated card that can get a number, which need not be in the
-            # top rating tier reported above, so always report what was actually chosen.
             report_candidates(
                 candidate_observer,
                 [best_player],

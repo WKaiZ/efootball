@@ -10,7 +10,7 @@ from playwright.async_api import async_playwright
 
 from jersey_fetch.constants import DEBUG_HTML_DIR
 from jersey_fetch.discovery import get_transfermarkt_id
-from jersey_fetch.espn import fetch_latest_espn_roster, map_recent_players_to_roster
+from jersey_fetch.espn import espn_seed_entry, fetch_latest_espn_roster, map_recent_players_with_unmatched
 from jersey_fetch.names import (
     invalid_transfermarkt_title,
     nation_country_names_for_filter,
@@ -83,10 +83,11 @@ async def fetch_numbers_for_player(
     cache_country_filter=None,
     espn_seed_entry=None,
     expected_nation_label=None,
+    use_cache=True,
 ):
     nums = load_cached_numbers_from_db(
         conn, player_id, country_filter=cache_country_filter
-    )
+    ) if use_cache else []
     if nums:
         warn_cached_jersey_nation_mismatch(conn, player_id, expected_nation_label)
         return (nums, True)
@@ -159,9 +160,10 @@ def _format_numbers(nums, by_number):
 
 def seed_recent_numbers_into_db(
     conn, country_name, country_label, player_rows, recent_numbers, reset_seeded=False,
-    recent_flags=None,
+    recent_flags=None, row_ids=None,
 ):
     recent_flags = recent_flags or {}
+    row_ids = row_ids or {}
     if not recent_numbers and not (reset_seeded and recent_flags):
         return
     id_map = load_player_id_map(conn)
@@ -181,6 +183,10 @@ def seed_recent_numbers_into_db(
             continue
         override = get_manual_override(country_name, name, position=player_position)
         pid_str = override["player_id"] if override else None
+        if not pid_str:
+            pid_str = row_ids.get((key, player_position.strip().upper()))
+        if not pid_str and (key, player_position.strip().upper()) in row_ids:
+            continue
         if not pid_str:
             pid_str = game_data_map.get((key, player_position.strip().upper()))
         if not pid_str and key not in ambiguous_names:
@@ -217,6 +223,100 @@ def seed_recent_numbers_into_db(
         updated += 1
 
 
+def _standard_modules():
+    scripts_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    import cardfetch
+    import efhub
+    import fill_standard
+    import sort_players
+    import standard_numbers
+    return cardfetch, efhub, fill_standard, sort_players, standard_numbers
+
+
+def _espn_label(info):
+    jersey = f"#{info['jersey']}" if info.get("jersey") is not None else "no #"
+    return f"{info['espn']} ({info.get('role') or '?'}, {jersey})"
+
+
+async def add_espn_standard_players(
+    conn, country_name, country_label, players_file, raw_lines, unmatched, latest_match,
+    player_rows, recent_flags, recent_numbers, preset_row_ids, scrape_ids, write=True,
+):
+    cardfetch, efhub, fill_standard, sort_players, standard_numbers = _standard_modules()
+    print(f"  {'espn':<10} {len(unmatched)} ESPN squad player(s) match no row; looking for Standard cards")
+    existing_names = [row["name"] for row in player_rows]
+    plans = []
+    try:
+        nation_cards = cardfetch.standard_cards(country_name)[0]
+        for espn_player in unmatched:
+            info = fill_standard.espn_lookup(country_name, espn_player, existing_names, nation_cards)
+            plans.append(info)
+            if info["outcome"] != "add":
+                print(f"  {'espn':<10} - {_espn_label(info)}: skipped, {info['outcome']}: {info['reason']}")
+    except (cardfetch.Unavailable, efhub.EfhubError) as exc:
+        print(f"  {'espn':<10} ! pesdb/efHUB lookup stopped ({type(exc).__name__}: {exc}); "
+              f"remaining ESPN players not checked")
+    added = []
+    async with async_playwright() as p:
+        session = standard_numbers.Session(p, conn)
+        try:
+            for info in plans:
+                if info["outcome"] != "add":
+                    continue
+                card = info["card"]
+                if any(a["card_id"] == card["id"] for a in added):
+                    print(f"  {'espn':<10} - {_espn_label(info)}: skipped, card #{card['id']} already added")
+                    continue
+                pid, how = await standard_numbers.tm_id_for_card(
+                    session, country_name, card, extra_names=info["names"]
+                )
+                head = (f"{_espn_label(info)}: Standard card #{card['id']} '{card['name']}' {card['pos']} "
+                        f"OVR {card['ovr']} ({info['where']}, {info['how']}), efHUB {info['rating']:.2f}")
+                if not pid:
+                    print(f"  {'espn':<10} - {head}; skipped, {how}")
+                    continue
+                tm_rows = standard_numbers.tm_numbers(conn, pid, country_label)
+                item = {"name": card["name"], "tm_name": card["name"], "pos": card["pos"],
+                        "rating": info["rating"], "prof": info["prof"], "semi": info["semi"],
+                        "card_id": card["id"], "type": "Standard", "ovr": card["ovr"],
+                        "max": card.get("max", card["ovr"]), "tm_id": str(pid), "jersey": info.get("jersey")}
+                added.append(item)
+                numbers_note = (f"Transfermarkt numbers in pes.db {tm_rows}" if tm_rows
+                                else "no Transfermarkt rows in pes.db; loop scrapes")
+                print(f"  {'espn':<10} + {head}; Transfermarkt {pid} via {how}; {numbers_note}")
+                print(f"  {'espn':<10}   row: {fill_standard.espn_row(item)}")
+                if not tm_rows:
+                    scrape_ids.add(str(pid))
+        finally:
+            await session.close()
+    if not added or not write:
+        return raw_lines, added
+    for item in added:
+        key = normalize_name(item["name"])
+        row_key = (key, item["pos"].strip().upper())
+        preset_row_ids[row_key] = item["tm_id"]
+        player_rows.append({"name": item["name"], "position": item["pos"]})
+        recent_flags[key] = True
+        if item.get("jersey") is not None and latest_match:
+            recent_numbers[key] = espn_seed_entry(latest_match, item["jersey"])
+    with open(players_file, "w", encoding="utf-8") as f:
+        for ln in raw_lines + [fill_standard.espn_row(item) for item in added]:
+            f.write(ln + "\n")
+    sort_players.sort_file(players_file)
+    with open(players_file, "r", encoding="utf-8") as f:
+        raw_lines = [line.rstrip("\n") for line in f]
+    print(f"  {'espn':<10} {len(added)} Standard row(s) added to {os.path.basename(players_file)}")
+    return raw_lines, added
+
+
+def seed_espn_card_caches(country_name, added, name_changes):
+    _cardfetch, _efhub, fill_standard, _sort_players, _standard_numbers = _standard_modules()
+    items = [{**item, "tm_name": name_changes.get(normalize_name(item["name"]), item["name"])} for item in added]
+    fill_standard.seed_espn_caches(country_name, items)
+
+
 async def main():
     country_folder, force_refetch, game_id, game_index, lineup_only, rescrape = parse_args(sys.argv)
     players_file = resolve_players_file(country_folder)
@@ -245,9 +345,10 @@ async def main():
     latest_match = None
     recent_flags = {}
     recent_numbers = {}
+    unmatched = []
     if lineup_only or force_refetch:
         latest_match = fetch_latest_espn_roster(country_label, game_id, game_index=game_index)
-        recent_flags, recent_numbers = map_recent_players_to_roster(player_profiles, latest_match)
+        recent_flags, recent_numbers, unmatched = map_recent_players_with_unmatched(player_profiles, latest_match)
         if recent_flags:
             raw_lines, changed = rewrite_players_txt(raw_lines, recent_flags=recent_flags)
             if changed:
@@ -266,12 +367,19 @@ async def main():
             conn.close()
         return
     conn = init_db()
+    preset_row_ids = {}
+    scrape_ids = set()
+    espn_added = []
+    if unmatched:
+        raw_lines, espn_added = await add_espn_standard_players(
+            conn, country_name, country_label, players_file, raw_lines, unmatched, latest_match,
+            player_rows, recent_flags, recent_numbers, preset_row_ids, scrape_ids,
+        )
     if force_refetch and not rescrape:
-        # Refresh ESPN seeds for current players and remove seeds for players no longer in
-        # the lineup. The normal loop below fetches Transfermarkt history if that empties cache.
         seed_recent_numbers_into_db(
             conn, country_name, country_label, player_rows, recent_numbers,
             reset_seeded=True, recent_flags=recent_flags,
+            row_ids={k: (None if v in scrape_ids else v) for k, v in preset_row_ids.items()},
         )
     async with async_playwright() as p:
         id_map = load_player_id_map(conn)
@@ -281,7 +389,7 @@ async def main():
         refreshed_player_ids = set()
         fetched_player_ids = set()
         scraped_count = 0
-        resolved_row_ids = {}
+        resolved_row_ids = dict(preset_row_ids)
         browser = await launch_chromium(p)
         page = await browser.new_page()
         ambiguous_names = {
@@ -350,6 +458,7 @@ async def main():
                 cache_country_filter=cache_country_filter,
                 espn_seed_entry=espn_seed_entry,
                 expected_nation_label=country_label,
+                use_cache=str(pid) not in scrape_ids,
             )
             if not nums:
                 had_error = True
@@ -370,6 +479,8 @@ async def main():
                     for ln in new_lines:
                         f.write(ln + "\n")
                 print(f"  {'fetch':<10} names updated to match Transfermarkt")
+        if espn_added:
+            seed_espn_card_caches(country_name, espn_added, name_changes)
         if not had_error and os.path.isdir(DEBUG_HTML_DIR):
             try:
                 shutil.rmtree(DEBUG_HTML_DIR)

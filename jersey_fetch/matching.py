@@ -66,7 +66,6 @@ def _two_part_names_compatible_reversed(local_tokens, espn_tokens):
 
 
 def _family_first_compatible_with_given_first(local_tokens, espn_tokens):
-    """Match local 'Surname Given...' against ESPN 'Given... Surname' (common for Japan)."""
     if len(local_tokens) < 2 or len(espn_tokens) < 2:
         return False
     if not _surname_tokens_compatible(local_tokens[0], espn_tokens[-1]):

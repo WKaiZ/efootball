@@ -91,8 +91,6 @@ def get_manual_override(country_name, player_name, position=None):
 
 
 def strip_seeded_head_entries(entries, nation_label):
-    """Drop the leading ESPN-seeded rows (calendar-year season such as "2026", not the
-    Transfermarkt "26/27" form) for this nation; seeds are always prepended at row 0."""
     i = 0
     while (
         i < len(entries)

@@ -1,6 +1,6 @@
 # efootball
 
-Tracks eFootball national-team squads. Each nation has a hand-maintained player pool; a deterministic drafter picks a gameplan (11 starters, 11 substitutes, 1 wildcard) with real jersey numbers scraped from Transfermarkt and ESPN, and a build script turns the results into JSON for a static site in `docs/`, published with GitHub Pages and refreshed daily by GitHub Actions.
+Tracks eFootball national-team squads. Each nation has a hand-maintained player pool; a deterministic drafter picks a gameplan (11 starters, 11 substitutes, 1 wildcard) with real jersey numbers scraped from Transfermarkt and ESPN, and a build script turns the results into JSON for a static site in `docs/`, published with GitHub Pages and rebuilt by GitHub Actions on every push to `main`.
 
 ## Repo layout
 
@@ -14,11 +14,16 @@ jersey_fetch/                ESPN lineup + Transfermarkt jersey scraping
 gameplan/                    draft builder (lineup, formation, jersey assignment)
 common/                      country slug lookup
 reference/                   draft rules (draft_gameplan_rules.txt)
-data/                        caches: card_cache.json, photo caches, overrides, card_names.json
+data/                        caches: card_cache.json, photo caches, overrides, card_names.json,
+                             Standard auto-fill caches (all committed):
+  pesdb_list_cache.json      pesdb Standard lists and name searches
+  efhub_rating_cache.json    efHUB two-decimal ratings and positions by card id
+  standard_tm_cache.json     Transfermarkt id/number results by card id, including negatives
+  standard_pending.json      unfinished auto-fill searches, resumed on the next run
 docs/                        static site: index.html, squads.json, players.json, history.json
 pes.db                       SQLite: players, jersey history, game_data
 run_workflow.sh              local workflow wrapper
-.github/workflows/           site.yml (daily build), tm-probe.yml (diagnostic)
+.github/workflows/           site.yml (build on push to main), tm-probe.yml (diagnostic)
 ```
 
 Groups follow the FIFA men's ranking: `contenders` (1-20), `challengers` (21-50), `backup` (51-100), `reserve` (101+). Slugs follow FIFA labels (`cabo-verde`, `korea-republic`); scripts take a bare slug such as `france`.
@@ -52,15 +57,34 @@ Starters:
 
 The formation starts from `CF, LWF, RWF, AMF, CMF, DMF, LB, CB, CB, RB, GK` and switches a slot (e.g. LWF to LMF, CF to SS) only for a higher-tier special card. Full selection and numbering rules are in [`reference/draft_gameplan_rules.txt`](./reference/draft_gameplan_rules.txt).
 
-## Daily pipeline
+## Site pipeline
 
-`.github/workflows/site.yml` runs every day (and on demand):
+`.github/workflows/site.yml` runs on every push to `main` (and on manual dispatch):
 
 1. Runs `scripts/efootball_build.py`, which reads every nation's player and squad files plus `pes.db`, derives squad history from git, and writes `docs/squads.json`, `docs/players.json` and `docs/history.json`.
 2. Resolves player photos (Transfermarkt, then FotMob) and card images, within a per-run request budget, caching results under `data/`.
 3. Commits the updated JSON and caches back to `main`, which GitHub Pages serves.
 
 Drafting squads and scraping jersey numbers happen locally with `run_workflow.sh`.
+
+## Standard auto-fill
+
+Special cards are added to `<country>_players.txt` by hand; the workflow never adds, removes or edits non-Standard rows. `run_workflow.sh` runs `scripts/fill_standard.py` after `fetch_game_data.py` and before `prune_unconsidered_standard.py`, so prune deletes any added row that can never be selected.
+
+1. **Sync existing Standard rows.** Each row is linked to its pesdb card (cached id in `card_cache.json`, else a name match). The rating is set to efHUB's current two-decimal value, which always wins. If the cached card id is gone but the player has another Standard card at that position, the row is relinked to it. A row is removed only when the player has no Standard card at that position, checked with a cross-nationality name search; unmatched or ambiguous names are reported, never removed.
+2. **Find slots that got worse.** The draft is simulated in memory and compared with the `<country>.txt` on disk, slot by slot (starters, substitutes, Second Squad, backup bench), using the drafter's own priority for each slot type. A slot got worse if its occupant ranks lower, ranks the same with a lower rating, or the slot went from filled to `VACANT`. Wildcards are compared in order by rating.
+3. **Search.** For each worse slot, the nation's pesdb Standard cards (`availability=standard`) at the slot's position are walked from the highest OVR down; wildcard searches use all positions. Cards already in the file are skipped. Before any Transfermarkt request, each candidate is pre-screened at OVR + 1.99 with a unique number (if even that can't reach the slot, the search stops, since lower cards can't do better), then at its exact efHUB rating. A candidate also needs national-team numbers from Transfermarkt. The search stops at the first card that makes the squad there; other cards at that position with the same whole-number rating and numbers are added too, and tried cards with numbers are kept (prune decides). A card that would make the squad in a different slot is added as a bonus.
+4. **Knock-ons.** After each added card, any slot it made worse becomes a new search target.
+
+New rows are written as `Name, POS, RATING, RECENT, Standard, [proficient], [semi-proficient]` with the Transfermarkt name, `card_cache.json` is seeded with the card, and the file is sorted and reloaded into `pes.db`. If a site blocks or rate-limits the run, unfinished targets go to `data/standard_pending.json` and resume next run.
+
+Data sources:
+
+- **pesdb.net**: the current Standard card list per nation and position (id, name, position, OVR).
+- **efhub.com**: the two-decimal rating, computed with efHUB's own formula from the stats on the player page, plus proficient/semi-proficient positions. Refreshed when pesdb's OVR changes or after `EFOOTBALL_EFHUB_TTL_DAYS`.
+- **Transfermarkt** only, for national numbers: the id comes from `MANUAL_ID_OVERRIDES`, otherwise a Transfermarkt search. Existing `pes.db` jersey rows are reused only if they came from Transfermarkt (not ESPN seeds). Results, including "no id" and "no numbers", are cached until `--rescrape`.
+
+Preview: `python scripts/fill_standard.py --dry-run <country>` prints every planned add, remove, rating update and search, with request counts per site. It leaves the players file, `card_cache.json` and `game_data` alone, but still fills the site caches, stores Transfermarkt lookups for candidates in `pes.db` (`prune_db.py` drops the ones no players file uses) and records unfinished targets in the pending file (marked `dry_run`); the next run resumes them.
 
 ## Card images
 
@@ -92,6 +116,8 @@ python3 scripts/draft_gameplan.py france  # redraft from existing pes.db data
 python3 scripts/efootball_build.py        # rebuild the site JSON
 ```
 
+With `--refetch` or `--rescrape`, ESPN squad players who match no row in the players file are looked up on pesdb; if they have a Standard card, a row is added with `RECENT` `True` and the efHUB rating before the Transfermarkt loop runs (players without one are skipped and logged). `--rescrape` also clears that nation's cached Transfermarkt results in `data/standard_tm_cache.json`, negatives included. `--lineup-only` adds nothing.
+
 `--game-index N` uses the Nth most recent match. If Transfermarkt shows a bot check, rerun with `TRANSFERMARKT_INTERACTIVE=1` to verify in a browser window. Shell completion for nation names is in `completions/` (zsh and bash).
 
 ## Viewing the site
@@ -109,6 +135,12 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 | `EFOOTBALL_CARD_NEWEST_AFTER` | `2026-11-23` | Rows changed after this date take the newest card |
 | `EFOOTBALL_TM_LIMIT` | `23` | Transfermarkt photos resolved per build run |
 | `TRANSFERMARKT_INTERACTIVE` | unset | `1` opens a browser for Transfermarkt verification |
+| `EFOOTBALL_PESDB_LIST_TTL_HOURS` | `24` | Hours a cached pesdb Standard list or name search is reused |
+| `EFOOTBALL_PESDB_MIN_INTERVAL` | `6` | Seconds between pesdb list/search requests |
+| `EFOOTBALL_PESDB_LIST_MAX_PAGES` | `60` | Max pages fetched for one pesdb nation list |
+| `EFOOTBALL_EFHUB_TTL_DAYS` | `30` | Days before a cached efHUB rating is refreshed |
+| `EFOOTBALL_EFHUB_MIN_INTERVAL` | `6` | Seconds between efHUB page loads |
+| `SQUAD_SIM_DB` | `pes.db` | Database used by `scripts/squad_sim.py` when run directly |
 
 ## Scripts
 
@@ -117,6 +149,10 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 - `scripts/fetch_number.py`: ESPN lineup flags and Transfermarkt jersey history into `pes.db`.
 - `scripts/fetch_game_data.py`: loads `<country>_players.txt` into `pes.db`.
 - `scripts/prune_unconsidered_standard.py`: removes Standard rows that can never be selected.
+- `scripts/fill_standard.py`: syncs Standard rows with pesdb/efHUB and adds Standard cards for slots that got worse.
+- `scripts/efhub.py`: efHUB two-decimal rating and positions for a card id (`python scripts/efhub.py <card id>`).
+- `scripts/standard_numbers.py`: Transfermarkt id and national numbers for pesdb Standard cards; `<country> --clear` drops the nation's cache.
+- `scripts/squad_sim.py`: in-memory draft simulation and worse-slot check against `<country>.txt`.
 - `scripts/cardfetch.py`: card lookup and matching against pesdb.net.
 - `scripts/tmfetch.py`, `scripts/imgcache.py`: Transfermarkt photo fetching and cache.
 - `scripts/sort_players.py`, `scripts/prune_db.py`, `scripts/merge_json_conflict.py`: maintenance (sort player files, drop orphaned DB rows, merge JSON conflicts).

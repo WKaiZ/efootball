@@ -194,11 +194,6 @@ def _espn_event_team_lineup_datetime(team_id, event, now_utc):
     return None
 
 def _merge_scoreboard_day(team_id, day, now_utc, event_times, timeout):
-    """Merge one calendar day from ESPN scoreboard.
-
-    ESPN's soccer/all/scoreboard rejects YYYYMMDD-YYYYMMDD ranges with HTTP 400;
-    single-day `dates=YYYYMMDD` still works.
-    """
     dates_param = day.strftime("%Y%m%d")
     board = espn_request_json(
         "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard",
@@ -218,7 +213,6 @@ def _merge_scoreboard_day(team_id, day, now_utc, event_times, timeout):
 
 
 def _scan_scoreboard_days(team_id, start_day, end_day, now_utc, event_times, timeout):
-    """Scan inclusive [start_day, end_day] one day at a time. Returns failed day count."""
     if start_day > end_day:
         return 0
     failed = 0
@@ -379,14 +373,28 @@ def fetch_latest_espn_roster(country_label, game_id=None, game_index=1):
         "roster": roster,
     }
 
+def espn_seed_entry(latest_match, jersey):
+    return {
+        "season": latest_match["season"],
+        "match_date": latest_match["date"],
+        "country": latest_match["country"],
+        "number": jersey,
+        "source": "espn",
+    }
+
 def map_recent_players_to_roster(player_profiles, latest_match):
+    recent_flags, recent_numbers, _unmatched = map_recent_players_with_unmatched(player_profiles, latest_match)
+    return (recent_flags, recent_numbers)
+
+def map_recent_players_with_unmatched(player_profiles, latest_match):
     if not latest_match:
-        return ({}, {})
+        return ({}, {}, [])
     country_label = latest_match.get("country", "")
     roster_names = list(player_profiles.items())
     roster_by_key = dict(roster_names)
     recent_flags = {key: False for key in player_profiles.keys()}
     recent_numbers = {}
+    unmatched = []
     taken = set()
     event_name_overrides = ESPN_EVENT_PLAYER_NAME_OVERRIDES.get(
         str(latest_match.get("event_id", "")), {}
@@ -451,23 +459,18 @@ def map_recent_players_to_roster(player_profiles, latest_match):
                         matched_key = key
                         break
         if matched_key is None:
+            unmatched.append(espn_player)
             continue
         taken.add(matched_key)
         recent_flags[matched_key] = True
         if espn_player.get("jersey") is None:
             continue
-        recent_numbers[matched_key] = {
-            "season": latest_match["season"],
-            "match_date": latest_match["date"],
-            "country": latest_match["country"],
-            "number": espn_player["jersey"],
-            "source": "espn",
-        }
+        recent_numbers[matched_key] = espn_seed_entry(latest_match, espn_player["jersey"])
     for key in EXCLUDE_FROM_ESPN_RECENT:
         if recent_flags.get(key):
             recent_flags[key] = False
             recent_numbers.pop(key, None)
-    return (recent_flags, recent_numbers)
+    return (recent_flags, recent_numbers, unmatched)
 
 def season_matches_year(season_text, year):
     if not season_text:

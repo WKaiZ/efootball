@@ -4911,6 +4911,33 @@
    "status": "confirmed",
    "t": "2026-11-27"
   },
+  "chile|ben brereton diaz|LWF|Standard|73": {
+   "id": "114984",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.35",
+   "status": "confirmed",
+   "t": "2026-12-01"
+  },
+  "chile|benjamin kuscevic|CB|Standard|73": {
+   "id": "104635",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.29",
+   "status": "confirmed",
+   "t": "2026-12-01"
+  },
+  "chile|brayan cortes|GK|Standard|73": {
+   "id": "47959",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.46",
+   "status": "confirmed",
+   "t": "2026-12-01"
+  },
   "chile|bruno barticciotto|LWF|Standard|74": {
    "id": "135217",
    "type": "Standard",
@@ -4927,7 +4954,7 @@
    "max": 75,
    "status": "confirmed",
    "t": "2026-11-23",
-   "rating": "75.05"
+   "rating": "75.06"
   },
   "chile|charles aranguiz|CMF|Standard|74": {
    "id": "41451",
@@ -4936,7 +4963,7 @@
    "max": 74,
    "status": "confirmed",
    "t": "2026-11-23",
-   "rating": "74.13"
+   "rating": "74.14"
   },
   "chile|dario osorio|RWF|Standard|73": {
    "id": "143687",
@@ -4947,6 +4974,24 @@
    "t": "2026-11-23",
    "rating": "73.26"
   },
+  "chile|diego rubio|CF|Standard|73": {
+   "id": "43686",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "73.00",
+   "status": "confirmed",
+   "t": "2026-12-01"
+  },
+  "chile|diego sanchez|GK|Standard|73": {
+   "id": "59415",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.01",
+   "status": "confirmed",
+   "t": "2026-12-01"
+  },
   "chile|diego valdes|AMF|Standard|74": {
    "id": "59196",
    "type": "Standard",
@@ -4954,7 +4999,7 @@
    "max": 74,
    "status": "confirmed",
    "t": "2026-11-23",
-   "rating": "74.48"
+   "rating": "74.49"
   },
   "chile|erick pulgar|DMF|Showtime|": {
    "asof": "2026-11-03",
@@ -4971,9 +5016,36 @@
    "type": "Standard",
    "ovr": 71,
    "max": 71,
-   "rating": "71.84",
+   "rating": "71.85",
    "status": "confirmed",
    "t": "2026-12-02"
+  },
+  "chile|felipe mora|CF|Standard|73": {
+   "id": "59188",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.08",
+   "status": "confirmed",
+   "t": "2026-12-01"
+  },
+  "chile|fernando zampedri|CF|Standard|73": {
+   "id": "111001",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.39",
+   "status": "confirmed",
+   "t": "2026-12-01"
+  },
+  "chile|gabriel arias|GK|Standard|73": {
+   "id": "102214",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.57",
+   "status": "confirmed",
+   "t": "2026-12-01"
   },
   "chile|gabriel castellon|GK|Standard|74": {
    "id": "60982",
@@ -4982,7 +5054,7 @@
    "max": 74,
    "status": "confirmed",
    "t": "2026-11-24",
-   "rating": "74.07"
+   "rating": "74.08"
   },
   "chile|gabriel suazo|LB|Highlight|93": {
    "asof": "2026-07-19",
@@ -5003,6 +5075,24 @@
    "t": "2026-11-23",
    "rating": "75.81"
   },
+  "chile|guillermo soto|RB|Standard|71": {
+   "id": "105411",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.62",
+   "status": "confirmed",
+   "t": "2026-12-01"
+  },
+  "chile|jean meneses|LWF|Standard|73": {
+   "id": "106838",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.25",
+   "status": "confirmed",
+   "t": "2026-12-01"
+  },
   "chile|lawrence vigouroux|GK|Standard|73": {
    "id": "130306",
    "type": "Standard",
@@ -5010,7 +5100,16 @@
    "max": 73,
    "status": "confirmed",
    "t": "2026-11-24",
-   "rating": "73.57"
+   "rating": "73.58"
+  },
+  "chile|matias catalan|CB|Standard|73": {
+   "id": "60167",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.39",
+   "status": "confirmed",
+   "t": "2026-12-01"
   },
   "chile|paulo diaz|CB|Standard|73": {
    "id": "59356",
@@ -5019,14 +5118,14 @@
    "max": 73,
    "status": "confirmed",
    "t": "2026-11-24",
-   "rating": "73.36"
+   "rating": "73.37"
   },
   "chile|williams alarcon|CMF|Standard|74": {
    "id": "125022",
    "type": "Standard",
    "ovr": 74,
    "max": 74,
-   "rating": "74.15",
+   "rating": "74.16",
    "status": "confirmed",
    "t": "2026-12-02"
   },

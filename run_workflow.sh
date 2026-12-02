@@ -147,6 +147,10 @@ for country in "${countries[@]}"; do
 
   python scripts/fetch_number.py ${fetch_args[@]+"${fetch_args[@]}"} "$country"
   python scripts/fetch_game_data.py "$country"
+  if [ -n "$RESCRAPE_FLAG" ]; then
+    python scripts/standard_numbers.py "$country" --clear
+  fi
+  python scripts/fill_standard.py "$country"
   python scripts/prune_unconsidered_standard.py "$country"
   python scripts/draft_gameplan.py "$country"
 
