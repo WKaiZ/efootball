@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 01:46 UTC",
+ "updated": "2026-12-02 08:40 UTC",
  "source": "https://github.com/WKaiZ/efootball",
  "countries": [
   {
@@ -63,7 +63,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/571743-1662362376.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/571743",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/136026_l.png"
     },
     {
      "squad": "first",
@@ -81,7 +81,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/530813-1680273487.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/530813",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/141030_l.png"
     },
     {
      "squad": "first",
@@ -960,7 +960,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/666551-1789477200.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/666551",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/168444_l.png"
     },
     {
      "squad": "first",
@@ -978,7 +978,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/1059814-1754768940.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1059814",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/84051750_l.png"
     },
     {
      "squad": "first",
@@ -1086,7 +1086,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/560483-1600680162.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/560483",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/131198_l.png"
     },
     {
      "squad": "first",
@@ -2983,7 +2983,7 @@
      "joined": "2026-06-13",
      "img": "https://img.a.transfermarkt.technology/portrait/big/186374-1754994062.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/186374",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/58633_l.png"
     },
     {
      "squad": "first",
@@ -3019,7 +3019,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/406608-1789578825.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/406608",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/169920_l.png"
     },
     {
      "squad": "first",
@@ -3199,7 +3199,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/156990-1756027279.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/156990",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/111061_l.png"
     }
    ],
    "dropouts": [
@@ -3471,7 +3471,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/467532-1689153648.JPG",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/467532",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/50497683_l.png"
     },
     {
      "squad": "first",
@@ -4832,7 +4832,7 @@
      "joined": "2026-10-07",
      "img": "https://images.fotmob.com/image_resources/playerimages/1729323.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1295908",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/184370_l.png"
     },
     {
      "squad": "first",
@@ -4940,7 +4940,7 @@
      "joined": "2026-10-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/534375-1738846645.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/534375",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/84021692_l.png"
     },
     {
      "squad": "first",
@@ -7751,7 +7751,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/996140-1789917247.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/996140",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/84048726_l.png"
     },
     {
      "squad": "first",
@@ -7787,7 +7787,7 @@
      "joined": "2026-10-24",
      "img": "https://img.a.transfermarkt.technology/portrait/big/170549-1726480199.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/170549",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/102690_l.png"
     },
     {
      "squad": "first",
@@ -7918,7 +7918,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/676411-1780406426.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/676411",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/155140_l.png"
     },
     {
      "squad": "first",
@@ -8008,7 +8008,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/1064184-1785854158.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1064184",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/177235_l.png"
     },
     {
      "squad": "first",
@@ -8062,7 +8062,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/340524-1579457375.jpeg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/340524",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/119130_l.png"
     },
     {
      "squad": "first",
@@ -9547,7 +9547,7 @@
      "slot": "AMF",
      "name": "Carlos Palacios",
      "pos": "AMF",
-     "rating": 75.05,
+     "rating": 75.06,
      "number": 9,
      "card_type": "Standard",
      "since": "2026-07-19",
@@ -9565,7 +9565,7 @@
      "slot": "CMF",
      "name": "Williams Alarcón",
      "pos": "CMF",
-     "rating": 74.15,
+     "rating": 74.16,
      "number": 21,
      "card_type": "Standard",
      "since": "2026-11-13",
@@ -9637,7 +9637,7 @@
      "slot": "CB",
      "name": "Paulo Díaz",
      "pos": "CB",
-     "rating": 73.36,
+     "rating": 73.37,
      "number": 5,
      "card_type": "Standard",
      "since": "2026-08-15",
@@ -9655,7 +9655,7 @@
      "slot": "RB",
      "name": "Fabián Hormazábal",
      "pos": "RB",
-     "rating": 71.84,
+     "rating": 71.85,
      "number": 2,
      "card_type": "Standard",
      "since": "2026-11-13",
@@ -9673,7 +9673,7 @@
      "slot": "GK",
      "name": "Gabriel Castellón",
      "pos": "GK",
-     "rating": 74.07,
+     "rating": 74.08,
      "number": 1,
      "card_type": "Standard",
      "since": "2026-08-15",
@@ -9701,7 +9701,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/104006-1651653330.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/104006",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/111001_l.png"
     },
     {
      "squad": "first",
@@ -9709,7 +9709,7 @@
      "slot": "MF",
      "name": "Diego Valdés",
      "pos": "AMF",
-     "rating": 74.48,
+     "rating": 74.49,
      "number": 15,
      "card_type": "Standard",
      "since": "2026-07-19",
@@ -9737,7 +9737,7 @@
      "joined": "2026-07-19",
      "img": "https://img.a.transfermarkt.technology/portrait/big/340840-1718986605.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/340840",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/104635_l.png"
     },
     {
      "squad": "first",
@@ -9745,7 +9745,7 @@
      "slot": "GK",
      "name": "Lawrence Vigouroux",
      "pos": "GK",
-     "rating": 73.57,
+     "rating": 73.58,
      "number": 12,
      "card_type": "Standard",
      "since": "2026-08-15",
@@ -9763,7 +9763,7 @@
      "slot": "WILD",
      "name": "Charles Aránguiz",
      "pos": "CMF",
-     "rating": 74.13,
+     "rating": 74.14,
      "number": 20,
      "card_type": "Standard",
      "since": "2026-07-19",
@@ -13236,7 +13236,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/364246-1764662149.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/364246",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/117786_l.png"
     },
     {
      "squad": "first",
@@ -13290,7 +13290,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/708989-1764256260.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/708989",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/179375_l.png"
     },
     {
      "squad": "first",
@@ -13344,7 +13344,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/913289-1764056790.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/913289",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/176893_l.png"
     },
     {
      "squad": "first",
@@ -13380,7 +13380,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/1142631-1750415277.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1142631",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/172083_l.png"
     }
    ],
    "dropouts": [
@@ -13461,7 +13461,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/314367-1653379978.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/314367",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/113986_l.png"
     },
     {
      "squad": "first",
@@ -13867,7 +13867,7 @@
      "joined": "2026-10-24",
      "img": "https://img.a.transfermarkt.technology/portrait/big/544149-1663596313.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/544149",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/135536_l.png"
     },
     {
      "squad": "first",
@@ -13885,7 +13885,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/550829-1765213743.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/550829",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/126678_l.png"
     },
     {
      "squad": "first",
@@ -16058,7 +16058,7 @@
      "joined": "2026-10-25",
      "img": "https://img.a.transfermarkt.technology/portrait/big/827285-1682475933.JPG",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/827285",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/159156_l.png"
     },
     {
      "squad": "first",
@@ -17351,7 +17351,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/531411-1753432608.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/531411",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/84031894_l.png"
     },
     {
      "squad": "first",
@@ -17436,7 +17436,7 @@
      "joined": "2026-10-25",
      "img": "https://img.a.transfermarkt.technology/portrait/big/1044395-1789578866.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1044395",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/182368_l.png"
     },
     {
      "squad": "first",
@@ -17714,7 +17714,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/251836-1784468658.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/251836",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/120782_l.png"
     },
     {
      "squad": "first",
@@ -17732,7 +17732,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/527896-1753438658.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/527896",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/128528_l.png"
     },
     {
      "squad": "first",
@@ -17750,7 +17750,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/407663-1771755127.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/407663",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/143427_l.png"
     },
     {
      "squad": "first",
@@ -17840,7 +17840,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/390646-1697367487.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/390646",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/165875_l.png"
     },
     {
      "squad": "first",
@@ -17912,7 +17912,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/173573-1771596858.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/173573",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/45374_l.png"
     },
     {
      "squad": "first",
@@ -17930,7 +17930,7 @@
      "joined": "2026-10-24",
      "img": "https://img.a.transfermarkt.technology/portrait/big/273064-1506093181.PNG",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/273064",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/167749_l.png"
     },
     {
      "squad": "first",
@@ -19468,7 +19468,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/156662-1713476351.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/156662",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/16899567_l.png"
     },
     {
      "squad": "first",
@@ -19486,7 +19486,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/655456-1695386095.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/655456",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/139768_l.png"
     },
     {
      "squad": "first",
@@ -21501,7 +21501,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/599909-1565165190.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/599909",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/145753_l.png"
     },
     {
      "squad": "first",
@@ -21699,7 +21699,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/629273-1713341635.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/629273",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/173668_l.png"
     },
     {
      "squad": "first",
@@ -21979,7 +21979,7 @@
      "joined": "2026-10-04",
      "img": "https://img.a.transfermarkt.technology/portrait/big/827950-1706528851.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/827950",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/157635_l.png"
     },
     {
      "squad": "first",
@@ -22051,7 +22051,7 @@
      "joined": "2026-10-24",
      "img": "https://img.a.transfermarkt.technology/portrait/big/1284784-1785931770.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1284784",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/177934_l.png"
     }
    ],
    "dropouts": [
@@ -22130,7 +22130,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/671649-1762259842.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/671649",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/157645_l.png"
     },
     {
      "squad": "first",
@@ -22202,7 +22202,7 @@
      "joined": "2026-10-25",
      "img": "https://img.a.transfermarkt.technology/portrait/big/816572-1705663008.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/816572",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/164795_l.png"
     },
     {
      "squad": "first",
@@ -22361,7 +22361,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/763182-1661006947.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/763182",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/138467_l.png"
     },
     {
      "squad": "first",
@@ -23414,7 +23414,7 @@
      "joined": "2026-09-25",
      "img": "https://img.a.transfermarkt.technology/portrait/big/496996-1789572036.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/496996",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/165674_l.png"
     },
     {
      "squad": "first",
@@ -23468,7 +23468,7 @@
      "joined": "2026-11-19",
      "img": "https://img.a.transfermarkt.technology/portrait/big/s_29402_11107_2012_2.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/29402",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/144804_l.png"
     }
    ],
    "dropouts": [
@@ -23625,7 +23625,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/566615-1730125923.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/566615",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/147193_l.png"
     },
     {
      "squad": "first",
@@ -23697,7 +23697,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/569171-1766051462.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/569171",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/146425_l.png"
     },
     {
      "squad": "first",
@@ -23715,7 +23715,7 @@
      "joined": "2026-10-11",
      "img": "https://img.a.transfermarkt.technology/portrait/big/447482-1785161525.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/447482",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/160252_l.png"
     },
     {
      "squad": "first",
@@ -24110,7 +24110,7 @@
      "joined": "2026-10-25",
      "img": "https://img.a.transfermarkt.technology/portrait/big/548371-1771969248.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/548371",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/50497667_l.png"
     },
     {
      "squad": "first",
@@ -24128,7 +24128,7 @@
      "joined": "2026-10-25",
      "img": "https://img.a.transfermarkt.technology/portrait/big/505890-1737431465.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/505890",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/16943236_l.png"
     },
     {
      "squad": "first",
@@ -25062,7 +25062,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/703460-1771708583.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/703460",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/179244_l.png"
     },
     {
      "squad": "first",
@@ -25224,7 +25224,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/945017-1771707952.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/945017",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/174855_l.png"
     },
     {
      "squad": "first",
@@ -25260,7 +25260,7 @@
      "joined": "2026-10-24",
      "img": "https://img.a.transfermarkt.technology/portrait/big/950443-1771612171.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/950443",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/172643_l.png"
     },
     {
      "squad": "first",
@@ -25278,7 +25278,7 @@
      "joined": "2026-10-24",
      "img": "https://img.a.transfermarkt.technology/portrait/big/945021-1772107050.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/945021",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/170408_l.png"
     },
     {
      "squad": "first",
@@ -25332,7 +25332,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/398258-1793106481.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/398258",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/110620_l.png"
     }
    ],
    "dropouts": [
@@ -26087,7 +26087,7 @@
      "joined": "2026-11-26",
      "img": "https://img.a.transfermarkt.technology/portrait/big/571607-1652773586.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/571607",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/147950_l.png"
     },
     {
      "squad": "second",
@@ -28239,7 +28239,7 @@
      "joined": "2026-10-25",
      "img": "https://img.a.transfermarkt.technology/portrait/big/175104-1614591133.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/175104",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/159770_l.png"
     },
     {
      "squad": "first",
@@ -28293,7 +28293,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/417955-1722354872.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/417955",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/111079_l.png"
     },
     {
      "squad": "first",
@@ -28956,7 +28956,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/410636-1755009692.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/410636",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/132636_l.png"
     },
     {
      "squad": "first",
@@ -29010,7 +29010,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/390168-1772117246.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/390168",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/137466_l.png"
     },
     {
      "squad": "first",
@@ -29082,7 +29082,7 @@
      "joined": "2026-10-24",
      "img": "https://img.a.transfermarkt.technology/portrait/big/191486-1772116974.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/191486",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/119430_l.png"
     },
     {
      "squad": "first",
@@ -29100,7 +29100,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/238809-1789477276.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/238809",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/118416_l.png"
     },
     {
      "squad": "first",
@@ -29136,7 +29136,7 @@
      "joined": "2026-10-24",
      "img": "https://img.a.transfermarkt.technology/portrait/big/182870-1789476287.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/182870",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/129124_l.png"
     }
    ],
    "dropouts": [],
@@ -30744,7 +30744,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/1041861-1754993182.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1041861",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/184642_l.png"
     },
     {
      "squad": "first",
@@ -30924,7 +30924,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/372712-1721851302.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/372712",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/109564_l.png"
     }
    ],
    "dropouts": [
@@ -31189,7 +31189,7 @@
      "joined": "2026-10-25",
      "img": "https://img.a.transfermarkt.technology/portrait/big/891923-1789580521.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/891923",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/148212_l.png"
     },
     {
      "squad": "first",
@@ -31207,7 +31207,7 @@
      "joined": "2026-10-25",
      "img": "https://img.a.transfermarkt.technology/portrait/big/795657-1644158204.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/795657",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/154899_l.png"
     },
     {
      "squad": "first",
@@ -31243,7 +31243,7 @@
      "joined": "2026-10-25",
      "img": "https://img.a.transfermarkt.technology/portrait/big/980575-1768202944.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/980575",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/152446_l.png"
     },
     {
      "squad": "first",
@@ -34570,7 +34570,7 @@
      "joined": "2026-11-26",
      "img": "https://img.a.transfermarkt.technology/portrait/big/111195-1700650522.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/111195",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/46850_l.png"
     },
     {
      "squad": "second",
@@ -36138,7 +36138,7 @@
      "joined": "2026-10-05",
      "img": "https://img.a.transfermarkt.technology/portrait/big/1122712-1771002961.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1122712",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/181587_l.png"
     },
     {
      "squad": "first",
@@ -36318,7 +36318,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/1079595-1775063505.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1079595",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/184730_l.png"
     },
     {
      "squad": "first",
@@ -36372,7 +36372,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/620362-1746691943.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/620362",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/164849_l.png"
     },
     {
      "squad": "first",
@@ -36408,7 +36408,7 @@
      "joined": "2026-10-24",
      "img": "https://img.a.transfermarkt.technology/portrait/big/412607-1660232342.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/412607",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/162581_l.png"
     }
    ],
    "dropouts": [
@@ -40154,7 +40154,7 @@
      "joined": "2026-08-08",
      "img": "https://img.a.transfermarkt.technology/portrait/big/225161-1749068833.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/225161",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/16881420_l.png"
     },
     {
      "squad": "first",
@@ -40532,7 +40532,7 @@
      "joined": "2026-10-15",
      "img": "https://img.a.transfermarkt.technology/portrait/big/261927-1702415787.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/261927",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/60738_l.png"
     },
     {
      "squad": "second",
@@ -40568,7 +40568,7 @@
      "joined": "2026-09-10",
      "img": "https://img.a.transfermarkt.technology/portrait/big/257455-1684773447.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/257455",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/109540_l.png"
     },
     {
      "squad": "second",
@@ -44989,7 +44989,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/421758-1757411443.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/421758",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/182776_l.png"
     },
     {
      "squad": "first",
@@ -45007,7 +45007,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/708186-1757665021.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/708186",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/157094_l.png"
     },
     {
      "squad": "first",
@@ -45025,7 +45025,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/1191293-1784904336.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1191293",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/181884_l.png"
     },
     {
      "squad": "first",
@@ -45061,7 +45061,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/660545-1716317212.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/660545",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/169938_l.png"
     },
     {
      "squad": "first",
@@ -45079,7 +45079,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/174522-1787427756.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/174522",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/104829_l.png"
     },
     {
      "squad": "first",
@@ -45115,7 +45115,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/469709-1752735089.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/469709",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/173875_l.png"
     },
     {
      "squad": "first",
@@ -45133,7 +45133,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/507403-1716317164.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/507403",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/154141_l.png"
     },
     {
      "squad": "first",
@@ -45169,7 +45169,7 @@
      "joined": "2026-11-21",
      "img": "https://img.a.transfermarkt.technology/portrait/big/320854-1725632044.JPG",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/320854",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/112603_l.png"
     }
    ],
    "dropouts": [
@@ -46506,7 +46506,7 @@
      "joined": "2026-11-30",
      "img": "https://img.a.transfermarkt.technology/portrait/big/331505-1698852962.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/331505",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/126426_l.png"
     },
     {
      "squad": "second",
@@ -49674,7 +49674,7 @@
      "joined": "2026-10-25",
      "img": "https://img.a.transfermarkt.technology/portrait/big/749552-1753767931.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/749552",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/147140_l.png"
     },
     {
      "squad": "first",
@@ -50175,7 +50175,7 @@
      "joined": "2026-09-06",
      "img": "https://img.a.transfermarkt.technology/portrait/big/1198342-1746123781.jpeg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1198342",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/178704_l.png"
     },
     {
      "squad": "first",
@@ -50193,7 +50193,7 @@
      "joined": "2026-09-06",
      "img": "https://img.a.transfermarkt.technology/portrait/big/607224-1695240171.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/607224",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/84031699_l.png"
     },
     {
      "squad": "first",
@@ -50337,7 +50337,7 @@
      "joined": "2026-10-24",
      "img": "https://img.a.transfermarkt.technology/portrait/big/645589-1785161451.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/645589",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/84033241_l.png"
     },
     {
      "squad": "first",
@@ -51276,7 +51276,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/844567-1767007507.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/844567",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/84050715_l.png"
     },
     {
      "squad": "first",
@@ -51294,7 +51294,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/626899-1769412708.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/626899",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/84067476_l.png"
     },
     {
      "squad": "first",
@@ -51474,7 +51474,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/263461-1767558776.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/263461",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/84065680_l.png"
     }
    ],
    "dropouts": [
@@ -52045,7 +52045,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/555471-1706544339.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/555471",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/16899577_l.png"
     },
     {
      "squad": "first",
@@ -52099,7 +52099,7 @@
      "joined": "2026-09-07",
      "img": "https://img.a.transfermarkt.technology/portrait/big/189100-1755379811.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/189100",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/16954860_l.png"
     },
     {
      "squad": "first",
@@ -53736,7 +53736,7 @@
      "joined": "2026-11-30",
      "img": "https://img.a.transfermarkt.technology/portrait/big/381187-1771861917.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/381187",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/120482_l.png"
     },
     {
      "squad": "second",
@@ -53844,7 +53844,7 @@
      "joined": "2026-04-12",
      "img": "https://img.a.transfermarkt.technology/portrait/big/468022-1771597844.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/468022",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/142989_l.png"
     },
     {
      "squad": "second",
@@ -53916,7 +53916,7 @@
      "joined": "2026-11-19",
      "img": "https://img.a.transfermarkt.technology/portrait/big/880626-1771718507.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/880626",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/148737_l.png"
     },
     {
      "squad": "second",
@@ -53970,7 +53970,7 @@
      "joined": "2026-11-15",
      "img": "https://img.a.transfermarkt.technology/portrait/big/503991-1684913655.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/503991",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/140332_l.png"
     },
     {
      "squad": "second",
@@ -54006,7 +54006,7 @@
      "joined": "2026-11-30",
      "img": "https://img.a.transfermarkt.technology/portrait/big/623773-1671206846.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/623773",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/143352_l.png"
     },
     {
      "squad": "second",
@@ -54555,7 +54555,7 @@
      "joined": "2026-11-18",
      "img": "https://img.a.transfermarkt.technology/portrait/big/288883-1722142124.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/288883",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/16888855_l.png"
     },
     {
      "squad": "first",
@@ -55302,7 +55302,7 @@
      "joined": "2026-10-25",
      "img": "https://images.fotmob.com/image_resources/playerimages/1874101.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/855738",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/16944834_l.png"
     },
     {
      "squad": "first",
@@ -55392,7 +55392,7 @@
      "joined": "2026-11-18",
      "img": "https://images.fotmob.com/image_resources/playerimages/1575234.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/560306",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/16948311_l.png"
     }
    ],
    "dropouts": [
@@ -56317,7 +56317,7 @@
      "joined": "2026-10-25",
      "img": "https://img.a.transfermarkt.technology/portrait/big/633530-1730184134.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/633530",
-     "card": null
+     "card": "https://efimg.com/efootballhub22/images/player_cards/130678_l.png"
     },
     {
      "squad": "first",
