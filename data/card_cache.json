@@ -154,6 +154,15 @@
    "t": "2026-11-26",
    "rating": "70.83"
   },
+  "algeria|abde rebbach|LWF|Standard|71": {
+   "id": "157373",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.66",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "algeria|adam ounas|RWF|Standard|73": {
    "id": "16887699",
    "type": "Standard",
@@ -226,6 +235,24 @@
    "t": "2026-11-23",
    "rating": "71.50"
   },
+  "algeria|baghdad bounedjah|CF|Standard|74": {
+   "id": "16889647",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.72",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "algeria|billal brahimi|LWF|Standard|71": {
+   "id": "126930",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.11",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "algeria|fares chaibi|AMF|Highlight|94": {
    "asof": "2026-06-13",
    "id": "105819941263085",
@@ -255,6 +282,15 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "94.17"
+  },
+  "algeria|himad abdelli|AMF|Standard|74": {
+   "id": "84012852",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.17",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "algeria|houssem aouar|AMF|Standard|76": {
    "id": "16891280",
@@ -302,6 +338,15 @@
    "t": "2026-11-23",
    "rating": "72.72"
   },
+  "algeria|kevin van den kerkhof|RB|Standard|71": {
+   "id": "157074",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.30",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "algeria|luca zidane|GK|Standard|72": {
    "id": "84000039",
    "type": "Standard",
@@ -310,6 +355,24 @@
    "status": "confirmed",
    "t": "2026-11-23",
    "rating": "72.40"
+  },
+  "algeria|mohamed amoura|CF|Standard|74": {
+   "id": "146411",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.65",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "algeria|mohamed farsi|RB|Standard|71": {
+   "id": "156793",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.57",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "algeria|nabil bentaleb|CMF|Highlight|93": {
    "asof": "2026-06-13",
@@ -1317,6 +1380,24 @@
    "status": "confirmed",
    "t": "2026-11-26"
   },
+  "australia|ante suto|CF|Standard|70": {
+   "id": "182370",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.19",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "australia|anthony caceres|AMF|Standard|70": {
+   "id": "58513",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.53",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "australia|aziz behich|LB|Standard|70": {
    "id": "16882147",
    "type": "Standard",
@@ -1353,6 +1434,15 @@
    "t": "2026-11-23",
    "rating": "72.22"
   },
+  "australia|cristian volpato|AMF|Standard|70": {
+   "id": "148992",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.35",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "australia|harry souttar|CB|Standard|74": {
    "id": "50450044",
    "type": "Standard",
@@ -1371,6 +1461,15 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "92.21"
+  },
+  "australia|jason geria|CB|Standard|72": {
+   "id": "64739",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.31",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "australia|jordan bos|LB|Highlight|93": {
    "asof": "2026-09-17",
@@ -1436,6 +1535,15 @@
    "t": "2026-11-23",
    "rating": "73.49"
   },
+  "australia|massimo luongo|DMF|Standard|71": {
+   "id": "61715",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.48",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "australia|mathew leckie|LWF|Standard|72": {
    "id": "16834609",
    "type": "Standard",
@@ -1454,6 +1562,24 @@
    "t": "2026-11-23",
    "type": "Trending",
    "rating": "93.92"
+  },
+  "australia|milos degenek|CB|Standard|72": {
+   "id": "116315",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.48",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "australia|mohamed toure|CF|Standard|71": {
+   "id": "162137",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.40",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "australia|nestory irankunda|RWF|Standard|72": {
    "id": "170370",
@@ -1500,6 +1626,15 @@
    "t": "2026-11-26",
    "rating": "68.27"
   },
+  "australia|stefan mauk|AMF|Standard|68": {
+   "id": "16891140",
+   "type": "Standard",
+   "ovr": 68,
+   "max": 68,
+   "rating": "68.41",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "austria|alexander schlager|GK|Standard|73": {
    "id": "58633",
    "type": "Standard",
@@ -1508,6 +1643,15 @@
    "rating": "73.94",
    "status": "confirmed",
    "t": "2026-12-02"
+  },
+  "austria|carney chukwuemeka|CMF|Standard|73": {
+   "id": "143418",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.77",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "austria|christoph baumgartner|AMF|Highlight|94": {
    "asof": "2026-06-13",
@@ -1546,6 +1690,24 @@
    "status": "confirmed",
    "t": "2026-11-23",
    "rating": "73.21"
+  },
+  "austria|felix bacher|CB|Standard|74": {
+   "id": "170910",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.49",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "austria|hannes wolf|LWF|Standard|74": {
+   "id": "137007",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.17",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "austria|kevin danso|CB|Standard|77": {
    "id": "133108",
@@ -1686,6 +1848,15 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
+  "austria|samson baidoo|CB|Standard|75": {
+   "id": "178020",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 75,
+   "rating": "75.00",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "austria|sasa kalajdzic|CF|Standard|73": {
    "id": "142078",
    "type": "Standard",
@@ -1712,6 +1883,15 @@
    "rating": "70.38",
    "status": "confirmed",
    "t": "2026-12-02"
+  },
+  "austria|valentino lazaro|RMF|Standard|73": {
+   "id": "16835852",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.98",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "austria|xaver schlager|CMF|Standard|77": {
    "id": "123131",
@@ -4963,6 +5143,24 @@
    "t": "2026-11-23",
    "rating": "77.26"
   },
+  "cameroon|arthur avom|CMF|Standard|72": {
+   "id": "167666",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.48",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "cameroon|boris enow|DMF|Standard|72": {
+   "id": "170868",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.58",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "cameroon|bryan mbeumo|AMF|Highlight|95": {
    "asof": "2026-07-03",
    "id": "52890643324381",
@@ -5029,6 +5227,15 @@
    "t": "2026-11-23",
    "rating": "73.24"
   },
+  "cameroon|darlin yongwa|LB|Standard|71": {
+   "id": "133577",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.53",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "cameroon|devis epassy|GK|Standard|71": {
    "id": "84032536",
    "type": "Standard",
@@ -5066,6 +5273,15 @@
    "t": "2026-11-23",
    "rating": "69.96"
   },
+  "cameroon|eric-maxim choupo-moting|CF|Standard|75": {
+   "id": "42245",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 87,
+   "rating": "75.43",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "cameroon|frank anguissa|CMF|Highlight|93": {
    "asof": "2026-07-03",
    "id": "52890643310450",
@@ -5094,6 +5310,15 @@
    "t": "2026-11-23",
    "rating": "73.75"
   },
+  "cameroon|harold moukoudi|CB|Standard|73": {
+   "id": "107954",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.02",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "cameroon|jackson tchatchoua|RMF|Standard|73": {
    "id": "146945",
    "type": "Standard",
@@ -5112,6 +5337,24 @@
    "t": "2026-11-26",
    "rating": "71.91"
   },
+  "cameroon|junior tchamadeu|RB|Standard|69": {
+   "id": "84051798",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.90",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "cameroon|karl etta eyong|CF|Standard|70": {
+   "id": "157590",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.32",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "cameroon|lilian njoh|LB|Standard|70": {
    "id": "170688",
    "type": "Standard",
@@ -5129,6 +5372,16 @@
    "status": "confirmed",
    "t": "2026-11-26",
    "rating": "70.98"
+  },
+  "cameroon|michael ngadeu|CB|Standard|74": {
+   "id": "16893565",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "74.20",
+   "status": "confirmed",
+   "t": "2026-12-03",
+   "approx": true
   },
   "cameroon|nicolas moumi ngamaleu|LWF|Standard|73": {
    "id": "112417",
@@ -5175,6 +5428,24 @@
    "t": "2026-11-23",
    "rating": "73.00"
   },
+  "cameroon|oumar gonzalez|CB|Standard|73": {
+   "id": "16895155",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.07",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "cameroon|petrus boumal|DMF|Standard|72": {
+   "id": "16824211",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.43",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "cameroon|samuel eto'o|CF|EpicBigTime|": {
    "asof": "2026-07-03",
    "id": "88040387118554",
@@ -5194,6 +5465,15 @@
    "t": "2026-11-23",
    "type": "Epic",
    "rating": "96.09"
+  },
+  "cameroon|vincent aboubakar|CF|Standard|75": {
+   "id": "42246",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 75,
+   "rating": "75.27",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "canada|ali ahmed|LMF|Standard|71": {
    "id": "154875",
@@ -5277,6 +5557,15 @@
    "t": "2026-11-23",
    "rating": "71.96"
   },
+  "canada|jeevan badwal|CMF|Standard|70": {
+   "id": "168447",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.52",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "canada|joel waterman|CB|Standard|73": {
    "id": "143008",
    "type": "Standard",
@@ -5314,6 +5603,24 @@
    "t": "2026-11-23",
    "rating": "73.67"
   },
+  "canada|kyle hiebert|CB|Standard|73": {
+   "id": "159487",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.35",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "canada|mathieu choiniere|CMF|Standard|72": {
+   "id": "143010",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.20",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "canada|maxime crepeau|GK|Standard|74": {
    "id": "142947",
    "type": "Standard",
@@ -5340,6 +5647,15 @@
    "rating": "75.21",
    "status": "confirmed",
    "t": "2026-12-02"
+  },
+  "canada|ralph priso|DMF|Standard|71": {
+   "id": "143050",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.32",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "canada|richie laryea|RB|Standard|73": {
    "id": "143047",
@@ -6712,6 +7028,15 @@
    "status": "confirmed",
    "t": "2026-11-26"
   },
+  "congo-dr|chadrac akolo|CF|Standard|72": {
+   "id": "16910179",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.42",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "congo-dr|chancel mbemba|CB|Standard|74": {
    "id": "83945886",
    "type": "Standard",
@@ -6739,6 +7064,15 @@
    "t": "2026-11-23",
    "rating": "72.68"
   },
+  "congo-dr|fiston mayele|CF|Standard|72": {
+   "id": "84059896",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.02",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "congo-dr|gael kakuta|AMF|Standard|71": {
    "id": "38937",
    "type": "Standard",
@@ -6757,6 +7091,15 @@
    "t": "2026-11-23",
    "rating": "71.41"
   },
+  "congo-dr|jackson muleka|CF|Standard|72": {
+   "id": "140554",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.37",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "congo-dr|joris kayembe|LB|Standard|73": {
    "id": "83990834",
    "type": "Standard",
@@ -6774,6 +7117,15 @@
    "status": "confirmed",
    "t": "2026-11-23",
    "rating": "72.81"
+  },
+  "congo-dr|mario stroeykens|AMF|Standard|71": {
+   "id": "142402",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.26",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "congo-dr|matthieu epolo|GK|Standard|72": {
    "id": "84031677",
@@ -6821,6 +7173,24 @@
    "type": "Highlight",
    "rating": "94.31"
   },
+  "congo-dr|samuel essende|CF|Standard|74": {
+   "id": "84012957",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.38",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "congo-dr|samuel moutoussamy|CMF|Standard|72": {
+   "id": "118203",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.14",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "congo-dr|simon banza|CF|Highlight|94": {
    "asof": "2026-09-17",
    "id": "105868259602535",
@@ -6866,6 +7236,15 @@
    "status": "confirmed",
    "t": "2026-11-26",
    "rating": "73.02"
+  },
+  "congo-dr|yannick bolasie|CF|Standard|72": {
+   "id": "59749",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.07",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "congo-dr|yoane wissa|CF|Highlight|94": {
    "asof": "2026-07-04",
@@ -7133,6 +7512,15 @@
    "type": "Trending",
    "rating": "92.98"
   },
+  "cote-divoire|armel zohouri|RB|Standard|69": {
+   "id": "141546",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.30",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "cote-divoire|christopher operi|LB|Standard|73": {
    "id": "114653",
    "type": "Standard",
@@ -7228,6 +7616,15 @@
    "status": "confirmed",
    "t": "2026-11-27"
   },
+  "cote-divoire|luck zogbe|RB|Standard|69": {
+   "id": "167194",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.57",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "cote-divoire|nicolas pepe|RWF|Highlight|94": {
    "asof": "2026-11-12",
    "id": "105897519064260",
@@ -7285,6 +7682,15 @@
    "status": "confirmed",
    "t": "2026-11-26",
    "rating": "76.28"
+  },
+  "cote-divoire|wilfried singo|CB|Standard|77": {
+   "id": "128986",
+   "type": "Standard",
+   "ovr": 77,
+   "max": 77,
+   "rating": "77.38",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "cote-divoire|wilfried zaha|LWF|Standard|76": {
    "id": "83945840",
@@ -8244,6 +8650,15 @@
    "t": "2026-11-23",
    "rating": "72.58"
   },
+  "denmark|jannik vestergaard|CB|Standard|74": {
+   "id": "112433",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.72",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "denmark|joachim andersen|CB|Standard|78": {
    "id": "103551",
    "type": "Standard",
@@ -8261,6 +8676,15 @@
    "status": "confirmed",
    "t": "2026-11-23",
    "rating": "75.98"
+  },
+  "denmark|kasper schmeichel|GK|Standard|75": {
+   "id": "9042",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 87,
+   "rating": "75.19",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "denmark|mathias jensen|CMF|Highlight|94": {
    "asof": "2026-04-14",
@@ -8330,6 +8754,24 @@
    "status": "likely",
    "t": "2026-12-02",
    "asof": "2026-11-30"
+  },
+  "denmark|nicolai vallys|AMF|Standard|74": {
+   "id": "132500",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.11",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "denmark|noah nartey|AMF|Standard|72": {
+   "id": "164574",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.18",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "denmark|patrick dorgu|LB|Highlight|94": {
    "asof": "2026-05-29",
@@ -8591,6 +9033,15 @@
    "t": "2026-11-23",
    "rating": "72.77"
   },
+  "ecuador|bruno caicedo|LWF|Standard|68": {
+   "id": "182208",
+   "type": "Standard",
+   "ovr": 68,
+   "max": 68,
+   "rating": "68.98",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "ecuador|denil castillo|CMF|Standard|71": {
    "id": "164382",
    "type": "Standard",
@@ -8702,6 +9153,15 @@
    "type": "Highlight",
    "rating": "93.18"
   },
+  "ecuador|kevin rodriguez|CF|Standard|71": {
+   "id": "159301",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.31",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "ecuador|moises caicedo|DMF|Showtime|": {
    "asof": "2026-06-28",
    "id": "106782013927260",
@@ -8731,6 +9191,15 @@
    "t": "2026-11-23",
    "type": "Trending",
    "rating": "92.84"
+  },
+  "ecuador|patrickson delgado|CMF|Standard|72": {
+   "id": "156985",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.33",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "ecuador|pedro vite|CMF|Standard|72": {
    "id": "147185",
@@ -8799,6 +9268,15 @@
    "t": "2026-11-23",
    "type": "Trending",
    "rating": "95.99"
+  },
+  "egypt|ahmed eid|RB|Standard|69": {
+   "id": "84059832",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.68",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "egypt|ahmed fatouh|LB|Standard|71": {
    "id": "84016461",
@@ -8966,6 +9444,15 @@
    "t": "2026-11-23",
    "rating": "73.34"
   },
+  "egypt|mostafa ziko|LWF|Standard|72": {
+   "id": "184164",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.11",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "egypt|omar marmoush|LMF|Showtime|": {
    "asof": "2026-06-13",
    "id": "106745238268680",
@@ -9003,6 +9490,15 @@
    "t": "2026-11-23",
    "rating": "72.48"
   },
+  "egypt|sam morsy|DMF|Standard|73": {
+   "id": "112492",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.19",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "egypt|tarek alaa|RB|Standard|69": {
    "id": "184134",
    "type": "Standard",
@@ -9011,6 +9507,15 @@
    "status": "confirmed",
    "t": "2026-11-23",
    "rating": "69.96"
+  },
+  "egypt|trezeguet|LWF|Standard|74": {
+   "id": "107612",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.42",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "egypt|yasser ibrahim|CB|Standard|71": {
    "id": "144839",
@@ -12693,6 +13198,15 @@
    "t": "2026-11-23",
    "rating": "73.18"
   },
+  "greece|dimitrios goutas|CB|Standard|72": {
+   "id": "109011",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.71",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "greece|dimitrios kourbelis|DMF|Standard|72": {
    "id": "59646",
    "type": "Standard",
@@ -12720,6 +13234,15 @@
    "status": "confirmed",
    "t": "2026-11-27"
   },
+  "greece|georgios masouras|LWF|Standard|74": {
+   "id": "127662",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.02",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "greece|georgios vagiannidis|RB|Standard|70": {
    "id": "133242",
    "type": "Standard",
@@ -12728,6 +13251,15 @@
    "status": "confirmed",
    "t": "2026-11-23",
    "rating": "70.48"
+  },
+  "greece|giannis konstantelias|LWF|Standard|72": {
+   "id": "141882",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.52",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "greece|konstantinos karetsas|AMF|Highlight|94": {
    "asof": "2026-10-22",
@@ -13617,6 +14149,15 @@
    "t": "2026-11-26",
    "rating": "70.22"
   },
+  "hungary|aron yaakobishvili|GK|Standard|70": {
+   "id": "161886",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.24",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "hungary|attila mocsi|CB|Standard|69": {
    "id": "165674",
    "type": "Standard",
@@ -13697,6 +14238,15 @@
    "rating": "73.24",
    "status": "confirmed",
    "t": "2026-12-02"
+  },
+  "hungary|daniel lukacs|SS|Standard|70": {
+   "id": "182760",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.84",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "hungary|daniel salloi|LWF|Standard|74": {
    "id": "142585",
@@ -13785,6 +14335,24 @@
    "t": "2026-11-23",
    "rating": "69.22"
   },
+  "hungary|loic nego|RB|Standard|72": {
+   "id": "63453",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.15",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "hungary|marton dardai|CB|Standard|69": {
+   "id": "142175",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.44",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "hungary|milan vitalis|CMF|Standard|69": {
    "id": "182761",
    "type": "Standard",
@@ -13812,6 +14380,15 @@
    "status": "confirmed",
    "t": "2026-11-24",
    "rating": "79.67"
+  },
+  "hungary|rajmund toth|DMF|Standard|69": {
+   "id": "186238",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.98",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "hungary|roland sallai|RMF|Standard|74": {
    "id": "114078",
@@ -14198,6 +14775,15 @@
    "t": "2026-11-23",
    "rating": "71.20"
   },
+  "ir-iran|alireza alizadeh|DMF|Standard|68": {
+   "id": "16943318",
+   "type": "Standard",
+   "ovr": 68,
+   "max": 68,
+   "rating": "68.37",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "ir-iran|alireza beiranvand|GK|Standard|72": {
    "id": "16838915",
    "type": "Standard",
@@ -14216,6 +14802,15 @@
    "status": "confirmed",
    "t": "2026-11-26"
   },
+  "ir-iran|allahyar sayyadmanesh|LWF|Standard|71": {
+   "id": "50461306",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.39",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "ir-iran|amirhossein mahmoudi|AMF|Standard|61": {
    "id": "16964026",
    "type": "Standard",
@@ -14233,6 +14828,24 @@
    "rating": "69.19",
    "status": "confirmed",
    "t": "2026-12-02"
+  },
+  "ir-iran|aref aghasi|CB|Standard|69": {
+   "id": "16899740",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.83",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "ir-iran|danial esmaeilifar|RB|Standard|69": {
+   "id": "16888725",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.75",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "ir-iran|hossein kanaani|CB|Standard|72": {
    "id": "50447323",
@@ -14297,6 +14910,15 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
+  "ir-iran|mohammadreza akhbari|GK|Standard|70": {
+   "id": "16888860",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.02",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "ir-iran|morteza pouraliganji|CB|Standard|72": {
    "id": "16882151",
    "type": "Standard",
@@ -14333,6 +14955,15 @@
    "t": "2026-11-23",
    "rating": "70.36"
   },
+  "ir-iran|roozbeh cheshmi|DMF|Standard|69": {
+   "id": "16892887",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.65",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "ir-iran|sadegh moharrami|RB|Standard|72": {
    "id": "16892952",
    "type": "Standard",
@@ -14360,6 +14991,15 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
+  "ir-iran|saman fallah|CB|Standard|69": {
+   "id": "16944698",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.20",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "ir-iran|saman ghoddos|AMF|Standard|72": {
    "id": "50452490",
    "type": "Standard",
@@ -14377,6 +15017,15 @@
    "status": "confirmed",
    "t": "2026-11-26",
    "rating": "73.05"
+  },
+  "ir-iran|seyed hossein hosseini|GK|Standard|70": {
+   "id": "16836241",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.13",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "ir-iran|seyed mohammad karimi|CMF|Standard|70": {
    "id": "50467324",
@@ -17056,6 +17705,15 @@
    "t": "2026-11-26",
    "rating": "73.59"
   },
+  "korea-republic|han-beom lee|CB|Standard|72": {
+   "id": "165758",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.30",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "korea-republic|hee-chan hwang|CF|Standard|75": {
    "id": "116294",
    "type": "Standard",
@@ -17121,6 +17779,33 @@
    "type": "Highlight",
    "rating": "93.23"
   },
+  "korea-republic|jae-won hwang|RB|Standard|69": {
+   "id": "50486401",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.50",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "korea-republic|jens castrop|CMF|Standard|71": {
+   "id": "146996",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.55",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "korea-republic|ji-sung eom|LWF|Standard|70": {
+   "id": "50498033",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.36",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "korea-republic|jin-kyu kim|CMF|Standard|71": {
    "id": "16931994",
    "type": "Standard",
@@ -17129,6 +17814,24 @@
    "rating": "71.76",
    "status": "confirmed",
    "t": "2026-12-02"
+  },
+  "korea-republic|jun choi|RB|Standard|69": {
+   "id": "16912958",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.51",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "korea-republic|jun-ho bae|LWF|Standard|70": {
+   "id": "165720",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.80",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "korea-republic|kang-in lee|RWF|Standard|77": {
    "id": "126425",
@@ -17158,6 +17861,15 @@
    "type": "Trending",
    "rating": "94.95"
   },
+  "korea-republic|min-kyu song|LWF|Standard|70": {
+   "id": "145353",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.53",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "korea-republic|min-su kim|LWF|Standard|70": {
    "id": "172073",
    "type": "Standard",
@@ -17166,6 +17878,24 @@
    "rating": "70.88",
    "status": "confirmed",
    "t": "2026-11-27"
+  },
+  "korea-republic|moon-hwan kim|RB|Standard|69": {
+   "id": "16907554",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.51",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "korea-republic|myung-jae lee|LB|Standard|71": {
+   "id": "16842170",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.26",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "korea-republic|se-hun oh|CF|Showtime|": {
    "asof": "2026-08-10",
@@ -17194,6 +17924,24 @@
    "status": "confirmed",
    "t": "2026-11-23",
    "rating": "70.68"
+  },
+  "korea-republic|sung-yun gu|GK|Standard|72": {
+   "id": "16794017",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.24",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "korea-republic|tae-hwan kim|RB|Standard|69": {
+   "id": "16906990",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.24",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "korea-republic|tae-hyeon kim|CB|Standard|72": {
    "id": "16906991",
@@ -17958,6 +18706,15 @@
    "status": "confirmed",
    "t": "2026-11-26"
   },
+  "mali|aliou dieng|DMF|Standard|74": {
+   "id": "112214",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.23",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "mali|amadou haidara|CMF|Standard|73": {
    "id": "123265",
    "type": "Standard",
@@ -17984,6 +18741,15 @@
    "rating": "70.90",
    "status": "confirmed",
    "t": "2026-12-02"
+  },
+  "mali|diadie samassekou|DMF|Standard|73": {
+   "id": "123266",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.27",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "mali|djigui diarra|GK|Standard|71": {
    "id": "83998290",
@@ -18087,6 +18853,15 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
+  "mali|mamadou samassa|GK|Standard|71": {
+   "id": "83943209",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.35",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "mali|mamadou sangare|CMF|Standard|76": {
    "id": "157042",
    "type": "Standard",
@@ -18142,6 +18917,24 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
+  "mali|salim diakite|RB|Standard|71": {
+   "id": "147342",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.26",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "mali|sekou koita|CF|Standard|73": {
+   "id": "112228",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.37",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "mali|sikou niakate|CB|Standard|71": {
    "id": "116050",
    "type": "Standard",
@@ -18159,6 +18952,15 @@
    "rating": "71.56",
    "status": "confirmed",
    "t": "2026-11-26"
+  },
+  "mali|yves bissouma|DMF|Standard|76": {
+   "id": "112218",
+   "type": "Standard",
+   "ovr": 76,
+   "max": 76,
+   "rating": "76.06",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "malta|alexander satariano|CF|Standard|65": {
    "id": "144968",
@@ -19221,15 +20023,6 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
-  "morocco|hamza igamane|CF|Standard|74": {
-   "id": "84057046",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 74,
-   "status": "confirmed",
-   "t": "2026-11-26",
-   "rating": "74.23"
-  },
   "morocco|ilias akhomach|RWF|Standard|73": {
    "id": "84037611",
    "type": "Standard",
@@ -19380,15 +20173,6 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "95.28"
-  },
-  "morocco|neil el aynaoui|CMF|Standard|73": {
-   "id": "84033324",
-   "type": "Standard",
-   "ovr": 73,
-   "max": 73,
-   "status": "confirmed",
-   "t": "2026-11-25",
-   "rating": "73.76"
   },
   "morocco|noussair mazraoui|LB|Highlight|93": {
    "asof": "2026-06-24",
@@ -20780,6 +21564,15 @@
    "type": "Showtime",
    "rating": "94.26"
   },
+  "nigeria|chibuike nwaiwu|CB|Standard|72": {
+   "id": "181669",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.41",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "nigeria|chidera ejuke|LWF|Standard|75": {
    "id": "84018673",
    "type": "Standard",
@@ -20788,6 +21581,15 @@
    "status": "confirmed",
    "t": "2026-11-23",
    "rating": "75.04"
+  },
+  "nigeria|chidozie awaziem|CB|Standard|72": {
+   "id": "111168",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.37",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "nigeria|christantus uche|AMF|Standard|71": {
    "id": "170374",
@@ -20941,6 +21743,24 @@
    "t": "2026-11-23",
    "type": "BigTime",
    "rating": "97.10"
+  },
+  "nigeria|wilfred ndidi|DMF|Standard|75": {
+   "id": "84001041",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 75,
+   "rating": "75.18",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "nigeria|william troost-ekong|CB|Standard|73": {
+   "id": "16837693",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.47",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "nigeria|zaidu sanusi|LB|Standard|71": {
    "id": "84011740",
@@ -22075,6 +22895,15 @@
    "t": "2026-11-23",
    "rating": "73.50"
   },
+  "panama|anibal godoy|DMF|Standard|72": {
+   "id": "43394",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.82",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "panama|azarias londono|CF|Standard|70": {
    "id": "182797",
    "type": "Standard",
@@ -22246,6 +23075,15 @@
    "t": "2026-11-23",
    "rating": "71.42"
   },
+  "paraguay|agustin sandez|LB|Standard|73": {
+   "id": "140303",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.40",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "paraguay|alex arce|CF|Standard|74": {
    "id": "108519",
    "type": "Standard",
@@ -22273,6 +23111,15 @@
    "t": "2026-11-23",
    "rating": "74.47"
   },
+  "paraguay|angel romero|RWF|Standard|72": {
+   "id": "48009",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.90",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "paraguay|braian ojeda|CMF|Standard|74": {
    "id": "132481",
    "type": "Standard",
@@ -22291,6 +23138,15 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "93.21"
+  },
+  "paraguay|enso gonzalez|LWF|Standard|69": {
+   "id": "165751",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.56",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "paraguay|gabriel avalos|CF|Standard|74": {
    "id": "105218",
@@ -22337,6 +23193,15 @@
    "status": "confirmed",
    "t": "2026-11-23",
    "rating": "73.51"
+  },
+  "paraguay|isidro pitta|CF|Standard|74": {
+   "id": "147391",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.25",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "paraguay|jose canale|CB|Standard|74": {
    "id": "109805",
@@ -22393,6 +23258,15 @@
    "approx": true,
    "rating": "74.76"
   },
+  "paraguay|mathias villasanti|CMF|Standard|74": {
+   "id": "118344",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.11",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "paraguay|mauricio|AMF|Standard|74": {
    "id": "132043",
    "type": "Standard",
@@ -22448,6 +23322,15 @@
    "t": "2026-11-23",
    "type": "Trending",
    "rating": "92.99"
+  },
+  "paraguay|ronaldo martinez|CF|Standard|74": {
+   "id": "159959",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.28",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "paraguay|santiago arzamendia|LB|Standard|75": {
    "id": "130359",
@@ -22683,6 +23566,15 @@
    "status": "confirmed",
    "t": "2026-11-30"
   },
+  "poland|adam buksa|CF|Standard|74": {
+   "id": "142635",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.37",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "poland|adrian benedyczak|LWF|Standard|73": {
    "id": "147105",
    "type": "Standard",
@@ -22729,6 +23621,15 @@
    "t": "2026-11-23",
    "rating": "75.45"
   },
+  "poland|jakub kaminski|LWF|Standard|73": {
+   "id": "143435",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.67",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "poland|jakub kiwior|CB|Highlight|95": {
    "asof": "2026-11-12",
    "id": "105897519104250",
@@ -22738,6 +23639,15 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "95.40"
+  },
+  "poland|jakub moder|CMF|Standard|72": {
+   "id": "142353",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.63",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "poland|jakub piotrowski|CMF|Standard|72": {
    "id": "125382",
@@ -22801,6 +23711,33 @@
    "status": "confirmed",
    "t": "2026-11-24",
    "rating": "71.73"
+  },
+  "poland|krzysztof piatek|CF|Standard|75": {
+   "id": "16902956",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 75,
+   "rating": "75.30",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "poland|lukasz skorupski|GK|Standard|77": {
+   "id": "60502",
+   "type": "Standard",
+   "ovr": 77,
+   "max": 77,
+   "rating": "77.46",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "poland|mateusz bogusz|AMF|Standard|73": {
+   "id": "131043",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.96",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "poland|matty cash|RB|Highlight|93": {
    "asof": "2026-06-30",
@@ -22935,15 +23872,6 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "94.47"
-  },
-  "portugal|bernardo silva|AMF|Standard|81": {
-   "id": "104226",
-   "type": "Standard",
-   "ovr": 80,
-   "max": 92,
-   "rating": "81.00",
-   "status": "confirmed",
-   "t": "2026-12-02"
   },
   "portugal|bernardo silva|CMF|Highlight|95": {
    "asof": "2026-10-29",
@@ -23148,15 +24076,6 @@
    "t": "2026-11-23",
    "type": "Trending",
    "rating": "93.76"
-  },
-  "portugal|goncalo guedes|LWF|Standard|77": {
-   "id": "107674",
-   "type": "Standard",
-   "ovr": 77,
-   "max": 90,
-   "rating": "77.73",
-   "status": "confirmed",
-   "t": "2026-12-02"
   },
   "portugal|goncalo inacio|CB|Highlight|93": {
    "asof": "2026-07-30",
@@ -24321,6 +25240,15 @@
    "type": "Highlight",
    "rating": "91.39"
   },
+  "scotland|billy gilmour|CMF|Standard|74": {
+   "id": "132387",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.28",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "scotland|callum mcgregor|DMF|Standard|75": {
    "id": "103559",
    "type": "Standard",
@@ -24339,6 +25267,15 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "93.32"
+  },
+  "scotland|craig gordon|GK|Standard|70": {
+   "id": "9534",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.62",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "scotland|darren fletcher|DMF|EpicBigTime|": {
    "asof": "2026-07-03",
@@ -24436,6 +25373,24 @@
    "t": "2026-11-24",
    "rating": "72.38"
   },
+  "scotland|liam kelly|GK|Standard|70": {
+   "id": "121431",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.84",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "scotland|nathan patterson|RB|Standard|72": {
+   "id": "135102",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.15",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "scotland|ryan christie|CMF|Highlight|94": {
    "asof": "2026-07-03",
    "id": "105833094568552",
@@ -24463,6 +25418,15 @@
    "rating": "73.69",
    "status": "confirmed",
    "t": "2026-12-02"
+  },
+  "scotland|scott bain|GK|Standard|70": {
+   "id": "112068",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.84",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "scotland|scott mckenna|CB|Standard|74": {
    "id": "121439",
@@ -24899,16 +25863,6 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
-  "senegal|nampalys mendy|DMF|Standard|71": {
-   "id": "42805",
-   "type": "Standard",
-   "ovr": 71,
-   "max": 71,
-   "rating": "71.42",
-   "status": "confirmed",
-   "t": "2026-12-02",
-   "approx": true
-  },
   "senegal|nicolas jackson|CF|Showtime|": {
    "asof": "2026-11-04",
    "id": "106797935502918",
@@ -24945,6 +25899,15 @@
    "rating": "64.50",
    "status": "confirmed",
    "t": "2026-11-26"
+  },
+  "senegal|papa amadou diallo|LWF|Standard|68": {
+   "id": "162170",
+   "type": "Standard",
+   "ovr": 68,
+   "max": 68,
+   "rating": "68.62",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "senegal|papa amadou diallo|RWF|Standard|68": {
    "id": "84019757",
@@ -25142,6 +26105,15 @@
    "type": "Epic",
    "rating": "98.47"
   },
+  "serbia|dusan tadic|AMF|Standard|77": {
+   "id": "42378",
+   "type": "Standard",
+   "ovr": 77,
+   "max": 77,
+   "rating": "77.03",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "serbia|dusan vlahovic|CF|Showtime|": {
    "asof": "2026-11-16",
    "id": "106792751313790",
@@ -25246,6 +26218,33 @@
    "type": "Trending",
    "rating": "95.00"
   },
+  "serbia|ognjen mimovic|RB|Standard|69": {
+   "id": "174870",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.48",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "serbia|predrag rajkovic|GK|Standard|75": {
+   "id": "16882290",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 75,
+   "rating": "75.59",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "serbia|ranko veselinovic|CB|Standard|74": {
+   "id": "142953",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.36",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "serbia|sasa lukic|CMF|Standard|75": {
    "id": "103820",
    "type": "Standard",
@@ -25300,6 +26299,15 @@
    "status": "confirmed",
    "t": "2026-11-23",
    "rating": "72.48"
+  },
+  "serbia|vanja milinkovic-savic|GK|Standard|78": {
+   "id": "118240",
+   "type": "Standard",
+   "ovr": 78,
+   "max": 91,
+   "rating": "78.58",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "sierra-leone|alex bangura|LB|Standard|70": {
    "id": "131241",
@@ -25656,6 +26664,15 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
+  "slovenia|dejan petrovic|CMF|Standard|71": {
+   "id": "16931356",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.17",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "slovenia|erik janza|LB|Standard|69": {
    "id": "104829",
    "type": "Standard",
@@ -25711,6 +26728,24 @@
    "t": "2026-11-24",
    "rating": "70.42"
   },
+  "slovenia|kenan bajric|CB|Standard|70": {
+   "id": "123211",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.18",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "slovenia|mitja ilenic|RB|Standard|71": {
+   "id": "159536",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.13",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "slovenia|petar stojanovic|RB|Standard|71": {
    "id": "104159",
    "type": "Standard",
@@ -25720,6 +26755,15 @@
    "t": "2026-11-24",
    "rating": "71.23"
   },
+  "slovenia|relja obric|CB|Standard|69": {
+   "id": "174931",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.59",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "slovenia|sandi lovric|CMF|Standard|72": {
    "id": "132349",
    "type": "Standard",
@@ -25728,6 +26772,15 @@
    "status": "confirmed",
    "t": "2026-11-24",
    "rating": "72.15"
+  },
+  "slovenia|srdjan kuzmic|LB|Standard|69": {
+   "id": "164664",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.24",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "slovenia|tian nai koren|AMF|Standard|59": {
    "id": "181884",
@@ -25774,6 +26827,15 @@
    "status": "confirmed",
    "t": "2026-11-27"
   },
+  "slovenia|zan celar|CF|Standard|72": {
+   "id": "126990",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.40",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "slovenia|zan karnicnik|RB|Standard|70": {
    "id": "154141",
    "type": "Standard",
@@ -25782,6 +26844,24 @@
    "rating": "70.94",
    "status": "confirmed",
    "t": "2026-12-02"
+  },
+  "slovenia|zan kolmanic|LB|Standard|70": {
+   "id": "144331",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.56",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "slovenia|zan vipotnik|CF|Standard|74": {
+   "id": "161222",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.46",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "south-africa|aubrey modiba|LB|Standard|71": {
    "id": "84009246",
@@ -25810,6 +26890,15 @@
    "status": "confirmed",
    "t": "2026-11-26"
   },
+  "south-africa|devin titus|RWF|Standard|69": {
+   "id": "179625",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.26",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "south-africa|elias mokwana|RWF|Standard|67": {
    "id": "84053885",
    "type": "Standard",
@@ -25818,6 +26907,24 @@
    "rating": "67.62",
    "status": "confirmed",
    "t": "2026-11-27"
+  },
+  "south-africa|evidence makgopa|CF|Standard|69": {
+   "id": "146345",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.60",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "south-africa|gift links|LMF|Standard|72": {
+   "id": "133442",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.27",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "south-africa|ime okon|CB|Standard|70": {
    "id": "182779",
@@ -25864,6 +26971,15 @@
    "status": "confirmed",
    "t": "2026-11-26"
   },
+  "south-africa|luke le roux|CMF|Standard|69": {
+   "id": "161219",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.24",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "south-africa|lyle foster|CF|Standard|73": {
    "id": "84015588",
    "type": "Standard",
@@ -25882,6 +26998,24 @@
    "status": "confirmed",
    "t": "2026-11-26"
   },
+  "south-africa|mohau nkota|RWF|Standard|69": {
+   "id": "181377",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.28",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
+  "south-africa|nkosinathi sibisi|CB|Standard|68": {
+   "id": "84032421",
+   "type": "Standard",
+   "ovr": 68,
+   "max": 68,
+   "rating": "68.62",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "south-africa|olwethu makhanya|CB|Standard|73": {
    "id": "164709",
    "type": "Standard",
@@ -25890,6 +27024,15 @@
    "rating": "73.04",
    "status": "confirmed",
    "t": "2026-11-26"
+  },
+  "south-africa|oswin appollis|LMF|Standard|70": {
+   "id": "84053886",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.01",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "south-africa|patrick maswanganyi|AMF|Standard|69": {
    "id": "16915090",
@@ -25944,6 +27087,15 @@
    "rating": "70.54",
    "status": "confirmed",
    "t": "2026-11-26"
+  },
+  "south-africa|siyabonga ngezana|CB|Standard|71": {
+   "id": "84056535",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.54",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "south-africa|teboho mokoena|CMF|Standard|71": {
    "id": "84009247",
@@ -27346,6 +28498,15 @@
    "type": "Trending",
    "rating": "93.93"
   },
+  "sweden|benjamin nygren|AMF|Standard|75": {
+   "id": "132067",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 75,
+   "rating": "75.96",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "sweden|besfort zeneli|CMF|Standard|70": {
    "id": "181946",
    "type": "Standard",
@@ -27394,6 +28555,15 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "96.43"
+  },
+  "sweden|emil forsberg|LWF|Standard|74": {
+   "id": "101872",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 87,
+   "rating": "74.70",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "sweden|felix beijmo|RB|Standard|73": {
    "id": "120735",
@@ -27458,6 +28628,15 @@
    "status": "confirmed",
    "t": "2026-11-24",
    "rating": "74.18"
+  },
+  "sweden|jesper karlsson|LWF|Standard|72": {
+   "id": "120787",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.67",
+   "status": "confirmed",
+   "t": "2026-12-03"
   },
   "sweden|jesper karlstrom|DMF|Highlight|93": {
    "asof": "2026-06-30",
