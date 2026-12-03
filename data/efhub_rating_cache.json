@@ -2157,6 +2157,26 @@
   "ovr": 73,
   "t": "2026-12-01"
  },
+ "104745": {
+  "rating": "77.03",
+  "ovr": 77,
+  "t": "2026-12-03",
+  "prof": [
+   "DMF",
+   "CMF"
+  ],
+  "semi": [
+   "LMF",
+   "AMF",
+   "RMF",
+   "LB"
+  ],
+  "club": "Ajax",
+  "age": 30,
+  "height": 185,
+  "pesdb_pos": "DMF",
+  "pesdb_ovr": 77
+ },
  "104805": {
   "rating": "75.46",
   "ovr": 75,
@@ -5163,6 +5183,24 @@
   "age": 25,
   "height": 176
  },
+ "118274": {
+  "rating": "78.74",
+  "ovr": 78,
+  "t": "2026-12-03",
+  "prof": [
+   "CMF",
+   "DMF"
+  ],
+  "semi": [
+   "RWF",
+   "AMF"
+  ],
+  "club": "",
+  "age": 28,
+  "height": 185,
+  "pesdb_pos": "CMF",
+  "pesdb_ovr": 78
+ },
  "118293": {
   "rating": "70.17",
   "ovr": 70,
@@ -6442,6 +6480,23 @@
    "RMF",
    "LB"
   ]
+ },
+ "120151": {
+  "rating": "72.11",
+  "ovr": 72,
+  "t": "2026-12-03",
+  "prof": [
+   "DMF",
+   "CMF"
+  ],
+  "semi": [
+   "AMF"
+  ],
+  "club": "Medellin RA",
+  "age": 30,
+  "height": 186,
+  "pesdb_pos": "DMF",
+  "pesdb_ovr": 72
  },
  "120152": {
   "rating": "74.24",
@@ -8961,6 +9016,23 @@
    "AMF"
   ]
  },
+ "132152": {
+  "rating": "75.86",
+  "ovr": 75,
+  "t": "2026-12-03",
+  "prof": [
+   "LWF",
+   "RWF",
+   "LMF",
+   "RMF"
+  ],
+  "semi": [],
+  "club": "",
+  "age": 25,
+  "height": 174,
+  "pesdb_pos": "LWF",
+  "pesdb_ovr": 75
+ },
  "132156": {
   "rating": "75.56",
   "ovr": 75,
@@ -10023,6 +10095,23 @@
   "semi": [
    "AMF"
   ]
+ },
+ "135039": {
+  "rating": "72.80",
+  "ovr": 72,
+  "t": "2026-12-03",
+  "prof": [
+   "CMF",
+   "DMF"
+  ],
+  "semi": [
+   "AMF"
+  ],
+  "club": "",
+  "age": 26,
+  "height": 185,
+  "pesdb_pos": "CMF",
+  "pesdb_ovr": 72
  },
  "135060": {
   "rating": "68.23",
@@ -14072,6 +14161,24 @@
    "DMF"
   ]
  },
+ "146918": {
+  "rating": "71.36",
+  "ovr": 71,
+  "t": "2026-12-03",
+  "prof": [
+   "LB"
+  ],
+  "semi": [
+   "LMF",
+   "CMF",
+   "RB"
+  ],
+  "club": "",
+  "age": 24,
+  "height": 181,
+  "pesdb_pos": "LB",
+  "pesdb_ovr": 71
+ },
  "146941": {
   "rating": "69.21",
   "ovr": 69,
@@ -15027,6 +15134,21 @@
    "SS",
    "DMF"
   ]
+ },
+ "151531": {
+  "rating": "73.46",
+  "ovr": 73,
+  "t": "2026-12-03",
+  "prof": [
+   "RWF",
+   "RMF"
+  ],
+  "semi": [],
+  "club": "Villarreal A",
+  "age": 22,
+  "height": 175,
+  "pesdb_pos": "RWF",
+  "pesdb_ovr": 73
  },
  "151600": {
   "rating": "65.00",
@@ -17049,6 +17171,26 @@
   "semi": [
    "SS"
   ]
+ },
+ "157633": {
+  "rating": "75.27",
+  "ovr": 75,
+  "t": "2026-12-03",
+  "prof": [
+   "LWF",
+   "CF",
+   "SS",
+   "AMF"
+  ],
+  "semi": [
+   "LMF",
+   "CMF"
+  ],
+  "club": "Bayer 04 Leverkusen",
+  "age": 21,
+  "height": 178,
+  "pesdb_pos": "LWF",
+  "pesdb_ovr": 75
  },
  "157644": {
   "rating": "71.36",
@@ -28887,6 +29029,21 @@
   "ovr": 72,
   "t": "2026-12-01"
  },
+ "16837277": {
+  "rating": "71.46",
+  "ovr": 71,
+  "t": "2026-12-03",
+  "prof": [
+   "LB",
+   "LMF"
+  ],
+  "semi": [],
+  "club": "Johor Darul Ta zim FC",
+  "age": 32,
+  "height": 178,
+  "pesdb_pos": "LB",
+  "pesdb_ovr": 71
+ },
  "16837653": {
   "rating": "73.45",
   "ovr": 73,
@@ -30206,6 +30363,20 @@
   "ovr": 70,
   "t": "2026-12-01"
  },
+ "83988419": {
+  "rating": "73.42",
+  "ovr": 73,
+  "t": "2026-12-03",
+  "prof": [
+   "GK"
+  ],
+  "semi": [],
+  "club": "",
+  "age": 37,
+  "height": 190,
+  "pesdb_pos": "GK",
+  "pesdb_ovr": 73
+ },
  "83989055": {
   "rating": "73.22",
   "ovr": 73,
@@ -30255,6 +30426,20 @@
   "ovr": 72,
   "t": "2026-12-01"
  },
+ "83998327": {
+  "rating": "74.27",
+  "ovr": 74,
+  "t": "2026-12-03",
+  "prof": [
+   "CB"
+  ],
+  "semi": [],
+  "club": "",
+  "age": 34,
+  "height": 190,
+  "pesdb_pos": "CB",
+  "pesdb_ovr": 74
+ },
  "84000079": {
   "rating": "76.63",
   "ovr": 76,
@@ -30266,6 +30451,22 @@
   "club": "",
   "age": 27,
   "height": 188
+ },
+ "84000318": {
+  "rating": "77.34",
+  "ovr": 77,
+  "t": "2026-12-03",
+  "prof": [
+   "CF"
+  ],
+  "semi": [
+   "SS"
+  ],
+  "club": "",
+  "age": 29,
+  "height": 189,
+  "pesdb_pos": "CF",
+  "pesdb_ovr": 77
  },
  "84004174": {
   "rating": "68.84",
@@ -30284,6 +30485,25 @@
    "SS",
    "LMF"
   ]
+ },
+ "84005969": {
+  "rating": "77.19",
+  "ovr": 77,
+  "t": "2026-12-03",
+  "prof": [
+   "RB",
+   "RMF",
+   "CB"
+  ],
+  "semi": [
+   "LMF",
+   "LB"
+  ],
+  "club": "",
+  "age": 29,
+  "height": 183,
+  "pesdb_pos": "RB",
+  "pesdb_ovr": 77
  },
  "84007026": {
   "rating": "68.12",
@@ -30369,6 +30589,27 @@
   "club": "",
   "age": 32,
   "height": 186
+ },
+ "84019180": {
+  "rating": "73.97",
+  "ovr": 73,
+  "t": "2026-12-03",
+  "prof": [
+   "CMF",
+   "AMF",
+   "DMF"
+  ],
+  "semi": [
+   "LWF",
+   "RWF",
+   "LMF",
+   "RMF"
+  ],
+  "club": "",
+  "age": 26,
+  "height": 182,
+  "pesdb_pos": "CMF",
+  "pesdb_ovr": 73
  },
  "84019656": {
   "rating": "74.08",
@@ -30473,6 +30714,22 @@
   "rating": "74.58",
   "ovr": 74,
   "t": "2026-12-01"
+ },
+ "84035050": {
+  "rating": "75.03",
+  "ovr": 75,
+  "t": "2026-12-03",
+  "prof": [
+   "LWF",
+   "RWF",
+   "LMF"
+  ],
+  "semi": [],
+  "club": "",
+  "age": 25,
+  "height": 177,
+  "pesdb_pos": "LWF",
+  "pesdb_ovr": 75
  },
  "84037611": {
   "rating": "73.46",

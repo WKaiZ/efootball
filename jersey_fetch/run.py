@@ -258,6 +258,7 @@ async def add_espn_standard_players(
 ):
     cardfetch, efhub, fill_standard, sort_players, standard_numbers = _standard_modules()
     cardfetch.PROGRESS = fill_standard.show_fetch
+    efhub.PROGRESS = fill_standard.show_fetch
     print(f"  {'espn':<10} {len(unmatched)} ESPN squad player(s) match no row; looking for Standard cards")
     existing_names = [row["name"] for row in player_rows]
     plans = []

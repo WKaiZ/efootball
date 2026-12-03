@@ -244,6 +244,60 @@ def standard_cards(country, pos=None, availability="standard", min_interval=None
     return list(cards), {**info, "requests": requests, "cached": False}
 
 
+_index = None
+
+
+def _list_index():
+    global _index
+    try:
+        st = os.stat(LIST_CACHE_PATH)
+        stamp = (LIST_CACHE_PATH, st.st_mtime_ns, st.st_size)
+    except OSError:
+        stamp = (LIST_CACHE_PATH, None, None)
+    if _index and _index[0] == stamp:
+        return _index[1]
+    seen, nation_lists = {}, []
+    for key, hit in _load_list_cache().items():
+        parts = key.split("|")
+        if not isinstance(hit, dict) or len(parts) < 3:
+            continue
+        if parts[0] in AVAILABILITY:
+            availability, nation, pos = parts[0], parts[1], parts[2]
+        elif parts[0] == "search" and parts[1] in AVAILABILITY:
+            availability, nation, pos = parts[1], None, None
+        else:
+            continue
+        at = hit.get("fetched_at", 0)
+        ids = set()
+        for c in hit.get("cards") or []:
+            ids.add(str(c["id"]))
+            seen.setdefault(str(c["id"]), []).append((at, availability, nation, c))
+        if availability == "standard" and nation and not hit.get("truncated"):
+            nation_lists.append((nation, pos, at, ids))
+    _index = (stamp, (seen, nation_lists))
+    return _index[1]
+
+
+def list_status(country, card_id):
+    seen, nation_lists = _list_index()
+    now = time.time()
+    ttl = LIST_TTL_HOURS * 3600
+    obs = [o for o in seen.get(str(card_id), []) if now - o[0] < ttl]
+    if not obs:
+        return "unknown", None, None
+    at, availability, _nation, card = max(obs, key=lambda o: o[0])
+    if availability == "unavailable":
+        return "unavailable", card, "unavailable"
+    nation = norm(country)
+    if any(o[2] == nation for o in obs):
+        for n, pos, fetched, ids in nation_lists:
+            if n == nation and fetched > at and now - fetched < ttl and pos in (card["pos"], "*") \
+                    and str(card_id) not in ids:
+                where = "all-positions" if pos == "*" else pos
+                return "missing", card, f"missing from the current {where} list"
+    return "standard", card, None
+
+
 def cached_search(name, pos, availability="standard", min_interval=None, refresh=False):
     if availability not in AVAILABILITY:
         raise ValueError(f"availability must be one of {AVAILABILITY}")

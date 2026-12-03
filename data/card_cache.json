@@ -20947,14 +20947,14 @@
    "type": "Standard",
    "rating": "71.65"
   },
-  "morocco|munir el kajoui|GK|Standard|71": {
-   "id": "102339",
+  "morocco|munir el kajoui|GK|Standard|73": {
+   "id": "83988419",
    "type": "Standard",
-   "ovr": 71,
-   "max": 71,
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.42",
    "status": "confirmed",
-   "t": "2026-11-25",
-   "rating": "71.57"
+   "t": "2026-12-03"
   },
   "morocco|nayef aguerd|CB|Highlight|95": {
    "asof": "2026-05-31",
@@ -20976,14 +20976,14 @@
    "type": "Trending",
    "rating": "93.89"
   },
-  "morocco|noussair mazraoui|RB|Standard|75": {
-   "id": "119889",
+  "morocco|noussair mazraoui|RB|Standard|77": {
+   "id": "84005969",
    "type": "Standard",
-   "ovr": 75,
-   "max": 87,
+   "ovr": 77,
+   "max": 77,
+   "rating": "77.19",
    "status": "confirmed",
-   "t": "2026-11-25",
-   "rating": "75.30"
+   "t": "2026-12-03"
   },
   "morocco|omar el hilali|RB|Highlight|94": {
    "asof": "2026-03-19",

@@ -573,6 +573,15 @@
   ],
   "history_t": "2026-12-02"
  },
+ "97925": {
+  "club": "Renaissance de Berkane",
+  "t": "2026-12-03",
+  "profile": true,
+  "name": "Munir El Kajoui",
+  "age": 37,
+  "height": 190,
+  "full_name": "Munir Mohand Mohamedi El Kajoui, منير مهند محمدي"
+ },
  "100379": {
   "club": "Independiente Santa Fe",
   "t": "2026-12-02",
@@ -1297,6 +1306,24 @@
   "age": 33,
   "height": 168
  },
+ "182122": {
+  "club": "Independiente Medellín",
+  "t": "2026-12-03",
+  "profile": true,
+  "name": "Didier Moreno",
+  "age": 35,
+  "height": 181,
+  "full_name": "Didier Andrés Moreno Asprilla"
+ },
+ "189453": {
+  "club": "Johor Darul Ta'zim",
+  "t": "2026-12-03",
+  "profile": true,
+  "name": "Jonathan Silva",
+  "age": 32,
+  "height": 178,
+  "full_name": "Jonathan Cristian Silva"
+ },
  "189556": {
   "club": "Retired",
   "t": "2026-12-02",
@@ -1630,6 +1657,15 @@
    }
   ],
   "history_t": "2026-12-02"
+ },
+ "235412": {
+  "club": "Eyüpspor",
+  "t": "2026-12-03",
+  "profile": true,
+  "name": "Jawad El Yamiq",
+  "age": 34,
+  "height": 193,
+  "full_name": "جواد اليميق"
  },
  "237244": {
   "club": "FC Groningen",
@@ -2237,6 +2273,15 @@
    }
   ],
   "history_t": "2026-12-02"
+ },
+ "287579": {
+  "club": "Ajax Amsterdam",
+  "t": "2026-12-03",
+  "profile": true,
+  "name": "Sofyan Amrabat",
+  "age": 30,
+  "height": 185,
+  "full_name": "سفيان أمرابط"
  },
  "288067": {
   "club": "Bröndby IF",
@@ -4234,6 +4279,15 @@
   ],
   "history_t": "2026-12-02"
  },
+ "433049": {
+  "club": "Al-Ittihad Club",
+  "t": "2026-12-03",
+  "profile": true,
+  "name": "Youssef En-Nesyri",
+  "age": 29,
+  "height": 188,
+  "full_name": "يوسف النصيري"
+ },
  "433091": {
   "club": "ADO Den Haag",
   "t": "2026-12-02",
@@ -4442,6 +4496,15 @@
   "height": 176,
   "full_name": "Agustín Canobbio Graviz"
  },
+ "460939": {
+  "club": "Al-Qadsiah FC",
+  "t": "2026-12-03",
+  "profile": true,
+  "name": "Tijjani Reijnders",
+  "age": 28,
+  "height": 178,
+  "full_name": "Tijjani Martinus Jan Reijnders Lekatompessy"
+ },
  "461903": {
   "club": "FC Orenburg",
   "t": "2026-12-02",
@@ -4615,6 +4678,15 @@
   "height": 174,
   "full_name": "Edwuin Stiven Cetré Angulo"
  },
+ "474701": {
+  "club": "Al-Hilal SFC",
+  "t": "2026-12-03",
+  "profile": true,
+  "name": "Crysencio Summerville",
+  "age": 25,
+  "height": 172,
+  "full_name": "Crysencio Jilbert Sylverio Summerville"
+ },
  "478347": {
   "club": "Raja Club Athletic",
   "t": "2026-12-02",
@@ -4771,6 +4843,16 @@
  "481634": {
   "club": "AS Nancy-Lorraine",
   "t": "2026-12-02"
+ },
+ "485584": {
+  "club": "Panathinaikos",
+  "t": "2026-12-03",
+  "profile": true,
+  "loan_from": "AS Roma",
+  "name": "Anass Salah-Eddine",
+  "age": 24,
+  "height": 181,
+  "full_name": "أنس صلاح الدين"
  },
  "487466": {
   "club": "Silkeborg IF",
@@ -5915,6 +5997,15 @@
    }
   ],
   "history_t": "2026-12-02"
+ },
+ "593482": {
+  "club": "Panathinaikos",
+  "t": "2026-12-03",
+  "profile": true,
+  "name": "Azzedine Ounahi",
+  "age": 26,
+  "height": 182,
+  "full_name": "عز الدين اوناهي"
  },
  "597201": {
   "club": "Académico Viseu FC",
@@ -7158,6 +7249,15 @@
   ],
   "history_t": "2026-12-02"
  },
+ "709969": {
+  "club": "Villarreal CF",
+  "t": "2026-12-03",
+  "profile": true,
+  "name": "Ilias Akhomach",
+  "age": 22,
+  "height": 175,
+  "full_name": "Ilias Akhomach Chakkour, إلياس أخوماش"
+ },
  "709971": {
   "club": "CE Sabadell FC",
   "t": "2026-12-02",
@@ -7417,6 +7517,16 @@
   "age": 33,
   "height": 175,
   "full_name": "Fabricio Daniel Pérez Espósito"
+ },
+ "735573": {
+  "club": "Al-Ittihad Club",
+  "t": "2026-12-03",
+  "profile": true,
+  "loan_from": "SL Benfica",
+  "name": "Richard Ríos",
+  "age": 26,
+  "height": 185,
+  "full_name": "Richard Ríos Montoya"
  },
  "739995": {
   "club": "CD Everton",
@@ -7690,6 +7800,15 @@
   "name": "Taylan Bulut",
   "age": 20,
   "height": 188
+ },
+ "810895": {
+  "club": "Bayer 04 Leverkusen",
+  "t": "2026-12-03",
+  "profile": true,
+  "name": "Eliesse Ben Seghir",
+  "age": 21,
+  "height": 178,
+  "full_name": "إلياس بن صغير"
  },
  "811373": {
   "club": "Deportivo Guadalajara",

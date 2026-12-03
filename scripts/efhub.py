@@ -20,6 +20,7 @@ TTL_DAYS = int(os.environ.get("EFOOTBALL_EFHUB_TTL_DAYS", "30"))
 CACHE_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                           "data", "efhub_rating_cache.json")
 REQUEST_LOG = []
+PROGRESS = None
 
 
 class EfhubError(Exception):
@@ -307,10 +308,27 @@ def save_cache():
     os.replace(tmp, CACHE_PATH)
 
 
-def _entry_due(entry, ovr, today):
+def list_change(entry, ovr=None, pos=None):
+    if not entry:
+        return []
+    if "pesdb_pos" in entry or "pesdb_ovr" in entry:
+        old_pos, old_ovr = entry.get("pesdb_pos"), entry.get("pesdb_ovr")
+    else:
+        old_pos, old_ovr = None, entry.get("ovr")
+    changes = []
+    if pos and old_pos and old_pos != pos:
+        changes.append(f"position {old_pos} -> {pos}")
+    if ovr is not None and old_ovr is not None and old_ovr != int(ovr):
+        changes.append(f"OVR {old_ovr} -> {int(ovr)}")
+    return changes
+
+
+def _entry_due(entry, ovr, today, pos=None):
     if not entry or "rating" not in entry:
         return True
     if ovr is not None and entry.get("ovr") != int(ovr):
+        return True
+    if list_change(entry, ovr, pos):
         return True
     try:
         age = (today - date.fromisoformat(entry.get("t", ""))).days
@@ -319,12 +337,14 @@ def _entry_due(entry, ovr, today):
     return age >= TTL_DAYS
 
 
-def cached_entry(card_id, ovr=None, refresh=False, need_positions=False, need_club=False, need_identity=False):
+def cached_entry(card_id, ovr=None, refresh=False, need_positions=False, need_club=False, need_identity=False,
+                 pos=None):
     key = str(int(card_id))
     cache = load_cache()
     today = date.today()
     entry = cache.get(key)
-    due = refresh or _entry_due(entry, ovr, today)
+    changes = list_change(entry, ovr, pos)
+    due = refresh or _entry_due(entry, ovr, today, pos)
     if not due and need_positions:
         due = not (isinstance(entry.get("prof"), list) and isinstance(entry.get("semi"), list))
     if not due and need_club:
@@ -335,8 +355,14 @@ def cached_entry(card_id, ovr=None, refresh=False, need_positions=False, need_cl
         rating, efhub_ovr, prof, semi, club, identity = _card_data(key)
         entry = {"rating": f"{rating:.2f}", "ovr": efhub_ovr, "t": today.isoformat(),
                  "prof": prof, "semi": semi, "club": club, "age": identity["age"], "height": identity["height"]}
+        if pos:
+            entry["pesdb_pos"] = pos
+        if ovr is not None:
+            entry["pesdb_ovr"] = int(ovr)
         cache[key] = entry
         save_cache()
+        if changes and PROGRESS:
+            PROGRESS("efhub", f"card #{key} changed {' / '.join(changes)}: efHUB refreshed")
     return entry
 
 
@@ -349,12 +375,12 @@ def cached_positions(card_id, ovr=None, refresh=False):
     return list(entry["prof"]), list(entry["semi"])
 
 
-def cached_club(card_id, ovr=None, refresh=False):
-    return cached_entry(card_id, ovr, refresh, need_positions=True, need_club=True)["club"]
+def cached_club(card_id, ovr=None, refresh=False, pos=None):
+    return cached_entry(card_id, ovr, refresh, need_positions=True, need_club=True, pos=pos)["club"]
 
 
-def cached_identity(card_id, ovr=None):
-    entry = cached_entry(card_id, ovr, need_positions=True, need_club=True, need_identity=True)
+def cached_identity(card_id, ovr=None, pos=None):
+    entry = cached_entry(card_id, ovr, need_positions=True, need_club=True, need_identity=True, pos=pos)
     return entry.get("age"), entry.get("height")
 
 

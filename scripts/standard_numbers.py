@@ -409,7 +409,7 @@ def tm_profile_sync(pid):
 
 def card_identity(card):
     try:
-        return efhub.cached_identity(card["id"], ovr=card.get("ovr"))
+        return efhub.cached_identity(card["id"], ovr=card.get("ovr"), pos=card.get("pos"))
     except efhub.Blocked:
         raise
     except efhub.EfhubError:
@@ -562,7 +562,7 @@ def _fetch_club_sync(pid):
 
 def card_club(card):
     try:
-        return efhub.cached_club(card["id"], ovr=card.get("ovr"))
+        return efhub.cached_club(card["id"], ovr=card.get("ovr"), pos=card.get("pos"))
     except efhub.Blocked:
         raise
     except efhub.EfhubError:

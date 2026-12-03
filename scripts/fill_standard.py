@@ -354,16 +354,44 @@ def _action(kind, row, **extra):
             "rating": round(float(row["rating"]), 2), **extra}
 
 
+_GONE = set()
+
+
+def _gone_note(card, why):
+    if str(card["id"]) in _GONE:
+        return
+    _GONE.add(str(card["id"]))
+    print(f"  {'lists':<10} cached card #{card['id']} '{card['name']}' no longer on the Standard list ({why}): "
+          f"skipped", flush=True)
+
+
+def current_cards(country, cards, pos=None):
+    out = []
+    for c in cards:
+        status, cur, why = cardfetch.list_status(country, c["id"])
+        if status in ("unavailable", "missing"):
+            _gone_note(c, why)
+            continue
+        if cur:
+            c = {**c, "pos": cur["pos"], "ovr": cur["ovr"], "max": cur.get("max", cur["ovr"])}
+        if pos and c["pos"] != pos:
+            continue
+        out.append(c)
+    return out
+
+
 def _nation_list(country, pos, lists):
     if pos not in lists:
         lists[pos] = cardfetch.standard_cards(country, pos)
-    return lists[pos]
+    cards, info = lists[pos]
+    return current_cards(country, cards, pos), info
 
 
-def _sources(query, pos, nation_cards):
+def _sources(query, pos, nation_cards, country):
     yield "nation Standard list", nation_cards, False
     for term in cardfetch.search_terms(query):
-        yield f"name search '{term}'", cardfetch.cached_search(term, pos, "standard")[0], True
+        found = cardfetch.cached_search(term, pos, "standard")[0]
+        yield f"name search '{term}'", current_cards(country, found, pos), True
 
 
 def _unavailable_old_id(query, pos, old_id):
@@ -453,7 +481,7 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=()):
         conflicts.append(a["conflict"])
         refused.add(old_id)
         cached_conflict, old_id = True, None
-    for where, cards, searched in _sources(query, pos, nation_cards):
+    for where, cards, searched in _sources(query, pos, nation_cards, country):
         cards = [c for c in cards if c["id"] not in refused]
         if searched and old_id and old_id in {c["id"] for c in cards}:
             card = next(c for c in cards if c["id"] == old_id)
@@ -539,12 +567,12 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=()):
 
 def _cached_lists(country, lists):
     for cards, _info in lists.values():
-        yield cards
+        yield current_cards(country, cards)
     now = time.time()
     for key, hit in cardfetch._load_list_cache().items():
         if key.startswith(f"standard|{cardfetch.norm(country)}|") and isinstance(hit, dict) \
                 and now - hit.get("fetched_at", 0) < cardfetch.LIST_TTL_HOURS * 3600:
-            yield hit.get("cards") or []
+            yield current_cards(country, hit.get("cards") or [])
 
 
 def _moved_card(country, card_id, pos, lists):
@@ -557,7 +585,7 @@ def _moved_card(country, card_id, pos, lists):
 
 def _cached_efhub(card):
     e = efhub.load_cache().get(str(int(card["id"])))
-    if not e or efhub._entry_due(e, card["ovr"], date.today()):
+    if not e or efhub._entry_due(e, card["ovr"], date.today(), card.get("pos")):
         return None
     if not (isinstance(e.get("prof"), list) and isinstance(e.get("semi"), list)):
         return None
@@ -1063,6 +1091,7 @@ def best_case(kind, card, slot):
 
 class Search:
     verbose = False
+    header = None
     probe_as = ""
     row_pids = {}
     rows = ()
@@ -1174,14 +1203,14 @@ class Search:
         for pos in positions:
             if pos not in self.lists:
                 self.lists[pos] = cardfetch.standard_cards(self.country, pos)[0]
-            for c in self.lists[pos]:
+            for c in current_cards(self.country, self.lists[pos], pos):
                 if c["id"] not in seen and c.get("type", "Standard") == "Standard":
                     seen.add(c["id"])
                     out.append(c)
         return sorted(out, key=lambda c: -c["ovr"])
 
     def efhub_entry(self, card):
-        cid = str(card["id"])
+        cid = (str(card["id"]), card.get("pos"), card["ovr"])
         if cid not in self.ratings:
             self.ratings[cid] = _efhub_entry(card)
         e = self.ratings[cid]
@@ -1339,7 +1368,7 @@ class Search:
         before = self.sim
         self.sim = self.simulate()
         places = placements(self.sim, pid, card["pos"])
-        self.note(f"{relink_text(a)}; lands {_where(self.sim, places)}")
+        self.say(f"{relink_text(a)}; lands {_where(self.sim, places)}")
         for w in squad_sim.worse_slots(before, self.sim):
             self.enqueue(make_target(w, before, f"knock-on of relinking {r['name']} #{card['id']}"))
         return "made" if verdict(t, places) == "made" else "relinked"
@@ -1387,7 +1416,7 @@ class Search:
                 self.conn.execute("DELETE FROM game_data WHERE country = ? AND player_id = ? AND position = ?",
                                   (self.country, pid, p["pos"]))
                 self.planned.remove(p)
-                self.note(f"replacing planned {p['tm_name']} ({p['pos']} {p['rating']:.2f}) #{p['card_id']} with "
+                self.say(f"replacing planned {p['tm_name']} ({p['pos']} {p['rating']:.2f}) #{p['card_id']} with "
                           f"higher-rated Standard card #{card['id']} ({card['pos']} {rating:.2f})")
         disk = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
         try:
@@ -1460,8 +1489,15 @@ class Search:
         else:
             self.queue.append(t)
 
-    def note(self, text):
+    def say(self, text):
+        if self.header:
+            self.out(self.header)
+            self.header = None
         self.out(f"  {'':<10} {text}")
+
+    def note(self, text):
+        if self.verbose:
+            self.say(text)
 
     def log(self, card, mark, what, detail="", extra=""):
         if card.get("_rating") is not None:
@@ -1473,7 +1509,10 @@ class Search:
             text += f", {detail}"
         if extra and self.verbose:
             text += f"; {extra}"
-        self.note(text)
+        if mark == "-":
+            self.note(text)
+        else:
+            self.say(text)
 
     def tiers(self, t):
         positions = target_positions(t)
@@ -1489,17 +1528,20 @@ class Search:
 
     def known_positions(self, card):
         cid = str(card["id"])
-        e = self.ratings.get(cid)
+        e = self.ratings.get((cid, card.get("pos"), card["ovr"]))
         if e is None:
             e = efhub.load_cache().get(str(int(cid)))
-            if efhub._entry_due(e, card["ovr"], date.today()):
+            if efhub._entry_due(e, card["ovr"], date.today(), card.get("pos")):
                 return None
         if not (isinstance(e.get("prof"), list) and isinstance(e.get("semi"), list)):
             return None
         return list(e["prof"]), list(e["semi"])
 
     def run_target(self, t):
-        self.out(f"  {'search':<10} {describe_target(t) if self.verbose else short_target(t)}")
+        self.header = f"  {'search':<10} {describe_target(t) if self.verbose else short_target(t)}"
+        if self.verbose:
+            self.out(self.header)
+            self.header = None
         done = "resolved: slot already upgraded by earlier additions" if t.get("upgrade") else \
             "resolved: no longer worse after earlier additions"
         if not still_open(t, self.sim):
@@ -1515,7 +1557,7 @@ class Search:
             if result:
                 self.same_whole_number(*result, t, kind, positions)
                 return
-        self.note("every tier walked; slot left as it is" if self.verbose else "slot left as it is")
+        self.note("every tier walked; slot left as it is")
 
     def walk(self, t, kind, positions):
         slot = positions[0]
@@ -1524,19 +1566,15 @@ class Search:
         tier = f"tier {TIER_NAMES[kind]} {scope}"
         if kind == "main":
             fresh = sum(1 for c in cands if c["id"] not in self.planned_ids and not self.in_file(c))
-            self.note(f"{tier}: {len(cands)} cards, {fresh} not in the players file, walking by OVR"
-                      if self.verbose else f"{tier}: {fresh} card(s)")
+            self.note(f"{tier}: {len(cands)} cards, {fresh} not in the players file, walking by OVR")
         else:
             known = [self.known_positions(c) for c in cands
                      if c["id"] not in self.planned_ids and not self.in_file(c)]
             listed = sum(1 for k in known if k and in_tier(kind, slot, *k))
             unlisted = sum(1 for k in known if k and not in_tier(kind, slot, *k))
-            if self.verbose:
-                self.note(f"{tier}: {len(cands)} cards at other main positions, {len(known)} not in the "
-                          f"players file ({listed} known to list {slot}, {unlisted} known not to, "
-                          f"{len(known) - listed - unlisted} unchecked), walking by OVR")
-            else:
-                self.note(f"{tier}: {len(known)} card(s), {len(known) - unlisted} to check")
+            self.note(f"{tier}: {len(cands)} cards at other main positions, {len(known)} not in the "
+                      f"players file ({listed} known to list {slot}, {unlisted} known not to, "
+                      f"{len(known) - listed - unlisted} unchecked), walking by OVR")
         skipped_in_file = []
         not_listed = 0
         result = None
@@ -2143,7 +2181,7 @@ def show_fetch(site, text):
 
 def _efhub_entry(card):
     before = len(efhub.REQUEST_LOG)
-    entry = efhub.cached_entry(card["id"], ovr=card["ovr"], need_positions=True)
+    entry = efhub.cached_entry(card["id"], ovr=card["ovr"], need_positions=True, pos=card.get("pos"))
     if len(efhub.REQUEST_LOG) > before:
         show_fetch("efhub", f"{card['name']} ({card['pos']}) #{card['id']} {float(entry['rating']):.2f}")
     return entry
@@ -2157,8 +2195,9 @@ def espn_lookup(country, espn_player, existing_names, nation_cards):
         if any(test(n, row_name) for n in names for _how, test in ESPN_TIERS[:3]):
             return {**base, "outcome": "existing",
                     "reason": f"name matches existing row '{row_name}' (ESPN match failed; check aliases or role)"}
-    sources = [("nation Standard list", lambda: nation_cards)]
-    sources += [(f"name search '{t}'", lambda t=t: cardfetch.cached_search(t, None, "standard")[0])
+    sources = [("nation Standard list", lambda: current_cards(country, nation_cards))]
+    sources += [(f"name search '{t}'",
+                 lambda t=t: current_cards(country, cardfetch.cached_search(t, None, "standard")[0]))
                 for t in espn_search_terms(names)]
     weak, searched = [], []
     for where, load in sources:
@@ -2221,6 +2260,7 @@ def main(argv=None):
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
     cardfetch.PROGRESS = show_fetch
+    efhub.PROGRESS = show_fetch
     country = os.path.basename(os.path.normpath(args.country.strip()))
     stats = standard_numbers.STATS
     pesdb0, efhub0 = len(cardfetch.REQUEST_LOG), len(efhub.REQUEST_LOG)
