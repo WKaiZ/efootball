@@ -14,6 +14,12 @@
   "truncated": false,
   "fetched_at": 1796215759.588723
  },
+ "search|standard|amadou|RWF": {
+  "cards": [],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796282478.563777
+ },
  "search|standard|ayoub oufkir|RWF": {
   "cards": [
    {
@@ -312,6 +318,12 @@
   "pages": 1,
   "truncated": false,
   "fetched_at": 1796234049.073832
+ },
+ "search|standard|papa|RWF": {
+  "cards": [],
+  "pages": 1,
+  "truncated": false,
+  "fetched_at": 1796282465.243125
  },
  "search|standard|romain saiss|CB": {
   "cards": [],
@@ -951,7 +963,7 @@
   ],
   "pages": 2,
   "truncated": false,
-  "fetched_at": 1796194192.433839,
+  "fetched_at": 1796281925.577207,
   "nation_id": "191"
  },
  "standard|albania|AMF": {
@@ -991,7 +1003,7 @@
   ],
   "pages": 1,
   "truncated": false,
-  "fetched_at": 1796194120.211231,
+  "fetched_at": 1796281850.690113,
   "nation_id": "191"
  },
  "standard|albania|CB": {
@@ -1039,7 +1051,7 @@
   ],
   "pages": 1,
   "truncated": false,
-  "fetched_at": 1796194144.3400261,
+  "fetched_at": 1796281879.456552,
   "nation_id": "191"
  },
  "standard|albania|CF": {
@@ -1111,7 +1123,7 @@
   ],
   "pages": 1,
   "truncated": false,
-  "fetched_at": 1796194092.640542,
+  "fetched_at": 1796281829.594235,
   "nation_id": "191"
  },
  "standard|albania|CMF": {
@@ -1151,7 +1163,7 @@
   ],
   "pages": 1,
   "truncated": false,
-  "fetched_at": 1796194132.461107,
+  "fetched_at": 1796281858.5537221,
   "nation_id": "191"
  },
  "standard|albania|DMF": {
@@ -1183,7 +1195,7 @@
   ],
   "pages": 1,
   "truncated": false,
-  "fetched_at": 1796194138.414358,
+  "fetched_at": 1796281869.440626,
   "nation_id": "191"
  },
  "standard|albania|GK": {
@@ -1215,7 +1227,7 @@
   ],
   "pages": 1,
   "truncated": false,
-  "fetched_at": 1796194168.6079009,
+  "fetched_at": 1796281896.182719,
   "nation_id": "191"
  },
  "standard|albania|LB": {
@@ -1254,7 +1266,7 @@
   ],
   "pages": 1,
   "truncated": false,
-  "fetched_at": 1796194108.3183,
+  "fetched_at": 1796281842.6986308,
   "nation_id": "191"
  },
  "standard|albania|RB": {
@@ -1278,7 +1290,7 @@
   ],
   "pages": 1,
   "truncated": false,
-  "fetched_at": 1796194162.375626,
+  "fetched_at": 1796281891.765724,
   "nation_id": "191"
  },
  "standard|albania|RMF": {

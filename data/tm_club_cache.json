@@ -1537,6 +1537,15 @@
   ],
   "history_t": "2026-12-02"
  },
+ "225161": {
+  "club": "Al-Hilal SFC",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Rúben Neves",
+  "age": 29,
+  "height": 183,
+  "full_name": "Rúben Diogo da Silva Neves"
+ },
  "226005": {
   "club": "CA Unión (Santa Fe)",
   "t": "2026-12-02",
@@ -2237,6 +2246,14 @@
   "age": 28,
   "height": 169
  },
+ "288597": {
+  "club": "Esteghlal FC",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Jasir Asani",
+  "age": 31,
+  "height": 175
+ },
  "289564": {
   "club": "SK Beveren",
   "t": "2026-12-02",
@@ -2833,6 +2850,15 @@
   "height": 191,
   "full_name": "Jorge Filipe Oliveira Fernandes"
  },
+ "344888": {
+  "club": "Le Mans FC",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Habib Diallo",
+  "age": 31,
+  "height": 186,
+  "full_name": "Habibou Mouhamadou Diallo"
+ },
  "346890": {
   "club": "Leeds United",
   "t": "2026-12-02",
@@ -3158,6 +3184,15 @@
  "371936": {
   "club": "SK Beveren",
   "t": "2026-12-02"
+ },
+ "375137": {
+  "club": "Galatasaray",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Ismail Jakobs",
+  "age": 27,
+  "height": 184,
+  "full_name": "Ismail Joshua Jakobs"
  },
  "379989": {
   "club": "Kilmarnock FC",
@@ -3948,6 +3983,15 @@
   "age": 27,
   "height": 177
  },
+ "412669": {
+  "club": "Al-Ahli SFC",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Francisco Trincão",
+  "age": 26,
+  "height": 184,
+  "full_name": "Francisco António Machado Mota de Castro Trincão"
+ },
  "413262": {
   "club": "Valencia CF",
   "t": "2026-12-02",
@@ -4372,6 +4416,15 @@
   "club": "KRC Genk",
   "t": "2026-12-02"
  },
+ "448632": {
+  "club": "OGC Nice",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Yehvann Diouf",
+  "age": 27,
+  "height": 188,
+  "full_name": "Yehvann Djibril Victor Diouf"
+ },
  "449590": {
   "club": "FC Sion",
   "t": "2026-12-02",
@@ -4745,6 +4798,14 @@
   "club": "US Sassuolo",
   "t": "2026-12-02"
  },
+ "490426": {
+  "club": "Watford FC",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Krépin Diatta",
+  "age": 27,
+  "height": 173
+ },
  "491413": {
   "club": "---",
   "t": "2026-12-02",
@@ -5035,6 +5096,15 @@
   "name": "Luca Netz",
   "age": 23,
   "height": 185
+ },
+ "525578": {
+  "club": "Rayo Vallecano",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Pathé Ciss",
+  "age": 32,
+  "height": 186,
+  "full_name": "Pathé Ismaël Ciss"
  },
  "526566": {
   "club": "NEC Nijmegen",
@@ -5500,6 +5570,15 @@
   "height": 181,
   "full_name": "Márcio Gabriel Ferreira Pereira"
  },
+ "568696": {
+  "club": "Vancouver Whitecaps FC",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Cheikh Sabaly",
+  "age": 27,
+  "height": 168,
+  "full_name": "Cheikh Tidiane Sabaly"
+ },
  "570721": {
   "club": "GD Estoril Praia",
   "t": "2026-12-02",
@@ -5702,6 +5781,14 @@
   "name": "Rúben Dantas Fernandes",
   "age": 23,
   "height": 180
+ },
+ "583046": {
+  "club": "US Lecce",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Medon Berisha",
+  "age": 23,
+  "height": 186
  },
  "583899": {
   "club": "Standard Liège",
@@ -6097,6 +6184,15 @@
   "club": "Club Brugge KV",
   "t": "2026-12-02"
  },
+ "623570": {
+  "club": "Manchester City",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Iliman Ndiaye",
+  "age": 26,
+  "height": 180,
+  "full_name": "Iliman Cheikh Baroy Ndiaye"
+ },
  "626724": {
   "club": "Chelsea FC",
   "t": "2026-12-02",
@@ -6105,6 +6201,15 @@
   "age": 25,
   "height": 186,
   "full_name": "João Pedro Junqueira de Jesus"
+ },
+ "626913": {
+  "club": "Stade Rennais FC",
+  "t": "2026-12-02",
+  "profile": true,
+  "loan_from": "SS Lazio",
+  "name": "Boulaye Dia",
+  "age": 30,
+  "height": 180
  },
  "627196": {
   "club": "FC Sion",
@@ -6392,6 +6497,15 @@
   "name": "Kamiel Van de Perre",
   "age": 22,
   "height": 182
+ },
+ "657430": {
+  "club": "Al-Nassr FC",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Samú Costa",
+  "age": 26,
+  "height": 185,
+  "full_name": "Samuel de Almeida Costa"
  },
  "659693": {
   "club": "Atlético Nacional",
@@ -7204,6 +7318,14 @@
   "club": "Burnley FC U21",
   "t": "2026-12-02"
  },
+ "724178": {
+  "club": "Frosinone Calcio",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Luis Hasa",
+  "age": 22,
+  "height": 172
+ },
  "724520": {
   "club": "Real Betis Balompié",
   "t": "2026-12-02",
@@ -7953,6 +8075,15 @@
   "height": 178,
   "full_name": "Oliver Johansen Braude"
  },
+ "876631": {
+  "club": "Sunderland AFC",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Habib Diarra",
+  "age": 22,
+  "height": 178,
+  "full_name": "Mouhamadou Habib Diarra"
+ },
  "884820": {
   "club": "NEC Nijmegen",
   "t": "2026-12-02",
@@ -8180,6 +8311,90 @@
   "age": 25,
   "height": 172,
   "full_name": "José Carlos Natário Ferreira"
+ },
+ "910905": {
+  "club": "Real Sociedad",
+  "t": "2026-12-02",
+  "profile": true,
+  "loan_from": "Chelsea FC",
+  "name": "Mamadou Sarr",
+  "age": 21,
+  "height": 194,
+  "history": [
+   {
+    "club": "Chelsea FC",
+    "club_id": "631",
+    "left": "2026-08-28",
+    "type": "ACTIVE_LOAN_TRANSFER"
+   },
+   {
+    "club": "RC Strasbourg Alsace",
+    "club_id": "667",
+    "left": "2026-02-02",
+    "type": "RETURNED_FROM_PREVIOUS_LOAN"
+   },
+   {
+    "club": "Chelsea FC",
+    "club_id": "631",
+    "left": "2025-08-01",
+    "type": "ACTIVE_LOAN_TRANSFER"
+   },
+   {
+    "club": "RC Strasbourg Alsace",
+    "club_id": "667",
+    "left": "2025-06-09",
+    "type": "STANDARD"
+   },
+   {
+    "club": "",
+    "club_id": "1041",
+    "left": "2024-08-22",
+    "type": "STANDARD"
+   },
+   {
+    "club": "",
+    "club_id": "54189",
+    "left": "2024-06-30",
+    "type": "RETURNED_FROM_PREVIOUS_LOAN"
+   },
+   {
+    "club": "",
+    "club_id": "1041",
+    "left": "2024-01-18",
+    "type": "ACTIVE_LOAN_TRANSFER"
+   },
+   {
+    "club": "",
+    "club_id": "12764",
+    "left": "2023-07-01",
+    "type": "INTERNAL_TRANSFER"
+   },
+   {
+    "club": "",
+    "club_id": "7813",
+    "left": "2022-07-01",
+    "type": "INTERNAL_TRANSFER"
+   },
+   {
+    "club": "",
+    "club_id": "106295",
+    "left": "2021-07-01",
+    "type": "INTERNAL_TRANSFER"
+   },
+   {
+    "club": "",
+    "club_id": "69570",
+    "left": "2020-07-01",
+    "type": "INTERNAL_TRANSFER"
+   },
+   {
+    "club": "",
+    "club_id": "100154",
+    "left": "2018-07-01",
+    "type": "STANDARD"
+   }
+  ],
+  "history_t": "2026-12-02"
  },
  "911244": {
   "club": "FC Zürich",
@@ -9871,6 +10086,22 @@
   ],
   "history_t": "2026-12-02"
  },
+ "1111044": {
+  "club": "AS Saint-Étienne",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Mamour Ndiaye",
+  "age": 21,
+  "height": 190
+ },
+ "1111589": {
+  "club": "Brentford FC",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "El Hadji Malick Diouf",
+  "age": 21,
+  "height": 183
+ },
  "1111775": {
   "club": "Raków Częstochowa",
   "t": "2026-12-02",
@@ -10460,6 +10691,15 @@
   "name": "Ousmane Diop",
   "age": 21,
   "height": 170
+ },
+ "1185888": {
+  "club": "Aston Villa",
+  "t": "2026-12-02",
+  "profile": true,
+  "name": "Ibrahim Mbaye",
+  "age": 18,
+  "height": 175,
+  "full_name": "Ibrahim Mbaye Sissokho"
  },
  "1186346": {
   "club": "FC Cincinnati",

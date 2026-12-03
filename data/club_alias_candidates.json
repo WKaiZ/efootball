@@ -1046,6 +1046,18 @@
    "by": "club"
   }
  ],
+ "Frosinone GA": [
+  {
+   "tm": "724178",
+   "cards": [
+    "165014"
+   ],
+   "clubs": [
+    "Frosinone Calcio"
+   ],
+   "by": "club"
+  }
+ ],
  "Genk BW": [
   {
    "tm": "446491",
@@ -1567,6 +1579,16 @@
    "tm": "1112449",
    "cards": [
     "168332"
+   ],
+   "clubs": [
+    "US Lecce"
+   ],
+   "by": "club"
+  },
+  {
+   "tm": "583046",
+   "cards": [
+    "157694"
    ],
    "clubs": [
     "US Lecce"
@@ -2200,6 +2222,16 @@
    "tm": "580635",
    "cards": [
     "172337"
+   ],
+   "clubs": [
+    "Norwich City"
+   ],
+   "by": "club"
+  },
+  {
+   "tm": "1099726",
+   "cards": [
+    "162170"
    ],
    "clubs": [
     "Norwich City"

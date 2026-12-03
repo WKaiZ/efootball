@@ -25549,12 +25549,12 @@
    "t": "2026-11-26",
    "rating": "71.75"
   },
-  "senegal|boulaye dia|CF|Standard|74": {
-   "id": "127189",
+  "senegal|boulaye dia|CF|Standard|75": {
+   "id": "84013269",
    "type": "Standard",
-   "ovr": 74,
-   "max": 86,
-   "rating": "74.99",
+   "ovr": 75,
+   "max": 75,
+   "rating": "75.35",
    "status": "confirmed",
    "t": "2026-12-02"
   },
@@ -25909,16 +25909,6 @@
    "status": "confirmed",
    "t": "2026-12-03"
   },
-  "senegal|papa amadou diallo|RWF|Standard|68": {
-   "id": "84019757",
-   "type": "Standard",
-   "ovr": 75,
-   "max": 75,
-   "rating": "68.62",
-   "status": "confirmed",
-   "t": "2026-12-02",
-   "approx": true
-  },
   "senegal|pape gueye|CMF|Highlight|93": {
    "asof": "2026-06-27",
    "id": "56164566026195",
@@ -25949,14 +25939,14 @@
    "type": "Highlight",
    "rating": "93.12"
   },
-  "senegal|pathe ciss|DMF|Standard|72": {
-   "id": "130727",
+  "senegal|pathe ciss|DMF|Standard|74": {
+   "id": "84016807",
    "type": "Standard",
-   "ovr": 72,
-   "max": 72,
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.55",
    "status": "confirmed",
-   "t": "2026-11-25",
-   "rating": "72.97"
+   "t": "2026-12-02"
   },
   "senegal|pathe mboup|LWF|Standard|70": {
    "id": "164694",
@@ -26022,14 +26012,14 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
-  "senegal|yehvann diouf|GK|Standard|75": {
-   "id": "113999",
+  "senegal|yehvann diouf|GK|Standard|76": {
+   "id": "84000079",
    "type": "Standard",
-   "ovr": 75,
-   "max": 75,
+   "ovr": 76,
+   "max": 76,
+   "rating": "76.63",
    "status": "confirmed",
-   "t": "2026-11-23",
-   "rating": "75.61"
+   "t": "2026-12-02"
   },
   "senegal|youssouf sabaly|RB|Standard|73": {
    "id": "16837653",

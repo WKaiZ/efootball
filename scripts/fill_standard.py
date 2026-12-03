@@ -8,6 +8,7 @@ import sqlite3
 import stat
 import sys
 import tempfile
+import time
 from datetime import date
 from pathlib import Path
 
@@ -196,6 +197,13 @@ def approx_check(country, row, card):
         return None, None, "row has no Transfermarkt id in pes.db; identity not checked"
     j = standard_numbers.judge(card, known_club(card) or "", pid, tm)
     return j["ok"], j["age"], f"{j['ev']} (TM {pid})"
+
+
+def identity_gate(country, row, card):
+    ok, age_ok, ev = approx_check(country, row, card)
+    if age_ok is False:
+        return "conflict", ev
+    return ("ok" if ok else "unresolved"), ev
 
 
 def settle_by_club(country, row, cards, weak=False):
@@ -429,24 +437,56 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=()):
     weak_hints = []
 
     by_id = {c["id"]: c for c in nation_cards}
-    conflict = None
+    conflicts, refused, cached_conflict = [], set(), False
     if old_id and old_id in by_id:
         a = _rate_cached(country, row, hit, by_id[old_id], old_id, "cache id on nation Standard list", query)
         if "conflict" not in a:
-            return a
-        conflict, old_id = a["conflict"], None
+            return _prefer_best(country, row, a, lists)
+        conflicts.append(a["conflict"])
+        refused.add(old_id)
+        cached_conflict, old_id = True, None
+    moved = _moved_card(country, old_id, pos, lists) if old_id and old_id not in by_id else None
+    if moved:
+        a = _rate_cached(country, row, hit, moved, old_id, f"cache id on nation Standard {moved['pos']} list", query)
+        if "conflict" not in a:
+            return _prefer_best(country, row, a, lists)
+        conflicts.append(a["conflict"])
+        refused.add(old_id)
+        cached_conflict, old_id = True, None
     for where, cards, searched in _sources(query, pos, nation_cards):
-        if conflict:
-            cards = [c for c in cards if c["id"] != str(hit["id"])]
+        cards = [c for c in cards if c["id"] not in refused]
         if searched and old_id and old_id in {c["id"] for c in cards}:
             card = next(c for c in cards if c["id"] == old_id)
             a = _rate_cached(country, row, hit, card, old_id,
                              f"cache id found by {where} (listed outside nation list)", query)
             if "conflict" not in a:
                 return a
-            conflict, old_id = a["conflict"], None
-            cards = [c for c in cards if c["id"] != str(hit["id"])]
-        found = match_card(cards, query, pos, rating)
+            conflicts.append(a["conflict"])
+            refused.add(old_id)
+            cached_conflict, old_id = True, None
+            cards = [c for c in cards if c["id"] not in refused]
+        while True:
+            conflict = "; ".join(conflicts)
+            back = hit if cached_conflict else None
+            found = match_card(cards, query, pos, rating)
+            if not found.get("card"):
+                break
+            card = found["card"]
+            where_how = f"{where}, {found['how']} '{card['name']}'"
+            verdict, ev = identity_gate(country, row, card)
+            if verdict == "conflict":
+                conflicts.append(f"#{card['id']} ({where_how}) refused, the ages conflict: {ev}")
+                refused.add(card["id"])
+                cards = [c for c in cards if c["id"] not in refused]
+                continue
+            if verdict != "ok":
+                label = "relink to" if old_id else "replacement" if conflict else "new link to"
+                a = _action("unresolved", row, old_id=old_id, new_id=card["id"],
+                            reason=f"{label} #{card['id']} ({where_how}) not confirmed: {ev}")
+                return _after_conflict(a, conflict, back)
+            a = _relink_or_link(row, card, old_id, where_how, query, club=ev)
+            a["card"] = card
+            return _after_conflict(a, conflict)
         if found.get("cards"):
             picked, ev = settle_by_club(country, row, found["cards"], weak=not found.get("ambiguous"))
             if picked:
@@ -460,32 +500,15 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=()):
                 clash = found["cards"] if (_norm(name) in shared or rejected) and not old_id and not conflict else None
                 a = _action("unresolved", row, old_id=old_id, reason=f"{prefix}: {found['ambiguous']}; {ev}",
                             clash_cards=clash)
-                return _after_conflict(a, conflict, hit)
+                return _after_conflict(a, conflict, back)
             weak_hints.append(f"{'nation list' if not searched else where.replace('name search', 'search')}: "
                               f"{found['weak']} ({ev})")
-            continue
-        if found.get("card"):
-            where_how = f"{where}, {found['how']} '{found['card']['name']}'"
-            club = None
-            if old_id:
-                ok, club = club_check(country, row, found["card"])
-                if not ok:
-                    return _action("unresolved", row, old_id=old_id, new_id=found["card"]["id"],
-                                   reason=f"relink to #{found['card']['id']} ({where_how}) not confirmed: {club}")
-            elif conflict:
-                ok, _age, club = approx_check(country, row, found["card"])
-                if not ok:
-                    a = _action("unresolved", row, new_id=found["card"]["id"],
-                                reason=f"replacement #{found['card']['id']} ({where_how}) not confirmed: {club}")
-                    return _after_conflict(a, conflict, hit)
-            a = _relink_or_link(row, found["card"], old_id, where_how, query, club=club)
-            a["card"] = found["card"]
-            return _after_conflict(a, conflict)
 
-    if conflict:
+    if conflicts:
         hints = f"; possible: {'; '.join(weak_hints)}" if weak_hints else ""
-        return _action("unresolved", row, old_id=str(hit["id"]),
-                       reason=f"{conflict}; no other Standard {pos} card of the player found{hints}")
+        gone = str(hit["id"]) if cached_conflict else old_id
+        return _action("unresolved", row, old_id=gone,
+                       reason=f"{'; '.join(conflicts)}; no other Standard {pos} card of the player found{hints}")
     truncated = " (nation list truncated)" if info.get("truncated") else ""
     if old_id:
         support = _unavailable_old_id(query, pos, old_id)
@@ -512,6 +535,95 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=()):
     return _action("unresolved", row,
                    reason=f"no Standard {pos} card matches the name on the nation list or in a name search, and no "
                           f"unavailable card either (no cached card id, so not removed){extra}")
+
+
+def _cached_lists(country, lists):
+    for cards, _info in lists.values():
+        yield cards
+    now = time.time()
+    for key, hit in cardfetch._load_list_cache().items():
+        if key.startswith(f"standard|{cardfetch.norm(country)}|") and isinstance(hit, dict) \
+                and now - hit.get("fetched_at", 0) < cardfetch.LIST_TTL_HOURS * 3600:
+            yield hit.get("cards") or []
+
+
+def _moved_card(country, card_id, pos, lists):
+    for cards in _cached_lists(country, lists):
+        for c in cards:
+            if c["id"] == card_id and c.get("type", "Standard") == "Standard" and c["pos"] != pos:
+                return c
+    return None
+
+
+def _cached_efhub(card):
+    e = efhub.load_cache().get(str(int(card["id"])))
+    if not e or efhub._entry_due(e, card["ovr"], date.today()):
+        return None
+    if not (isinstance(e.get("prof"), list) and isinstance(e.get("semi"), list)):
+        return None
+    return e
+
+
+def _cached_tm_age(country, row):
+    pid = row_player(country, row)
+    if not pid or not str(pid).isdigit():
+        return None
+    return (standard_numbers._load_club_cache().get(str(pid)) or {}).get("age")
+
+
+def _prefer_best(country, row, a, lists):
+    card = a.get("card")
+    if a["action"] == "unresolved" or not card or a.get("new_rating") is None:
+        return a
+    mine = _cached_efhub(card)
+    if not mine:
+        return a
+    best, best_entry, tm_age = None, None, False
+    seen = {card["id"]}
+    for cards in _cached_lists(country, lists):
+        for c in cards:
+            if c["id"] in seen or c.get("type", "Standard") != "Standard" or c["pos"] != card["pos"] \
+                    or cardfetch.norm(c["name"]) != cardfetch.norm(card["name"]):
+                continue
+            seen.add(c["id"])
+            e = _cached_efhub(c)
+            if not e or None in (e.get("age"), mine.get("age")) or not clubs.age_matches(e["age"], mine["age"]):
+                continue
+            if tm_age is False:
+                tm_age = _cached_tm_age(country, row)
+            if tm_age is not None and not clubs.age_matches(e["age"], tm_age):
+                continue
+            if round(float(e["rating"]), 2) > round(float(best_entry["rating"] if best else a["new_rating"]), 2):
+                best, best_entry = c, e
+    if not best:
+        return a
+    b = _relink_entry(row, best, a.get("new_id"), best_entry,
+                      f"higher-rated Standard card of the same player (#{a.get('new_id')} is "
+                      f"{a['new_rating']:.2f}; same pesdb name, efHUB age {best_entry.get('age')})")
+    b["card"] = best
+    return b
+
+
+def _relink_entry(row, card, old_id, entry, why):
+    common = {"old_id": old_id, "new_id": card["id"], "ovr": card["ovr"], "max": card.get("max", card["ovr"]),
+              "type": card.get("type", "Standard"), "new_rating": round(float(entry["rating"]), 2)}
+    common.update(positions_change(row, entry))
+    if card["pos"] != row["position"]:
+        common["new_pos"] = card["pos"]
+    return _action("relink", row, **common, reason=why)
+
+
+def relink_text(a):
+    head = f"relinked {a['name']}"
+    if a.get("new_pos"):
+        head += f" {a['pos']} -> {a['new_pos']}"
+    if str(a.get("old_id") or "") == str(a["new_id"]):
+        how = f"card #{a['new_id']}, position changed in an update"
+    elif a.get("old_id"):
+        how = f"card #{a['old_id']} -> #{a['new_id']}"
+    else:
+        how = f"card #{a['new_id']}"
+    return f"{head} ({how}), rating {a['rating']:.2f} -> {a['new_rating']:.2f}"
 
 
 def _after_conflict(a, conflict, hit=None):
@@ -560,6 +672,10 @@ def _rate(row, card, card_id, why, query):
         return _action("unresolved", row, **common, reason=f"{why}; efHUB rating failed: {err}")
     common.update(positions_change(row, entry))
     note = _name_note(query, card)
+    if card.get("pos") and card["pos"] != row["position"]:
+        return _action("relink", row, **common, new_rating=round(new, 2), new_pos=card["pos"],
+                       reason=f"card #{card_id} is now a Standard {card['pos']} card (position changed in an "
+                              f"update); {why}{note}")
     if round(new, 2) != round(float(row["rating"]), 2):
         return _action("rating", row, **common, new_rating=round(new, 2), reason=f"efHUB rating; {why}{note}")
     return _action("ok", row, **common, new_rating=round(new, 2), reason=f"{why}{note}")
@@ -613,6 +729,9 @@ def _format_action(a, verbose=False):
     if kind == "rating":
         body = f"rating {a['name']} ({a['pos']}) {a['rating']:.2f} -> {a['new_rating']:.2f}"
         detail = f"#{a['new_id']} OVR {a['ovr']}; {a['reason']}"
+    elif kind == "relink" and (a.get("new_pos") or str(a.get("old_id")) == str(a["new_id"])):
+        body = relink_text(a)
+        detail = f"OVR {a['ovr']}; {a['reason']}"
     elif kind == "relink":
         body = f"relink {head} #{a['old_id']} -> #{a['new_id']}, rating -> {a['new_rating']:.2f}"
         detail = f"OVR {a['ovr']}; {a['reason']}"
@@ -666,6 +785,8 @@ def planned_file_rows(country, plan):
                         "semiproficient_positions": ",".join(a["new_semi"])}
             if a and a.get("rename"):
                 data = {**data, "name": a["rename"]["to"]}
+            if a and a.get("new_pos"):
+                data = {**data, "position": a["new_pos"]}
             rows.append((n, data))
     return rows
 
@@ -944,6 +1065,10 @@ class Search:
     verbose = False
     probe_as = ""
     row_pids = {}
+    rows = ()
+    row_card = {}
+    plan = ()
+    sim = {"squads": [None]}
 
     def __init__(self, country, plan, dry_run=True, out=print, verbose=False):
         self.country = country
@@ -967,16 +1092,25 @@ class Search:
         self.queue = []
         self.seen = set()
         self.incomplete = []
+        self.relinked = []
         self.sim = self.simulate()
 
     def _file_index(self):
         cache = load_card_cache()
         ids = {str(a[k]) for a in self.plan for k in ("old_id", "new_id") if a.get(k)}
+        by_line = {a["line"]: a for a in self.plan}
         by_pos = {}
-        for _n, r in self.rows:
+        self.row_card = {}
+        for n, r in self.rows:
             hit = cache.get(card_key(self.country, r["name"], r["position"], r["card_type"], r["rating"]))
             if hit and hit.get("id"):
                 ids.add(str(hit["id"]))
+            a = by_line.get(n) or {}
+            if r["card_type"] == "Standard":
+                linked = a.get("old_id") if a.get("action") == "unresolved" else a.get("new_id") or a.get("old_id")
+                linked = linked or (hit or {}).get("id")
+                if linked and (hit or {}).get("type", "Standard") == "Standard":
+                    self.row_card[n] = str(linked)
             by_pos.setdefault(r["position"], []).append(r)
         return ids, by_pos
 
@@ -994,10 +1128,27 @@ class Search:
             occs = [s["occupant"] for s in sq["starters"] + (sq["substitutes"] or [])] + (sq["wildcards"] or [])
             for occ in occs:
                 if occ and not occ["card_type"]:
+                    same = self._same_card_row(occ)
+                    if same:
+                        occ["card_type"], occ["recent"] = "Standard", bool(same["recent"])
+                        if self.verbose:
+                            self.out(f"  {'baseline':<10} {occ['name']} ({occ['position']} {occ['rating']:.2f}) is "
+                                     f"the players-file row {same['name']} ({same['position']} Standard), by player id")
+                        continue
                     occ["card_type"], how = self._guess_type(occ, cache)
                     self.out(f"  {'baseline':<10} {occ['name']} ({occ['position']} {occ['rating']:.2f}) is not in "
                              f"the players file; card type {occ['card_type']} ({how})")
         return base
+
+    def _same_card_row(self, occ):
+        name_map, ambiguous = load_player_id_map(self.conn)
+        try:
+            pid = str(_resolve_input_player_id(self.conn, self.country, {"name": occ["name"],
+                                               "position": occ["position"]}, name_map, ambiguous, 0))
+        except ValueError:
+            return None
+        hits = [r for n, r in self.rows if r["card_type"] == "Standard" and self.row_pids.get(n) == pid]
+        return hits[0] if len(hits) == 1 else None
 
     def _guess_type(self, occ, cache):
         prefix = f"{self.country}|{_norm(occ['name'])}|{occ['position']}|"
@@ -1064,6 +1215,135 @@ class Search:
                     return pid, f"players file has {r['name']} ({r['position']} {r['card_type']})"
         return None, None
 
+    def multi_squad(self):
+        return len(self.sim["squads"]) > 1
+
+    def _row_index(self, n):
+        return next(i for i, (m, _r) in enumerate(self.rows) if m == n)
+
+    def standard_rows(self):
+        return [(n, r) for n, r in self.rows if r["card_type"] == "Standard"]
+
+    def identity(self, card, pid):
+        try:
+            tm = standard_numbers.tm_club_sync(pid)
+        except standard_numbers.ClubLookupFailed:
+            tm = None
+        return standard_numbers.judge(card, known_club(card) or "", pid, tm, record=False)
+
+    def _pick_row(self, card, found):
+        same_pos = [x for x in found if x[1]["position"] == card["pos"]]
+        if same_pos:
+            return same_pos[0]
+        if self.multi_squad():
+            return None
+        return found[0]
+
+    def owner(self, card):
+        for n, r in self.standard_rows():
+            if self.row_card.get(n) == str(card["id"]):
+                return n, r, "same card"
+        hit = standard_numbers.load_cache().get(str(card["id"])) or {}
+        tm_id = str(hit["tm_id"]) if hit.get("tm_id") and hit.get("nation") == self.country else None
+        if tm_id:
+            return self.owner_by_pid(card, tm_id)
+        named = []
+        for n, r in self.standard_rows():
+            pid = self.row_pids.get(n)
+            q = self.aliases.get(_norm(r["name"]), r["name"])
+            if pid and (cardfetch.name_score(q, card["name"]) >= 2 or cardfetch.loose_score(q, card["name"]) == 3):
+                named.append((n, r, pid))
+        if self.multi_squad():
+            named = [x for x in named if x[1]["position"] == card["pos"]]
+        found = []
+        for n, r, pid in named:
+            j = self.identity(card, pid)
+            if j["ok"]:
+                found.append((n, r, f"same player as Transfermarkt {pid}: {j['ev']}"))
+            elif self.verbose:
+                self.log(card, "-", "not the same player as", f"{r['name']} ({r['position']}): {j['ev']}")
+        return self._pick_row(card, found) if found else None
+
+    def owner_by_pid(self, card, pid):
+        found = [(n, r, f"same player as Transfermarkt {pid}") for n, r in self.standard_rows()
+                 if self.row_pids.get(n) == str(pid)]
+        return self._pick_row(card, found) if found else None
+
+    def owned(self, card, own, t):
+        n, r, how = own
+        linked = self.row_card.get(n)
+        if how == "same card":
+            if r["position"] == card["pos"]:
+                return "skip"
+            return self.relink(n, card, t, f"card #{card['id']} is now a Standard {card['pos']} card (position "
+                                           f"changed in an update)")
+        try:
+            rating, _prof, _semi = self.efhub_entry(card)
+        except efhub.Blocked:
+            raise
+        except efhub.EfhubError as exc:
+            self.log(card, "!", "skipped", f"efHUB error: {exc}")
+            return "skip"
+        card["_rating"] = rating
+        if round(rating, 2) <= round(float(r["rating"]), 2):
+            self.log(card, "-", "skipped", f"lower-rated Standard card of {r['name']} ({r['position']} "
+                     f"{float(r['rating']):.2f}{' #' + linked if linked else ''}); {how}")
+            return "skip"
+        return self.relink(n, card, t, f"higher-rated Standard card of the same player ({how})")
+
+    def relink(self, n, card, t, why):
+        try:
+            rating, prof, semi = self.efhub_entry(card)
+        except efhub.Blocked:
+            raise
+        except efhub.EfhubError as exc:
+            self.log(card, "!", "skipped", f"efHUB error: {exc}")
+            return "skip"
+        card["_rating"] = rating
+        i = self._row_index(n)
+        r = self.rows[i][1]
+        pid = self.row_pids[n]
+        c = self.conn
+        if card["pos"] != r["position"] and c.execute(
+                "SELECT 1 FROM game_data WHERE country = ? AND player_id = ? AND position = ?",
+                (self.country, pid, card["pos"])).fetchone():
+            self.log(card, "-", "skipped", f"{r['name']} already has a {card['pos']} row in the players file")
+            return "skip"
+        c.execute("BEGIN")
+        c.execute("UPDATE game_data SET position = ?, rating = ?, proficient_positions = ?, "
+                  "semiproficient_positions = ? WHERE country = ? AND player_id = ? AND position = ?",
+                  (card["pos"], rating, ",".join(prof), ",".join(semi), self.country, pid, r["position"]))
+        c.execute("COMMIT")
+        old_id = self.row_card.get(n)
+        a = next(x for x in self.plan if x["line"] == n)
+        moved_lists = a.get("new_prof") is not None
+        orig = {**r, "proficient_positions": ",".join(a["old_prof"]) if moved_lists else r["proficient_positions"],
+                "semiproficient_positions": ",".join(a["old_semi"]) if moved_lists else r["semiproficient_positions"]}
+        a.pop("brief", None)
+        for k in ("new_prof", "new_semi", "old_prof", "old_semi", "new_pos"):
+            a.pop(k, None)
+        a.update(action="relink", old_id=old_id, new_id=str(card["id"]), ovr=card["ovr"],
+                 max=card.get("max", card["ovr"]), type=card.get("type", "Standard"), new_rating=round(rating, 2),
+                 seed=True, reason=f"{why}; found while searching {t['squad']} {t['section']} {t['slot']}")
+        if card["pos"] != a["pos"]:
+            a["new_pos"] = card["pos"]
+        a.update(positions_change(orig, {"prof": prof, "semi": semi}))
+        new_row = {**r, "position": card["pos"], "rating": round(rating, 2),
+                   "proficient_positions": ",".join(prof), "semiproficient_positions": ",".join(semi)}
+        self.rows[i] = (n, new_row)
+        self.file_by_pos[r["position"]] = [x for x in self.file_by_pos.get(r["position"], []) if x is not r]
+        self.file_by_pos.setdefault(card["pos"], []).append(new_row)
+        self.file_ids.add(str(card["id"]))
+        self.row_card[n] = str(card["id"])
+        self.relinked.append(a)
+        before = self.sim
+        self.sim = self.simulate()
+        places = placements(self.sim, pid, card["pos"])
+        self.note(f"{relink_text(a)}; lands {_where(self.sim, places)}")
+        for w in squad_sim.worse_slots(before, self.sim):
+            self.enqueue(make_target(w, before, f"knock-on of relinking {r['name']} #{card['id']}"))
+        return "made" if verdict(t, places) == "made" else "relinked"
+
     def probe(self, card, rating, prof, semi):
         real, why = self.same_person(card)
         self.probe_as = f"probed as {real}: {why}" if real else ""
@@ -1093,11 +1373,22 @@ class Search:
 
     def add(self, card, rating, prof, semi, nums, outcome, t):
         pid = str(nums["tm_id"])
-        dup = self.conn.execute(
-            "SELECT 1 FROM game_data WHERE country = ? AND player_id = ? AND position = ?",
-            (self.country, pid, card["pos"])).fetchone()
-        if dup:
+        if self.conn.execute("SELECT 1 FROM game_data WHERE country = ? AND player_id = ? AND position = ? "
+                             "AND card_type != 'Standard'", (self.country, pid, card["pos"])).fetchone():
             return None
+        clash = [p for p in self.conn.execute(
+            "SELECT position FROM game_data WHERE country = ? AND player_id = ? AND card_type = 'Standard'",
+            (self.country, pid)).fetchall() if p[0] == card["pos"] or not self.multi_squad()]
+        if clash:
+            mine = [p for p in self.planned if p["tm_id"] == pid and p["pos"] in {x[0] for x in clash}]
+            if len(mine) != len(clash) or round(rating, 2) <= max(p["rating"] for p in mine):
+                return None
+            for p in mine:
+                self.conn.execute("DELETE FROM game_data WHERE country = ? AND player_id = ? AND position = ?",
+                                  (self.country, pid, p["pos"]))
+                self.planned.remove(p)
+                self.note(f"replacing planned {p['tm_name']} ({p['pos']} {p['rating']:.2f}) #{p['card_id']} with "
+                          f"higher-rated Standard card #{card['id']} ({card['pos']} {rating:.2f})")
         disk = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
         try:
             prow = disk.execute("SELECT name FROM players WHERE player_id = ?", (pid,)).fetchone()
@@ -1253,15 +1544,36 @@ class Search:
             card = dict(card)
             if card["id"] in self.planned_ids:
                 continue
-            why = self.in_file(card)
-            if why:
-                skipped_in_file.append(f"{card['name']} #{card['id']} ({why})")
-                continue
             if kind != "main":
                 known = self.known_positions(card)
                 if known and not in_tier(kind, slot, *known):
                     not_listed += 1
                     continue
+            seen = self.__dict__.setdefault("owner_seen", {})
+            if card["id"] in seen:
+                skipped_in_file.append(f"{card['name']} #{card['id']} ({seen[card['id']]})")
+                continue
+            own = self.owner(card)
+            if own:
+                done = self.owned(card, own, t)
+                if done == "made":
+                    result = (card, card["_rating"])
+                    break
+                if done == "skip":
+                    seen[card["id"]] = (f"card #{card['id']} already linked to {own[1]['name']} "
+                                        f"({own[1]['position']})" if own[2] == "same card"
+                                        else f"not the highest-rated Standard card of {own[1]['name']}")
+                    if own[2] == "same card":
+                        skipped_in_file.append(f"{card['name']} #{card['id']} ({seen[card['id']]})")
+                if done == "relinked" and not still_open(t, self.sim):
+                    self.note("resolved: no longer worse after the relink")
+                    result = "resolved"
+                    break
+                continue
+            why = self.in_file(card)
+            if why:
+                skipped_in_file.append(f"{card['name']} #{card['id']} ({why})")
+                continue
             best = card["ovr"] + 0.99
             sim, places = self.probe(card, best, *best_case(kind, card, slot))
             if verdict(t, places) != "made" and self.probe_as:
@@ -1309,10 +1621,17 @@ class Search:
             if not nums["usable"]:
                 self.log(card, "-", "skipped", _no_numbers(nums))
                 continue
+            own = self.owner_by_pid(card, nums["tm_id"])
+            if own:
+                done = self.owned(card, own, t)
+                if done == "made":
+                    result = (card, rating)
+                    break
+                continue
             places = self.add(card, rating, prof, semi, nums, "tried", t)
             if places is None:
-                self.log(card, "-", "skipped", f"Transfermarkt id {nums['tm_id']} already has a "
-                         f"{card['pos']} row in the players file")
+                self.log(card, "-", "skipped", f"Transfermarkt id {nums['tm_id']} already has a Standard row "
+                         f"rated the same or higher (or a {card['pos']} row) in the players file or this run")
                 continue
             if verdict(t, places) == "made":
                 self.planned[-1]["outcome"] = "made it"
@@ -1431,7 +1750,7 @@ class Search:
         if stopped:
             self.out(f"  {'search':<10} ! stopped: {stopped}; {len(left)} target(s) saved to {PENDING_PATH.name}")
         return {"worse": worse, "planned": self.planned, "stopped": stopped, "pending": left,
-                "unresolved": self.unresolved}
+                "unresolved": self.unresolved, "relinked": self.relinked}
 
     def update_pending(self, left, previous):
         data = load_pending()
@@ -1531,6 +1850,13 @@ def _set_rating(line, rating):
     return ",".join(parts)
 
 
+def _set_position(line, pos):
+    parts = line.split(",")
+    lead = parts[1][: len(parts[1]) - len(parts[1].lstrip())]
+    parts[1] = f"{lead}{pos}"
+    return ",".join(parts)
+
+
 def _set_positions(line, prof, semi):
     spans = [m.span() for m in re.finditer(r"\[[^\]]*\]", line)]
     if len(spans) != 2:
@@ -1544,7 +1870,7 @@ def players_content(path, plan, added):
     by_line = {a["line"]: a for a in plan}
     with open(path, encoding="utf-8") as fh:
         lines = fh.readlines()
-    out, counts = [], {"removed": 0, "updated": 0, "relinked": 0, "positions": 0, "renamed": 0}
+    out, counts = [], {"removed": 0, "updated": 0, "relinked": 0, "positions": 0, "renamed": 0, "moved": 0}
     for n, line in enumerate(lines, start=1):
         a = by_line.get(n)
         if a and (a["action"] in RERATED + ("remove",) or a.get("new_prof") is not None or a.get("rename")):
@@ -1565,6 +1891,9 @@ def players_content(path, plan, added):
                 counts["positions"] += 1
             if a["action"] == "relink":
                 counts["relinked"] += 1
+            if a.get("new_pos") and a["new_pos"] != data["position"]:
+                line = _set_position(line, a["new_pos"])
+                counts["moved"] += 1
             if a.get("rename"):
                 lead = line[: len(line) - len(line.lstrip())]
                 line = lead + a["rename"]["to"] + line.lstrip()[len(a["name"]):]
@@ -1665,7 +1994,7 @@ def update_card_cache(country, plan, added, raw, today):
         if (a["action"] not in RERATED and not a.get("rename")) or a.get("new_rating") is None:
             continue
         name = a["rename"]["to"] if a.get("rename") else a["name"]
-        new_key = card_key(country, name, a["pos"], "Standard", a["new_rating"])
+        new_key = card_key(country, name, a.get("new_pos") or a["pos"], "Standard", a["new_rating"])
         if new_key != old_key:
             moved = cards.pop(old_key, None)
             miss.pop(old_key, None)
@@ -1742,7 +2071,7 @@ def write_changes(country, plan, planned, pending_before, out=print, verbose=Fal
         out(f"  {'names':<10} added {a}")
     out(f"  {'write':<10} {os.path.basename(players_path)}: +{len(added)} added, -{counts['removed']} removed, "
         f"{counts['updated']} rating(s) updated, {counts['positions']} position list(s) updated, "
-        f"{counts['relinked']} relinked, {counts['renamed']} renamed")
+        f"{counts['relinked']} relinked, {counts['moved']} position(s) moved, {counts['renamed']} renamed")
     out(f"  {'':<10} {CARD_CACHE_PATH.name}: {stats['seeded']} seeded, {stats['kept']} already seeded, "
         f"{stats['rekeyed']} re-keyed, {stats['rerated']} rating field(s) updated, {stats['dropped']} dropped; "
         f"{CARD_NAMES_PATH.name}: {len(alias_added)} added")
@@ -1918,6 +2247,8 @@ def main(argv=None):
     if args.verbose:
         for p in result["planned"]:
             print("\n".join(format_planned(p)))
+    for a in result.get("relinked", []):
+        print(f"  {'planned':<10} ~ {relink_text(a)}")
     for note in standard_numbers.LEARNED[learned0:]:
         print(f"  {'clubs':<10} {note}")
     print(f"  {'search':<10} {len(result['worse'])} worse slot(s), {len(result['planned'])} planned row(s), "
