@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import cachedb
 import cardfetch
 import clubs
 import efhub
@@ -38,12 +39,9 @@ from jersey_fetch.storage import (
     strip_seeded_head_entries,
 )
 
-CACHE_PATH = ROOT / "data" / "standard_tm_cache.json"
 CARD_CACHE_PATH = ROOT / "data" / "card_cache.json"
 CARD_NAMES_PATH = ROOT / "data" / "card_names.json"
-CLUB_CACHE_PATH = ROOT / "data" / "tm_club_cache.json"
 CLUB_TTL_DAYS = int(os.environ.get("EFOOTBALL_TM_CLUB_TTL_DAYS", "30"))
-SQUAD_CACHE_PATH = ROOT / "data" / "tm_squad_cache.json"
 SQUAD_URL = "https://www.transfermarkt.com/-/kader/verein/{cid}/plus/1"
 SQUAD_PAGE_LIMIT = 2
 
@@ -64,20 +62,11 @@ class ClubLookupFailed(Exception):
 
 
 def load_cache():
-    try:
-        with open(CACHE_PATH, encoding="utf-8") as f:
-            return json.load(f)
-    except (OSError, ValueError):
-        return {}
+    return cachedb.standard_tm_all()
 
 
-def save_cache(cache):
-    CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    tmp = str(CACHE_PATH) + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(cache, f, ensure_ascii=False, indent=1, sort_keys=True)
-        f.write("\n")
-    os.replace(tmp, CACHE_PATH)
+def load_entry(card_id):
+    return cachedb.standard_tm_get(card_id)
 
 
 def _entry_valid(entry):
@@ -95,22 +84,19 @@ def _entry_valid(entry):
 
 def prune_stale_cache():
     cache = load_cache()
-    kept = {cid: e for cid, e in cache.items() if _entry_valid(e)}
-    removed = sorted(set(cache) - set(kept))
+    removed = sorted(cid for cid, e in cache.items() if not _entry_valid(e))
     if removed:
-        save_cache(kept)
+        cachedb.standard_tm_delete(removed)
         STATS["invalidated"] += len(removed)
     return removed
 
 
 def clear_nation(country):
     key = normalize_name(country)
-    cache = load_cache()
-    kept = {cid: e for cid, e in cache.items() if e.get("nation") != key}
-    removed = len(cache) - len(kept)
+    removed = [cid for cid, e in load_cache().items() if e.get("nation") == key]
     if removed:
-        save_cache(kept)
-    return removed
+        cachedb.standard_tm_delete(removed)
+    return len(removed)
 
 
 def _load_json(path):
@@ -204,7 +190,7 @@ def clean_loan(text):
 
 
 def loan_parent(pid):
-    return clean_loan((_load_club_cache().get(str(pid)) or {}).get("loan_from"))
+    return clean_loan((club_entry(pid) or {}).get("loan_from"))
 
 
 def parse_tm_profile(html):
@@ -239,18 +225,8 @@ def parse_tm_profile(html):
     return info
 
 
-def _load_club_cache():
-    return _load_json(CLUB_CACHE_PATH)
-
-
-def _write_club_cache(cache):
-    CLUB_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    tmp = str(CLUB_CACHE_PATH) + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(dict(sorted(cache.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else 0)), f,
-                  ensure_ascii=False, indent=1)
-        f.write("\n")
-    os.replace(tmp, CLUB_CACHE_PATH)
+def club_entry(pid):
+    return cachedb.tm_club_get(pid)
 
 
 def _fresh(day):
@@ -264,8 +240,7 @@ PROFILE_KEYS = ("loan_from", "name", "full_name", "age", "height")
 
 
 def _save_club(pid, club, info=None):
-    cache = _load_club_cache()
-    old = cache.get(str(pid)) or {}
+    old = club_entry(pid) or {}
     entry = {"club": club or "", "t": date.today().isoformat()}
     if info and info.get("profile"):
         entry["profile"] = True
@@ -275,20 +250,17 @@ def _save_club(pid, club, info=None):
         entry.update({k: old[k] for k in PROFILE_KEYS if k != "loan_from" and old.get(k)})
     if old.get("history") is not None and _fresh(old.get("history_t")):
         entry["history"], entry["history_t"] = old["history"], old["history_t"]
-    cache[str(pid)] = entry
-    _write_club_cache(cache)
+    cachedb.tm_club_put(pid, entry)
 
 
 def _save_history(pid, history):
-    cache = _load_club_cache()
-    entry = cache.get(str(pid)) or {"club": "", "t": ""}
+    entry = club_entry(pid) or {"club": "", "t": ""}
     entry["history"], entry["history_t"] = history, date.today().isoformat()
-    cache[str(pid)] = entry
-    _write_club_cache(cache)
+    cachedb.tm_club_put(pid, entry)
 
 
 def cached_history(pid):
-    hit = _load_club_cache().get(str(pid)) or {}
+    hit = club_entry(pid) or {}
     return hit["history"] if hit.get("history") is not None and _fresh(hit.get("history_t")) else None
 
 
@@ -346,7 +318,7 @@ def club_compare(card_club_name, pid, tm):
 
 
 def cached_tm_club(pid):
-    hit = _load_club_cache().get(str(pid))
+    hit = club_entry(pid)
     if not hit:
         return None
     try:
@@ -404,7 +376,7 @@ def tm_profile_sync(pid):
     hit = cached_tm_club(pid)
     if not hit or not hit.get("profile"):
         _fetch_club_sync(pid)
-    return _load_club_cache().get(str(pid)) or {}
+    return club_entry(pid) or {}
 
 
 def card_identity(card):
@@ -727,7 +699,7 @@ def pesdb_candidates(conn, names, label):
 
 
 def _profile_name_fits(names, pid):
-    prof = _load_club_cache().get(str(pid)) or {}
+    prof = club_entry(pid) or {}
     shown = [n for n in (prof.get("name"), prof.get("full_name")) if n]
     return any(_name_fits(names, n, True) for n in shown)
 
@@ -936,20 +908,6 @@ async def name_club_search(session, card, club, label, tried, rejected, errors=N
     return None
 
 
-def _load_squad_cache():
-    data = _load_json(SQUAD_CACHE_PATH)
-    return {"clubs": data.get("clubs") or {}, "squads": data.get("squads") or {}}
-
-
-def _write_squad_cache(data):
-    SQUAD_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    tmp = str(SQUAD_CACHE_PATH) + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump({k: dict(sorted(v.items())) for k, v in data.items()}, f, ensure_ascii=False, indent=1)
-        f.write("\n")
-    os.replace(tmp, SQUAD_CACHE_PATH)
-
-
 def _club_id(href):
     m = re.search(r"/verein/(\d+)", href or "")
     return m.group(1) if m else None
@@ -1005,8 +963,7 @@ def club_search_terms(card_club):
 
 async def find_club(session, card_club, errors):
     key = clubs.fold(card_club)
-    data = _load_squad_cache()
-    hit = data["clubs"].get(key)
+    hit = cachedb.tm_club_search_get(key)
     if hit and _fresh(hit.get("t")):
         return hit
     for term in club_search_terms(card_club):
@@ -1018,9 +975,7 @@ async def find_club(session, card_club, errors):
         found = pick_clubs(card_club if term == clubs.place_part(card_club) else term, parse_club_search(html))
         if found:
             found["t"] = date.today().isoformat()
-            data = _load_squad_cache()
-            data["clubs"][key] = found
-            _write_squad_cache(data)
+            cachedb.tm_club_search_put(key, found)
             return found
     return None
 
@@ -1055,8 +1010,7 @@ def parse_squad(html):
 
 
 async def squad_players(session, team):
-    data = _load_squad_cache()
-    hit = data["squads"].get(team["id"])
+    hit = cachedb.tm_squad_get(team["id"])
     if hit and _fresh(hit.get("t")):
         return hit["players"]
     STATS["tm_squad_pages"] += 1
@@ -1065,9 +1019,7 @@ async def squad_players(session, team):
     players = parse_squad(html)
     if players is None:
         return None
-    data = _load_squad_cache()
-    data["squads"][team["id"]] = {"name": team["name"], "players": players, "t": date.today().isoformat()}
-    _write_squad_cache(data)
+    cachedb.tm_squad_put(team["id"], {"name": team["name"], "players": players, "t": date.today().isoformat()})
     return players
 
 
@@ -1156,22 +1108,22 @@ async def tm_id_for_card(session, country, card, extra_names=()):
 async def _tm_id_for_card(session, country, card, extra_names=()):
     country = normalize_name(country)
     cid = str(card["id"])
-    hit = load_cache().get(cid)
+    hit = load_entry(cid)
     retry = {}
     if hit and hit.get("nation") == country and _entry_valid(hit):
         if hit.get("tm_id"):
             hit, retry = await _reverify(session, country, card, hit)
             if hit:
                 STATS["cache_hits"] += 1
-                return hit["tm_id"], f"standard_tm_cache ({hit['how']})"
+                return hit["tm_id"], f"standard_tm ({hit['how']})"
         elif hit.get("status") == UNRESOLVED:
             moved = migrate_nation_reject(hit, country_display_name(country))
             if moved:
                 _put(cid, moved)
                 STATS["cache_hits"] += 1
-                return moved["tm_id"], f"standard_tm_cache ({moved['how']})"
+                return moved["tm_id"], f"standard_tm ({moved['how']})"
             STATS["cache_hits"] += 1
-            return None, f"standard_tm_cache: {hit.get('note')}"
+            return None, f"standard_tm: {hit.get('note')}"
     names = name_candidates(country, card)
     pid, how, rejected, errors = await find_tm_id(session, country, card, names, extra_names, **(retry or {}))
     if not pid:
@@ -1234,8 +1186,7 @@ async def _check_card(session, country, card, refresh=False):
     country = normalize_name(country)
     label = country_display_name(country)
     cid = str(card["id"])
-    cache = load_cache()
-    hit = cache.get(cid)
+    hit = load_entry(cid)
     retry = {}
     if hit and hit.get("nation") == country and not refresh and _entry_valid(hit):
         moved = migrate_nation_reject(hit, label)
@@ -1287,9 +1238,7 @@ async def _check_card(session, country, card, refresh=False):
 
 
 def _put(cid, entry):
-    cache = load_cache()
-    cache[cid] = {k: v for k, v in entry.items() if v not in (None, [])}
-    save_cache(cache)
+    cachedb.standard_tm_put(cid, {k: v for k, v in entry.items() if v not in (None, [])})
 
 
 def _result(entry, nums, cached, transient=False):

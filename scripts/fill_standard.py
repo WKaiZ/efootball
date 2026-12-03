@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import cachedb
 import cardfetch
 import clubs
 import efhub
@@ -31,7 +32,6 @@ from prune_unconsidered_standard import _resolve_input_player_id
 
 CARD_CACHE_PATH = ROOT / "data" / "card_cache.json"
 CARD_NAMES_PATH = ROOT / "data" / "card_names.json"
-PENDING_PATH = ROOT / "data" / "standard_pending.json"
 ACTIONS = ("remove", "relink", "rating", "link", "unresolved", "ok")
 
 
@@ -569,10 +569,9 @@ def _cached_lists(country, lists):
     for cards, _info in lists.values():
         yield current_cards(country, cards)
     now = time.time()
-    for key, hit in cardfetch._load_list_cache().items():
-        if key.startswith(f"standard|{cardfetch.norm(country)}|") and isinstance(hit, dict) \
-                and now - hit.get("fetched_at", 0) < cardfetch.LIST_TTL_HOURS * 3600:
-            yield current_cards(country, hit.get("cards") or [])
+    for hit in cardfetch.list_entries(f"standard|{cardfetch.norm(country)}|").values():
+        if now - hit["fetched_at"] < cardfetch.LIST_TTL_HOURS * 3600:
+            yield current_cards(country, hit["cards"])
 
 
 def _moved_card(country, card_id, pos, lists):
@@ -596,7 +595,7 @@ def _cached_tm_age(country, row):
     pid = row_player(country, row)
     if not pid or not str(pid).isdigit():
         return None
-    return (standard_numbers._load_club_cache().get(str(pid)) or {}).get("age")
+    return (standard_numbers.club_entry(pid) or {}).get("age")
 
 
 def _prefer_best(country, row, a, lists):
@@ -1052,20 +1051,11 @@ def describe_target(t):
 
 
 def load_pending():
-    try:
-        with open(PENDING_PATH, encoding="utf-8") as fh:
-            return json.load(fh)
-    except (OSError, ValueError):
-        return {}
+    return cachedb.pending_all()
 
 
 def save_pending(data):
-    PENDING_PATH.parent.mkdir(parents=True, exist_ok=True)
-    tmp = str(PENDING_PATH) + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump(data, fh, ensure_ascii=False, indent=1, sort_keys=True)
-        fh.write("\n")
-    os.replace(tmp, PENDING_PATH)
+    cachedb.pending_replace(data)
 
 
 TIERS = ("main", "proficient", "semi")
@@ -1229,7 +1219,7 @@ class Search:
             (self.country, pid, card["pos"], rating, ",".join(prof), ",".join(semi)))
 
     def same_person(self, card):
-        hit = standard_numbers.load_cache().get(str(card["id"])) or {}
+        hit = standard_numbers.load_entry(card["id"]) or {}
         tm_id = str(hit["tm_id"]) if hit.get("tm_id") and hit.get("nation") == self.country else None
         known = set(self.row_pids.values()) | {p["tm_id"] for p in self.planned}
         if tm_id and tm_id in known:
@@ -1272,7 +1262,7 @@ class Search:
         for n, r in self.standard_rows():
             if self.row_card.get(n) == str(card["id"]):
                 return n, r, "same card"
-        hit = standard_numbers.load_cache().get(str(card["id"])) or {}
+        hit = standard_numbers.load_entry(card["id"]) or {}
         tm_id = str(hit["tm_id"]) if hit.get("tm_id") and hit.get("nation") == self.country else None
         if tm_id:
             return self.owner_by_pid(card, tm_id)
@@ -1786,7 +1776,7 @@ class Search:
         left = self.queue + [t for t in self.incomplete if t not in self.queue]
         self.update_pending(left, pending)
         if stopped:
-            self.out(f"  {'search':<10} ! stopped: {stopped}; {len(left)} target(s) saved to {PENDING_PATH.name}")
+            self.out(f"  {'search':<10} ! stopped: {stopped}; {len(left)} target(s) saved to standard_pending")
         return {"worse": worse, "planned": self.planned, "stopped": stopped, "pending": left,
                 "unresolved": self.unresolved, "relinked": self.relinked}
 
@@ -2097,10 +2087,10 @@ def write_changes(country, plan, planned, pending_before, out=print, verbose=Fal
     except BaseException as exc:
         for path, data in originals.items():
             _restore(path, data)
-        _restore(PENDING_PATH, pending_before)
+        save_pending(pending_before)
         reason = f"exit {exc.code}" if isinstance(exc, SystemExit) else f"{type(exc).__name__}: {exc}"
         out(f"  {'write':<10} ! failed ({reason}); restored {os.path.basename(players_path)}, "
-            f"{CARD_CACHE_PATH.name}, {CARD_NAMES_PATH.name} and {PENDING_PATH.name}")
+            f"{CARD_CACHE_PATH.name}, {CARD_NAMES_PATH.name} and standard_pending")
         return 1
     if verbose:
         for key, entry, how in seeded:
@@ -2281,7 +2271,7 @@ def main(argv=None):
     counts += f", {sum(a.get('new_prof') is not None for a in plan)} positions"
     verb = "would sync" if args.dry_run else "syncing"
     print(f"  {'standard':<10} {verb} {len(plan)} Standard row(s): {counts}")
-    pending_before = _read_bytes(PENDING_PATH)
+    pending_before = load_pending()
     learned0 = len(standard_numbers.LEARNED)
     result = Search(country, plan, dry_run=args.dry_run, verbose=args.verbose).run()
     if args.verbose:

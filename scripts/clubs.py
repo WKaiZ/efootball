@@ -5,8 +5,9 @@ import unicodedata
 from datetime import date
 from pathlib import Path
 
+import cachedb
+
 ALIASES_PATH = Path(__file__).resolve().parents[1] / "data" / "club_aliases.json"
-CANDIDATES_PATH = Path(__file__).resolve().parents[1] / "data" / "club_alias_candidates.json"
 ALIAS_MIN_PLAYERS = 2
 
 GENERIC = {
@@ -265,19 +266,11 @@ def place_part(club):
 
 
 def _load_candidates():
-    try:
-        with open(CANDIDATES_PATH, encoding="utf-8") as f:
-            return json.load(f)
-    except (OSError, ValueError):
-        return {}
+    return cachedb.alias_candidates_all()
 
 
 def _write_candidates(data):
-    tmp = str(CANDIDATES_PATH) + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(dict(sorted(data.items(), key=lambda kv: fold(kv[0]))), f, ensure_ascii=False, indent=1)
-        f.write("\n")
-    os.replace(tmp, CANDIDATES_PATH)
+    cachedb.alias_candidates_replace(dict(sorted(data.items(), key=lambda kv: fold(kv[0]))))
 
 
 def _club_groups(players):

@@ -8,6 +8,8 @@ import urllib.error
 import urllib.request
 from datetime import date
 
+import cachedb
+
 BASE_URL = "https://efhub.com"
 PLAYER_URL = BASE_URL + "/players/{id}"
 BOOSTS_URL = BASE_URL + "/data/boosts.json"
@@ -17,8 +19,6 @@ UA = (
 )
 MIN_INTERVAL = float(os.environ.get("EFOOTBALL_EFHUB_MIN_INTERVAL", "6"))
 TTL_DAYS = int(os.environ.get("EFOOTBALL_EFHUB_TTL_DAYS", "30"))
-CACHE_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                          "data", "efhub_rating_cache.json")
 REQUEST_LOG = []
 PROGRESS = None
 
@@ -290,22 +290,8 @@ _cache = None
 def load_cache():
     global _cache
     if _cache is None:
-        try:
-            with open(CACHE_PATH) as f:
-                _cache = json.load(f)
-        except (OSError, ValueError):
-            _cache = {}
+        _cache = cachedb.efhub_all()
     return _cache
-
-
-def save_cache():
-    cache = load_cache()
-    os.makedirs(os.path.dirname(CACHE_PATH), exist_ok=True)
-    tmp = CACHE_PATH + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(dict(sorted(cache.items(), key=lambda kv: int(kv[0]))), f, ensure_ascii=False, indent=1)
-        f.write("\n")
-    os.replace(tmp, CACHE_PATH)
 
 
 def list_change(entry, ovr=None, pos=None):
@@ -360,7 +346,7 @@ def cached_entry(card_id, ovr=None, refresh=False, need_positions=False, need_cl
         if ovr is not None:
             entry["pesdb_ovr"] = int(ovr)
         cache[key] = entry
-        save_cache()
+        cachedb.efhub_put(key, entry)
         if changes and PROGRESS:
             PROGRESS("efhub", f"card #{key} changed {' / '.join(changes)}: efHUB refreshed")
     return entry

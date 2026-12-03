@@ -14,15 +14,22 @@ jersey_fetch/                ESPN lineup + Transfermarkt jersey scraping
 gameplan/                    draft builder (lineup, formation, jersey assignment)
 common/                      country slug lookup
 reference/                   draft rules (draft_gameplan_rules.txt)
-data/                        caches: card_cache.json, photo caches, overrides, card_names.json,
-                             Standard auto-fill caches (all committed):
-  pesdb_list_cache.json      pesdb Standard lists and name searches
-  efhub_rating_cache.json    efHUB two-decimal ratings and positions by card id
-  standard_tm_cache.json     Transfermarkt id/number results by card id ("id not found" is never cached)
-  tm_club_cache.json         Transfermarkt player's current club by Transfermarkt id
-  standard_pending.json      unfinished auto-fill searches, resumed on the next run
+data/                        JSON kept out of pes.db (all committed):
+  card_cache.json            card image ids per player row (also written by CI)
+  img_cache.json             FotMob photo ids (written by CI)
+  tm_img_cache.json          Transfermarkt photo URLs (written by CI)
+  overrides.json             hand-edited Transfermarkt id overrides
+  card_names.json            hand-edited players-file name -> pesdb name
+  club_aliases.json          made-up eFootball club names -> real clubs (auto-learned, reviewed)
 docs/                        static site: index.html, squads.json, players.json, history.json
-pes.db                       SQLite: players, jersey history, game_data
+pes.db                       SQLite: players, jersey history, game_data, plus the local caches (scripts/cachedb.py):
+  pesdb_list, pesdb_list_card                pesdb Standard lists and name searches
+  efhub_card                                 efHUB two-decimal ratings, positions, club, age, height by card id
+  standard_tm                                Transfermarkt id/number results by card id ("id not found" is never cached)
+  tm_club, tm_club_history                   Transfermarkt player's current club, profile and recent transfers
+  tm_club_search, tm_squad, tm_squad_player  Transfermarkt club search results and squad pages
+  club_alias_candidate                       votes for club aliases not yet saved to club_aliases.json
+  standard_pending                           unfinished auto-fill searches, resumed on the next run
 run_workflow.sh              local workflow wrapper
 .github/workflows/           site.yml (build on push to main), tm-probe.yml (diagnostic)
 ```
@@ -77,7 +84,7 @@ Special cards are added to `<country>_players.txt` by hand; the workflow never a
 3. **Search.** For each worse slot, the nation's pesdb Standard cards (`availability=standard`) at the slot's position are walked from the highest OVR down; wildcard searches use all positions. Cards already in the file are skipped. Before any Transfermarkt request, each candidate is pre-screened at OVR + 0.99 with a unique number (if even that can't reach the slot, the search stops, since lower cards can't do better), then at its exact efHUB rating. A candidate also needs national-team numbers from Transfermarkt. The search stops at the first card that makes the squad there; other cards at that position with the same whole-number rating and numbers are added too, and tried cards with numbers are kept (prune decides). A tier stops as soon as a card's best case can't take the target slot itself (other slots get their own searches); a card that reaches the target in its best case but whose exact rating lands in a different slot is added as a bonus.
 4. **Knock-ons.** After each added card, any slot it made worse becomes a new search target.
 
-New rows are written as `Name, POS, RATING, RECENT, Standard, [proficient], [semi-proficient]` with the Transfermarkt name, `card_cache.json` is seeded with the card, and the file is sorted and reloaded into `pes.db`. If a site blocks or rate-limits the run, unfinished targets go to `data/standard_pending.json` and resume next run.
+New rows are written as `Name, POS, RATING, RECENT, Standard, [proficient], [semi-proficient]` with the Transfermarkt name, `card_cache.json` is seeded with the card, and the file is sorted and reloaded into `pes.db`. If a site blocks or rate-limits the run, unfinished targets go to the `standard_pending` table in `pes.db` and resume next run.
 
 Data sources:
 
@@ -86,7 +93,7 @@ Data sources:
 - **Transfermarkt** only, for national numbers: the id comes from `MANUAL_ID_OVERRIDES`, otherwise from a `pes.db` player with the same name and Transfermarkt numbers for the nation, Transfermarkt's quick search, or a web search. Every id not from an override is accepted only if the Transfermarkt player's current club matches the card's club on efHUB; a mismatch moves on to the next candidate, and an unknown club on either side is not accepted. Existing `pes.db` jersey rows are reused only if they came from Transfermarkt (not ESPN seeds). "No numbers" is cached until `--rescrape`; "id not found yet" is never cached; an all-candidates club mismatch is retried after `EFOOTBALL_TM_REJECT_RETRY_DAYS`.
 - **Identity check by club** in the sync: ambiguous or weak name matches are settled by comparing each card's efHUB club with the row player's Transfermarkt club, relinks need a club match, and a row with no cached card id and no Standard card is removed when an unavailable card with the same name and position (and a matching club, when known) is found.
 
-Preview: `python scripts/fill_standard.py --dry-run <country>` prints every planned add, remove, rating update and search, with request counts per site. It leaves the players file, `card_cache.json` and `game_data` alone, but still fills the site caches, stores Transfermarkt lookups for candidates in `pes.db` (`prune_db.py` drops the ones no players file uses) and records unfinished targets in the pending file (marked `dry_run`); the next run resumes them.
+Preview: `python scripts/fill_standard.py --dry-run <country>` prints every planned add, remove, rating update and search, with request counts per site. It leaves the players file, `card_cache.json` and `game_data` alone, but still fills the site caches, stores Transfermarkt lookups for candidates in `pes.db` (`prune_db.py` drops the ones no players file uses) and records unfinished targets in `standard_pending` (marked `dry_run`); the next run resumes them.
 
 ## Card images
 
@@ -118,7 +125,7 @@ python3 scripts/draft_gameplan.py france  # redraft from existing pes.db data
 python3 scripts/efootball_build.py        # rebuild the site JSON
 ```
 
-With `--refetch` or `--rescrape`, ESPN squad players who match no row in the players file are looked up on pesdb; if they have a Standard card, a row is added with `RECENT` `True` and the efHUB rating before the Transfermarkt loop runs (players without one are skipped and logged). `--rescrape` also clears that nation's cached Transfermarkt results in `data/standard_tm_cache.json`, negatives included. `--lineup-only` adds nothing.
+With `--refetch` or `--rescrape`, ESPN squad players who match no row in the players file are looked up on pesdb; if they have a Standard card, a row is added with `RECENT` `True` and the efHUB rating before the Transfermarkt loop runs (players without one are skipped and logged). `--rescrape` also clears that nation's cached Transfermarkt results in the `standard_tm` table, negatives included. `--lineup-only` adds nothing.
 
 `--game-index N` uses the Nth most recent match. If Transfermarkt shows a bot check, rerun with `TRANSFERMARKT_INTERACTIVE=1` to verify in a browser window. Shell completion for nation names is in `completions/` (zsh and bash).
 
@@ -159,5 +166,6 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 - `scripts/standard_numbers.py`: Transfermarkt id and national numbers for pesdb Standard cards; `<country> --clear` drops the nation's cache.
 - `scripts/squad_sim.py`: in-memory draft simulation and worse-slot check against `<country>.txt`.
 - `scripts/cardfetch.py`: card lookup and matching against pesdb.net.
+- `scripts/cachedb.py`: schema and read/write helpers for the cache tables in `pes.db`.
 - `scripts/tmfetch.py`, `scripts/imgcache.py`: Transfermarkt photo fetching and cache.
 - `scripts/sort_players.py`, `scripts/prune_db.py`, `scripts/merge_json_conflict.py`: maintenance (sort player files, drop orphaned DB rows, merge JSON conflicts).

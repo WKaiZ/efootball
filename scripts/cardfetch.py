@@ -9,6 +9,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import cachedb
+
 SEARCH_URL = "https://pesdb.net/efootball/players/"
 NATIONS_URL = "https://pesdb.net/search-options.php?catalog=nationalities"
 CARD_IMG = "https://efimg.com/efootballhub22/images/player_cards/{id}_l.png"
@@ -22,8 +24,6 @@ RATE_LIMIT_RETRIES = 3
 RATE_LIMIT_MAX_WAIT = 180
 AVAILABILITY = ("standard", "unavailable")
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIST_CACHE_PATH = os.path.join(ROOT, "data", "pesdb_list_cache.json")
 LIST_TTL_HOURS = float(os.environ.get("EFOOTBALL_PESDB_LIST_TTL_HOURS", "24"))
 LIST_MIN_INTERVAL = float(os.environ.get("EFOOTBALL_PESDB_MIN_INTERVAL", "6"))
 LIST_MAX_PAGES = int(os.environ.get("EFOOTBALL_PESDB_LIST_MAX_PAGES", "60"))
@@ -188,20 +188,8 @@ def _pace(min_interval):
             time.sleep(wait)
 
 
-def _load_list_cache():
-    try:
-        with open(LIST_CACHE_PATH) as f:
-            return json.load(f)
-    except (OSError, ValueError):
-        return {}
-
-
-def _save_list_cache(cache):
-    os.makedirs(os.path.dirname(LIST_CACHE_PATH), exist_ok=True)
-    tmp = LIST_CACHE_PATH + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(dict(sorted(cache.items())), f, ensure_ascii=False, indent=1)
-    os.replace(tmp, LIST_CACHE_PATH)
+def list_entries(prefix=""):
+    return cachedb.pesdb_lists(prefix)
 
 
 def standard_cards(country, pos=None, availability="standard", min_interval=None, refresh=False):
@@ -211,8 +199,7 @@ def standard_cards(country, pos=None, availability="standard", min_interval=None
         raise ValueError(f"unknown position {pos!r}")
     interval = LIST_MIN_INTERVAL if min_interval is None else min_interval
     key = f"{availability}|{norm(country)}|{pos or '*'}"
-    cache = _load_list_cache()
-    hit = cache.get(key)
+    hit = cachedb.pesdb_list_get(key)
     if hit and not refresh and time.time() - hit["fetched_at"] < LIST_TTL_HOURS * 3600:
         info = {k: hit[k] for k in ("pages", "truncated", "fetched_at", "nation_id")}
         return list(hit["cards"]), {**info, "requests": 0, "cached": True}
@@ -237,9 +224,7 @@ def standard_cards(country, pos=None, availability="standard", min_interval=None
                 cards.append(c)
     entry = {"cards": cards, "pages": page, "truncated": has_next, "fetched_at": time.time(),
              "nation_id": nation}
-    cache = _load_list_cache()
-    cache[key] = entry
-    _save_list_cache(cache)
+    cachedb.pesdb_list_put(key, entry)
     info = {k: entry[k] for k in ("pages", "truncated", "fetched_at", "nation_id")}
     return list(cards), {**info, "requests": requests, "cached": False}
 
@@ -249,15 +234,11 @@ _index = None
 
 def _list_index():
     global _index
-    try:
-        st = os.stat(LIST_CACHE_PATH)
-        stamp = (LIST_CACHE_PATH, st.st_mtime_ns, st.st_size)
-    except OSError:
-        stamp = (LIST_CACHE_PATH, None, None)
+    stamp = cachedb.pesdb_list_stamp()
     if _index and _index[0] == stamp:
         return _index[1]
     seen, nation_lists = {}, []
-    for key, hit in _load_list_cache().items():
+    for key, hit in list_entries().items():
         parts = key.split("|")
         if not isinstance(hit, dict) or len(parts) < 3:
             continue
@@ -303,7 +284,7 @@ def cached_search(name, pos, availability="standard", min_interval=None, refresh
         raise ValueError(f"availability must be one of {AVAILABILITY}")
     interval = LIST_MIN_INTERVAL if min_interval is None else min_interval
     key = f"search|{availability}|{norm(name)}|{pos or '*'}"
-    hit = _load_list_cache().get(key)
+    hit = cachedb.pesdb_list_get(key)
     if hit and not refresh and time.time() - hit["fetched_at"] < LIST_TTL_HOURS * 3600:
         return list(hit["cards"]), {"pages": hit["pages"], "truncated": hit["truncated"],
                                     "requests": 0, "cached": True}
@@ -318,9 +299,7 @@ def cached_search(name, pos, availability="standard", min_interval=None, refresh
             if c["id"] not in seen:
                 seen.add(c["id"])
                 cards.append(c)
-    cache = _load_list_cache()
-    cache[key] = {"cards": cards, "pages": page, "truncated": has_next, "fetched_at": time.time()}
-    _save_list_cache(cache)
+    cachedb.pesdb_list_put(key, {"cards": cards, "pages": page, "truncated": has_next, "fetched_at": time.time()})
     return list(cards), {"pages": page, "truncated": has_next, "requests": requests, "cached": False}
 
 
