@@ -7980,9 +7980,10 @@
    "ovr": 80,
    "max": 80,
    "rating": "94.16",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-11-27",
-   "asof": "2026-11-26"
+   "asof": "2026-11-26",
+   "confirmed_at": "2026-12-03"
   },
   "cote-divoire|guela doue|RB|Standard|74": {
    "id": "157677",
@@ -9237,9 +9238,10 @@
    "ovr": 81,
    "max": 94,
    "rating": "94.43",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-12-02",
-   "asof": "2026-11-30"
+   "asof": "2026-11-30",
+   "confirmed_at": "2026-12-03"
   },
   "denmark|nicolai vallys|AMF|Standard|74": {
    "id": "132500",
@@ -16169,9 +16171,10 @@
    "ovr": 85,
    "max": 87,
    "rating": "97.17",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-11-27",
-   "asof": "2026-11-26"
+   "asof": "2026-11-26",
+   "confirmed_at": "2026-12-03"
   },
   "italy|alessandro costacurta|RB|EpicBigTime|": {
    "asof": "2026-03-22",
@@ -16336,9 +16339,10 @@
    "ovr": 79,
    "max": 79,
    "rating": "93.33",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-11-27",
-   "asof": "2026-11-26"
+   "asof": "2026-11-26",
+   "confirmed_at": "2026-12-03"
   },
   "italy|daniele de rossi|DMF|EpicBigTime|": {
    "asof": "2026-05-14",
@@ -16684,9 +16688,10 @@
    "ovr": 85,
    "max": 88,
    "rating": "96.57",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-11-27",
-   "asof": "2026-11-26"
+   "asof": "2026-11-26",
+   "confirmed_at": "2026-12-03"
   },
   "italy|guglielmo vicario|GK|Highlight|95": {
    "asof": "2026-10-04",
@@ -17175,9 +17180,10 @@
    "ovr": 79,
    "max": 79,
    "rating": "93.27",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-11-27",
-   "asof": "2026-11-26"
+   "asof": "2026-11-26",
+   "confirmed_at": "2026-12-03"
   },
   "italy|tommaso pobega|CMF|Highlight|93": {
    "asof": "2026-03-22",
@@ -18407,6 +18413,15 @@
    "t": "2026-11-26",
    "rating": "70.73"
   },
+  "jordan|noor bane ataya|GK|Standard|67": {
+   "id": "16940156",
+   "type": "Standard",
+   "ovr": 67,
+   "max": 67,
+   "rating": "67.46",
+   "status": "confirmed",
+   "t": "2026-12-03"
+  },
   "jordan|saleem obaid|CB|Standard|70": {
    "id": "16938445",
    "type": "Standard",
@@ -18833,6 +18848,15 @@
    "status": "confirmed",
    "t": "2026-11-23",
    "rating": "72.46"
+  },
+  "korea-republic|tae-hyeon kim|RB|Standard|69": {
+   "id": "16906991",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "status": "confirmed",
+   "t": "2026-12-03",
+   "rating": "69.91"
   },
   "korea-republic|tae-seok lee|LB|Standard|71": {
    "id": "166319",
@@ -29097,9 +29121,10 @@
    "ovr": 83,
    "max": 95,
    "rating": "95.57",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-12-02",
-   "asof": "2026-11-30"
+   "asof": "2026-11-30",
+   "confirmed_at": "2026-12-03"
   },
   "spain|marc pubill|RB|Highlight|95": {
    "asof": "2026-06-04",
@@ -33549,9 +33574,10 @@
    "ovr": 81,
    "max": 94,
    "rating": "94.23",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-12-02",
-   "asof": "2026-11-30"
+   "asof": "2026-11-30",
+   "confirmed_at": "2026-12-03"
   },
   "usa|johnny cardoso|DMF|Highlight|93": {
    "asof": "2026-04-12",
@@ -33822,9 +33848,10 @@
    "ovr": 80,
    "max": 80,
    "rating": "94.37",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-11-27",
-   "asof": "2026-11-26"
+   "asof": "2026-11-26",
+   "confirmed_at": "2026-12-03"
   },
   "usa|tanner tessmann|DMF|Standard|74": {
    "id": "142524",
@@ -35064,14 +35091,6 @@
   "china-pr|nico yennaris|DMF|Standard|70": {
    "n": 1,
    "t": "2026-12-03"
-  },
-  "jordan|noor bane ataya|GK|Standard|67": {
-   "n": 1,
-   "t": "2026-11-27"
-  },
-  "korea-republic|tae-hyeon kim|RB|Standard|69": {
-   "n": 1,
-   "t": "2026-12-02"
   }
  }
 }
