@@ -24,7 +24,7 @@ Substitutes:
   DMF   Idrissa Gueye          DMF   75.44  #5
   LB    Ismail Jakobs          LB    73.54  #14
   CB    Mamadou Sarr           CB    74.60  #2
-  CB    Moustapha Mbow         CB    73.07  #22
+  CB    Arouna Sangante        CB    73.64  #15
   RB    Youssouf Sabaly        RB    73.45  #12
   GK    Yehvann Diouf          GK    75.61  #1
 
@@ -42,9 +42,9 @@ Starters:
   AMF   Ismaïla Sarr           AMF   94.05  #18
   CMF   Pape Gueye             CMF   93.99  #26
   DMF   Pathé Ciss             DMF   72.97  #6
-  LB    Layousse Samb          LB    66.45  #13
+  LB    Souleymane Basse       LB    66.08  #13
   CB    Abdoulaye Seck         CB    73.52  #4
-  CB    Ousseynou Ba           CB    71.68  #14
+  CB    Moustapha Mbow         CB    73.07  #22
   RB    Ilay Camara            RB    69.71  #2
   GK    Mory Diaw              GK    72.45  #23
 
@@ -57,13 +57,12 @@ Substitutes:
   CMF   Habib Diarra           CMF   74.24  #21
   DMF   Cheikh Niasse          DMF   72.95  #19
   LB    VACANT
+  CB    Ousseynou Ba           CB    71.68  #14
   CB    Nobel Mendy            CB    71.40  #28
-  CB    VACANT
   RB    Abdou Aziz Ndiaye      RB    64.00  #27
   GK    Bingourou Kamara       GK    71.75  #1
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
-  WILD  Krépin Diatta          RMF   74.16  #15
-  WILD  Nampalys Mendy         DMF   72.33  #22
+  WILD  Krépin Diatta          RMF   74.84  #15
   WILD  Dion Lopy              DMF   72.22  #8

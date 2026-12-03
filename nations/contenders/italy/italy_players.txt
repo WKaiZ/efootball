@@ -93,7 +93,7 @@ Guglielmo Vicario, GK, 95.28, True, Highlight, [GK], []
 Alex Meret, GK, 95.11, False, Highlight, [GK], []
 Wladimiro Falcone, GK, 93.97, False, Highlight, [GK], []
 
-Mattia Liberali, SS, 67.69, True, Standard, [CF, SS, AMF], [RWF]
+Mattia Liberali, SS, 67.69, True, Standard, [SS, CF, RWF, AMF], []
 Luca Koleosho, LWF, 73.23, True, Standard, [LWF, RWF, LMF, RMF], [SS]
 Alphadjo Cisse, LWF, 70.42, True, Standard, [LWF, LMF], [SS]
 Antonio Vergara, AMF, 70.43, True, Standard, [AMF, RWF, RMF], [LWF, SS, CMF]

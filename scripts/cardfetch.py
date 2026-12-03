@@ -28,6 +28,7 @@ LIST_TTL_HOURS = float(os.environ.get("EFOOTBALL_PESDB_LIST_TTL_HOURS", "24"))
 LIST_MIN_INTERVAL = float(os.environ.get("EFOOTBALL_PESDB_MIN_INTERVAL", "6"))
 LIST_MAX_PAGES = int(os.environ.get("EFOOTBALL_PESDB_LIST_MAX_PAGES", "60"))
 REQUEST_LOG = []
+PROGRESS = None
 
 TYPE_LABELS = {
     "standard": "Standard",
@@ -175,6 +176,11 @@ def search(name, pos, page=1, as_of=None, nation=None, ovr=None, availability=No
     return parse_results(text), has_next
 
 
+def _progress(text):
+    if PROGRESS:
+        PROGRESS("pesdb", text)
+
+
 def _pace(min_interval):
     if REQUEST_LOG:
         wait = REQUEST_LOG[-1] + min_interval - time.time()
@@ -224,6 +230,7 @@ def standard_cards(country, pos=None, availability="standard", min_interval=None
         _pace(interval)
         found, has_next = search(None, pos, page, nation=nation, availability=availability)
         requests += 1
+        _progress(f"{country} {availability} {pos or 'all positions'} list, page {page}: {len(found)} card(s)")
         for c in found:
             if c["id"] not in seen:
                 seen.add(c["id"])
@@ -252,6 +259,7 @@ def cached_search(name, pos, availability="standard", min_interval=None, refresh
         _pace(interval)
         found, has_next = search(name, pos, page, availability=availability)
         requests += 1
+        _progress(f"search '{name}'{' ' + pos if pos else ''} ({availability}), page {page}: {len(found)} card(s)")
         for c in found:
             if c["id"] not in seen:
                 seen.add(c["id"])

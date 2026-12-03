@@ -1,11 +1,6 @@
 from gameplan.constants import DB_PATH
 
 HEADERS = {"User-Agent": "Mozilla/5.0"}
-HTTP_BROWSER_UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-)
-
 DEBUG_HTML_DIR = "debug_html"
 
 MANUAL_ID_OVERRIDES = {

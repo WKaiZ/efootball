@@ -1,6 +1,5 @@
 import re
 import unicodedata
-import urllib.parse
 
 
 def normalize_name(name):
@@ -59,23 +58,6 @@ def nation_country_names_for_filter(country_filter):
                 names.add(alias)
             break
     return sorted(names)
-
-
-def unwrap_duckduckgo_link(link):
-    if not link:
-        return None
-    if link.startswith("/l/") or "duckduckgo.com/l/?" in link:
-        if link.startswith("//"):
-            link_to_parse = "https:" + link
-        elif link.startswith("/"):
-            link_to_parse = "https://duckduckgo.com" + link
-        else:
-            link_to_parse = link
-        parsed = urllib.parse.urlparse(link_to_parse)
-        qs = urllib.parse.parse_qs(parsed.query)
-        if "uddg" in qs and qs["uddg"]:
-            return qs["uddg"][0]
-    return link
 
 
 def invalid_transfermarkt_title(title_text):

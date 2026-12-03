@@ -2,6 +2,8 @@ import asyncio
 import os
 import re
 import sys
+import time
+import urllib.parse
 from contextlib import suppress
 from pathlib import Path
 
@@ -183,6 +185,47 @@ async def fetch_transfermarkt_html(playwright, url: str, *, require_grid=False):
 
 async def fetch_transfermarkt_rueckennummern_html(playwright, url: str):
     return await fetch_transfermarkt_html(playwright, url, require_grid=True)
+
+
+TM_MIN_INTERVAL = float(os.environ.get("EFOOTBALL_TM_MIN_INTERVAL", "10"))
+TM_LAST = [0.0]
+QUICK_URL = "https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query={q}"
+PROFILE_URL = "https://www.transfermarkt.com/-/profil/spieler/{pid}"
+
+
+class Blocked(Exception):
+    pass
+
+
+async def tm_pace(extra=0.0):
+    wait = TM_LAST[0] + TM_MIN_INTERVAL + extra - time.time()
+    if wait > 0:
+        await asyncio.sleep(wait)
+    TM_LAST[0] = time.time()
+
+
+def tm_pace_sync():
+    wait = TM_LAST[0] + TM_MIN_INTERVAL - time.time()
+    if wait > 0:
+        time.sleep(wait)
+    TM_LAST[0] = time.time()
+
+
+async def fetch_transfermarkt_paced(playwright, url, what):
+    await tm_pace()
+    try:
+        html = await fetch_transfermarkt_html(playwright, url)
+    except Exception:
+        html = None
+    TM_LAST[0] = time.time()
+    if html and html_looks_like_waf_challenge(html):
+        raise Blocked(f"bot check on {what}")
+    return html
+
+
+async def fetch_quick_search_html(playwright, term):
+    url = QUICK_URL.format(q=urllib.parse.quote(term))
+    return await fetch_transfermarkt_paced(playwright, url, f"Transfermarkt quick search '{term}'")
 
 
 YOUTH_OR_OLYMPIC_MARKERS = (

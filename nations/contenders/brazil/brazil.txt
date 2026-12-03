@@ -4,7 +4,7 @@ Starters:
   SLOT  PLAYER            POS  RATING  NO.
   CF    Adriano           CF    98.68  #9
   LWF   Ronaldinho        LWF   99.95  #10
-  RWF   Raphinha          RWF   96.99  #11
+  RMF   Rodrygo           RMF   96.03  #11
   AMF   Kaká              AMF   99.41  #7
   CMF   Ederson           CMF   94.97  #17
   DMF   Bruno Guimarães   DMF   98.17  #8
@@ -16,9 +16,9 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER            POS  RATING  NO.
-  CF    João Pedro        CF    98.24  #22
+  CF    Romário           CF    98.28  #19
   LWF   Vinicius Junior   LWF   99.34  #18
-  RWF   Rayan             RWF   94.04  #26
+  RMF   Lucas Moura       RMF   95.07  #22
   AMF   Rivaldo           AMF   97.67  #20
   CMF   Andrey Santos     CMF   94.21  #21
   DMF   Casemiro          DMF   97.38  #5
@@ -26,7 +26,7 @@ Substitutes:
   CB    Thiago Silva      CB    95.80  #14
   CB    Bremer            CB    94.92  #15
   RB    Maicon            RB    98.30  #13
-  GK    Alisson           GK    95.99  #19
+  GK    Alisson           GK    95.99  #23
 
 Wildcard:
   SLOT  PLAYER            POS  RATING  NO.
@@ -50,9 +50,9 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER            POS  RATING  NO.
-  CF    Romário           CF    98.28  #9
+  CF    João Pedro        CF    98.24  #9
   LWF   Raphinha          LWF   96.69  #19
-  RMF   Rodrygo           RMF   96.03  #21
+  RMF   Estêvão           RMF   95.01  #20
   AMF   Ronaldinho        AMF   98.60  #7
   CMF   Bruno Guimarães   CMF   96.23  #18
   DMF   Pablo Maia        DMF   93.04  #26
@@ -64,4 +64,4 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER            POS  RATING  NO.
-  WILD  Vinicius Junior   LMF   97.46  #20
+  WILD  Alexandre Pato    CF    97.70  #21

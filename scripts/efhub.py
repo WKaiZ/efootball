@@ -156,16 +156,23 @@ def rating_from_props(props, boosts=None):
 _PUSH_RE = re.compile(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)')
 
 
-def _card_overall(flight, card_id):
+def _card_player(flight, card_id):
     idx = flight.find('{"player":{"id":"%d"' % int(card_id))
     if idx < 0:
-        return None
+        return {}
     try:
         obj, _ = json.JSONDecoder().raw_decode(flight, idx)
     except ValueError:
-        return None
-    ovr = obj["player"].get("overallRating")
-    return int(ovr) if isinstance(ovr, (int, float)) else None
+        return {}
+    player = obj.get("player")
+    return player if isinstance(player, dict) else {}
+
+
+def club_name(team):
+    if not isinstance(team, str):
+        return ""
+    team = team.strip()
+    return "" if not team or team.startswith("$") or not any(c.isalpha() for c in team) else team
 
 
 def parse_player_props(page, card_id=None):
@@ -180,10 +187,15 @@ def parse_player_props(page, card_id=None):
     for key in ("baseStats", "position", "height", "weakFootAccuracy"):
         if key not in props:
             raise EfhubError(f"player data lacks {key}")
-    if card_id is not None and "overallRating" not in props:
-        ovr = _card_overall(flight, card_id)
-        if ovr is not None:
-            props["overallRating"] = ovr
+    if card_id is not None:
+        player = _card_player(flight, card_id)
+        ovr = player.get("overallRating")
+        if "overallRating" not in props and isinstance(ovr, (int, float)):
+            props["overallRating"] = int(ovr)
+        props["club"] = club_name(player.get("team"))
+        for key in ("age", "height"):
+            if isinstance(player.get(key), (int, float)):
+                props[f"player_{key}"] = int(player[key])
     return props
 
 
@@ -263,11 +275,12 @@ def _card_data(card_id):
         rating = rating_from_props(props, get_boosts())
     ovr = props.get("overallRating")
     prof, semi = positions_from_props(props)
-    return rating, (int(ovr) if isinstance(ovr, (int, float)) else None), prof, semi
+    identity = {"age": props.get("player_age"), "height": props.get("player_height")}
+    return rating, (int(ovr) if isinstance(ovr, (int, float)) else None), prof, semi, props.get("club", ""), identity
 
 
 def card_positions(card_id):
-    return tuple(_card_data(card_id)[2:])
+    return tuple(_card_data(card_id)[2:4])
 
 
 _cache = None
@@ -306,7 +319,7 @@ def _entry_due(entry, ovr, today):
     return age >= TTL_DAYS
 
 
-def cached_entry(card_id, ovr=None, refresh=False, need_positions=False):
+def cached_entry(card_id, ovr=None, refresh=False, need_positions=False, need_club=False, need_identity=False):
     key = str(int(card_id))
     cache = load_cache()
     today = date.today()
@@ -314,10 +327,14 @@ def cached_entry(card_id, ovr=None, refresh=False, need_positions=False):
     due = refresh or _entry_due(entry, ovr, today)
     if not due and need_positions:
         due = not (isinstance(entry.get("prof"), list) and isinstance(entry.get("semi"), list))
+    if not due and need_club:
+        due = "club" not in entry
+    if not due and need_identity:
+        due = "age" not in entry or "height" not in entry
     if due:
-        rating, efhub_ovr, prof, semi = _card_data(key)
+        rating, efhub_ovr, prof, semi, club, identity = _card_data(key)
         entry = {"rating": f"{rating:.2f}", "ovr": efhub_ovr, "t": today.isoformat(),
-                 "prof": prof, "semi": semi}
+                 "prof": prof, "semi": semi, "club": club, "age": identity["age"], "height": identity["height"]}
         cache[key] = entry
         save_cache()
     return entry
@@ -332,11 +349,20 @@ def cached_positions(card_id, ovr=None, refresh=False):
     return list(entry["prof"]), list(entry["semi"])
 
 
+def cached_club(card_id, ovr=None, refresh=False):
+    return cached_entry(card_id, ovr, refresh, need_positions=True, need_club=True)["club"]
+
+
+def cached_identity(card_id, ovr=None):
+    entry = cached_entry(card_id, ovr, need_positions=True, need_club=True, need_identity=True)
+    return entry.get("age"), entry.get("height")
+
+
 def format_positions(positions):
     return "[" + ", ".join(positions) + "]"
 
 
 if __name__ == "__main__":
     for arg in sys.argv[1:]:
-        rating, _, prof, semi = _card_data(arg)
-        print(arg, f"{rating:.2f}", format_positions(prof), format_positions(semi))
+        rating, _, prof, semi, club, _identity = _card_data(arg)
+        print(arg, f"{rating:.2f}", format_positions(prof), format_positions(semi), club or "-")

@@ -113,7 +113,7 @@ Fábio, GK, 93.98, False, Highlight, [GK], []
 Rafael, GK, 91.99, False, Highlight, [GK], []
 
 Endrick, CF, 76.42, True, Standard, [CF, SS], [LWF, RWF]
-Alisson, RWF, 71.11, True, Standard, [RWF], [RMF]
+Alisson Santana, RWF, 71.11, True, Standard, [RWF], [RMF]
 Gabriel Bontempo, AMF, 72.17, True, Standard, [AMF, CMF, RMF], [DMF, SS]
 João Gomes, CMF, 77.74, True, Standard, [CMF, DMF], [AMF]
 Jair Cunha, CB, 73.50, True, Standard, [CB], []

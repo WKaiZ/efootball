@@ -1,16 +1,116 @@
 import re
+import time
 import urllib.parse
 
 import requests
 from bs4 import BeautifulSoup
 
-from jersey_fetch.constants import HTTP_BROWSER_UA
-from jersey_fetch.names import invalid_transfermarkt_title, normalize_name, unwrap_duckduckgo_link
+from jersey_fetch.espn import espn_request_json
+from jersey_fetch.names import invalid_transfermarkt_title, nation_labels_equivalent, normalize_name
 from jersey_fetch.text_utils import levenshtein
-from jersey_fetch.transfermarkt import html_looks_like_waf_challenge
+from jersey_fetch.transfermarkt import (
+    PROFILE_URL,
+    TM_LAST,
+    Blocked,
+    fetch_quick_search_html,
+    fetch_transfermarkt_paced,
+    html_looks_like_waf_challenge,
+    tm_pace,
+)
+
+WIKIDATA_UA = "efootball-squad-tool/1.0 (local squad builder; python-requests)"
+LOOKUP_ERRORS = []
+
+
+def _wikidata_get(params):
+    for attempt in range(3):
+        r = requests.get(
+            "https://www.wikidata.org/w/api.php",
+            params=params,
+            headers={"User-Agent": WIKIDATA_UA},
+            timeout=25,
+        )
+        if r.status_code != 429 or attempt == 2:
+            break
+        try:
+            wait = float(r.headers.get("Retry-After") or 5)
+        except ValueError:
+            wait = 5
+        time.sleep(min(wait, 30) + 1)
+    if r.status_code != 200:
+        LOOKUP_ERRORS.append(f"Wikidata HTTP {r.status_code}")
+    r.raise_for_status()
+    return r.json()
+
+ESPN_SEARCH_URL = "https://site.web.api.espn.com/apis/common/v3/search"
+ESPN_SEARCH_LIMIT = 100
+ESPN_MAX_VARIANTS = 3
+ESPN_POSITION_WORDS = {"G": ("goalkeeper", "keeper"), "D": ("back", "defender"), "M": ("midfield",),
+                       "F": ("forward", "striker", "winger")}
+
+
+def espn_player_search(query):
+    print(f"Searching '{query}' on ESPN...")
+    try:
+        data = espn_request_json(ESPN_SEARCH_URL, params={"query": query, "type": "player", "limit": ESPN_SEARCH_LIMIT})
+    except requests.HTTPError as e:
+        LOOKUP_ERRORS.append(f"ESPN search HTTP {getattr(e.response, 'status_code', '?')}")
+        return None
+    except (requests.RequestException, ValueError) as e:
+        LOOKUP_ERRORS.append(f"ESPN search {type(e).__name__}")
+        return None
+    out = []
+    for item in (data or {}).get("items") or []:
+        if item.get("type") != "player" or item.get("sport") != "soccer" or not item.get("displayName"):
+            continue
+        rels = [t.get("core") or {} for t in item.get("teamRelationships") or []]
+        link = next((l.get("href") or "" for l in item.get("links") or [] if "/player/_/id/" in (l.get("href") or "")), "")
+        out.append({
+            "name": item["displayName"],
+            "slug": link.rstrip("/").rsplit("/", 1)[-1] if link else "",
+            "teams": [t.get("displayName") or "" for t in rels if not t.get("isNational")],
+            "national": [t.get("displayName") or "" for t in rels if t.get("isNational")],
+            "nation": (item.get("flag") or {}).get("alt") or "",
+            "position": (item.get("position") or {}).get("abbreviation") or "",
+        })
+    return out
+
+
+def _shares_token(words, name_tokens):
+    return any(w in name_tokens or any(len(t) >= 4 and w.startswith(t) for t in name_tokens) for w in words)
+
+
+def espn_name_variants(results, card_name):
+    name_tokens = set(normalize_name(card_name).split())
+    out = []
+    for r in results or []:
+        for raw in (r.get("name"), (r.get("slug") or "").replace("-", " ")):
+            v = normalize_name(raw or "")
+            if v and v not in out and _shares_token(v.split(), name_tokens):
+                out.append(v)
+    return out
+
+
+def _espn_position_fits(abbr, hint):
+    words = ESPN_POSITION_WORDS.get((abbr or "").upper()[:1])
+    return bool(words) and any(w in normalize_name(hint or "") for w in words)
+
+
+def espn_hint_filter(results, country_label=None, position_hint=None):
+    tests = []
+    if country_label:
+        tests.append(lambda r: nation_labels_equivalent(r["nation"], country_label)
+                     or any(nation_labels_equivalent(n, country_label) for n in r["national"]))
+    if position_hint:
+        tests.append(lambda r: _espn_position_fits(r["position"], position_hint))
+    for test in tests:
+        kept = [r for r in results if test(r)]
+        if kept:
+            results = kept
+    return results
+
 
 def _fuzzy_token_match(token, text, max_dist=2):
-
     if token in text:
         return True
     if len(token) < 4:
@@ -95,44 +195,33 @@ def _wikidata_p2446_transfermarkt_id(claims):
             continue
     return None
 
-def transfermarkt_id_matches_player(player_name, player_id):
-    url = f"https://www.transfermarkt.com/-/profil/spieler/{player_id}"
-    try:
-        response = requests.get(
-            url,
-            headers={"User-Agent": HTTP_BROWSER_UA},
-            timeout=20,
-            allow_redirects=True,
-        )
-        if response.status_code != 200 or not response.text:
-            return False
-        soup = BeautifulSoup(response.text, "html.parser")
-        title_tag = soup.find("title")
-        if not title_tag or not title_tag.string:
-            return False
-        candidate_name = title_tag.string.strip().split(" - ", 1)[0].strip()
-        if invalid_transfermarkt_title(candidate_name):
-            return False
-        player_parts = normalize_name(player_name).split()
-        candidate_parts = normalize_name(candidate_name).split()
-        if not player_parts:
-            return False
-
-        candidate_norm = normalize_name(candidate_name)
-        significant_tokens = [tok for tok in player_parts if len(tok) > 2]
-        if not significant_tokens:
-            return True
-        matched = sum(
-            1 for tok in significant_tokens if _fuzzy_token_match(tok, candidate_norm)
-        )
-
-        n = len(significant_tokens)
-        required = n if n <= 2 else max(2, round(n * 0.75))
-        return matched >= required
-    except requests.RequestException:
+async def transfermarkt_id_matches_player(player_name, player_id, playwright=None):
+    html = await fetch_transfermarkt_paced(
+        playwright, PROFILE_URL.format(pid=player_id), f"Transfermarkt profile page [{player_id}]"
+    )
+    if not html:
         return False
+    title_tag = BeautifulSoup(html, "html.parser").find("title")
+    if not title_tag or not title_tag.string:
+        return False
+    candidate_name = title_tag.string.strip().split(" - ", 1)[0].strip()
+    if invalid_transfermarkt_title(candidate_name):
+        return False
+    player_parts = normalize_name(player_name).split()
+    if not player_parts:
+        return False
+    candidate_norm = normalize_name(candidate_name)
+    significant_tokens = [tok for tok in player_parts if len(tok) > 2]
+    if not significant_tokens:
+        return True
+    matched = sum(
+        1 for tok in significant_tokens if _fuzzy_token_match(tok, candidate_norm)
+    )
+    n = len(significant_tokens)
+    required = n if n <= 2 else max(2, round(n * 0.75))
+    return matched >= required
 
-def wikidata_transfermarkt_player_id(player):
+async def wikidata_transfermarkt_player_id(player, playwright=None):
     try:
 
         player_norm = normalize_name(player)
@@ -146,20 +235,13 @@ def wikidata_transfermarkt_player_id(player):
         seen_ids: set[str] = set()
 
         for query in all_queries:
-            r = requests.get(
-                "https://www.wikidata.org/w/api.php",
-                params={
-                    "action": "wbsearchentities",
-                    "search": query,
-                    "language": "en",
-                    "format": "json",
-                    "limit": 12,
-                },
-                headers={"User-Agent": HTTP_BROWSER_UA},
-                timeout=25,
-            )
-            r.raise_for_status()
-            hits = r.json().get("search") or []
+            hits = _wikidata_get({
+                "action": "wbsearchentities",
+                "search": query,
+                "language": "en",
+                "format": "json",
+                "limit": 12,
+            }).get("search") or []
             for h in hits[:10]:
                 eid = h["id"]
                 if eid not in seen_ids:
@@ -176,22 +258,17 @@ def wikidata_transfermarkt_player_id(player):
         batch_size = 50
         for start in range(0, len(all_ids_ordered), batch_size):
             batch = all_ids_ordered[start : start + batch_size]
-            r2 = requests.get(
-                "https://www.wikidata.org/w/api.php",
-                params={
-                    "action": "wbgetentities",
-                    "ids": "|".join(batch),
-                    "format": "json",
-                    "props": "claims|labels",
-                    "languages": "en",
-                },
-                headers={"User-Agent": HTTP_BROWSER_UA},
-                timeout=25,
-            )
-            r2.raise_for_status()
-            entities.update(r2.json().get("entities") or {})
+            entities.update(_wikidata_get({
+                "action": "wbgetentities",
+                "ids": "|".join(batch),
+                "format": "json",
+                "props": "claims|labels",
+                "languages": "en",
+            }).get("entities") or {})
 
-    except (requests.RequestException, KeyError, ValueError):
+    except (requests.RequestException, KeyError, ValueError) as e:
+        if not LOOKUP_ERRORS:
+            LOOKUP_ERRORS.append(f"Wikidata {type(e).__name__}")
         return None
 
     candidates: list[tuple[int, int, str]] = []
@@ -216,119 +293,77 @@ def wikidata_transfermarkt_player_id(player):
     if len(perfect) == 1:
         return perfect[0]
     for _ls, _rank, pid in candidates:
-        if transfermarkt_id_matches_player(player, pid):
+        if await transfermarkt_id_matches_player(player, pid, playwright):
             return pid
     return None
 
-def _primary_duckduckgo_query(player, country_label=None, position_hint=None):
-    if country_label and position_hint:
-        return f"{player} {country_label} {position_hint} transfermarkt"
-    if country_label:
-        return f"{player} {country_label} transfermarkt"
-    if position_hint:
-        return f"{player} {position_hint} transfermarkt"
-    return f"{player} transfermarkt"
-
-def transfermarkt_http_search_player_id(player, country_label=None, position_hint=None):
-    query = player
-    url = (
-        "https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche"
-        f"?query={urllib.parse.quote(query)}"
-    )
-    try:
-        response = requests.get(
-            url,
-            headers={"User-Agent": HTTP_BROWSER_UA},
-            timeout=20,
-            allow_redirects=True,
-        )
-        if response.status_code != 200 or not response.text:
-            return None
-        soup = BeautifulSoup(response.text, "html.parser")
-        scored_hits = []
-        seen_pids = set()
-        for link in soup.select('a[href*="/spieler/"]'):
-            href = link.get("href") or ""
-            if not href.startswith("http"):
-                href = urllib.parse.urljoin("https://www.transfermarkt.com", href)
-            text = link.get_text(" ", strip=True)
-            scored = score_transfermarkt_candidate(player, href, text)
-            if not scored:
-                continue
-            score, pid = scored
-            if pid in seen_pids:
-                continue
-            seen_pids.add(pid)
-            scored_hits.append((score, pid))
-        if not scored_hits:
-            return None
-        scored_hits.sort(reverse=True)
-        unique_pids = {pid for _score, pid in scored_hits}
-        best_score, best_pid = scored_hits[0]
-        if len(unique_pids) == 1:
-            return best_pid
-        if best_score >= 100:
-            return best_pid
-        if transfermarkt_id_matches_player(player, best_pid):
-            return best_pid
-    except requests.RequestException:
+async def transfermarkt_http_search_player_id(player, playwright=None):
+    html = await fetch_quick_search_html(playwright, player)
+    if not html:
+        LOOKUP_ERRORS.append("Transfermarkt quick search failed")
         return None
+    soup = BeautifulSoup(html, "html.parser")
+    scored_hits = []
+    seen_pids = set()
+    for link in soup.select('a[href*="/spieler/"]'):
+        href = link.get("href") or ""
+        if not href.startswith("http"):
+            href = urllib.parse.urljoin("https://www.transfermarkt.com", href)
+        text = link.get_text(" ", strip=True)
+        scored = score_transfermarkt_candidate(player, href, text)
+        if not scored:
+            continue
+        score, pid = scored
+        if pid in seen_pids:
+            continue
+        seen_pids.add(pid)
+        scored_hits.append((score, pid))
+    if not scored_hits:
+        return None
+    scored_hits.sort(reverse=True)
+    unique_pids = {pid for _score, pid in scored_hits}
+    best_score, best_pid = scored_hits[0]
+    if len(unique_pids) == 1:
+        return best_pid
+    if best_score >= 100:
+        return best_pid
+    if await transfermarkt_id_matches_player(player, best_pid, playwright):
+        return best_pid
     return None
 
-def duckduckgo_html_transfermarkt_player_id(player, country_label=None, position_hint=None):
-    queries = [_primary_duckduckgo_query(player, country_label, position_hint)]
-    headers = {"User-Agent": HTTP_BROWSER_UA, "Referer": "https://html.duckduckgo.com/"}
-    best = None
-    seen = set()
-    for q in queries:
-        try:
-            resp = requests.post(
-                "https://html.duckduckgo.com/html/",
-                data={"q": q, "b": ""},
-                headers=headers,
-                timeout=25,
-            )
-            if resp.status_code != 200 or "result__a" not in resp.text:
-                continue
-            soup = BeautifulSoup(resp.text, "html.parser")
-            for a in soup.select("a.result__a"):
-                href = a.get("href")
-                text = a.get_text(" ", strip=True)
-                url = unwrap_duckduckgo_link(href)
-                scored = score_transfermarkt_candidate(player, url, text)
-                if not scored:
-                    continue
-                score, pid = scored
-                if pid in seen:
-                    continue
-                seen.add(pid)
-                if best is None or score > best[0]:
-                    best = (score, pid)
-                    if score >= 100:
-                        return pid
-        except requests.RequestException:
-            continue
-    return best[1] if best else None
+async def espn_transfermarkt_player_id(player, country_label=None, position_hint=None, searched=None,
+                                       playwright=None):
+    searched = set() if searched is None else searched
+    results = espn_player_search(player)
+    if not results:
+        return None
+    results = espn_hint_filter(results, country_label, position_hint)
+    for variant in espn_name_variants(results, player)[:ESPN_MAX_VARIANTS]:
+        searched.add(variant)
+        pid = await transfermarkt_http_search_player_id(variant, playwright)
+        if pid:
+            return pid
+    return None
 
-async def get_transfermarkt_id(player, page, country_label=None, position_hint=None):
-    wid = wikidata_transfermarkt_player_id(player)
+
+async def get_transfermarkt_id(player, page, country_label=None, position_hint=None, espn=True, playwright=None):
+    wid = await wikidata_transfermarkt_player_id(player, playwright)
     if wid:
         print(f"  Found ID for {player}: {wid} (Wikidata)")
         return wid
 
-    ddg_html = duckduckgo_html_transfermarkt_player_id(
-        player, country_label=country_label, position_hint=position_hint
-    )
-    if ddg_html:
-        print(f"  Found ID for {player}: {ddg_html} (DuckDuckGo HTML)")
-        return ddg_html
+    searched = set()
+    if espn:
+        espn_hit = await espn_transfermarkt_player_id(player, country_label, position_hint, searched, playwright)
+        if espn_hit:
+            print(f"  Found ID for {player}: {espn_hit} (ESPN search + Transfermarkt quick search)")
+            return espn_hit
 
-    tm_http = transfermarkt_http_search_player_id(
-        player, country_label=country_label, position_hint=position_hint
-    )
-    if tm_http:
-        print(f"  Found ID for {player}: {tm_http} (Transfermarkt HTTP search)")
-        return tm_http
+    if normalize_name(player) not in searched and len(searched) < ESPN_MAX_VARIANTS:
+        tm_http = await transfermarkt_http_search_player_id(player, playwright)
+        if tm_http:
+            print(f"  Found ID for {player}: {tm_http} (Transfermarkt HTTP search)")
+            return tm_http
 
     name_normalized = normalize_name(player)
     query_parts = [name_normalized]
@@ -338,77 +373,30 @@ async def get_transfermarkt_id(player, page, country_label=None, position_hint=N
         query_parts.append(normalize_name(country_label))
     search_query = " ".join(part for part in query_parts if part)
     search_url = f"https://www.transfermarkt.com/suche/spieler?query={urllib.parse.quote(search_query)}"
+    await tm_pace()
     try:
         await page.goto(search_url)
         await page.wait_for_load_state("domcontentloaded")
         await page.wait_for_timeout(1500)
-        if not html_looks_like_waf_challenge(await page.content()):
-            links = await page.query_selector_all('a[href*="/spieler/"]')
-            for link in links[:15]:
-                href = await link.get_attribute("href")
-                if not href:
-                    continue
-                m = re.search(r"/spieler/(\d+)", href)
-                if m:
-                    pid = m.group(1)
-                    print(f"  Found ID for {player}: {pid} (Transfermarkt search)")
-                    return pid
+        if html_looks_like_waf_challenge(await page.content()):
+            raise Blocked(f"bot check on Transfermarkt search '{search_query}'")
+        links = await page.query_selector_all('a[href*="/spieler/"]')
+        for link in links[:15]:
+            href = await link.get_attribute("href")
+            if not href:
+                continue
+            m = re.search(r"/spieler/(\d+)", href)
+            if m:
+                pid = m.group(1)
+                print(f"  Found ID for {player}: {pid} (Transfermarkt search)")
+                return pid
+    except Blocked:
+        raise
     except Exception as e:
+        LOOKUP_ERRORS.append(f"Transfermarkt search {type(e).__name__}")
         print(f"  Transfermarkt search failed for {player}: {e}")
-
-    raw_query = _primary_duckduckgo_query(player, country_label, position_hint)
-    print(f"Searching ID for {player} via browser (DuckDuckGo)...")
-    best = None
-    seen_pids = set()
-    encoded = urllib.parse.quote(raw_query)
-    try:
-        await page.goto(f"https://lite.duckduckgo.com/lite/?q={encoded}")
-        await page.wait_for_load_state("domcontentloaded")
-        await page.wait_for_timeout(2000)
-        selectors = (
-            'a[href*="transfermarkt"][href*="/spieler/"]',
-            'a[data-testid="result-title-a"]',
-            "a.result-link",
-        )
-        for sel in selectors:
-            results = await page.query_selector_all(sel)
-            for result in results:
-                try:
-                    url = await result.get_attribute("href")
-                    text = await result.inner_text()
-                except Exception:
-                    continue
-                url = unwrap_duckduckgo_link(url)
-                scored = score_transfermarkt_candidate(player, url, text)
-                if not scored:
-                    continue
-                score, pid = scored
-                if pid in seen_pids:
-                    continue
-                seen_pids.add(pid)
-                if best is None or score > best[0]:
-                    best = (score, pid)
-        html = await page.content()
-        for m in re.finditer(
-            r"https?://www\.transfermarkt\.[a-z.]+/([a-z0-9-]+)/profil/spieler/(\d+)",
-            html,
-            re.I,
-        ):
-            slug, pid = (m.group(1), m.group(2))
-            if pid in seen_pids:
-                continue
-            link = f"https://www.transfermarkt.com/{slug}/profil/spieler/{pid}"
-            scored = score_transfermarkt_candidate(player, link, slug.replace("-", " "))
-            if not scored:
-                continue
-            score, _ = scored
-            seen_pids.add(pid)
-            if best is None or score > best[0]:
-                best = (score, pid)
-    except Exception as e:
-        print(f"  DuckDuckGo page failed for {player}: {e}")
-    if best is not None:
-        print(f"  Found ID for {player}: {best[1]} (DuckDuckGo)")
-        return best[1]
-    print(f"  ID not found for {player} (Wikidata, DuckDuckGo, Transfermarkt)")
+    finally:
+        TM_LAST[0] = time.time()
+    sources = "Wikidata, ESPN, Transfermarkt" if espn else "Wikidata, Transfermarkt"
+    print(f"  ID not found for {player} ({sources})")
     return None

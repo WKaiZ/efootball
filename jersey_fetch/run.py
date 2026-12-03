@@ -44,6 +44,7 @@ from jersey_fetch.storage import (
 )
 from jersey_fetch.transfermarkt import (
     PROFILE_FALLBACK_SEASON,
+    Blocked,
     extract_national_numbers_from_html,
     extract_senior_profile_shirt_number,
     fetch_transfermarkt_rueckennummern_html,
@@ -72,6 +73,14 @@ async def _profile_shirt_fallback(player_id, expected_nation_label):
         "country": expected_nation_label,
         "number": str(number),
     }
+
+
+def name_taken_by_other(conn, name, player_id):
+    key = normalize_name(name)
+    return any(
+        normalize_name(other) == key and str(pid) != str(player_id)
+        for pid, other in conn.execute("SELECT player_id, name FROM players")
+    )
 
 
 async def fetch_numbers_for_player(
@@ -120,6 +129,9 @@ async def fetch_numbers_for_player(
                 official_name = candidate_name
     if db_name_override:
         official_name = db_name_override
+    elif name_taken_by_other(conn, official_name, player_id):
+        existing = get_official_name(conn, player_id)
+        official_name = existing if existing and not name_taken_by_other(conn, existing, player_id) else name
     _, senior_entries = extract_national_numbers_from_html(html)
     has_expected_nation_entry = (
         any(
@@ -245,6 +257,7 @@ async def add_espn_standard_players(
     player_rows, recent_flags, recent_numbers, preset_row_ids, scrape_ids, write=True,
 ):
     cardfetch, efhub, fill_standard, sort_players, standard_numbers = _standard_modules()
+    cardfetch.PROGRESS = fill_standard.show_fetch
     print(f"  {'espn':<10} {len(unmatched)} ESPN squad player(s) match no row; looking for Standard cards")
     existing_names = [row["name"] for row in player_rows]
     plans = []
@@ -269,16 +282,35 @@ async def add_espn_standard_players(
                 if any(a["card_id"] == card["id"] for a in added):
                     print(f"  {'espn':<10} - {_espn_label(info)}: skipped, card #{card['id']} already added")
                     continue
-                pid, how = await standard_numbers.tm_id_for_card(
-                    session, country_name, card, extra_names=info["names"]
-                )
+                try:
+                    pid, how = await standard_numbers.tm_id_for_card(
+                        session, country_name, card, extra_names=info["names"]
+                    )
+                except standard_numbers.Blocked as exc:
+                    print(f"  {'espn':<10} ! Transfermarkt stopped ({exc}); remaining ESPN players not added")
+                    break
                 head = (f"{_espn_label(info)}: Standard card #{card['id']} '{card['name']}' {card['pos']} "
                         f"OVR {card['ovr']} ({info['where']}, {info['how']}), efHUB {info['rating']:.2f}")
                 if not pid:
                     print(f"  {'espn':<10} - {head}; skipped, {how}")
                     continue
+                row_name = card["name"]
+                taken = [n for n in [fill_standard.name_owner(country_name, row_name, card["pos"])]
+                         if n and str(n) != str(pid)]
+                if taken or any(normalize_name(n) == normalize_name(row_name) for n in existing_names):
+                    new, notes = fill_standard.pick_new_name(
+                        country_name, pid, card, card["pos"], [row_name])
+                    if not new:
+                        print(f"  {'espn':<10} ! {head}; unresolved, name '{row_name}' maps to another player "
+                              f"({'; '.join(notes)})")
+                        continue
+                    print(f"  {'espn':<10}   name '{row_name}' maps to another player; using '{new}' "
+                          f"(Transfermarkt {pid})")
+                    row_name = new
+                    if write:
+                        fill_standard.set_player_name(pid, new)
                 tm_rows = standard_numbers.tm_numbers(conn, pid, country_label)
-                item = {"name": card["name"], "tm_name": card["name"], "pos": card["pos"],
+                item = {"name": row_name, "tm_name": row_name, "card_name": card["name"], "pos": card["pos"],
                         "rating": info["rating"], "prof": info["prof"], "semi": info["semi"],
                         "card_id": card["id"], "type": "Standard", "ovr": card["ovr"],
                         "max": card.get("max", card["ovr"]), "tm_id": str(pid), "jersey": info.get("jersey")}
@@ -412,12 +444,18 @@ async def main():
                 pid_str = shared_player_id_for_name(game_data_map, player_rows, norm_name)
             if not pid_str:
                 position_hint = position_search_phrase(player_position) or player_search_hints.get(norm_name)
-                pid_str = await get_transfermarkt_id(
-                    name,
-                    page,
-                    country_label=country_label,
-                    position_hint=position_hint,
-                )
+                try:
+                    pid_str = await get_transfermarkt_id(
+                        name,
+                        page,
+                        country_label=country_label,
+                        position_hint=position_hint,
+                        playwright=p,
+                    )
+                except Blocked as exc:
+                    print(f"  {'fetch':<10} ! Transfermarkt stopped ({exc}); remaining players not fetched")
+                    had_error = True
+                    break
                 await asyncio.sleep(5)
             if not pid_str:
                 print(f"  {'fetch':<10} ! could not resolve Transfermarkt ID for {name} ({player_position})")
