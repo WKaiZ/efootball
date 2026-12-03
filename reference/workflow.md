@@ -148,6 +148,7 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 | `EFOOTBALL_PESDB_MIN_INTERVAL` | `6` | Seconds between pesdb list/search requests |
 | `EFOOTBALL_PESDB_LIST_MAX_PAGES` | `60` | Max pages fetched for one pesdb nation list |
 | `EFOOTBALL_EFHUB_TTL_DAYS` | `30` | Days before a cached efHUB rating is refreshed |
+| `EFOOTBALL_EFHUB_MIN_INTERVAL` | `6` | Seconds between efHUB page loads |
 | `EFOOTBALL_TM_MIN_INTERVAL` | `10` | Seconds between Transfermarkt requests in the Standard step (faster gets HTTP 403) |
 | `EFOOTBALL_TM_CLUB_TTL_DAYS` | `30` | Days a cached Transfermarkt current club is reused |
 | `EFOOTBALL_TM_REJECT_RETRY_DAYS` | `7` | Days before a card whose candidates all failed the club check is searched again |
