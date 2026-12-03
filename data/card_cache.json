@@ -421,14 +421,14 @@
    "rating": "71.94"
   },
   "algeria|ramy bensebaini|CB|Highlight|95": {
-   "asof": "2026-06-13",
-   "id": "105860558858388",
-   "max": 95,
-   "ovr": 82,
-   "status": "confirmed",
-   "t": "2026-11-23",
+   "id": "105874970486932",
    "type": "Highlight",
-   "rating": "95.53"
+   "ovr": 82,
+   "max": 95,
+   "rating": "95.48",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "algeria|rayan ait-nouri|LB|Highlight|93": {
    "asof": "2026-06-13",
@@ -2472,15 +2472,15 @@
    "type": "Showtime",
    "rating": "98.40"
   },
-  "belgium|joaquin seys|LB|Highlight|93": {
-   "asof": "2026-07-30",
-   "id": "105855106317534",
-   "max": null,
-   "ovr": null,
-   "status": "confirmed",
-   "t": "2026-11-23",
-   "type": "Pinned",
-   "rating": "93.38"
+  "belgium|joaquin seys|LB|Highlight|94": {
+   "id": "105874970541278",
+   "type": "Highlight",
+   "ovr": 81,
+   "max": 94,
+   "rating": "94.43",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "belgium|jorne spileers|CB|Standard|71": {
    "id": "158650",
@@ -3591,15 +3591,15 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
-  "brazil|ayrton lucas|LB|Highlight|92": {
-   "asof": "2026-09-24",
-   "id": "53990960246667",
-   "max": 92,
-   "ovr": 92,
-   "status": "confirmed",
-   "t": "2026-11-23",
+  "brazil|ayrton lucas|LB|Highlight|93": {
+   "id": "55073023569803",
    "type": "Trending",
-   "rating": "92.96"
+   "ovr": 93,
+   "max": 93,
+   "rating": "93.98",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "brazil|bebeto|CF|EpicBigTime|": {
    "asof": "2026-03-22",
@@ -4040,14 +4040,14 @@
    "rating": "99.41"
   },
   "brazil|leo ortiz|CB|Highlight|93": {
-   "asof": "2026-03-22",
-   "id": "105816451563890",
+   "id": "55073023574386",
+   "type": "Trending",
+   "ovr": 93,
    "max": 93,
-   "ovr": 80,
-   "status": "confirmed",
-   "t": "2026-11-23",
-   "type": "Highlight",
-   "rating": "93.14"
+   "rating": "93.99",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "brazil|leo pereira|CB|Highlight|94": {
    "asof": "2026-03-26",
@@ -4996,6 +4996,16 @@
    "type": "Highlight",
    "rating": "94.09"
   },
+  "burkina-faso|dango ouattara|RMF|Highlight|94": {
+   "id": "52905944166753",
+   "type": "Trending",
+   "ovr": 93,
+   "max": 95,
+   "rating": "94.01",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
+  },
   "burkina-faso|edmond tapsoba|CB|Highlight|94": {
    "asof": "2026-09-06",
    "id": "52889569588649",
@@ -5015,30 +5025,12 @@
    "status": "confirmed",
    "t": "2026-12-03"
   },
-  "burkina-faso|georgi minoungou|LWF|Standard|70": {
-   "id": "162646",
-   "type": "Standard",
-   "ovr": 70,
-   "max": 70,
-   "rating": "70.94",
-   "status": "confirmed",
-   "t": "2026-12-03"
-  },
   "burkina-faso|georgi minoungou|RMF|Standard|70": {
    "id": "84048726",
    "type": "Standard",
    "ovr": 70,
    "max": 70,
    "rating": "70.12",
-   "status": "confirmed",
-   "t": "2026-12-03"
-  },
-  "burkina-faso|gustavo sangare|DMF|Standard|69": {
-   "id": "84023432",
-   "type": "Standard",
-   "ovr": 69,
-   "max": 69,
-   "rating": "69.05",
    "status": "confirmed",
    "t": "2026-12-03"
   },
@@ -5113,15 +5105,6 @@
    "status": "confirmed",
    "t": "2026-11-24",
    "rating": "73.08"
-  },
-  "burkina-faso|lohann doucet|DMF|Standard|69": {
-   "id": "151924",
-   "type": "Standard",
-   "ovr": 69,
-   "max": 69,
-   "rating": "69.29",
-   "status": "confirmed",
-   "t": "2026-12-03"
   },
   "burkina-faso|nasser djiga|CB|Standard|72": {
    "id": "84032530",
@@ -6652,14 +6635,15 @@
    "type": "Standard",
    "rating": "73.27"
   },
-  "colombia|cucho hernandez|CF|Standard|76": {
-   "id": "117934",
-   "max": 76,
-   "ovr": 76,
-   "status": "confirmed",
-   "t": "2026-11-23",
-   "type": "Standard",
-   "rating": "76.34"
+  "colombia|cucho hernandez|CF|Highlight|93": {
+   "id": "52913460333742",
+   "type": "Trending",
+   "ovr": 93,
+   "max": 95,
+   "rating": "93.91",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "colombia|daniel giraldo|DMF|Standard|72": {
    "id": "119923",
@@ -7415,15 +7399,6 @@
    "status": "confirmed",
    "t": "2026-12-03"
   },
-  "congo-dr|chadrac akolo|CF|Standard|72": {
-   "id": "16910179",
-   "type": "Standard",
-   "ovr": 72,
-   "max": 72,
-   "rating": "72.42",
-   "status": "confirmed",
-   "t": "2026-12-03"
-  },
   "congo-dr|chancel mbemba|CB|Standard|74": {
    "id": "83945886",
    "type": "Standard",
@@ -7460,15 +7435,6 @@
    "t": "2026-11-23",
    "rating": "72.68"
   },
-  "congo-dr|fiston mayele|CF|Standard|72": {
-   "id": "84059896",
-   "type": "Standard",
-   "ovr": 72,
-   "max": 72,
-   "rating": "72.52",
-   "status": "confirmed",
-   "t": "2026-12-03"
-  },
   "congo-dr|gael kakuta|AMF|Standard|72": {
    "id": "83925017",
    "type": "Standard",
@@ -7484,15 +7450,6 @@
    "ovr": 71,
    "max": 71,
    "rating": "71.74",
-   "status": "confirmed",
-   "t": "2026-12-03"
-  },
-  "congo-dr|jackson muleka|CF|Standard|72": {
-   "id": "140554",
-   "type": "Standard",
-   "ovr": 72,
-   "max": 72,
-   "rating": "72.37",
    "status": "confirmed",
    "t": "2026-12-03"
   },
@@ -7550,14 +7507,15 @@
    "t": "2026-11-23",
    "rating": "72.17"
   },
-  "congo-dr|ngal'ayel mukau|DMF|Standard|72": {
-   "id": "159509",
-   "type": "Standard",
-   "ovr": 72,
-   "max": 72,
-   "rating": "72.80",
-   "status": "confirmed",
-   "t": "2026-11-26"
+  "congo-dr|noah mbamba|DMF|Highlight|93": {
+   "id": "105901008761190",
+   "type": "Highlight",
+   "ovr": 80,
+   "max": 93,
+   "rating": "93.12",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "congo-dr|noah sadiki|CMF|Highlight|94": {
    "asof": "2026-07-04",
@@ -7641,15 +7599,6 @@
    "status": "confirmed",
    "t": "2026-11-26",
    "rating": "73.02"
-  },
-  "congo-dr|yannick bolasie|CF|Standard|72": {
-   "id": "59749",
-   "type": "Standard",
-   "ovr": 72,
-   "max": 72,
-   "rating": "72.07",
-   "status": "confirmed",
-   "t": "2026-12-03"
   },
   "congo-dr|yoane wissa|CF|Highlight|94": {
    "asof": "2026-07-04",
@@ -8566,14 +8515,14 @@
    "rating": "93.99"
   },
   "croatia|petar sucic|CMF|Highlight|93": {
-   "asof": "2026-10-08",
-   "id": "105892418847419",
-   "max": 93,
+   "id": "52913460380347",
+   "type": "Trending",
    "ovr": 93,
-   "status": "confirmed",
-   "t": "2026-11-23",
-   "type": "Highlight",
-   "rating": "93.96"
+   "max": 95,
+   "rating": "93.99",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "croatia|petar sucic|DMF|Highlight|93": {
    "asof": "2026-05-14",
@@ -9098,14 +9047,14 @@
    "t": "2026-12-02"
   },
   "denmark|andreas christensen|CB|Highlight|93": {
-   "asof": "2026-04-14",
-   "id": "105805445698981",
-   "max": 93,
-   "ovr": 81,
-   "status": "confirmed",
-   "t": "2026-11-23",
+   "id": "105893224093093",
    "type": "Highlight",
-   "rating": "93.40"
+   "ovr": 93,
+   "max": 93,
+   "rating": "93.98",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "denmark|carlo holse|AMF|Standard|72": {
    "id": "116671",
@@ -9163,15 +9112,6 @@
    "status": "confirmed",
    "t": "2026-11-23",
    "rating": "72.58"
-  },
-  "denmark|jannik vestergaard|CB|Standard|74": {
-   "id": "112433",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 74,
-   "rating": "74.72",
-   "status": "confirmed",
-   "t": "2026-12-03"
   },
   "denmark|joachim andersen|CB|Standard|78": {
    "id": "103551",
@@ -9288,6 +9228,16 @@
    "status": "confirmed",
    "t": "2026-12-03"
   },
+  "denmark|oliver provstgaard|CB|Highlight|93": {
+   "id": "52905944175082",
+   "type": "Trending",
+   "ovr": 93,
+   "max": 95,
+   "rating": "93.99",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
+  },
   "denmark|patrick dorgu|LB|Highlight|94": {
    "asof": "2026-05-29",
    "id": "105862890947646",
@@ -9309,14 +9259,14 @@
    "rating": "93.41"
   },
   "denmark|peter schmeichel|GK|EpicBigTime|": {
-   "asof": "2026-04-14",
-   "id": "88039581948647",
-   "max": 102,
-   "ovr": 87,
-   "status": "confirmed",
-   "t": "2026-11-23",
+   "id": "88046292835047",
    "type": "Epic",
-   "rating": "99.74"
+   "ovr": 87,
+   "max": 103,
+   "rating": "100.08",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "denmark|pierre-emile højbjerg|CMF|Highlight|95": {
    "asof": "2026-05-10",
@@ -9337,15 +9287,6 @@
    "t": "2026-11-23",
    "type": "Trending",
    "rating": "95.99"
-  },
-  "denmark|rasmus nicolaisen|CB|Standard|74": {
-   "id": "120450",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 74,
-   "rating": "74.97",
-   "status": "confirmed",
-   "t": "2026-12-02"
   },
   "denmark|rasmus nissen kristensen|RB|Standard|75": {
    "id": "120461",
@@ -10137,15 +10078,15 @@
    "type": "Pinned",
    "rating": "97.79"
   },
-  "england|anthony gordon|LWF|Highlight|94": {
-   "asof": "2026-11-05",
-   "id": "52904870401051",
-   "max": 96,
-   "ovr": 94,
-   "status": "confirmed",
-   "t": "2026-11-23",
-   "type": "Trending",
-   "rating": "94.95"
+  "england|anthony gordon|LWF|Showtime|": {
+   "id": "106802683434011",
+   "type": "Showtime",
+   "ovr": 84,
+   "max": 99,
+   "rating": "97.37",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "england|ben white|RB|Showtime|": {
    "asof": "2026-03-19",
@@ -11946,14 +11887,14 @@
    "rating": "100.09"
   },
   "france|loic bade|CB|Highlight|95": {
-   "asof": "2026-05-14",
-   "id": "105845711047948",
-   "max": 95,
-   "ovr": 82,
-   "status": "confirmed",
-   "t": "2026-11-23",
+   "id": "105901008751884",
    "type": "Highlight",
-   "rating": "95.32"
+   "ovr": 81,
+   "max": 95,
+   "rating": "95.53",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "france|lucas chevalier|GK|Highlight|94": {
    "asof": "2026-03-18",
@@ -13125,6 +13066,16 @@
    "type": "Pinned",
    "rating": "95.97"
   },
+  "germany|karim adeyemi|LWF|Highlight|95": {
+   "id": "105893224133686",
+   "type": "Highlight",
+   "ovr": 95,
+   "max": 95,
+   "rating": "95.00",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
+  },
   "germany|karim adeyemi|RWF|Showtime|": {
    "asof": "2026-09-01",
    "id": "106799730668598",
@@ -13234,14 +13185,15 @@
    "type": "Showtime",
    "rating": "100.29"
   },
-  "germany|marc ter stegen|GK|Standard|78": {
-   "id": "61672",
-   "type": "Standard",
-   "ovr": 78,
-   "max": 89,
-   "rating": "78.50",
-   "status": "confirmed",
-   "t": "2026-12-02"
+  "germany|marc ter stegen|GK|Highlight|95": {
+   "id": "105874970439912",
+   "type": "Highlight",
+   "ovr": 82,
+   "max": 95,
+   "rating": "95.43",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "germany|marco reus|LMF|EpicBigTime|": {
    "asof": "2026-03-18",
@@ -16499,15 +16451,6 @@
    "type": "Pinned",
    "rating": "99.64"
   },
-  "italy|fabio miretti|CMF|Standard|73": {
-   "id": "147950",
-   "type": "Standard",
-   "ovr": 73,
-   "max": 73,
-   "rating": "73.92",
-   "status": "confirmed",
-   "t": "2026-12-02"
-  },
   "italy|federico bernardeschi|RWF|Highlight|93": {
    "asof": "2026-09-03",
    "id": "105870138640149",
@@ -16757,15 +16700,6 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
-  "italy|jorginho|CMF|Standard|76": {
-   "id": "59458",
-   "type": "Standard",
-   "ovr": 76,
-   "max": 76,
-   "rating": "76.35",
-   "status": "confirmed",
-   "t": "2026-12-02"
-  },
   "italy|jorginho|DMF|Highlight|93": {
    "asof": "2026-03-22",
    "id": "105817256814658",
@@ -16875,6 +16809,16 @@
    "type": "Trending",
    "rating": "96.73"
   },
+  "italy|marco materazzi|CB|EpicBigTime|": {
+   "id": "88046561196164",
+   "type": "Epic",
+   "ovr": 86,
+   "max": 101,
+   "rating": "99.42",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
+  },
   "italy|marco palestra|RMF|Highlight|94": {
    "asof": "2026-08-13",
    "id": "105873091492244",
@@ -16934,15 +16878,6 @@
    "type": "Trending",
    "rating": "91.77"
   },
-  "italy|matteo pessina|CMF|Standard|75": {
-   "id": "109252",
-   "type": "Standard",
-   "ovr": 75,
-   "max": 75,
-   "rating": "75.30",
-   "status": "confirmed",
-   "t": "2026-12-02"
-  },
   "italy|matteo politano|RWF|Highlight|94": {
    "asof": "2026-03-22",
    "id": "52883127109900",
@@ -16971,15 +16906,6 @@
    "t": "2026-11-23",
    "type": "Trending",
    "rating": "95.99"
-  },
-  "italy|michael folorunsho|CMF|Standard|73": {
-   "id": "115146",
-   "type": "Standard",
-   "ovr": 73,
-   "max": 73,
-   "rating": "73.27",
-   "status": "confirmed",
-   "t": "2026-12-02"
   },
   "italy|michael kayode|RB|Highlight|94": {
    "asof": "2026-09-25",
@@ -17189,15 +17115,6 @@
    "t": "2026-11-23",
    "type": "Epic",
    "rating": "97.54"
-  },
-  "italy|roberto gagliardini|CMF|Standard|74": {
-   "id": "60835",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 74,
-   "rating": "74.01",
-   "status": "confirmed",
-   "t": "2026-12-02"
   },
   "italy|samuele inacio|SS|Highlight|93": {
    "asof": "2026-10-22",
@@ -25545,6 +25462,16 @@
    "type": "Epic",
    "rating": "98.20"
   },
+  "portugal|rafa silva|RMF|Highlight|95": {
+   "id": "105874970438631",
+   "type": "Highlight",
+   "ovr": 82,
+   "max": 95,
+   "rating": "95.48",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
+  },
   "portugal|rafa silva|SS|Highlight|94": {
    "asof": "2026-10-22",
    "id": "105896176839655",
@@ -27367,14 +27294,15 @@
    "type": "Highlight",
    "rating": "93.12"
   },
-  "senegal|pathe ciss|DMF|Standard|74": {
-   "id": "84016807",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 74,
-   "rating": "74.55",
-   "status": "confirmed",
-   "t": "2026-12-02"
+  "senegal|pathe ciss|DMF|Highlight|93": {
+   "id": "105901008748199",
+   "type": "Highlight",
+   "ovr": 80,
+   "max": 93,
+   "rating": "93.32",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "senegal|pathe mboup|LWF|Standard|70": {
    "id": "164694",
@@ -27421,15 +27349,6 @@
    "t": "2026-11-23",
    "type": "BigTime",
    "rating": "97.89"
-  },
-  "senegal|seydou sano|CB|Standard|64": {
-   "id": "16948581",
-   "type": "Standard",
-   "ovr": 64,
-   "max": 64,
-   "rating": "64.88",
-   "status": "confirmed",
-   "t": "2026-12-02"
   },
   "senegal|souleymane basse|LB|Standard|66": {
    "id": "165761",
@@ -28927,14 +28846,14 @@
    "rating": "95.97"
   },
   "spain|fermin lopez|AMF|Highlight|95": {
-   "asof": "2026-11-12",
-   "id": "52905138878220",
-   "max": 97,
+   "id": "105893224150796",
+   "type": "Highlight",
    "ovr": 95,
-   "status": "confirmed",
-   "t": "2026-11-23",
-   "type": "Trending",
-   "rating": "95.97"
+   "max": 95,
+   "rating": "95.07",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "spain|fermin lopez|CMF|Highlight|92": {
    "asof": "2026-03-22",
@@ -31665,24 +31584,6 @@
    "status": "confirmed",
    "t": "2026-12-03"
   },
-  "turkiye|altay bayındır|GK|Standard|72": {
-   "id": "123592",
-   "type": "Standard",
-   "ovr": 72,
-   "max": 72,
-   "rating": "72.46",
-   "status": "confirmed",
-   "t": "2026-12-03"
-  },
-  "turkiye|aral simsir|LWF|Standard|74": {
-   "id": "135959",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 74,
-   "rating": "74.26",
-   "status": "confirmed",
-   "t": "2026-12-02"
-  },
   "turkiye|arda guler|AMF|Highlight|95": {
    "asof": "2026-06-27",
    "id": "56164482165002",
@@ -31772,16 +31673,15 @@
    "t": "2026-11-24",
    "rating": "72.46"
   },
-  "turkiye|can uzun|AMF|Highlight|94": {
-   "approx": true,
-   "asof": "2026-07-30",
-   "id": "105811888216020",
-   "max": 93,
-   "ovr": 80,
-   "status": "confirmed",
-   "t": "2026-11-23",
+  "turkiye|can uzun|AMF|Highlight|95": {
+   "id": "105874970548180",
    "type": "Highlight",
-   "rating": "94.16"
+   "ovr": 82,
+   "max": 95,
+   "rating": "95.24",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "turkiye|cengiz under|RWF|Standard|74": {
    "id": "116230",
@@ -31846,15 +31746,6 @@
    "ovr": 74,
    "max": 74,
    "rating": "74.26",
-   "status": "confirmed",
-   "t": "2026-12-03"
-  },
-  "turkiye|ismail yuksek|DMF|Standard|75": {
-   "id": "139969",
-   "type": "Standard",
-   "ovr": 75,
-   "max": 75,
-   "rating": "75.02",
    "status": "confirmed",
    "t": "2026-12-03"
   },
@@ -31943,15 +31834,6 @@
    "t": "2026-11-23",
    "type": "Showtime",
    "rating": "94.43"
-  },
-  "turkiye|salih ucan|CMF|Standard|70": {
-   "id": "47086",
-   "type": "Standard",
-   "ovr": 70,
-   "max": 70,
-   "rating": "70.54",
-   "status": "confirmed",
-   "t": "2026-12-02"
   },
   "turkiye|semih kılıcsoy|CF|Standard|72": {
    "id": "157155",
@@ -33715,15 +33597,6 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
-  "usa|justin ellis|SS|Standard|69": {
-   "id": "176664",
-   "type": "Standard",
-   "ovr": 69,
-   "max": 69,
-   "rating": "69.96",
-   "status": "confirmed",
-   "t": "2026-12-02"
-  },
   "usa|konrad de la fuente|LWF|Standard|68": {
    "id": "138300",
    "type": "Standard",
@@ -33969,6 +33842,16 @@
    "rating": "74.59",
    "status": "confirmed",
    "t": "2026-12-02"
+  },
+  "usa|timothy weah|RB|Highlight|94": {
+   "id": "105874970496075",
+   "type": "Highlight",
+   "ovr": 81,
+   "max": 94,
+   "rating": "94.42",
+   "status": "likely",
+   "t": "2026-12-03",
+   "asof": "2026-12-03"
   },
   "usa|timothy weah|RMF|Standard|75": {
    "id": "117835",
