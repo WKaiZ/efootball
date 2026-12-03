@@ -21,7 +21,7 @@ Substitutes:
   RWF   Ibrahim Mbaye          RWF   73.55  #20
   AMF   Iliman Ndiaye          RMF   77.42  #13
   CMF   Pape Matar Sarr        CMF   93.12  #17
-  DMF   Idrissa Gueye          DMF   75.44  #5
+  DMF   Pathé Ciss             DMF   93.32  #6
   LB    Ismail Jakobs          LB    73.54  #14
   CB    Mamadou Sarr           CB    74.60  #2
   CB    Arouna Sangante        CB    73.64  #15
@@ -30,39 +30,38 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
-  WILD  Boulaye Dia            CF    75.35  #9
+  WILD  Idrissa Gueye          DMF   75.44  #5
 
 Second Squad
 
 Starters:
   SLOT  PLAYER                 POS  RATING  NO.
-  CF    Habib Diallo           CF    74.11  #20
+  CF    Boulaye Dia            CF    75.35  #9
   LWF   Assane Diao            LWF   74.32  #7
   RWF   Malick Mbaye           RWF   68.02  #11
   AMF   Ismaïla Sarr           AMF   94.05  #18
   CMF   Pape Gueye             CMF   93.99  #26
-  DMF   Pathé Ciss             DMF   74.55  #6
+  DMF   Cheikh Niasse          DMF   72.95  #19
   LB    Souleymane Basse       LB    66.08  #13
   CB    Abdoulaye Seck         CB    73.52  #4
   CB    Moustapha Mbow         CB    73.07  #22
-  RB    Ilay Camara            RB    69.71  #2
+  RB    Bouna Sarr             RB    70.37  #20
   GK    Mory Diaw              GK    72.45  #23
 
 Substitutes:
   SLOT  PLAYER                 POS  RATING  NO.
-  CF    Mbaye Diagne           CF    73.53  #9
+  CF    Cherif Ndiaye          CF    72.39  #15
   LWF   Issa Soumaré           LWF   73.23  #12
-  RWF   Krépin Diatta          RMF   74.84  #15
+  RWF   Papa Amadou Diallo     LWF   68.62  #10
   AMF   Rassoul Ndiaye         CMF   70.64  #24
-  CMF   Habib Diarra           CMF   74.24  #21
-  DMF   Cheikh Niasse          DMF   72.95  #19
-  LB    VACANT
+  CMF   Habib Diarra           CMF   74.24  #6
+  DMF   Dion Lopy              DMF   72.22  #21
+  LB    Abdou Aziz Ndiaye      RB    64.00  #27
   CB    Ousseynou Ba           CB    71.68  #14
   CB    Nobel Mendy            CB    71.40  #28
-  RB    Abdou Aziz Ndiaye      RB    64.00  #27
+  RB    Ilay Camara            RB    69.71  #2
   GK    Bingourou Kamara       GK    71.75  #1
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
-  WILD  Dion Lopy              DMF   72.22  #8
   WILD  Mamour Ndiaye          GK    68.65  #16

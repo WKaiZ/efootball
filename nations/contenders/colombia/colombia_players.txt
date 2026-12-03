@@ -1,3 +1,4 @@
+Cucho Hernández, CF, 93.91, False, Highlight, [CF, LWF, RWF], [SS, LMF, RMF]
 Luis Díaz, LWF, 97.29, False, Showtime, [LWF, CF, LMF], [RWF, RMF]
 James Rodríguez, RWF, 98.81, False, Showtime, [AMF, CMF, RWF, SS], [LWF, CF, LMF, RMF]
 Jhon Arias, RWF, 94.34, True, Highlight, [LMF, LWF, AMF, CMF, RWF, RMF], [SS, DMF]
@@ -7,7 +8,6 @@ Yerry Mina, CB, 93.36, False, Highlight, [CB], []
 
 Jhon Durán, CF, 77.35, False, Standard, [CF], [SS]
 Jhon Córdoba, CF, 77.21, False, Standard, [CF], [SS]
-Cucho Hernández, CF, 76.34, False, Standard, [CF, LWF, RWF], [SS, LMF, RMF]
 Duván Zapata, CF, 76.29, False, Standard, [CF], [SS]
 Luis Suarez, CF, 75.09, True, Standard, [CF], [LWF, LMF, SS, AMF]
 Camilo Durán, CF, 72.07, True, Standard, [CF, RWF, RMF], [LWF, LMF, SS]

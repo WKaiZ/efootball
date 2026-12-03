@@ -11,10 +11,10 @@ import gameplan.formation as formation
 from gameplan.builder import build_gameplan
 from gameplan.constants import DB_PATH
 from gameplan.models import Assignment
-from gameplan.jerseys import jersey_prefs_for_player
+from gameplan.jerseys import jersey_cache, jersey_prefs_for_player
 from gameplan.candidates import report_candidates
 from gameplan.data import load_roles, resolve_country_paths
-from gameplan.formation_selection import choose_formation
+from gameplan.formation_selection import choose_formation_plan
 
 
 BENCH_GROUPS = (
@@ -177,6 +177,13 @@ def _plan(conn, roles_by_pos, slots):
     return build_gameplan(conn, roles_by_pos)
 
 
+def _formation_and_plan(conn, roles_by_pos):
+    """choose_formation, then _plan with those slots, reusing the gameplan choose_formation built for them."""
+    slots, rendered = choose_formation_plan(conn, roles_by_pos)
+    formation.FORMATION[:] = slots
+    return slots, (rendered if roles_by_pos else _plan(conn, roles_by_pos, slots))
+
+
 def _country_group(out_path):
     country_dir = os.path.dirname(os.path.abspath(out_path))
     return os.path.basename(os.path.dirname(country_dir))
@@ -191,10 +198,13 @@ def _display_width(text):
 
 
 def draft_squads(conn, roles_by_pos, group):
+    with jersey_cache():
+        return _draft_squads(conn, roles_by_pos, group)
+
+
+def _draft_squads(conn, roles_by_pos, group):
     squad_count = SQUADS_PER_GROUP.get(group, 1)
-    primary_formation = choose_formation(conn, roles_by_pos)
-    formation.FORMATION[:] = primary_formation
-    starter_asg, sub_asg, wildcard_asgs = _plan(conn, roles_by_pos, primary_formation)
+    primary_formation, (starter_asg, sub_asg, wildcard_asgs) = _formation_and_plan(conn, roles_by_pos)
 
     if squad_count > 1:
         squads = [(primary_formation, starter_asg, sub_asg, wildcard_asgs)]
@@ -202,9 +212,7 @@ def draft_squads(conn, roles_by_pos, group):
         while len(squads) < squad_count:
             _slots, _st, _sb, _wc = squads[-1]
             remaining = _exclude_cards(remaining, _squad_card_keys(_st, _sb, _wc))
-            slots = choose_formation(conn, remaining)
-            formation.FORMATION[:] = slots
-            st, sb, wc = _plan(conn, remaining, slots)
+            slots, (st, sb, wc) = _formation_and_plan(conn, remaining)
             squads.append((slots, st, sb, wc))
         return squads
 

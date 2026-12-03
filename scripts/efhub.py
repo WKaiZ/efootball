@@ -312,7 +312,10 @@ def list_change(entry, ovr=None, pos=None):
 def _entry_due(entry, ovr, today, pos=None):
     if not entry or "rating" not in entry:
         return True
-    if ovr is not None and entry.get("ovr") != int(ovr):
+    # Compare pesdb's OVR with the pesdb OVR the entry was fetched for: efHUB's own OVR can differ from
+    # pesdb's for the same card (71 vs 73), which made such entries due again on every single lookup.
+    known = entry.get("pesdb_ovr")
+    if ovr is not None and (entry.get("ovr") if known is None else known) != int(ovr):
         return True
     if list_change(entry, ovr, pos):
         return True

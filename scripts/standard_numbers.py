@@ -1085,8 +1085,12 @@ def _search_name(how):
     return m.group(1) if m else None
 
 
+def _needs_reverify(hit):
+    return not (hit.get("club_ok") or not hit.get("tm_id") or hit.get("how", "").startswith("manual override"))
+
+
 async def _reverify(session, country, card, hit):
-    if hit.get("club_ok") or not hit.get("tm_id") or hit.get("how", "").startswith("manual override"):
+    if not _needs_reverify(hit):
         return hit, None
     ok, ev = await verify_club(session, card, hit["tm_id"])
     if ok:
@@ -1174,6 +1178,43 @@ def _not_found(country, card, names, rejected, errors):
     return entry
 
 
+def _settled_from_cache(conn, hit, label, cid):
+    """The result for a valid, club-checked cache entry, or None when Transfermarkt has to be asked again
+    (status numbers but the jersey rows are gone from pes.db)."""
+    pid = hit.get("tm_id")
+    db_nums = tm_numbers(conn, pid, label) if pid else []
+    if hit["status"] == NUMBERS and db_nums:
+        STATS["cache_hits"] += 1
+        return _result(hit, db_nums, cached=True)
+    if hit["status"] == NO_NUMBERS and db_nums:
+        hit = {**hit, "status": NUMBERS, "numbers": db_nums, "note": "Transfermarkt numbers found in pes.db"}
+        _put(cid, hit)
+        STATS["cache_hits"] += 1
+        return _result(hit, db_nums, cached=True)
+    if hit["status"] != NUMBERS:
+        STATS["cache_hits"] += 1
+        return _result(hit, [], cached=True)
+    return None
+
+
+def cached_result(country, card):
+    """check_cards' answer for one card when the cache alone settles it, else None. Starts no browser and
+    skips check_cards' per-call housekeeping, which costs ~0.3 s even for a cache hit."""
+    country = normalize_name(country)
+    label = country_display_name(country)
+    cid = str(card["id"])
+    hit = load_entry(cid)
+    if not hit or hit.get("nation") != country or not _entry_valid(hit):
+        return None
+    if migrate_nation_reject(hit, label) or _needs_reverify(hit):
+        return None
+    conn = init_db()
+    try:
+        return _settled_from_cache(conn, hit, label, cid)
+    finally:
+        conn.close()
+
+
 async def check_card(session, country, card, refresh=False):
     try:
         return await _check_card(session, country, card, refresh)
@@ -1195,19 +1236,10 @@ async def _check_card(session, country, card, refresh=False):
             hit = moved
         hit, retry = await _reverify(session, country, card, hit)
     if hit and hit.get("nation") == country and not refresh and _entry_valid(hit):
+        settled = _settled_from_cache(session.conn, hit, label, cid)
+        if settled:
+            return settled
         pid = hit.get("tm_id")
-        db_nums = tm_numbers(session.conn, pid, label) if pid else []
-        if hit["status"] == NUMBERS and db_nums:
-            STATS["cache_hits"] += 1
-            return _result(hit, db_nums, cached=True)
-        if hit["status"] == NO_NUMBERS and db_nums:
-            hit = {**hit, "status": NUMBERS, "numbers": db_nums, "note": "Transfermarkt numbers found in pes.db"}
-            _put(cid, hit)
-            STATS["cache_hits"] += 1
-            return _result(hit, db_nums, cached=True)
-        if hit["status"] != NUMBERS:
-            STATS["cache_hits"] += 1
-            return _result(hit, [], cached=True)
         status, nums, note = await _numbers_for_id(
             session, card, pid, label, trust_id=hit.get("how", "").startswith("manual override"))
         if status is None:

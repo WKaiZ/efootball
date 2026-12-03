@@ -1,4 +1,5 @@
 import os
+from functools import lru_cache
 
 DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pes.db")
 
@@ -16,4 +17,9 @@ MATCH_STAGES = (
 
 
 def is_standard(p):
-    return p.card_type.strip().lower() not in NON_STANDARD
+    return _standard_type(p.card_type)
+
+
+@lru_cache(maxsize=None)
+def _standard_type(card_type):
+    return card_type.strip().lower() not in NON_STANDARD

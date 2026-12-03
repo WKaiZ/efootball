@@ -17,7 +17,7 @@ Starters:
 Substitutes:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Fábio Silva          CF    93.96  #18
-  LMF   João Félix           LWF   95.38  #11
+  LMF   Rafa Silva           RMF   95.48  #6
   RWF   Ricardo Quaresma     RWF   97.38  #27
   AMF   Rui Costa            AMF   98.11  #10
   CMF   Deco                 CMF   96.53  #16
@@ -37,10 +37,10 @@ Second Squad
 Starters:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Gonçalo Guedes       LMF   93.76  #19
-  LWF   Pedro Neto           LWF   94.91  #17
+  LWF   João Félix           LWF   95.38  #10
   RMF   Luís Figo            RMF  100.33  #7
-  AMF   Francisco Conceição  AMF   93.50  #14
-  CMF   Bernardo Silva       CMF   95.64  #10
+  AMF   Pedro Neto           AMF   94.01  #17
+  CMF   Bernardo Silva       CMF   95.64  #11
   DMF   Vitinha              DMF   97.75  #23
   LB    João Cancelo         LB    94.50  #20
   CB    Tomás Araújo         CB    95.26  #4
@@ -52,10 +52,10 @@ Substitutes:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Andre Silva          CF    73.33  #9
   LWF   Matheus Nunes        LWF   93.98  #18
-  RMF   Francisco Trincão    RWF   78.17  #16
+  RMF   Francisco Conceição  RMF   94.37  #14
   AMF   Ricardo Horta        AMF   76.85  #21
   CMF   Mateus Fernandes     CMF   95.30  #6
-  DMF   João Palhinha        DMF   78.20  #11
+  DMF   João Palhinha        DMF   78.20  #16
   LB    Nazinho              LB    69.62  #5
   CB    Danilo Pereira       CB    93.22  #13
   CB    VACANT

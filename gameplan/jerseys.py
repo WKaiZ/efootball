@@ -1,5 +1,37 @@
+from contextlib import contextmanager
+
 from gameplan.constants import SUB_WING_SLOTS, is_standard
 from gameplan.formation import FORMATION
+
+# Inside jersey_cache(), each player's jersey history is read and digested once instead of on every
+# lookup (a draft asks ~20 times per player). Nothing writes the jersey table during a draft.
+_CACHE = {}
+_DEPTH = [0]
+
+
+@contextmanager
+def jersey_cache():
+    _DEPTH[0] += 1
+    try:
+        yield
+    finally:
+        _DEPTH[0] -= 1
+        if not _DEPTH[0]:
+            _CACHE.clear()
+
+
+def _cached(kind, conn, player_id, compute):
+    if not _DEPTH[0]:
+        return compute()
+    key = (kind, id(conn), player_id)
+    if key not in _CACHE:
+        _CACHE[key] = compute()
+    return _CACHE[key]
+
+
+def _jersey_numbers(conn, player_id):
+    return _cached("numbers", conn, player_id, lambda: [int(r[0]) for r in conn.execute(
+        "SELECT number FROM jersey WHERE player_id = ? ORDER BY idx ASC", (player_id,)).fetchall()])
 
 
 def _pref_list(nums):
@@ -13,15 +45,14 @@ def _pref_list(nums):
 
 
 def load_jersey_stats(conn, player_id):
-    cur = conn.cursor()
-    cur.execute(
-        "SELECT number FROM jersey WHERE player_id = ? ORDER BY idx ASC",
-        (player_id,),
-    )
-    rows = cur.fetchall()
-    if not rows:
+    most_recent, overall_prefs, recent_prefs = _cached("stats", conn, player_id,
+                                                       lambda: _jersey_stats(_jersey_numbers(conn, player_id)))
+    return most_recent, list(overall_prefs), list(recent_prefs)
+
+
+def _jersey_stats(all_nums):
+    if not all_nums:
         return None, [], []
-    all_nums = [int(r[0]) for r in rows]
     most_recent = all_nums[0]
     recent_slice = all_nums[:10]
     overall_prefs = _pref_list(all_nums)
@@ -30,19 +61,8 @@ def load_jersey_stats(conn, player_id):
 
 
 def _ordered_unique_jersey_sequence(conn, player_id):
-    cur = conn.cursor()
-    cur.execute(
-        "SELECT number FROM jersey WHERE player_id = ? ORDER BY idx ASC",
-        (player_id,),
-    )
-    seq = [int(r[0]) for r in cur.fetchall()]
-    seen = set()
-    ordered_unique = []
-    for n in seq:
-        if n not in seen:
-            seen.add(n)
-            ordered_unique.append(n)
-    return ordered_unique
+    return list(_cached("unique", conn, player_id,
+                        lambda: list(dict.fromkeys(_jersey_numbers(conn, player_id)))))
 
 
 def card_priority(card_type):

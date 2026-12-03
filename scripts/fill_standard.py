@@ -380,6 +380,18 @@ def current_cards(country, cards, pos=None):
     return out
 
 
+def current_iter(country, cards, positions):
+    """current_cards for a stream: Standard cards still listed, at one of `positions`, each once, read lazily."""
+    seen = set()
+    for c in cards:
+        if c["id"] in seen:
+            continue
+        seen.add(c["id"])
+        for cur in current_cards(country, [c]):
+            if cur["pos"] in positions and cur.get("type", "Standard") == "Standard":
+                yield cur
+
+
 def _nation_list(country, pos, lists):
     if pos not in lists:
         lists[pos] = cardfetch.standard_cards(country, pos)
@@ -876,6 +888,15 @@ def _squad(sim, name):
     return next((s for s in sim["squads"] if s["name"] == name), None)
 
 
+def special_wildcard(t, sim):
+    if t["section"] != "wildcard":
+        return None
+    cur = (_squad(sim, t["squad"]) or {}).get("wildcards") or []
+    i = int(t["slot"][4:]) - 1
+    occ = cur[i] if i < len(cur) else None
+    return occ if occ is not None and not squad_sim._standard(occ) else None
+
+
 def still_worse(t, sim):
     sq = _squad(sim, t["squad"])
     if sq is None:
@@ -954,6 +975,8 @@ def upgrade_targets(sim, taken=()):
             cur = sq["wildcards"]
             for i in range(1 + squad_sim._vacancies(sq)):
                 occ = cur[i] if i < len(cur) else None
+                if occ is not None and not squad_sim._standard(occ):
+                    continue
                 reason = "VACANT" if occ is None else f"wildcard by rating {occ['rating']:.2f}"
                 out.append({"squad": sq["name"], "section": "wildcard", "slot": f"WILD{i + 1}",
                             "reason": f"upgrade: {reason}", "before": occ, "after": occ})
@@ -1189,15 +1212,20 @@ class Search:
         return None
 
     def cards_at(self, positions):
-        out, seen = [], set()
-        for pos in positions:
+        """Standard cards at these main positions ([None]: all), highest OVR first. Position lists already
+        cached in full (the sync reads most of them) are used as they are; otherwise pesdb is read by OVR,
+        a page at a time, only as far as the walk gets."""
+        everywhere = positions == [None]
+        want = list(cardfetch.POSITIONS) if everywhere else list(positions)
+        for pos in want:
             if pos not in self.lists:
-                self.lists[pos] = cardfetch.standard_cards(self.country, pos)[0]
-            for c in current_cards(self.country, self.lists[pos], pos):
-                if c["id"] not in seen and c.get("type", "Standard") == "Standard":
-                    seen.add(c["id"])
-                    out.append(c)
-        return sorted(out, key=lambda c: -c["ovr"])
+                self.lists[pos] = cardfetch.cached_standard_cards(self.country, pos)
+        if all(self.lists[pos] is not None for pos in want):
+            cards = sorted((c for pos in want for c in self.lists[pos]), key=lambda c: -c["ovr"])
+        else:
+            cards = cardfetch.ranked_cards(self.country, None if everywhere else want,
+                                           label="all positions" if everywhere else "/".join(want))
+        return current_iter(self.country, cards, want)
 
     def efhub_entry(self, card):
         cid = (str(card["id"]), card.get("pos"), card["ovr"])
@@ -1295,7 +1323,7 @@ class Search:
             if r["position"] == card["pos"]:
                 return "skip"
             return self.relink(n, card, t, f"card #{card['id']} is now a Standard {card['pos']} card (position "
-                                           f"changed in an update)")
+                                           f"changed in an update)", forced=True)
         try:
             rating, _prof, _semi = self.efhub_entry(card)
         except efhub.Blocked:
@@ -1310,7 +1338,7 @@ class Search:
             return "skip"
         return self.relink(n, card, t, f"higher-rated Standard card of the same player ({how})")
 
-    def relink(self, n, card, t, why):
+    def relink(self, n, card, t, why, forced=False):
         try:
             rating, prof, semi = self.efhub_entry(card)
         except efhub.Blocked:
@@ -1328,10 +1356,28 @@ class Search:
                 (self.country, pid, card["pos"])).fetchone():
             self.log(card, "-", "skipped", f"{r['name']} already has a {card['pos']} row in the players file")
             return "skip"
+        relink_sql = ("UPDATE game_data SET position = ?, rating = ?, proficient_positions = ?, "
+                      "semiproficient_positions = ? WHERE country = ? AND player_id = ? AND position = ?",
+                      (card["pos"], rating, ",".join(prof), ",".join(semi), self.country, pid, r["position"]))
+        if not forced:
+            # A higher rating alone doesn't make the other card better for the squad: a winger card can drop
+            # out of the squad where the player's midfield card held a bench spot. Keep the current card
+            # when the swap would leave any slot worse. (A card whose own position changed always moves.)
+            c.execute("SAVEPOINT relink_probe")
+            try:
+                c.execute(*relink_sql)
+                trial = self.simulate()
+            finally:
+                c.execute("ROLLBACK TO relink_probe")
+                c.execute("RELEASE relink_probe")
+            hurt = squad_sim.worse_slots(self.sim, trial)
+            if hurt:
+                self.log(card, "-", "skipped", f"keeping {r['name']}'s {r['position']} "
+                         f"{float(r['rating']):.2f} card: relinking would make "
+                         + "; ".join(f"{w['squad']} {w['section']} {w['slot']} worse ({w['reason']})" for w in hurt))
+                return "kept"
         c.execute("BEGIN")
-        c.execute("UPDATE game_data SET position = ?, rating = ?, proficient_positions = ?, "
-                  "semiproficient_positions = ? WHERE country = ? AND player_id = ? AND position = ?",
-                  (card["pos"], rating, ",".join(prof), ",".join(semi), self.country, pid, r["position"]))
+        c.execute(*relink_sql)
         c.execute("COMMIT")
         old_id = self.row_card.get(n)
         a = next(x for x in self.plan if x["line"] == n)
@@ -1383,7 +1429,9 @@ class Search:
         return sim, placements(sim, pid, card["pos"])
 
     def numbers(self, card):
-        nums = asyncio.run(standard_numbers.check_cards(self.country, [card]))[str(card["id"])]
+        nums = standard_numbers.cached_result(self.country, card)
+        if nums is None:
+            nums = asyncio.run(standard_numbers.check_cards(self.country, [card]))[str(card["id"])]
         if nums.get("status") not in (standard_numbers.NUMBERS, standard_numbers.NO_NUMBERS):
             self.__dict__.setdefault("unresolved", [])
             if not any(c["id"] == card["id"] for c, _w in self.unresolved):
@@ -1514,7 +1562,14 @@ class Search:
     def tier_cards(self, kind, positions):
         if kind == "main":
             return self.cards_at(positions)
-        return [c for c in self.cards_at([None]) if c["pos"] not in positions]
+        # pesdb filters by proficiency itself: only other main positions that play the slot, by OVR.
+        # The semi tier reads "semi-proficient or better"; efHUB's positions drop the proficient ones.
+        slot = positions[0]
+        others = [p for p in cardfetch.POSITIONS if p != slot]
+        level, what = (2, "proficient") if kind == "proficient" else (1, "semi-proficient or better")
+        cards = cardfetch.ranked_cards(self.country, others, plays=(slot, level),
+                                       label=f"other positions {what} at {slot}")
+        return current_iter(self.country, cards, others)
 
     def known_positions(self, card):
         cid = str(card["id"])
@@ -1537,6 +1592,11 @@ class Search:
         if not still_open(t, self.sim):
             self.note(done)
             return
+        special = special_wildcard(t, self.sim)
+        if special:
+            self.note(f"skipped: the wildcard is now {_short(special)}, a {special['card_type']} card no Standard "
+                      f"card can outrate")
+            return
         for i, (kind, positions) in enumerate(self.tiers(t)):
             if i and not still_open(t, self.sim):
                 self.note(done)
@@ -1554,21 +1614,14 @@ class Search:
         scope = "all positions" if positions == [None] else "/".join(positions)
         cands = self.tier_cards(kind, positions)
         tier = f"tier {TIER_NAMES[kind]} {scope}"
-        if kind == "main":
-            fresh = sum(1 for c in cands if c["id"] not in self.planned_ids and not self.in_file(c))
-            self.note(f"{tier}: {len(cands)} cards, {fresh} not in the players file, walking by OVR")
-        else:
-            known = [self.known_positions(c) for c in cands
-                     if c["id"] not in self.planned_ids and not self.in_file(c)]
-            listed = sum(1 for k in known if k and in_tier(kind, slot, *k))
-            unlisted = sum(1 for k in known if k and not in_tier(kind, slot, *k))
-            self.note(f"{tier}: {len(cands)} cards at other main positions, {len(known)} not in the "
-                      f"players file ({listed} known to list {slot}, {unlisted} known not to, "
-                      f"{len(known) - listed - unlisted} unchecked), walking by OVR")
+        self.note(f"{tier}: walking by OVR" + ("" if kind == "main" else
+                  f" through other main positions that pesdb lists as playing {slot}"))
         skipped_in_file = []
         not_listed = 0
+        looked = 0
         result = None
         for card in cands:
+            looked += 1
             card = dict(card)
             if card["id"] in self.planned_ids:
                 continue
@@ -1587,6 +1640,9 @@ class Search:
                 if done == "made":
                     result = (card, card["_rating"])
                     break
+                if done == "kept":
+                    seen[card["id"]] = (f"{own[1]['name']} keeps the {own[1]['position']} card, which "
+                                        f"serves the squad better")
                 if done == "skip":
                     seen[card["id"]] = (f"card #{card['id']} already linked to {own[1]['name']} "
                                         f"({own[1]['position']})" if own[2] == "same card"
@@ -1604,14 +1660,16 @@ class Search:
                 continue
             best = card["ovr"] + 0.99
             sim, places = self.probe(card, best, *best_case(kind, card, slot))
-            if verdict(t, places) != "made" and self.probe_as:
+            best_verdict = verdict(t, places)
+            if best_verdict != "made" and self.probe_as:
                 self.log(card, "-", "skipped", f"best case {best:.2f}{TIER_CASE[kind].format(slot=slot)}: "
                          f"{_where(sim, places)}; {self.probe_as}, the drafter keeps one card per player")
                 continue
-            if verdict(t, places) != "made":
+            if best_verdict == "out":
                 self.log(card, "-", "pre-screen stop", f"best case {best:.2f}{TIER_CASE[kind].format(slot=slot)}"
                          f" + unique number: {_where(sim, places)}", "lower OVR cannot do better")
                 break
+            best_where = _where(sim, places)
             try:
                 rating, prof, semi = self.efhub_entry(card)
             except efhub.Blocked:
@@ -1627,6 +1685,11 @@ class Search:
                 continue
             sim, places = self.probe(card, rating, prof, semi)
             if verdict(t, places) != "made":
+                if best_verdict == "elsewhere":
+                    self.log(card, "-", "skipped", f"best case {best:.2f}{TIER_CASE[kind].format(slot=slot)} "
+                             f"lands {best_where}; exact rating + unique number: {_where(sim, places)}",
+                             "that slot gets its own search")
+                    continue
                 if not places:
                     self.log(card, "-", "skipped", "exact rating + unique number: not selected")
                     continue
@@ -1675,6 +1738,8 @@ class Search:
             self.note(f"already in players file: {len(skipped_in_file)} (" + "; ".join(skipped_in_file) + ")")
         if self.verbose and not_listed:
             self.note(f"not listing {slot} as {TIER_NAMES[kind]} (efHUB positions already known): {not_listed}")
+        if self.verbose:
+            self.note(f"{tier}: looked at {looked} card(s)")
         return result
 
     def bonus_add(self, card, rating, prof, semi, exact, why, t):
@@ -1716,6 +1781,8 @@ class Search:
         pool = self.cards_at([card["pos"]]) if kind == "main" else self.tier_cards(kind, positions)
         for c in pool:
             c = dict(c)
+            if c["ovr"] < level - 1:
+                break  # pool runs highest OVR first; reading further would only fetch pages for nothing
             if c["id"] in self.planned_ids or abs(c["ovr"] - level) > 1 or self.in_file(c):
                 continue
             if kind != "main":

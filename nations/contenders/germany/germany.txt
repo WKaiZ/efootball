@@ -46,12 +46,12 @@ Starters:
   CB    Joshua Kimmich          CB    95.94  #6
   CB    Waldemar Anton          CB    95.45  #3
   RB    Jonas Hofmann           AMF   94.03  #18
-  GK    Kevin Trapp             GK    94.34  #12
+  GK    Marc ter Stegen         GK    95.43  #1
 
 Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
   CF    Jonathan Burkardt       CF    95.09  #7
-  LWF   Kevin Schade            LWF   94.09  #9
+  LWF   Karim Adeyemi           LWF   95.00  #16
   RWF   Florian Wirtz           SS    95.90  #17
   AMF   Thomas Müller           AMF   95.36  #13
   CMF   İlkay Gündoğan          CMF   77.18  #21
@@ -60,9 +60,9 @@ Substitutes:
   CB    Robert Andrich          CB    94.99  #23
   CB    Malick Thiaw            CB    94.99  #2
   RB    Thilo Kehrer            CB    76.32  #15
-  GK    Oliver Baumann          GK    94.22  #1
+  GK    Kevin Trapp             GK    94.34  #12
 
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
-  WILD  Angelo Stiller          DMF   95.29  #16
   WILD  Deniz Undav             CF    94.96  #26
+  WILD  Kevin Schade            LWF   94.09  #9

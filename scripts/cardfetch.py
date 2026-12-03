@@ -1,3 +1,4 @@
+import functools
 import html
 import json
 import os
@@ -76,7 +77,12 @@ class Unavailable(Exception):
 
 
 def norm(s):
-    s = unicodedata.normalize("NFKD", s or "").lower()
+    return _norm(s or "")
+
+
+@functools.lru_cache(maxsize=65536)
+def _norm(s):
+    s = unicodedata.normalize("NFKD", s).lower()
     s = s.translate(str.maketrans({
         "æ": "ae", "ø": "o", "œ": "oe", "ß": "ss",
         "ł": "l", "đ": "d", "ð": "d", "þ": "th",
@@ -152,19 +158,25 @@ def nation_id(country):
     return _nations.get(norm(NATION_LABELS.get(country, country.replace("-", " ")))), fetched
 
 
-def search(name, pos, page=1, as_of=None, nation=None, ovr=None, availability=None):
+def search(name, pos, page=1, as_of=None, nation=None, ovr=None, availability=None, plays=None,
+           sort="time_added"):
+    """pos: one main position or a list of them. plays: (position, level), cards that play that position at
+    pesdb level >= level (2 proficient, 1 semi-proficient); a card's main position counts as level 2.
+    sort: "time_added" or "overall_rating" (both descending)."""
     params = [("name", name)] if name else []
     if availability:
         if availability not in AVAILABILITY:
             raise ValueError(f"availability must be one of {AVAILABILITY}")
         params.append(("availability", availability))
-    if pos:
-        params.append(("pos[]", str(POSITIONS.index(pos))))
+    for p in ([pos] if isinstance(pos, str) else pos or []):
+        params.append(("pos[]", str(POSITIONS.index(p))))
+    if plays:
+        params.append((f"{plays[0].lower()}[min]", str(plays[1])))
     if nation:
         params.append(("nationality_id", nation))
     if ovr is not None:
         params += [("overall_rating[min]", str(ovr)), ("overall_rating[max]", str(ovr))]
-    params += [("sort", "time_added"), ("order", "desc")]
+    params += [("sort", sort), ("order", "desc")]
     if as_of:
         params.append(("time_added[max]", as_of))
     if page > 1:
@@ -195,10 +207,12 @@ def list_entries(prefix=""):
 def standard_cards(country, pos=None, availability="standard", min_interval=None, refresh=False):
     if availability not in AVAILABILITY:
         raise ValueError(f"availability must be one of {AVAILABILITY}")
-    if pos is not None and pos not in POSITIONS:
+    if pos is None:
+        return _all_positions(country, availability, min_interval, refresh)
+    if pos not in POSITIONS:
         raise ValueError(f"unknown position {pos!r}")
     interval = LIST_MIN_INTERVAL if min_interval is None else min_interval
-    key = f"{availability}|{norm(country)}|{pos or '*'}"
+    key = f"{availability}|{norm(country)}|{pos}"
     hit = cachedb.pesdb_list_get(key)
     if hit and not refresh and time.time() - hit["fetched_at"] < LIST_TTL_HOURS * 3600:
         info = {k: hit[k] for k in ("pages", "truncated", "fetched_at", "nation_id")}
@@ -217,7 +231,7 @@ def standard_cards(country, pos=None, availability="standard", min_interval=None
         _pace(interval)
         found, has_next = search(None, pos, page, nation=nation, availability=availability)
         requests += 1
-        _progress(f"{country} {availability} {pos or 'all positions'} list, page {page}: {len(found)} card(s)")
+        _progress(f"{country} {availability} {pos} list, page {page}: {len(found)} card(s)")
         for c in found:
             if c["id"] not in seen:
                 seen.add(c["id"])
@@ -227,6 +241,74 @@ def standard_cards(country, pos=None, availability="standard", min_interval=None
     cachedb.pesdb_list_put(key, entry)
     info = {k: entry[k] for k in ("pages", "truncated", "fetched_at", "nation_id")}
     return list(cards), {**info, "requests": requests, "cached": False}
+
+
+def cached_standard_cards(country, pos, availability="standard"):
+    """A complete per-position list from the cache if it is still fresh, else None (never fetches)."""
+    hit = cachedb.pesdb_list_get(f"{availability}|{norm(country)}|{pos}")
+    if hit and not hit["truncated"] and time.time() - hit["fetched_at"] < LIST_TTL_HOURS * 3600:
+        return list(hit["cards"])
+    return None
+
+
+def ranked_cards(country, pos=None, plays=None, availability="standard", min_interval=None, label=None):
+    """Cards of a nation, highest OVR first, read from pesdb one page at a time and only as far as the caller
+    iterates. Pages already read are cached (a partial list is stored as truncated, so list_status never
+    treats it as complete) and are replayed before pesdb is asked for more, until LIST_TTL_HOURS runs out.
+    pos: a main position, a list of them, or None for all; plays: (position, level) as in search()."""
+    if availability not in AVAILABILITY:
+        raise ValueError(f"availability must be one of {AVAILABILITY}")
+    positions = [pos] if isinstance(pos, str) else list(pos or [])
+    what = ",".join(positions) or "any"
+    if plays:
+        what += f";{plays[0]}>={plays[1]}"
+    key = f"{availability}|{norm(country)}|by-ovr:{what}"
+    interval = LIST_MIN_INTERVAL if min_interval is None else min_interval
+    entry = cachedb.pesdb_list_get(key)
+    if not entry or time.time() - entry["fetched_at"] >= LIST_TTL_HOURS * 3600:
+        entry = {"cards": [], "pages": 0, "truncated": True, "fetched_at": time.time(), "nation_id": None}
+    seen = {c["id"] for c in entry["cards"]}
+    i = 0
+    while True:
+        while i < len(entry["cards"]):
+            yield entry["cards"][i]
+            i += 1
+        if not entry["truncated"] or entry["pages"] >= LIST_MAX_PAGES:
+            return
+        if not entry["nation_id"]:
+            if _nations is None:
+                _pace(interval)
+            entry["nation_id"] = nation_id(country)[0]
+            if not entry["nation_id"]:
+                raise ValueError(f"no pesdb nationality id for {country!r}")
+        page = entry["pages"] + 1
+        _pace(interval)
+        found, has_next = search(None, positions, page, nation=entry["nation_id"], availability=availability,
+                                 plays=plays, sort="overall_rating")
+        _progress(f"{country} {availability} {label or what} by OVR, page {page}: {len(found)} card(s)")
+        entry["pages"], entry["truncated"] = page, has_next
+        for c in found:
+            if c["id"] not in seen:
+                seen.add(c["id"])
+                entry["cards"].append(c)
+        cachedb.pesdb_list_put(key, entry)
+
+
+def _all_positions(country, availability, min_interval, refresh):
+    # Every card has one main position, so the per-position lists together hold the whole nation.
+    # Built from them rather than pesdb's all-positions list: they are mostly cached already by the
+    # time this is asked for, and big nations (Japan) hit LIST_MAX_PAGES in a single all-positions list.
+    cards, seen, infos = [], set(), []
+    for pos in POSITIONS:
+        found, info = standard_cards(country, pos, availability, min_interval, refresh)
+        infos.append(info)
+        for c in found:
+            if c["id"] not in seen:
+                seen.add(c["id"])
+                cards.append(c)
+    return cards, {"pages": sum(i["pages"] for i in infos), "truncated": any(i["truncated"] for i in infos),
+                   "fetched_at": min(i["fetched_at"] for i in infos), "nation_id": infos[0]["nation_id"],
+                   "requests": sum(i["requests"] for i in infos), "cached": all(i["cached"] for i in infos)}
 
 
 _index = None

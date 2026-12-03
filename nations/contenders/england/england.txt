@@ -37,8 +37,8 @@ Second Squad
 Starters:
   SLOT  PLAYER                  POS  RATING  NO.
   CF    Ivan Toney              CF    95.13  #22
-  LMF   Jesse Lingard           LMF   95.07  #7
-  RMF   Steve McManaman         RMF   97.78  #11
+  LWF   Anthony Gordon          LWF   97.37  #11
+  RMF   Steve McManaman         RMF   97.78  #16
   SS    Harry Kane              SS   100.55  #9
   CMF   Jude Bellingham         CMF   98.27  #10
   DMF   Declan Rice             DMF   96.87  #4
@@ -51,17 +51,17 @@ Starters:
 Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
   CF    Dominic Calvert-Lewin   CF    94.97  #19
-  LMF   Jack Grealish           LMF   93.95  #20
-  RMF   Ray Parlour             RMF   96.89  #16
+  LWF   Rio Ngumoha             LWF   93.39  #20
+  RMF   Ray Parlour             RMF   96.89  #17
   SS    Wayne Rooney            SS    99.36  #18
   CMF   Frank Lampard           CMF   98.11  #8
   DMF   Adam Wharton            DMF   94.24  #25
   LB    Tyrick Mitchell         LB    94.43  #23
-  CB    Ezri Konsa              CB    95.57  #17
-  CB    Marc Guéhi              CB    95.45  #6
+  CB    Levi Colwill            CB    95.45  #6
+  CB    Marc Guéhi              CB    95.45  #12
   RB    Reece James             RB    94.01  #24
   GK    Dean Henderson          GK    93.08  #13
 
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
-  WILD  Bukayo Saka             RWF   96.91  #21
+  WILD  David Beckham           CMF   98.06  #7
