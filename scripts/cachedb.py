@@ -1,472 +1,433 @@
+import atexit
+import copy
 import json
+import os
 import sqlite3
+import sys
+import tempfile
 import threading
-from contextlib import contextmanager
 from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parents[1] / "pes.db"
-
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS pesdb_list (
-    list_key TEXT PRIMARY KEY,
-    pages INTEGER NOT NULL,
-    truncated INTEGER NOT NULL,
-    fetched_at REAL NOT NULL,
-    nation_id TEXT
-) WITHOUT ROWID;
-CREATE TABLE IF NOT EXISTS pesdb_list_card (
-    list_key TEXT NOT NULL,
-    idx INTEGER NOT NULL,
-    card_id TEXT NOT NULL,
-    name TEXT NOT NULL,
-    type TEXT NOT NULL,
-    pos TEXT NOT NULL,
-    ovr INTEGER NOT NULL,
-    max INTEGER NOT NULL,
-    PRIMARY KEY (list_key, idx)
-) WITHOUT ROWID;
-CREATE TABLE IF NOT EXISTS efhub_card (
-    card_id TEXT PRIMARY KEY,
-    rating REAL NOT NULL,
-    ovr INTEGER,
-    t TEXT NOT NULL,
-    prof TEXT,
-    semi TEXT,
-    club TEXT,
-    has_identity INTEGER NOT NULL DEFAULT 0,
-    age INTEGER,
-    height INTEGER,
-    pesdb_pos TEXT,
-    pesdb_ovr INTEGER
-) WITHOUT ROWID;
-CREATE TABLE IF NOT EXISTS standard_tm (
-    card_id TEXT PRIMARY KEY,
-    nation TEXT,
-    name TEXT,
-    pos TEXT,
-    status TEXT,
-    tm_id TEXT,
-    how TEXT,
-    note TEXT,
-    t TEXT,
-    club_ok INTEGER,
-    club_rejected INTEGER,
-    numbers TEXT
-) WITHOUT ROWID;
-CREATE TABLE IF NOT EXISTS tm_club (
-    tm_id TEXT PRIMARY KEY,
-    club TEXT NOT NULL,
-    t TEXT NOT NULL,
-    profile INTEGER,
-    name TEXT,
-    full_name TEXT,
-    age INTEGER,
-    height INTEGER,
-    loan_from TEXT,
-    history_t TEXT
-) WITHOUT ROWID;
-CREATE TABLE IF NOT EXISTS tm_club_history (
-    tm_id TEXT NOT NULL,
-    idx INTEGER NOT NULL,
-    club TEXT NOT NULL,
-    club_id TEXT NOT NULL,
-    left_on TEXT NOT NULL,
-    type TEXT NOT NULL,
-    PRIMARY KEY (tm_id, idx)
-) WITHOUT ROWID;
-CREATE TABLE IF NOT EXISTS tm_club_search (
-    search_key TEXT PRIMARY KEY,
-    club_id TEXT NOT NULL,
-    name TEXT NOT NULL,
-    reserve_id TEXT,
-    reserve_name TEXT,
-    t TEXT NOT NULL
-) WITHOUT ROWID;
-CREATE TABLE IF NOT EXISTS tm_squad (
-    club_id TEXT PRIMARY KEY,
-    name TEXT NOT NULL,
-    t TEXT NOT NULL
-) WITHOUT ROWID;
-CREATE TABLE IF NOT EXISTS tm_squad_player (
-    club_id TEXT NOT NULL,
-    idx INTEGER NOT NULL,
-    tm_id TEXT NOT NULL,
-    name TEXT NOT NULL,
-    born TEXT,
-    age INTEGER,
-    height INTEGER,
-    pos TEXT,
-    nations TEXT NOT NULL,
-    PRIMARY KEY (club_id, idx)
-) WITHOUT ROWID;
-CREATE TABLE IF NOT EXISTS club_alias_candidate (
-    card_club TEXT NOT NULL,
-    idx INTEGER NOT NULL,
-    tm_id TEXT NOT NULL,
-    basis TEXT,
-    cards TEXT NOT NULL,
-    clubs TEXT NOT NULL,
-    PRIMARY KEY (card_club, idx)
-);
-CREATE TABLE IF NOT EXISTS standard_pending (
-    country TEXT NOT NULL,
-    idx INTEGER NOT NULL,
-    t TEXT NOT NULL,
-    target TEXT NOT NULL,
-    PRIMARY KEY (country, idx)
-) WITHOUT ROWID;
-"""
-
-TABLES = ("pesdb_list", "pesdb_list_card", "efhub_card", "standard_tm", "tm_club", "tm_club_history",
-          "tm_club_search", "tm_squad", "tm_squad_player", "club_alias_candidate", "standard_pending")
+ROOT = Path(__file__).resolve().parents[1]
+CACHE_DIR = Path(os.environ.get("EFOOTBALL_CACHE_DIR") or ROOT / "cache")
+DB_PATH = ROOT / "pes.db"
 
 _lock = threading.RLock()
-_conn = None
+_stores = {}
+_UMASK = os.umask(0)
+os.umask(_UMASK)
 
 
-def connect():
-    global _conn
-    with _lock:
-        if _conn is None:
-            conn = sqlite3.connect(DB_PATH, timeout=60, isolation_level=None, check_same_thread=False)
-            conn.row_factory = sqlite3.Row
-            conn.executescript(SCHEMA)
-            _conn = conn
-        return _conn
+class Store:
+    def __init__(self, name):
+        self.name = name
+        self.path = CACHE_DIR / f"{name}.jsonl"
+        self.data = None
+        self.dirty = False
+        self.version = 0
 
-
-def _rows(sql, params=()):
-    with _lock:
-        return connect().execute(sql, params).fetchall()
-
-
-def _row(sql, params=()):
-    with _lock:
-        return connect().execute(sql, params).fetchone()
-
-
-@contextmanager
-def _write():
-    with _lock:
-        conn = connect()
-        conn.execute("BEGIN IMMEDIATE")
+    def load(self):
+        if self.data is not None:
+            return self.data
+        data, lines, ordered, prev = {}, 0, True, None
         try:
-            yield conn
+            with open(self.path, encoding="utf-8") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        rec = json.loads(line)
+                        key = rec["k"]
+                    except (ValueError, KeyError, TypeError):
+                        ordered = False
+                        continue
+                    lines += 1
+                    if prev is not None and key <= prev:
+                        ordered = False
+                    prev = key
+                    if "v" in rec:
+                        data[key] = rec["v"]
+                    else:
+                        data.pop(key, None)
+        except FileNotFoundError:
+            pass
+        self.data = data
+        self.dirty = not ordered or lines != len(data)
+        return data
+
+    def _append(self, records):
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        with open(self.path, "a", encoding="utf-8") as fh:
+            for rec in records:
+                fh.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
+        self.dirty = True
+        self.version += 1
+
+    def put(self, key, value):
+        self.load()[key] = value
+        self._append([{"k": key, "v": value}])
+
+    def delete(self, keys):
+        data = self.load()
+        gone = [k for k in keys if k in data]
+        for k in gone:
+            del data[k]
+        if gone:
+            self._append([{"k": k} for k in gone])
+
+    def replace(self, data):
+        self.data = dict(data)
+        self.version += 1
+        self.compact(force=True)
+
+    def compact(self, force=False):
+        if self.data is None or not (self.dirty or force):
+            return
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=CACHE_DIR, prefix=f".{self.name}.", suffix=".tmp")
+        try:
+            os.chmod(tmp, 0o666 & ~_UMASK)
+            with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                for key in sorted(self.data):
+                    fh.write(json.dumps({"k": key, "v": self.data[key]}, ensure_ascii=False, sort_keys=True) + "\n")
+            os.replace(tmp, self.path)
         except BaseException:
-            conn.execute("ROLLBACK")
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
             raise
-        conn.execute("COMMIT")
+        self.dirty = False
 
 
-def _dump(value):
-    return json.dumps(value, ensure_ascii=False)
+def store(name):
+    with _lock:
+        s = _stores.get(name)
+        if s is None:
+            s = _stores[name] = Store(name)
+        return s
 
 
-def _join(positions):
-    return None if positions is None else ",".join(positions)
+def flush():
+    with _lock:
+        for s in _stores.values():
+            s.compact()
 
 
-def _split(text):
-    return None if text is None else [p for p in text.split(",") if p]
+atexit.register(flush)
 
 
-def _flag(value):
-    return None if value is None else int(bool(value))
+def _get(ns, key):
+    with _lock:
+        value = store(ns).load().get(str(key))
+        return None if value is None else copy.deepcopy(value)
 
 
-def _encode(entry, fields, where):
-    unknown = set(entry) - set(fields)
-    if unknown:
-        raise KeyError(f"{where}: no column for {sorted(unknown)}")
-    out = {}
-    for key, (column, encode, _decode) in fields.items():
-        value = entry.get(key)
-        out[column] = None if value is None else encode(value)
-    return out
+def _put(ns, key, value):
+    with _lock:
+        store(ns).put(str(key), copy.deepcopy(value))
 
 
-def _decode(row, fields):
-    entry = {}
-    for key, (column, _encode, decode) in fields.items():
-        value = row[column]
-        if value is not None:
-            entry[key] = decode(value)
-    return entry
+def _all(ns):
+    with _lock:
+        return copy.deepcopy(store(ns).load())
 
 
-def _same(value):
-    return value
+def get(ns, key):
+    return _get(ns, key)
 
 
-def _insert(conn, table, values):
-    columns = list(values)
-    conn.execute(f"INSERT OR REPLACE INTO {table} ({', '.join(columns)}) VALUES ({', '.join('?' for _ in columns)})",
-                 [values[c] for c in columns])
+def put(ns, key, value):
+    _put(ns, key, value)
 
 
-PESDB_CARD = {"id": ("card_id", _same, _same), "name": ("name", _same, _same), "type": ("type", _same, _same),
-              "pos": ("pos", _same, _same), "ovr": ("ovr", _same, _same), "max": ("max", _same, _same)}
-PESDB_LIST = {"pages": ("pages", _same, _same), "truncated": ("truncated", _flag, bool),
-              "fetched_at": ("fetched_at", _same, _same), "nation_id": ("nation_id", _same, _same)}
+def delete(ns, keys):
+    with _lock:
+        store(ns).delete([str(k) for k in keys])
+
+
+def all_entries(ns):
+    return _all(ns)
+
+
+PESDB_LIST_KEYS = ("pages", "truncated", "fetched_at", "nation_id", "gv")
+PESDB_CARD_KEYS = ("id", "name", "type", "pos", "ovr", "max")
+
+
+def _list_copy(entry):
+    return {**entry, "cards": list(entry.get("cards") or [])}
 
 
 def pesdb_list_get(key):
-    r = _row("SELECT * FROM pesdb_list WHERE list_key = ?", (key,))
-    if r is None:
-        return None
-    cards = [_decode(c, PESDB_CARD)
-             for c in _rows("SELECT * FROM pesdb_list_card WHERE list_key = ? ORDER BY idx", (key,))]
-    return {"cards": cards, **_decode(r, PESDB_LIST)}
+    with _lock:
+        hit = store("pesdb_list").load().get(key)
+        return None if hit is None else _list_copy(hit)
 
 
 def pesdb_lists(prefix=""):
-    heads = _rows("SELECT * FROM pesdb_list WHERE substr(list_key, 1, ?) = ? ORDER BY list_key",
-                  (len(prefix), prefix))
-    if not heads:
-        return {}
-    cards = {}
-    for r in _rows("SELECT * FROM pesdb_list_card WHERE substr(list_key, 1, ?) = ? ORDER BY list_key, idx",
-                   (len(prefix), prefix)):
-        cards.setdefault(r["list_key"], []).append(_decode(r, PESDB_CARD))
-    return {r["list_key"]: {"cards": cards.get(r["list_key"], []), **_decode(r, PESDB_LIST)} for r in heads}
+    with _lock:
+        data = store("pesdb_list").load()
+        return {k: _list_copy(v) for k, v in sorted(data.items()) if k.startswith(prefix)}
 
 
 def pesdb_list_stamp():
-    r = _row("SELECT COUNT(*), MAX(fetched_at) FROM pesdb_list")
-    return tuple(r)
+    with _lock:
+        s = store("pesdb_list")
+        return len(s.load()), s.version
 
 
 def pesdb_list_put(key, entry):
-    head = {k: v for k, v in entry.items() if k != "cards"}
-    with _write() as conn:
-        _insert(conn, "pesdb_list", {"list_key": key, **_encode(head, PESDB_LIST, f"pesdb list {key}")})
-        conn.execute("DELETE FROM pesdb_list_card WHERE list_key = ?", (key,))
-        for idx, card in enumerate(entry.get("cards") or []):
-            _insert(conn, "pesdb_list_card",
-                    {"list_key": key, "idx": idx, **_encode(card, PESDB_CARD, f"pesdb list {key} card")})
+    unknown = set(entry) - set(PESDB_LIST_KEYS) - {"cards"}
+    if unknown:
+        raise KeyError(f"pesdb list {key}: no field for {sorted(unknown)}")
+    cards = []
+    for c in entry.get("cards") or []:
+        extra = set(c) - set(PESDB_CARD_KEYS)
+        if extra:
+            raise KeyError(f"pesdb list {key} card: no field for {sorted(extra)}")
+        cards.append({k: c[k] for k in PESDB_CARD_KEYS if k in c})
+    value = {k: entry[k] for k in PESDB_LIST_KEYS if k in entry}
+    value["truncated"] = bool(value.get("truncated"))
+    value["cards"] = cards
+    with _lock:
+        store("pesdb_list").put(key, value)
+
+
+EFHUB_KEYS = ("rating", "ovr", "t", "prof", "semi", "club", "pesdb_pos", "pesdb_ovr", "age", "height",
+              "weight", "foot", "wf_usage", "wf_acc", "gp", "cap", "gv")
 
 
 def _rating_text(value):
     return f"{value:.2f}"
 
 
-EFHUB = {"rating": ("rating", float, _rating_text), "ovr": ("ovr", _same, _same), "t": ("t", _same, _same),
-         "prof": ("prof", _join, _split), "semi": ("semi", _join, _split), "club": ("club", _same, _same),
-         "pesdb_pos": ("pesdb_pos", _same, _same), "pesdb_ovr": ("pesdb_ovr", _same, _same)}
-IDENTITY = ("age", "height")
-
-
-def _efhub_entry(r):
-    entry = _decode(r, EFHUB)
-    if r["has_identity"]:
-        entry["age"], entry["height"] = r["age"], r["height"]
-    return entry
-
-
 def efhub_all():
-    return {r["card_id"]: _efhub_entry(r) for r in _rows("SELECT * FROM efhub_card")}
+    return _all("efhub")
 
 
 def efhub_put(card_id, entry):
     rating = entry.get("rating")
     if rating is not None and _rating_text(float(rating)) != rating:
         raise ValueError(f"efhub card {card_id}: rating {rating!r} is not a two-decimal string")
-    base = {k: v for k, v in entry.items() if k not in IDENTITY}
-    values = {"card_id": str(card_id), **_encode(base, EFHUB, f"efhub card {card_id}")}
-    values["has_identity"] = int(any(k in entry for k in IDENTITY))
-    values["age"], values["height"] = entry.get("age"), entry.get("height")
-    with _write() as conn:
-        _insert(conn, "efhub_card", values)
+    unknown = set(entry) - set(EFHUB_KEYS)
+    if unknown:
+        raise KeyError(f"efhub card {card_id}: no field for {sorted(unknown)}")
+    player = ("age", "height", "weight", "foot", "wf_usage", "wf_acc", "gp", "cap")
+    _put("efhub", str(card_id), {k: v for k, v in entry.items() if v is not None or k in player})
 
 
-STANDARD_TM = {k: (k, _same, _same) for k in ("nation", "name", "pos", "status", "tm_id", "how", "note", "t")}
-STANDARD_TM.update({"club_ok": ("club_ok", _flag, bool), "club_rejected": ("club_rejected", _flag, bool),
-                    "numbers": ("numbers", _dump, json.loads)})
+STANDARD_TM_KEYS = ("nation", "name", "pos", "status", "tm_id", "how", "note", "t", "club_ok", "club_rejected",
+                    "numbers")
 
 
 def standard_tm_get(card_id):
-    r = _row("SELECT * FROM standard_tm WHERE card_id = ?", (str(card_id),))
-    return None if r is None else _decode(r, STANDARD_TM)
+    return _get("standard_tm", card_id)
 
 
 def standard_tm_all():
-    return {r["card_id"]: _decode(r, STANDARD_TM) for r in _rows("SELECT * FROM standard_tm ORDER BY card_id")}
+    return _all("standard_tm")
 
 
 def standard_tm_put(card_id, entry):
-    values = {"card_id": str(card_id), **_encode(entry, STANDARD_TM, f"standard_tm card {card_id}")}
-    with _write() as conn:
-        _insert(conn, "standard_tm", values)
+    unknown = set(entry) - set(STANDARD_TM_KEYS)
+    if unknown:
+        raise KeyError(f"standard_tm card {card_id}: no field for {sorted(unknown)}")
+    _put("standard_tm", card_id, {k: v for k, v in entry.items() if v is not None})
 
 
 def standard_tm_delete(card_ids):
-    with _write() as conn:
-        conn.executemany("DELETE FROM standard_tm WHERE card_id = ?", [(str(c),) for c in card_ids])
+    delete("standard_tm", card_ids)
 
 
-TM_CLUB = {k: (k, _same, _same) for k in ("club", "t", "name", "full_name", "age", "height", "loan_from",
-                                          "history_t")}
-TM_CLUB["profile"] = ("profile", _flag, bool)
-TM_HISTORY = {"club": ("club", _same, _same), "club_id": ("club_id", _same, _same),
-              "left": ("left_on", _same, _same), "type": ("type", _same, _same)}
-
-
-def _tm_club_entry(r, history):
-    entry = _decode(r, TM_CLUB)
-    if r["history_t"] is not None:
-        entry["history"] = history
-    return entry
+TM_CLUB_KEYS = ("club", "t", "name", "full_name", "age", "height", "loan_from", "history_t", "profile", "history",
+                "born", "foot")
 
 
 def tm_club_get(tm_id):
-    r = _row("SELECT * FROM tm_club WHERE tm_id = ?", (str(tm_id),))
-    if r is None:
-        return None
-    history = [_decode(h, TM_HISTORY)
-               for h in _rows("SELECT * FROM tm_club_history WHERE tm_id = ? ORDER BY idx", (str(tm_id),))]
-    return _tm_club_entry(r, history)
+    return _get("tm_club", tm_id)
 
 
 def tm_club_all():
-    history = {}
-    for h in _rows("SELECT * FROM tm_club_history ORDER BY tm_id, idx"):
-        history.setdefault(h["tm_id"], []).append(_decode(h, TM_HISTORY))
-    return {r["tm_id"]: _tm_club_entry(r, history.get(r["tm_id"], []))
-            for r in _rows("SELECT * FROM tm_club ORDER BY tm_id")}
+    return _all("tm_club")
 
 
 def tm_club_put(tm_id, entry):
-    history = entry.get("history")
-    if (history is None) != (entry.get("history_t") is None):
+    if (entry.get("history") is None) != (entry.get("history_t") is None):
         raise ValueError(f"tm_club {tm_id}: history and history_t must be saved together")
-    base = {k: v for k, v in entry.items() if k != "history"}
-    values = {"tm_id": str(tm_id), **_encode(base, TM_CLUB, f"tm_club {tm_id}")}
-    with _write() as conn:
-        _insert(conn, "tm_club", values)
-        conn.execute("DELETE FROM tm_club_history WHERE tm_id = ?", (str(tm_id),))
-        for idx, h in enumerate(history or []):
-            _insert(conn, "tm_club_history",
-                    {"tm_id": str(tm_id), "idx": idx, **_encode(h, TM_HISTORY, f"tm_club {tm_id} history")})
-
-
-def _search_entry(r):
-    reserve = {"id": r["reserve_id"], "name": r["reserve_name"]} if r["reserve_id"] is not None else None
-    return {"id": r["club_id"], "name": r["name"], "reserve": reserve, "t": r["t"]}
+    unknown = set(entry) - set(TM_CLUB_KEYS)
+    if unknown:
+        raise KeyError(f"tm_club {tm_id}: no field for {sorted(unknown)}")
+    _put("tm_club", tm_id, {k: v for k, v in entry.items() if v is not None})
 
 
 def tm_club_search_get(key):
-    r = _row("SELECT * FROM tm_club_search WHERE search_key = ?", (key,))
-    return None if r is None else _search_entry(r)
+    return _get("tm_club_search", key)
 
 
 def tm_club_search_all():
-    return {r["search_key"]: _search_entry(r) for r in _rows("SELECT * FROM tm_club_search ORDER BY search_key")}
+    return _all("tm_club_search")
 
 
 def tm_club_search_put(key, found):
     unknown = set(found) - {"id", "name", "reserve", "t"}
     if unknown:
-        raise KeyError(f"tm_club_search {key}: no column for {sorted(unknown)}")
-    reserve = found.get("reserve") or {}
-    with _write() as conn:
-        _insert(conn, "tm_club_search", {"search_key": key, "club_id": found["id"], "name": found["name"],
-                                         "reserve_id": reserve.get("id"), "reserve_name": reserve.get("name"),
-                                         "t": found["t"]})
-
-
-SQUAD_PLAYER = {"pid": ("tm_id", _same, _same), "name": ("name", _same, _same), "born": ("born", _same, _same),
-                "age": ("age", _same, _same), "height": ("height", _same, _same), "pos": ("pos", _same, _same),
-                "nations": ("nations", _dump, json.loads)}
-
-
-def _squad_entry(r, players):
-    return {"name": r["name"], "players": players, "t": r["t"]}
+        raise KeyError(f"tm_club_search {key}: no field for {sorted(unknown)}")
+    _put("tm_club_search", key, {"id": found["id"], "name": found["name"], "reserve": found.get("reserve"),
+                                 "t": found["t"]})
 
 
 def tm_squad_get(club_id):
-    r = _row("SELECT * FROM tm_squad WHERE club_id = ?", (str(club_id),))
-    if r is None:
-        return None
-    players = [_decode(p, SQUAD_PLAYER)
-               for p in _rows("SELECT * FROM tm_squad_player WHERE club_id = ? ORDER BY idx", (str(club_id),))]
-    return _squad_entry(r, players)
+    return _get("tm_squad", club_id)
 
 
 def tm_squad_all():
-    players = {}
-    for p in _rows("SELECT * FROM tm_squad_player ORDER BY club_id, idx"):
-        players.setdefault(p["club_id"], []).append(_decode(p, SQUAD_PLAYER))
-    return {r["club_id"]: _squad_entry(r, players.get(r["club_id"], []))
-            for r in _rows("SELECT * FROM tm_squad ORDER BY club_id")}
+    return _all("tm_squad")
 
 
 def tm_squad_put(club_id, entry):
     unknown = set(entry) - {"name", "players", "t"}
     if unknown:
-        raise KeyError(f"tm_squad {club_id}: no column for {sorted(unknown)}")
-    with _write() as conn:
-        _insert(conn, "tm_squad", {"club_id": str(club_id), "name": entry["name"], "t": entry["t"]})
-        conn.execute("DELETE FROM tm_squad_player WHERE club_id = ?", (str(club_id),))
-        for idx, p in enumerate(entry["players"]):
-            _insert(conn, "tm_squad_player",
-                    {"club_id": str(club_id), "idx": idx, **_encode(p, SQUAD_PLAYER, f"tm_squad {club_id} player")})
-
-
-ALIAS_VOTE = {"tm": ("tm_id", _same, _same), "cards": ("cards", _dump, json.loads),
-              "clubs": ("clubs", _dump, json.loads), "by": ("basis", _same, _same)}
-
-
-_alias = None
-
-
-def _data_version():
-    return _row("PRAGMA data_version")[0]
-
-
-def _alias_copy(data):
-    return {k: [dict(p, cards=list(p["cards"]), clubs=list(p["clubs"])) for p in v] for k, v in data.items()}
+        raise KeyError(f"tm_squad {club_id}: no field for {sorted(unknown)}")
+    _put("tm_squad", club_id, entry)
 
 
 def alias_candidates_all():
-    global _alias
-    with _lock:
-        version = _data_version()
-        if _alias is None or _alias[0] != version:
-            data = {}
-            for r in _rows("SELECT * FROM club_alias_candidate ORDER BY rowid"):
-                data.setdefault(r["card_club"], []).append(_decode(r, ALIAS_VOTE))
-            _alias = (version, data)
-        return _alias_copy(_alias[1])
+    return _all("club_alias_candidate")
 
 
 def alias_candidates_replace(data):
-    global _alias
     with _lock:
-        with _write() as conn:
-            conn.execute("DELETE FROM club_alias_candidate")
-            for card_club, players in data.items():
-                for idx, p in enumerate(players):
-                    _insert(conn, "club_alias_candidate",
-                            {"card_club": card_club, "idx": idx,
-                             **_encode(p, ALIAS_VOTE, f"club_alias_candidate {card_club}")})
-        _alias = None
+        store("club_alias_candidate").replace(copy.deepcopy(data))
 
 
 def pending_all():
-    data = {}
-    for r in _rows("SELECT * FROM standard_pending ORDER BY country, idx"):
-        data.setdefault(r["country"], {"t": r["t"], "targets": []})["targets"].append(json.loads(r["target"]))
-    return data
+    return _all("standard_pending")
 
 
 def pending_replace(data):
-    with _write() as conn:
-        conn.execute("DELETE FROM standard_pending")
-        for country, entry in data.items():
-            unknown = set(entry) - {"t", "targets"}
-            if unknown:
-                raise KeyError(f"standard_pending {country}: no column for {sorted(unknown)}")
-            for idx, target in enumerate(entry.get("targets") or []):
-                _insert(conn, "standard_pending",
-                        {"country": country, "idx": idx, "t": entry["t"],
-                         "target": json.dumps(target, ensure_ascii=False, sort_keys=True)})
+    for country, entry in data.items():
+        unknown = set(entry) - {"t", "targets"}
+        if unknown:
+            raise KeyError(f"standard_pending {country}: no field for {sorted(unknown)}")
+    with _lock:
+        store("standard_pending").replace(copy.deepcopy(data))
+
+
+LEGACY_TABLES = ("pesdb_list", "pesdb_list_card", "efhub_card", "standard_tm", "tm_club", "tm_club_history",
+                 "tm_club_search", "tm_squad", "tm_squad_player", "club_alias_candidate", "standard_pending")
+
+
+def _split(text):
+    return None if text is None else [p for p in text.split(",") if p]
+
+
+def migrate(db_path=DB_PATH, drop=True, out=print):
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    try:
+        have = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        legacy = [t for t in LEGACY_TABLES if t in have]
+        if not legacy:
+            out(f"  {'cache':<10} pes.db has no cache tables; nothing to migrate")
+            return 0
+        rows = lambda sql: conn.execute(sql).fetchall()
+        moved = {}
+
+        def keep(ns, key, value):
+            s = store(ns)
+            if key not in s.load():
+                s.load()[key] = value
+                s.dirty = True
+                moved[ns] = moved.get(ns, 0) + 1
+
+        if "pesdb_list" in have:
+            cards = {}
+            for r in rows("SELECT * FROM pesdb_list_card ORDER BY list_key, idx"):
+                cards.setdefault(r["list_key"], []).append(
+                    {"id": r["card_id"], "name": r["name"], "type": r["type"], "pos": r["pos"], "ovr": r["ovr"],
+                     "max": r["max"]})
+            for r in rows("SELECT * FROM pesdb_list"):
+                keep("pesdb_list", r["list_key"], {"pages": r["pages"], "truncated": bool(r["truncated"]),
+                                                   "fetched_at": r["fetched_at"], "nation_id": r["nation_id"],
+                                                   "cards": cards.get(r["list_key"], [])})
+        if "efhub_card" in have:
+            for r in rows("SELECT * FROM efhub_card"):
+                e = {"rating": _rating_text(r["rating"]), "ovr": r["ovr"], "t": r["t"], "prof": _split(r["prof"]),
+                     "semi": _split(r["semi"]), "club": r["club"], "pesdb_pos": r["pesdb_pos"],
+                     "pesdb_ovr": r["pesdb_ovr"]}
+                e = {k: v for k, v in e.items() if v is not None}
+                if r["has_identity"]:
+                    e["age"], e["height"] = r["age"], r["height"]
+                keep("efhub", r["card_id"], e)
+        if "standard_tm" in have:
+            for r in rows("SELECT * FROM standard_tm"):
+                e = {k: r[k] for k in ("nation", "name", "pos", "status", "tm_id", "how", "note", "t")}
+                e["club_ok"] = None if r["club_ok"] is None else bool(r["club_ok"])
+                e["club_rejected"] = None if r["club_rejected"] is None else bool(r["club_rejected"])
+                e["numbers"] = None if r["numbers"] is None else json.loads(r["numbers"])
+                keep("standard_tm", r["card_id"], {k: v for k, v in e.items() if v is not None})
+        if "tm_club" in have:
+            history = {}
+            for h in rows("SELECT * FROM tm_club_history ORDER BY tm_id, idx"):
+                history.setdefault(h["tm_id"], []).append(
+                    {"club": h["club"], "club_id": h["club_id"], "left": h["left_on"], "type": h["type"]})
+            for r in rows("SELECT * FROM tm_club"):
+                e = {k: r[k] for k in ("club", "t", "name", "full_name", "age", "height", "loan_from", "history_t")}
+                e["profile"] = None if r["profile"] is None else bool(r["profile"])
+                if r["history_t"] is not None:
+                    e["history"] = history.get(r["tm_id"], [])
+                keep("tm_club", r["tm_id"], {k: v for k, v in e.items() if v is not None})
+        if "tm_club_search" in have:
+            for r in rows("SELECT * FROM tm_club_search"):
+                reserve = {"id": r["reserve_id"], "name": r["reserve_name"]} if r["reserve_id"] is not None else None
+                keep("tm_club_search", r["search_key"], {"id": r["club_id"], "name": r["name"], "reserve": reserve,
+                                                         "t": r["t"]})
+        if "tm_squad" in have:
+            players = {}
+            for p in rows("SELECT * FROM tm_squad_player ORDER BY club_id, idx"):
+                e = {"pid": p["tm_id"], "name": p["name"], "born": p["born"], "age": p["age"],
+                     "height": p["height"], "pos": p["pos"], "nations": json.loads(p["nations"])}
+                players.setdefault(p["club_id"], []).append({k: v for k, v in e.items() if v is not None})
+            for r in rows("SELECT * FROM tm_squad"):
+                keep("tm_squad", r["club_id"], {"name": r["name"], "players": players.get(r["club_id"], []),
+                                                "t": r["t"]})
+        if "club_alias_candidate" in have:
+            for r in rows("SELECT * FROM club_alias_candidate ORDER BY rowid"):
+                s = store("club_alias_candidate")
+                vote = {"tm": r["tm_id"], "cards": json.loads(r["cards"]), "clubs": json.loads(r["clubs"])}
+                if r["basis"] is not None:
+                    vote["by"] = r["basis"]
+                s.load().setdefault(r["card_club"], []).append(vote)
+                s.dirty = True
+                moved["club_alias_candidate"] = moved.get("club_alias_candidate", 0) + 1
+        if "standard_pending" in have:
+            s = store("standard_pending")
+            for r in rows("SELECT * FROM standard_pending ORDER BY country, idx"):
+                if r["country"] in s.load() and not s.load()[r["country"]].get("_migrating"):
+                    continue
+                entry = s.load().setdefault(r["country"], {"t": r["t"], "targets": [], "_migrating": True})
+                entry["targets"].append(json.loads(r["target"]))
+                s.dirty = True
+                moved["standard_pending"] = moved.get("standard_pending", 0) + 1
+            for entry in s.load().values():
+                entry.pop("_migrating", None)
+        flush()
+        out(f"  {'cache':<10} moved into {CACHE_DIR.name}/: " +
+            (", ".join(f"{n} {ns}" for ns, n in sorted(moved.items())) or "nothing new"))
+        if drop:
+            with conn:
+                for t in legacy:
+                    conn.execute(f"DROP TABLE IF EXISTS {t}")
+            conn.execute("VACUUM")
+            out(f"  {'cache':<10} dropped {len(legacy)} cache table(s) from {Path(db_path).name}")
+        return 0
+    finally:
+        conn.close()
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] in (["--migrate"], ["--migrate", "--keep"]):
+        sys.exit(migrate(drop="--keep" not in sys.argv))
+    print("usage: cachedb.py --migrate [--keep]   (move pes.db cache tables into cache/; --keep leaves pes.db as is)")
+    sys.exit(2)

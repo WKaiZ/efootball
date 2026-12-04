@@ -1,8 +1,8 @@
 import asyncio
+import atexit
 import json
 import os
 import re
-import shutil
 import sys
 import time
 from datetime import date
@@ -18,10 +18,10 @@ import cardfetch
 import clubs
 import efhub
 import fetch_game_data
+import identity
 from jersey_fetch import run as jf_run
 from jersey_fetch import transfermarkt as jf_tm
 from jersey_fetch.transfermarkt import PROFILE_URL, TM_LAST, TM_MIN_INTERVAL, Blocked, tm_pace, tm_pace_sync
-from jersey_fetch.constants import DEBUG_HTML_DIR
 from jersey_fetch import discovery
 from jersey_fetch.discovery import get_transfermarkt_id
 from jersey_fetch.names import (
@@ -46,15 +46,32 @@ SQUAD_URL = "https://www.transfermarkt.com/-/kader/verein/{cid}/plus/1"
 SQUAD_PAGE_LIMIT = 2
 
 NUMBERS, NO_NUMBERS, NO_ID, UNRESOLVED = "numbers", "no_numbers", "no_id", "unresolved"
+NOT_FOUND_STATUS = "not_found"
 
 STATS = {"tm_id_searches": 0, "tm_scrapes": 0, "tm_club_fetches": 0, "tm_quick_searches": 0, "tm_history_fetches": 0,
-         "espn_searches": 0, "tm_club_searches": 0, "tm_squad_pages": 0,
-         "cache_hits": 0, "override_hits": 0, "tm_rows_reused": 0, "invalidated": 0}
+         "espn_searches": 0, "tm_club_searches": 0, "tm_squad_pages": 0, "tm_roster_pages": 0, "tm_api": 0,
+         "cache_hits": 0, "override_hits": 0, "tm_rows_reused": 0, "invalidated": 0, "run_memo_hits": 0}
 HISTORY_URL = jf_tm.TMAPI_BASE + "/transfer/history/player/{pid}"
+ROSTER_HOW = "Transfermarkt national squad"
+TWIN_HOW = "twin of card"
 TRUSTED_HOW = ("manual override", "get_transfermarkt_id", "pes.db", "quick search", "name+club web search",
-               "ESPN search", "Transfermarkt squad page")
+               "ESPN search", "Transfermarkt squad page", ROSTER_HOW, TWIN_HOW)
 NOT_FOUND = "Transfermarkt id not found yet"
 REJECT_RETRY_DAYS = int(os.environ.get("EFOOTBALL_TM_REJECT_RETRY_DAYS", "7"))
+NOT_FOUND_RETRY_DAYS = int(os.environ.get("EFOOTBALL_TM_NOTFOUND_RETRY_DAYS", "14"))
+ROSTER_TTL_DAYS = int(os.environ.get("EFOOTBALL_TM_ROSTER_TTL_DAYS", "14"))
+NATION_TTL_DAYS = 365
+TMAPI_MIN_INTERVAL = 1.0
+RUN_MISSES = {}
+PID_NUMBERS = {}
+QUICK_FACTS = {}
+QUICK_TTL_DAYS = int(os.environ.get("EFOOTBALL_TM_QUICK_TTL_DAYS", "14"))
+PROGRESS = None
+
+
+def _progress(text):
+    if PROGRESS:
+        PROGRESS("tm", text)
 
 
 class ClubLookupFailed(Exception):
@@ -69,9 +86,19 @@ def load_entry(card_id):
     return cachedb.standard_tm_get(card_id)
 
 
+def _age_days(day):
+    try:
+        return (date.today() - date.fromisoformat(day or "")).days
+    except ValueError:
+        return None
+
+
 def _entry_valid(entry):
     if entry.get("status") == NO_ID or not entry.get("how", "").startswith(TRUSTED_HOW):
         return False
+    if entry.get("status") == NOT_FOUND_STATUS:
+        age = _age_days(entry.get("t"))
+        return age is not None and age < NOT_FOUND_RETRY_DAYS
     if entry.get("club_rejected"):
         if (entry.get("note") or "").startswith("club mismatch:"):
             return False
@@ -84,7 +111,9 @@ def _entry_valid(entry):
 
 def prune_stale_cache():
     cache = load_cache()
-    removed = sorted(cid for cid, e in cache.items() if not _entry_valid(e))
+    efhub_cache = efhub.load_cache()
+    removed = sorted(cid for cid, e in cache.items()
+                     if not _entry_valid(e) or efhub.data_only(efhub_cache.get(str(cid))))
     if removed:
         cachedb.standard_tm_delete(removed)
         STATS["invalidated"] += len(removed)
@@ -281,6 +310,7 @@ def fetch_history_sync(pid):
         return cached
     tm_pace_sync()
     STATS["tm_history_fetches"] += 1
+    _progress(f"transfer history [{pid}]")
     data = jf_tm.try_tmapi_json(HISTORY_URL.format(pid=pid))
     TM_LAST[0] = time.time()
     if data is None:
@@ -362,6 +392,7 @@ async def tm_club(playwright, pid):
     for attempt in range(2):
         await tm_pace(extra=TM_MIN_INTERVAL * attempt)
         STATS["tm_club_fetches"] += 1
+        _progress(f"profile page [{pid}]")
         try:
             html = await jf_tm.fetch_transfermarkt_html(playwright, url)
         except Exception:
@@ -447,10 +478,19 @@ def identity_facts(card, pid):
     age, height, prof = None, None, {}
     if str(pid).isdigit():
         age, height = card_identity(card)
-        try:
-            prof = tm_profile_sync(pid)
-        except ClubLookupFailed:
-            prof = {}
+        seen = ROSTER_FACTS.get(str(pid))
+        cached = cached_tm_club(pid) or {}
+        if cached.get("profile"):
+            prof = cached
+        elif seen and seen.get("born"):
+            prof = {"age": identity.tm_age(seen["born"]), "height": seen.get("height")}
+        elif QUICK_FACTS.get(str(pid)) is not None:
+            prof = {"age": QUICK_FACTS[str(pid)]}
+        else:
+            try:
+                prof = tm_profile_sync(pid)
+            except ClubLookupFailed:
+                prof = {}
     tm_age, tm_height = prof.get("age"), prof.get("height")
     facts = (f"age {_shown(age)} {_sign(age, tm_age, 1)} {_shown(tm_age)}, "
              f"height {_shown(height)} {_sign(height, tm_height, 1)} {_shown(tm_height)}")
@@ -511,13 +551,24 @@ def tm_club_sync(pid):
     hit = cached_tm_club(pid)
     if hit:
         return hit["club"]
+    club = roster_club(pid)
+    if club:
+        return club
     return _fetch_club_sync(pid)
+
+
+def roster_club(pid):
+    p = ROSTER_FACTS.get(str(pid))
+    if p and p.get("club") and not clubs.is_unknown(p["club"]) and _fresh_days(p.get("seen"), CLUB_TTL_DAYS):
+        return p["club"]
+    return None
 
 
 def _fetch_club_sync(pid):
     url = PROFILE_URL.format(pid=pid)
     tm_pace_sync()
     STATS["tm_club_fetches"] += 1
+    _progress(f"profile page [{pid}]")
     html = jf_tm.try_transfermarkt_html_curl(url)
     if not html:
         async def browse():
@@ -605,12 +656,40 @@ async def _scrape_numbers(session, name, pid, label):
     return seen.get("html"), bool(seen.get("error"))
 
 
-async def _numbers_for_id(session, card, pid, label, trust_id=False):
+def _numbers_from_other_cards(pid, label):
+    for e in load_cache().values():
+        if str(e.get("tm_id")) == str(pid) and e.get("status") == NO_NUMBERS and _entry_valid(e) \
+                and nation_labels_equivalent(country_display_name(e.get("nation") or ""), label):
+            return NO_NUMBERS, [], e.get("note") or f"no senior national numbers for {label}"
+    return None
+
+
+async def _numbers_for_id(session, card, pid, label, trust_id=False, country=None):
     conn = session.conn
     nums = tm_numbers(conn, pid, label)
     if nums:
         STATS["tm_rows_reused"] += 1
         return NUMBERS, nums, "reused Transfermarkt rows in pes.db"
+    memo = PID_NUMBERS.get((str(pid), label)) or _numbers_from_other_cards(pid, label)
+    if memo:
+        STATS["run_memo_hits"] += 1
+        return memo
+    if country:
+        team = await asyncio.to_thread(nation_team, country)
+        career = await asyncio.to_thread(national_career, pid) if team else None
+        if career is not None and not any(c["club_id"] == team for c in career):
+            result = (NO_NUMBERS, [], f"no senior national numbers for {label} (Transfermarkt national career "
+                                      f"has no {label} call-up)")
+            PID_NUMBERS[(str(pid), label)] = result
+            return result
+    result = await _scrape_numbers_for_id(session, card, pid, label)
+    if result[0] is not None:
+        PID_NUMBERS[(str(pid), label)] = result
+    return result
+
+
+async def _scrape_numbers_for_id(session, card, pid, label):
+    conn = session.conn
     snap = _snapshot(conn, pid)
     html, timed_out = await _scrape_numbers(session, card["name"], pid, label)
     if timed_out:
@@ -657,18 +736,34 @@ def parse_quick_search(html):
             m = re.search(r"/spieler/(\d+)", link.get("href", ""))
             club = tr.select_one("table.inline-table a[href*='/verein/']")
             flags = [img.get("title", "") for img in tr.select("img.flaggenrahmen")]
+            centred = [c.get_text(" ", strip=True) for c in tr.find_all("td", recursive=False)
+                       if "zentriert" in (c.get("class") or [])]
+            age = next((int(t) for t in centred if re.fullmatch(r"\d{1,2}", t)), None)
             if m and not any(r["pid"] == m.group(1) for r in out):
                 out.append({"pid": m.group(1), "name": link.get("title") or link.get_text(strip=True),
-                            "club": club.get("title", "").strip() if club else "", "nations": flags})
+                            "club": club.get("title", "").strip() if club else "", "nations": flags,
+                            "age": age})
     return out
 
 
 async def quick_search(session, term):
-    STATS["tm_quick_searches"] += 1
-    html = await jf_tm.fetch_quick_search_html(session.p, term)
-    if not html:
-        return None
-    return parse_quick_search(html)
+    key = normalize_name(term)
+    hit = cachedb.get("tm_quick", key)
+    if hit and _fresh_days(hit.get("t"), QUICK_TTL_DAYS):
+        results = hit["results"]
+    else:
+        STATS["tm_quick_searches"] += 1
+        html = await jf_tm.fetch_quick_search_html(session.p, term)
+        if not html:
+            _progress(f"quick search '{term}' failed")
+            return None
+        results = parse_quick_search(html)
+        cachedb.put("tm_quick", key, {"results": results, "t": date.today().isoformat()})
+        _progress(f"quick search '{term}': {len(results)} result(s)")
+    for r in results:
+        if r.get("age") is not None:
+            QUICK_FACTS[r["pid"]] = r["age"]
+    return results
 
 
 def quick_terms(names):
@@ -689,6 +784,25 @@ def _name_fits(names, tm_name, strict):
     return False
 
 
+def _initial_only(names, tm_name):
+    fit = False
+    for n in names:
+        if cardfetch.loose_score(n, tm_name) == 3:
+            return False
+        if cardfetch.name_score(n, tm_name) < 2:
+            continue
+        a, b = cardfetch.norm(n).split(), cardfetch.norm(tm_name).split()
+        short, long = (a, b) if len(a) <= len(b) else (b, a)
+        if cardfetch._tokens_match(short, long):
+            return False
+        fit = True
+    return fit
+
+
+def _strong_name(names, tm_name):
+    return _name_fits(names, tm_name, True) and not _initial_only(names, tm_name)
+
+
 def pesdb_candidates(conn, names, label):
     wanted = set(names)
     out = []
@@ -701,7 +815,7 @@ def pesdb_candidates(conn, names, label):
 def _profile_name_fits(names, pid):
     prof = club_entry(pid) or {}
     shown = [n for n in (prof.get("name"), prof.get("full_name")) if n]
-    return any(_name_fits(names, n, True) for n in shown)
+    return any(_strong_name(names, n) for n in shown)
 
 
 async def verify(session, card, pid, strong=True):
@@ -736,6 +850,8 @@ async def find_tm_id(session, country, card, names=None, extra_names=(), skip_na
     if pid:
         STATS["override_hits"] += 1
         return str(pid), how, None, []
+    if efhub.data_only(efhub.load_cache().get(str(card["id"]))):
+        return None, None, "data-only card (no club, no GP price, level cap 1; not selectable in the game)", []
     rejected = dict(rejected or {})
     errors = []
     club = card_club(card) or ""
@@ -758,16 +874,45 @@ async def find_tm_id(session, country, card, names=None, extra_names=(), skip_na
         if ok:
             return await settle(pid, f"pes.db '{name}' with Transfermarkt {label} numbers; {ev}", j["club"])
         rejected[pid] = ev
-    for term in quick_terms(names):
-        results = await quick_search(session, term)
-        if results is None:
-            errors.append(f"quick search '{term}' failed")
-            continue
-        strict = len(term.split()) > 1
-        fits = [r for r in results if r["pid"] not in rejected and _name_fits(names, r["name"], strict)]
-        hit = await _pick_hit(card, club, fits, strict, rejected, names=names, label=label)
-        if hit:
-            return await settle(hit[0], f"quick search '{term}' -> {hit[1]}", hit[2])
+    roster = await national_roster(session, country)
+    fp = card_fp(card, fetch=False)
+    hit = roster_by_name(names, roster, fp)
+    if hit and hit[0] not in rejected:
+        return hit[0], hit[1], None, errors
+    known = None
+    if fp and fp.get("weight") is not None:
+        known = await asyncio.to_thread(known_cards, country, None, roster)
+        pid, how = await asyncio.to_thread(twin_of, card, fp, known)
+        if pid and pid not in rejected:
+            return pid, how, None, errors
+        if how:
+            rejected["twin"] = how
+    terms = quick_terms(names)
+    full = [t for t in terms if len(t.split()) > 1] or terms[:1]
+    for step, batch in enumerate((full, [t for t in terms if t not in full])):
+        if step == 1 and roster:
+            fp = fp or await asyncio.to_thread(card_fp, card)
+        if step == 1 and fp and roster:
+            if known is None:
+                known = await asyncio.to_thread(known_cards, country, None, roster)
+            pid, how = await asyncio.to_thread(roster_fingerprint, card, fp, roster, known, rejected)
+            if pid:
+                return pid, how, None, errors
+            rejected["roster"] = f"{ROSTER_HOW}: {how}"
+        failed = 0
+        for term in batch:
+            results = await quick_search(session, term)
+            if results is None:
+                errors.append(f"quick search '{term}' failed")
+                failed += 1
+                continue
+            strict = len(term.split()) > 1
+            fits = [r for r in results if r["pid"] not in rejected and _name_fits(names, r["name"], strict)]
+            hit = await _pick_hit(card, club, fits, strict, rejected, names=names, label=label)
+            if hit:
+                return await settle(hit[0], f"quick search '{term}' -> {hit[1]}", hit[2])
+        if step == 0 and batch and failed == len(batch):
+            return None, None, "; ".join(rejected.values()) or None, errors
     page = await session.page()
     hint = position_search_phrase(card["pos"])
     for n in names:
@@ -814,7 +959,7 @@ async def _pick_hit(card, club, fits, strict, rejected, names=None, label=None, 
     for r in clubby + others[:PICK_LIMIT]:
         if not cached_tm_club(r["pid"]):
             _save_club(r["pid"], r["club"], {"name": r["name"]})
-        j = await asyncio.to_thread(judge, card, club, r["pid"], r["club"], _name_fits(names, r["name"], True), False)
+        j = await asyncio.to_thread(judge, card, club, r["pid"], r["club"], _strong_name(names, r["name"]), False)
         if j["ok"]:
             passed.append((r, j))
         elif j["ok"] is False or strict:
@@ -1080,6 +1225,239 @@ async def squad_search(session, card, club, names, label, rejected, errors):
     return None
 
 
+ROSTER_FACTS = {}
+_ROSTERS = {}
+_TMAPI_LAST = [0.0]
+
+
+def _fresh_days(day, ttl):
+    age = _age_days(day)
+    return age is not None and age < ttl
+
+
+def national_career(pid):
+    pid = str(pid)
+    hit = cachedb.get("tm_career", pid)
+    if hit and _fresh_days(hit.get("t"), CLUB_TTL_DAYS):
+        return hit["clubs"]
+    wait = _TMAPI_LAST[0] + TMAPI_MIN_INTERVAL - time.time()
+    if wait > 0:
+        time.sleep(wait)
+    STATS["tm_api"] += 1
+    _progress(f"national career API [{pid}]")
+    data = jf_tm.fetch_national_career_history(pid)
+    _TMAPI_LAST[0] = time.time()
+    if data is None:
+        return None
+    rows = [{"club_id": str(h.get("clubId")), "games": h.get("gamesPlayed"), "number": h.get("shirtNumber"),
+             "state": h.get("careerState")} for h in data.get("history") or [] if h.get("clubId")]
+    cachedb.put("tm_career", pid, {"clubs": rows, "t": date.today().isoformat()})
+    return rows
+
+
+def _read_db():
+    import sqlite3
+    return sqlite3.connect(f"file:{cachedb.DB_PATH}?mode=ro", uri=True)
+
+
+def nation_team(country, conn=None):
+    key = normalize_name(country)
+    hit = cachedb.get("tm_nation", key)
+    if hit and _fresh_days(hit.get("t"), NATION_TTL_DAYS if hit.get("id") else 30):
+        return hit.get("id")
+    label = country_display_name(key)
+    db = _read_db()
+    try:
+        pids = [str(r[0]) for r in db.execute(
+            "SELECT player_id FROM jersey WHERE country = ? GROUP BY player_id ORDER BY COUNT(*) DESC", (label,))
+            if str(r[0]).isdigit()]
+    finally:
+        db.close()
+    found, asked = None, set()
+    for pid in pids[:5]:
+        career = national_career(pid) or []
+        ids = [c["club_id"] for c in career if c["club_id"] not in asked]
+        if not ids:
+            continue
+        asked.update(ids)
+        STATS["tm_api"] += 1
+        teams = jf_tm.fetch_clubs_by_ids(ids)
+        for cid, club in teams.items():
+            if nation_labels_equivalent(club.get("name"), label) and jf_tm.is_senior_national_club(club):
+                found = {"id": str(cid), "name": club.get("name")}
+                break
+        if found:
+            break
+    cachedb.put("tm_nation", key, {**(found or {"id": None}), "t": date.today().isoformat()})
+    return found["id"] if found else None
+
+
+async def national_roster(session, country):
+    key = normalize_name(country)
+    if key in _ROSTERS:
+        return _ROSTERS[key]
+    team = await asyncio.to_thread(nation_team, key)
+    label = country_display_name(key)
+    pages = []
+    if team:
+        this_year = date.today().year
+        for season in identity.season_ids():
+            rkey = f"{team}|{season}"
+            hit = cachedb.get("tm_roster", rkey)
+            ttl = ROSTER_TTL_DAYS if season >= this_year - 1 else 365
+            if hit and _fresh_days(hit.get("t"), ttl):
+                pages.append((season, [{**p, "seen": hit.get("t")} for p in hit["players"]]))
+                continue
+            STATS["tm_roster_pages"] += 1
+            _progress(f"national squad page {label} {season}")
+            html = await jf_tm.fetch_transfermarkt_paced(session.p, identity.ROSTER_URL.format(club=team, season=season),
+                                                         f"Transfermarkt national squad {label} {season}")
+            if not html:
+                continue
+            players = identity.parse_roster(html) or []
+            cachedb.put("tm_roster", rkey, {"players": players, "t": date.today().isoformat()})
+            pages.append((season, [{**p, "seen": date.today().isoformat()} for p in players]))
+    roster = identity.merge_rosters(pages)
+    for p in roster:
+        ROSTER_FACTS[p["pid"]] = p
+    _ROSTERS[key] = roster
+    return roster
+
+
+def card_fp(card, fetch=True):
+    cid = str(int(card["id"]))
+    if fetch:
+        try:
+            fp = efhub.cached_fingerprint(cid, ovr=card.get("ovr"), pos=card.get("pos"))
+        except efhub.Blocked:
+            raise
+        except efhub.EfhubError:
+            return None
+        entry = efhub.load_cache().get(cid) or {}
+    else:
+        entry = efhub.load_cache().get(cid)
+        if not entry or "weight" not in entry or entry.get("age") is None or "rating" not in entry:
+            return None
+        fp = {k: entry.get(k) for k in efhub.FINGERPRINT}
+        fp.update(rating=float(entry["rating"]), prof=list(entry.get("prof") or []),
+                  semi=list(entry.get("semi") or []))
+    if fp.get("age") is None:
+        return None
+    fp["year"] = int((entry.get("t") or date.today().isoformat())[:4])
+    fp["by"] = fp["year"] - fp["age"]
+    return fp
+
+
+def _card_cache_entries():
+    return _load_json(CARD_CACHE_PATH).get("cards") or {}
+
+
+def known_cards(country, conn=None, roster=()):
+    key = normalize_name(country)
+    names = {}
+    db = _read_db()
+    try:
+        for pid, name in db.execute("SELECT DISTINCT p.player_id, p.name FROM players p "
+                                    "JOIN game_data g ON g.player_id = p.player_id WHERE g.country = ?", (key,)):
+            names.setdefault(normalize_name(name), set()).add(str(pid))
+    finally:
+        db.close()
+    out = {}
+    for k, e in _card_cache_entries().items():
+        parts = k.split("|")
+        if len(parts) < 4 or parts[0] != key or parts[3] != "Standard" or not e.get("id"):
+            continue
+        pids = names.get(normalize_name(parts[1])) or set()
+        if len(pids) == 1:
+            out[str(e["id"])] = {"pid": next(iter(pids)), "name": parts[1], "pos": parts[2], "ovr": e.get("ovr"),
+                                 "via": "players-file row"}
+    for cid, e in load_cache().items():
+        if e.get("nation") == key and e.get("tm_id") and e.get("status") in (NUMBERS, NO_NUMBERS) and cid not in out:
+            out[cid] = {"pid": str(e["tm_id"]), "name": e.get("name"), "pos": e.get("pos"), "ovr": None,
+                        "via": "identified earlier"}
+    listed = {}
+    for hit in cachedb.pesdb_lists(f"standard|{cardfetch.norm(country)}|").values():
+        for c in hit.get("cards") or []:
+            if c.get("type", "Standard") == "Standard":
+                listed.setdefault(str(c["id"]), c)
+    for cid, c in listed.items():
+        if cid in out:
+            continue
+        hits = [p for p in roster if identity.names_fit([c["name"]], p["name"])]
+        if len(hits) == 1:
+            p = hits[0]
+            out[cid] = {"pid": p["pid"], "name": p["name"], "pos": c["pos"], "ovr": c["ovr"], "via": "squad page name",
+                        "born": p.get("born"), "height": p.get("height")}
+    return out
+
+
+def _known_fp(cid, k, fp):
+    kfp = card_fp({"id": cid, "ovr": k.get("ovr"), "pos": k.get("pos")}, fetch=False)
+    if kfp is not None:
+        return kfp
+    e = efhub.load_cache().get(str(cid))
+    if e and e.get("age") is not None and e.get("t"):
+        if int(e["t"][:4]) - e["age"] != fp["by"] or e.get("height") != fp.get("height"):
+            return None
+    elif k.get("born"):
+        by = identity.birth_year(k["born"])
+        if by != fp["by"] or (k.get("height") and fp.get("height")
+                              and abs(k["height"] - fp["height"]) > identity.HEIGHT_TOLERANCE):
+            return None
+    else:
+        return None
+    return card_fp({"id": cid, "ovr": k.get("ovr"), "pos": k.get("pos")}, fetch=True)
+
+
+def twin_of(card, fp, known):
+    owners = {}
+    for cid, k in known.items():
+        if cid == str(card["id"]) or not str(k["pid"]).isdigit():
+            continue
+        kfp = _known_fp(cid, k, fp)
+        if kfp is None or not identity.same_player(fp, kfp):
+            continue
+        if not identity.positions_compatible(fp, card["pos"], kfp, k.get("pos") or card["pos"]):
+            continue
+        owners.setdefault(str(k["pid"]), (cid, k))
+    if len(owners) > 1:
+        shown = ", ".join(f"{k['name']} #{cid}" for cid, k in owners.values())
+        return None, f"efHUB fingerprint shared by several known players ({shown})"
+    if not owners:
+        return None, None
+    pid, (cid, k) = next(iter(owners.items()))
+    return pid, (f"{TWIN_HOW} #{cid} '{k['name']}' ({k['via']}): same efHUB player, "
+                 f"{identity.fp_text(fp)}")
+
+
+def roster_fingerprint(card, fp, roster, known, rejected):
+    pick, _cands, why = identity.by_fingerprint(roster, fp, card["pos"], fp["year"], exclude=set(rejected))
+    if not pick:
+        return None, why
+    for cid, k in known.items():
+        if str(k["pid"]) != pick["pid"] or cid == str(card["id"]):
+            continue
+        kfp = card_fp({"id": cid, "ovr": k.get("ovr"), "pos": k.get("pos")}, fetch=True)
+        if kfp and not identity.same_player(fp, kfp, strict=False):
+            return None, (f"{identity.describe(pick)} fits the squad pages, but their card #{cid} '{k['name']}' "
+                          f"is another player ({identity.fp_text(kfp)})")
+    return pick["pid"], (f"{ROSTER_HOW} fingerprint -> {identity.describe(pick)}: only player born "
+                         f"{fp['by']} with {fp.get('foot')} foot, {fp.get('height')} cm, {card['pos']}; card name "
+                         f"'{card['name']}' not found by Transfermarkt's quick search")
+
+
+def roster_by_name(names, roster, fp):
+    age, year = (fp.get("age"), fp.get("year")) if fp else (None, None)
+    hits = identity.by_name(roster, names, age, year)
+    if len(hits) > 1 and age is not None:
+        hits = [p for p in hits if identity.birth_year(p.get("born")) == year - age]
+    if len(hits) != 1:
+        return None
+    p = hits[0]
+    return p["pid"], f"{ROSTER_HOW} name -> {identity.describe(p)}"
+
+
+
 def _search_name(how):
     m = re.match(r"get_transfermarkt_id\('([^']*)'", how or "")
     return m.group(1) if m else None
@@ -1112,6 +1490,9 @@ async def tm_id_for_card(session, country, card, extra_names=()):
 async def _tm_id_for_card(session, country, card, extra_names=()):
     country = normalize_name(country)
     cid = str(card["id"])
+    if (country, cid) in RUN_MISSES:
+        STATS["run_memo_hits"] += 1
+        return None, RUN_MISSES[(country, cid)]["note"]
     hit = load_entry(cid)
     retry = {}
     if hit and hit.get("nation") == country and _entry_valid(hit):
@@ -1120,7 +1501,7 @@ async def _tm_id_for_card(session, country, card, extra_names=()):
             if hit:
                 STATS["cache_hits"] += 1
                 return hit["tm_id"], f"standard_tm ({hit['how']})"
-        elif hit.get("status") == UNRESOLVED:
+        elif hit.get("status") in (UNRESOLVED, NOT_FOUND_STATUS):
             moved = migrate_nation_reject(hit, country_display_name(country))
             if moved:
                 _put(cid, moved)
@@ -1136,25 +1517,57 @@ async def _tm_id_for_card(session, country, card, extra_names=()):
     return pid, how
 
 
+_SHARED = {}
+
+
+def _runner():
+    runner = _SHARED.get("runner")
+    if runner is None:
+        runner = _SHARED["runner"] = asyncio.Runner()
+        atexit.register(_shutdown)
+    return runner
+
+
+async def _shared_session():
+    session = _SHARED.get("session")
+    if session is None:
+        from playwright.async_api import async_playwright
+        playwright = await async_playwright().start()
+        session = _SHARED["session"] = Session(playwright, init_db())
+        _SHARED["playwright"] = playwright
+    return session
+
+
+def _shutdown():
+    runner, session = _SHARED.pop("runner", None), _SHARED.pop("session", None)
+    if runner is None:
+        return
+    if session is not None:
+        async def close():
+            await session.close()
+            await _SHARED.pop("playwright").stop()
+        try:
+            runner.run(close())
+        except Exception:
+            pass
+        session.conn.close()
+    runner.close()
+
+
+_HOUSEKEPT = []
+
+
+def _housekeeping():
+    if not _HOUSEKEPT:
+        prune_stale_cache()
+        backfill_club_ties()
+        _HOUSEKEPT.append(True)
+
+
 def _with_session(work):
     async def go():
-        from playwright.async_api import async_playwright
-        conn = init_db()
-        try:
-            async with async_playwright() as p:
-                session = Session(p, conn)
-                try:
-                    return await work(session)
-                finally:
-                    await session.close()
-        finally:
-            conn.close()
-    debug_existed = os.path.isdir(DEBUG_HTML_DIR)
-    try:
-        return asyncio.run(go())
-    finally:
-        if not debug_existed and os.path.isdir(DEBUG_HTML_DIR):
-            shutil.rmtree(DEBUG_HTML_DIR, ignore_errors=True)
+        return await work(await _shared_session())
+    return _runner().run(go())
 
 
 def tm_id_for_card_sync(country, card):
@@ -1163,7 +1576,7 @@ def tm_id_for_card_sync(country, card):
 
 def numbers_for_pid_sync(country, card, pid):
     label = country_display_name(normalize_name(country))
-    return _with_session(lambda session: _numbers_for_id(session, card, str(pid), label))
+    return _with_session(lambda session: _numbers_for_id(session, card, str(pid), label, country=country))
 
 
 def _not_found(country, card, names, rejected, errors):
@@ -1174,13 +1587,17 @@ def _not_found(country, card, names, rejected, errors):
         _put(str(card["id"]), entry)
         return entry
     detail = "; ".join([x for x in [rejected, *errors] if x]) or f"no source found {names}"
-    entry["note"] = f"{NOT_FOUND} ({detail})"
+    if errors:
+        entry["note"] = f"{NOT_FOUND} ({detail})"
+    else:
+        entry.update(status=NOT_FOUND_STATUS, note=f"{NOT_FOUND}, searched again after {NOT_FOUND_RETRY_DAYS} days "
+                                                   f"({detail})")
+        _put(str(card["id"]), entry)
+    RUN_MISSES[(country, str(card["id"]))] = entry
     return entry
 
 
 def _settled_from_cache(conn, hit, label, cid):
-    """The result for a valid, club-checked cache entry, or None when Transfermarkt has to be asked again
-    (status numbers but the jersey rows are gone from pes.db)."""
     pid = hit.get("tm_id")
     db_nums = tm_numbers(conn, pid, label) if pid else []
     if hit["status"] == NUMBERS and db_nums:
@@ -1198,8 +1615,6 @@ def _settled_from_cache(conn, hit, label, cid):
 
 
 def cached_result(country, card):
-    """check_cards' answer for one card when the cache alone settles it, else None. Starts no browser and
-    skips check_cards' per-call housekeeping, which costs ~0.3 s even for a cache hit."""
     country = normalize_name(country)
     label = country_display_name(country)
     cid = str(card["id"])
@@ -1227,6 +1642,10 @@ async def _check_card(session, country, card, refresh=False):
     country = normalize_name(country)
     label = country_display_name(country)
     cid = str(card["id"])
+    if (country, cid) in RUN_MISSES and not refresh:
+        STATS["run_memo_hits"] += 1
+        entry = RUN_MISSES[(country, cid)]
+        return _result(entry, [], cached=True, transient=entry.get("status") is None)
     hit = load_entry(cid)
     retry = {}
     if hit and hit.get("nation") == country and not refresh and _entry_valid(hit):
@@ -1241,7 +1660,7 @@ async def _check_card(session, country, card, refresh=False):
             return settled
         pid = hit.get("tm_id")
         status, nums, note = await _numbers_for_id(
-            session, card, pid, label, trust_id=hit.get("how", "").startswith("manual override"))
+            session, card, pid, label, trust_id=hit.get("how", "").startswith("manual override"), country=country)
         if status is None:
             return _result({**hit, "note": note}, [], cached=False, transient=True)
         entry = {**hit, "status": status, "numbers": nums, "note": f"{note} (Transfermarkt rows were missing)",
@@ -1259,7 +1678,7 @@ async def _check_card(session, country, card, refresh=False):
         base["club_ok"] = True
 
     status, nums, note = await _numbers_for_id(
-        session, card, str(pid), label, trust_id=how.startswith("manual override"))
+        session, card, str(pid), label, trust_id=how.startswith("manual override"), country=country)
     if status is None:
         return _result({**base, "status": None, "tm_id": str(pid), "how": how, "note": note}, [],
                        cached=False, transient=True)
@@ -1288,30 +1707,25 @@ def _result(entry, nums, cached, transient=False):
     }
 
 
-async def check_cards(country, cards, refresh=False):
-    from playwright.async_api import async_playwright
-
-    debug_existed = os.path.isdir(DEBUG_HTML_DIR)
-    prune_stale_cache()
-    backfill_club_ties()
-    conn = init_db()
+async def check_cards(country, cards, refresh=False, session=None):
+    _housekeeping()
+    session = session or await _shared_session()
     results = {}
     try:
-        async with async_playwright() as p:
-            session = Session(p, conn)
-            try:
-                for card in cards:
-                    results[str(card["id"])] = await check_card(session, country, card, refresh=refresh)
-            except Blocked as e:
-                e.results = results
-                raise
-            finally:
-                await session.close()
-    finally:
-        conn.close()
-        if not debug_existed and os.path.isdir(DEBUG_HTML_DIR):
-            shutil.rmtree(DEBUG_HTML_DIR, ignore_errors=True)
+        for card in cards:
+            results[str(card["id"])] = await check_card(session, country, card, refresh=refresh)
+    except Blocked as e:
+        e.results = results
+        raise
     return results
+
+
+def national_roster_sync(country):
+    return _with_session(lambda session: national_roster(session, country))
+
+
+def check_cards_sync(country, cards, refresh=False):
+    return _runner().run(check_cards(country, cards, refresh=refresh))
 
 
 def main(argv):
@@ -1330,7 +1744,7 @@ def main(argv):
         return 2
     t0 = time.time()
     try:
-        results = asyncio.run(check_cards(country, [by_id[i] for i in ids]))
+        results = check_cards_sync(country, [by_id[i] for i in ids])
     except Blocked as e:
         print(f"STOPPED: {e}")
         results = getattr(e, "results", {})

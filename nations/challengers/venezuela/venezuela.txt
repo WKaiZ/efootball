@@ -4,28 +4,29 @@ Starters:
   LWF   Yeferson Soteldo    LWF   73.87  #10
   RWF   David Martínez      RWF   74.14  #19
   AMF   Jefferson Savarino  AMF   75.55  #11
-  CMF   Yangel Herrera      CMF   76.07  #6
-  DMF   Tomás Rincón        DMF   73.24  #8
-  LB    Miguel Navarro      LB    73.94  #15
-  CB    Nahuel Ferraresi    CB    74.80  #2
-  CB    Yordan Osorio       CB    72.17  #3
+  CMF   Yangel Herrera      CMF   76.08  #6
+  DMF   Tomás Rincón        DMF   73.25  #8
+  LB    Miguel Navarro      LB    73.95  #15
+  CB    Nahuel Ferraresi    CB    74.81  #2
+  CB    Wilker Ángel        CB    71.71  #20
   RB    Jon Aramburu        RB    93.32  #4
-  GK    Wuilker Fariñez     GK    72.64  #1
+  GK    Wuilker Fariñez     GK    72.81  #1
 
 Substitutes:
   SLOT  PLAYER              POS  RATING  NO.
   CF    Jhonder Cádiz       CF    74.48  #9
   LWF   Jhon Murillo        LWF   73.41  #16
-  RWF   Eduard Bello        RMF   73.07  #18
-  AMF   Kervin Andrade      AMF   71.77  #24
-  CMF   Daniel Pereira      CMF   74.17  #17
+  RWF   Eduard Bello        RWF   72.54  #25
+  AMF   Wikelman Carmona    AMF   71.77  #18
+  CMF   Daniel Pereira      CMF   74.18  #17
   DMF   José Martínez       DMF   72.40  #13
-  LB    Teo Quintero        CB    69.39  #25
-  CB    Wilker Ángel        CB    71.70  #20
+  LB    VACANT
+  CB    Yordan Osorio       CB    71.41  #3
   CB    Rubén Ramírez       CB    70.01  #14
   RB    Alexander González  RB    70.24  #21
-  GK    Rafael Romo         GK    72.42  #22
+  GK    Rafael Romo         GK    72.43  #22
 
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
   WILD  Telasco Segovia     CMF   73.43  #5
+  WILD  Alain Baroja        GK    70.83  #12

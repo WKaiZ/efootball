@@ -28,7 +28,6 @@ runs:
 
         resolve_json_conflicts() {
           local f ok=0 seen=0
-          # Portable across bash 3.2+ (no mapfile).
           while IFS= read -r f; do
             [ -n "$f" ] || continue
             seen=1

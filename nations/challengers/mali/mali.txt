@@ -1,7 +1,7 @@
 Starters:
   SLOT  PLAYER             POS  RATING  NO.
-  CF    El Bilal Touré     CF    74.31  #9
-  LWF   Gaoussou Diarra    LWF   70.03  #21
+  CF    Lassine Sinayoko   CF    75.40  #17
+  LWF   Gaoussou Diarra    LWF   70.53  #21
   RWF   Dorgeles Nene      RWF   74.32  #7
   AMF   Kamory Doumbia     AMF   73.22  #10
   CMF   Mamadou Sangaré    CMF   76.72  #8
@@ -14,18 +14,19 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER             POS  RATING  NO.
-  CF    Lassine Sinayoko   CF    73.82  #17
+  CF    El Bilal Touré     CF    74.31  #9
   LWF   Moussa Yeo         LWF   68.60  #20
-  RWF   Adama Traoré       RWF   71.11  #14
-  AMF   Martial Tia        AMF   67.58  #12
-  CMF   Amadou Haidara     CMF   73.96  #4
-  DMF   Cheick Doucouré    DMF   75.45  #18
+  RWF   VACANT
+  AMF   Martial Tia        AMF   68.28  #12
+  CMF   Amadou Haidara     CMF   75.65  #4
+  DMF   Mohamed Camara     DMF   75.78  #14
   LB    Daouda Guindo      LB    70.90  #15
   CB    Mamadou Fofana     CB    72.55  #23
-  CB    Sikou Niakaté      CB    71.28  #3
+  CB    Check Keita        CB    71.70  #5
   RB    Woyo Coulibaly     RB    71.56  #26
   GK    Djigui Diarra      GK    71.51  #16
 
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
-  WILD  Ibrahima Sissoko   DMF   72.94  #24
+  WILD  Cheick Doucouré    DMF   75.45  #18
+  WILD  Aliou Dieng        DMF   74.23  #3

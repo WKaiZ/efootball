@@ -1,5 +1,5 @@
 import argparse
-import asyncio
+import heapq
 import json
 import math
 import os
@@ -8,7 +8,6 @@ import sqlite3
 import stat
 import sys
 import tempfile
-import time
 from datetime import date
 from pathlib import Path
 
@@ -21,6 +20,7 @@ import cardfetch
 import clubs
 import efhub
 import fetch_game_data
+import identity
 import sort_players
 import squad_sim
 import standard_numbers
@@ -165,12 +165,27 @@ def row_player(country, row):
         conn.close()
 
 
+_ROSTER_LOADED = set()
+
+
+def tm_club(country, pid):
+    if not standard_numbers.cached_tm_club(pid) and country not in _ROSTER_LOADED:
+        _ROSTER_LOADED.add(country)
+        try:
+            standard_numbers.national_roster_sync(country)
+        except standard_numbers.Blocked:
+            raise
+        except Exception as exc:
+            print(f"  {'tm':<10} national squad pages unavailable ({exc}); profile pages instead", flush=True)
+    return standard_numbers.tm_club_sync(pid)
+
+
 def row_club(country, row):
     pid = row_player(country, row)
     if not pid:
         return None, None
     try:
-        return pid, standard_numbers.tm_club_sync(pid)
+        return pid, tm_club(country, pid)
     except standard_numbers.ClubLookupFailed:
         return pid, None
 
@@ -332,21 +347,38 @@ def sync_existing(country, dry_run=True, out=None, verbose=False):
     lists = {}
     plan = []
     stopped = None
-    for row in rows:
-        if stopped:
-            a = _action("unresolved", row, reason=f"not checked: {stopped}")
-        else:
-            try:
-                a = _plan_row(country, row, cache, aliases, lists, shared=shared)
-            except (cardfetch.Unavailable, efhub.Blocked, standard_numbers.Blocked) as exc:
-                site = {cardfetch.Unavailable: "pesdb", efhub.Blocked: "efHUB"}.get(type(exc), "Transfermarkt")
-                stopped = f"{site} unavailable ({exc})"
+    claimed = {str(e["id"]) for k, e in cache.items() if k.startswith(f"{country}|") and e.get("id")}
+    later = []
+    for second, batch in enumerate((rows, later)):
+        for row in batch:
+            if stopped:
                 a = _action("unresolved", row, reason=f"not checked: {stopped}")
-        plan.append(a)
-        if out:
-            for line in format_action(a, verbose):
-                out(line)
+            else:
+                try:
+                    if not second and _card_off_list(country, row, cache, lists):
+                        later.append(row)
+                        continue
+                    a = _plan_row(country, row, cache, aliases, lists, shared=shared, claimed=claimed)
+                    if a.get("new_id"):
+                        claimed.add(str(a["new_id"]))
+                except (cardfetch.Unavailable, efhub.Blocked, standard_numbers.Blocked) as exc:
+                    site = {cardfetch.Unavailable: "pesdb", efhub.Blocked: "efHUB"}.get(type(exc), "Transfermarkt")
+                    stopped = f"{site} unavailable ({exc})"
+                    a = _action("unresolved", row, reason=f"not checked: {stopped}")
+            plan.append(a)
+            if out:
+                for line in format_action(a, verbose):
+                    out(line)
     return plan
+
+
+def _card_off_list(country, row, cache, lists):
+    hit = cache.get(card_key(country, row["name"], row["position"], "Standard", float(row["rating"]))) or {}
+    cid = str(hit.get("id") or "")
+    if not cid or hit.get("type", "Standard") != "Standard":
+        return False
+    cards, _info = _nation_list(country, row["position"], lists)
+    return cid not in {c["id"] for c in cards} and not _moved_card(country, cid, row["position"], lists)
 
 
 def _action(kind, row, **extra):
@@ -381,7 +413,6 @@ def current_cards(country, cards, pos=None):
 
 
 def current_iter(country, cards, positions):
-    """current_cards for a stream: Standard cards still listed, at one of `positions`, each once, read lazily."""
     seen = set()
     for c in cards:
         if c["id"] in seen:
@@ -399,11 +430,28 @@ def _nation_list(country, pos, lists):
     return current_cards(country, cards, pos), info
 
 
-def _sources(query, pos, nation_cards, country):
-    yield "nation Standard list", nation_cards, False
+def tm_name_variants(country, row, query):
+    pid = row_player(country, row)
+    tm = standard_numbers.club_entry(pid) or {} if pid else {}
+    out = []
+    for n in (tm.get("name"), tm.get("full_name")):
+        if not n:
+            continue
+        out.append(n)
+        toks = n.split()
+        if len(toks) > 2:
+            out += [f"{toks[0]} {t}" for t in toks[1:]]
+    seen = {_norm(query)}
+    return [n for n in out if not (_norm(n) in seen or seen.add(_norm(n)))]
+
+
+def _sources(query, pos, nation_cards, country, row=None):
+    yield "nation Standard list", nation_cards, False, query
+    for alt in (tm_name_variants(country, row, query) if row else []):
+        yield f"nation Standard list under Transfermarkt name '{alt}'", nation_cards, False, alt
     for term in cardfetch.search_terms(query):
         found = cardfetch.cached_search(term, pos, "standard")[0]
-        yield f"name search '{term}'", current_cards(country, found, pos), True
+        yield f"name search '{term}'", current_cards(country, found, pos), True, query
 
 
 def _unavailable_old_id(query, pos, old_id):
@@ -451,8 +499,8 @@ def _rate_cached(country, row, hit, card, card_id, why, query):
     return a
 
 
-def _plan_row(country, row, cache, aliases, lists, shared=()):
-    a = _plan_row_by_name(country, row, cache, aliases, lists, shared)
+def _plan_row(country, row, cache, aliases, lists, shared=(), claimed=frozenset()):
+    a = _plan_row_by_name(country, row, cache, aliases, lists, shared, claimed)
     cards = a.pop("clash_cards", None)
     if cards:
         a.pop("card", None)
@@ -468,7 +516,7 @@ def _plan_row(country, row, cache, aliases, lists, shared=()):
     return a
 
 
-def _plan_row_by_name(country, row, cache, aliases, lists, shared=()):
+def _plan_row_by_name(country, row, cache, aliases, lists, shared=(), claimed=frozenset()):
     name, pos, rating = row["name"], row["position"], float(row["rating"])
     query = aliases.get(_norm(name), name)
     hit = cache.get(card_key(country, name, pos, "Standard", rating)) or {}
@@ -486,6 +534,13 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=()):
         refused.add(old_id)
         cached_conflict, old_id = True, None
     moved = _moved_card(country, old_id, pos, lists) if old_id and old_id not in by_id else None
+    holder = _other_holder(country, cache, old_id, moved["pos"], card_key(country, name, pos, "Standard", rating)) \
+        if moved else None
+    if holder:
+        conflicts.append(f"cached card #{old_id} is now a {moved['pos']} card held by the {holder} row, so this "
+                         f"row's cached link was a duplicate")
+        refused.add(old_id)
+        cached_conflict, old_id, moved = True, None, None
     if moved:
         a = _rate_cached(country, row, hit, moved, old_id, f"cache id on nation Standard {moved['pos']} list", query)
         if "conflict" not in a:
@@ -493,7 +548,13 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=()):
         conflicts.append(a["conflict"])
         refused.add(old_id)
         cached_conflict, old_id = True, None
-    for where, cards, searched in _sources(query, pos, nation_cards, country):
+    tm_step = True
+    for where, cards, searched, q in _sources(query, pos, nation_cards, country, row):
+        if searched and tm_step:
+            tm_step = False
+            a = _by_tm_player(country, row, nation_cards, hit, refused, claimed, old_id, query)
+            if a:
+                return _after_conflict(a, "; ".join(conflicts))
         cards = [c for c in cards if c["id"] not in refused]
         if searched and old_id and old_id in {c["id"] for c in cards}:
             card = next(c for c in cards if c["id"] == old_id)
@@ -508,7 +569,7 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=()):
         while True:
             conflict = "; ".join(conflicts)
             back = hit if cached_conflict else None
-            found = match_card(cards, query, pos, rating)
+            found = match_card(cards, q, pos, rating)
             if not found.get("card"):
                 break
             card = found["card"]
@@ -524,7 +585,7 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=()):
                 a = _action("unresolved", row, old_id=old_id, new_id=card["id"],
                             reason=f"{label} #{card['id']} ({where_how}) not confirmed: {ev}")
                 return _after_conflict(a, conflict, back)
-            a = _relink_or_link(row, card, old_id, where_how, query, club=ev)
+            a = _relink_or_link(row, card, old_id, where_how, q, club=ev)
             a["card"] = card
             return _after_conflict(a, conflict)
         if found.get("cards"):
@@ -532,7 +593,7 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=()):
             if picked:
                 kind = "ambiguous" if found.get("ambiguous") else "weak"
                 a = _relink_or_link(row, picked, old_id, f"{where}, {kind} name match settled by club '{picked['name']}'",
-                                    query, club=ev)
+                                    q, club=ev)
                 return _after_conflict(a, conflict)
             if found.get("ambiguous"):
                 prefix = "ambiguous on nation Standard list" if not searched else f"ambiguous in {where}"
@@ -557,6 +618,15 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=()):
             return _action("remove", row, old_id=old_id, brief=brief,
                            reason=f"card #{old_id} not on nation Standard {pos} list{truncated} and no Standard "
                                   f"{pos} card for the player in a cross-nationality name search; {support}")
+    reissue = find_reissue(country, row, nation_cards, claimed, cache)
+    if reissue:
+        card, why = reissue
+        gone = f"card #{old_id} is not on the nation Standard {pos} list" if old_id else \
+            f"no Standard {pos} card of the player on the nation list"
+        return _action("remove", row, old_id=old_id,
+                       brief=f"card re-issued as data-only '{card['name']}' #{card['id']} (not selectable)",
+                       reason=f"{gone}{truncated}; the game keeps it as data-only card #{card['id']} "
+                              f"'{card['name']}' ({why}), which cannot be picked")
     if weak_hints:
         return _action("unresolved", row, old_id=old_id,
                        reason="no confident name match; possible: " + "; ".join(weak_hints)
@@ -577,13 +647,121 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=()):
                           f"unavailable card either (no cached card id, so not removed){extra}")
 
 
+REISSUE_OVR_GAP = 1
+
+
+def _row_facts(country, row):
+    pid = row_player(country, row)
+    if not pid:
+        return None, {}
+    seen = standard_numbers.ROSTER_FACTS.get(str(pid))
+    if seen and seen.get("born"):
+        return pid, {"by": identity.birth_year(seen["born"]), "height": seen.get("height"), "foot": seen.get("foot")}
+    tm = standard_numbers.club_entry(pid) or {}
+    if tm.get("age") is not None and tm.get("t"):
+        year = int(tm["t"][:4])
+        return pid, {"by_range": (year - tm["age"] - 1, year - tm["age"]), "height": tm.get("height")}
+    return pid, {}
+
+
+def _facts_conflict(fp, facts):
+    if fp.get("by") is not None:
+        if facts.get("by") is not None and facts["by"] != fp["by"]:
+            return f"born {facts['by']} on Transfermarkt, card says {fp['by']}"
+        lo_hi = facts.get("by_range")
+        if lo_hi and not lo_hi[0] <= fp["by"] <= lo_hi[1]:
+            return f"Transfermarkt age implies born {lo_hi[0]}-{lo_hi[1]}, card says {fp['by']}"
+    foot = (facts.get("foot") or "").lower()
+    if foot in ("left", "right") and (fp.get("foot") or "") in ("left", "right") and foot != fp["foot"]:
+        return f"{foot} foot on Transfermarkt, {fp['foot']} on the card"
+    if facts.get("height") and fp.get("height") and abs(facts["height"] - fp["height"]) > identity.HEIGHT_TOLERANCE:
+        return f"{facts['height']} cm on Transfermarkt, {fp['height']} cm on the card"
+    return None
+
+
+def find_reissue(country, row, nation_cards, claimed, cache):
+    level = int(float(row["rating"]))
+    cands = [c for c in nation_cards if str(c["id"]) not in claimed and abs(c["ovr"] - level) <= REISSUE_OVR_GAP
+             and c.get("type", "Standard") == "Standard" and c["pos"] == row["position"]]
+    if not cands:
+        return None
+    pid, facts = _row_facts(country, row)
+    others = {}
+    for k, e in cache.items():
+        parts = k.split("|")
+        if len(parts) >= 4 and parts[0] == country and _norm(parts[1]) == _norm(row["name"]) and e.get("id") \
+                and parts[2] != row["position"]:
+            others[str(e["id"])] = {"pid": pid, "name": parts[1], "pos": parts[2], "ovr": e.get("ovr"),
+                                    "via": "another row of the player"}
+    prof, semi = set(_split(row["proficient_positions"])), set(_split(row["semiproficient_positions"]))
+    found = []
+    for c in cands:
+        try:
+            entry = efhub.cached_entry(c["id"], ovr=c["ovr"], need_positions=True, pos=c["pos"], need_status=True)
+        except efhub.Blocked:
+            raise
+        except efhub.EfhubError:
+            continue
+        if not efhub.data_only(entry):
+            continue
+        fp = standard_numbers.card_fp(c)
+        if fp is None:
+            continue
+        conflict = _facts_conflict(fp, facts)
+        if conflict:
+            continue
+        exact = round(fp["rating"], 2) == round(float(row["rating"]), 2) and set(fp["prof"]) == prof \
+            and set(fp["semi"]) == semi
+        same = next((k for cid, k in others.items() if cid != str(c["id"])
+                     and (kfp := standard_numbers._known_fp(cid, k, fp)) and identity.same_player(fp, kfp)), None)
+        if exact:
+            found.append((c, f"same rating {fp['rating']:.2f} and positions as the row; {identity.fp_text(fp)}"))
+        elif same:
+            found.append((c, f"same efHUB player as the {same['pos']} card of {same['name']}: {identity.fp_text(fp)}"))
+    return found[0] if len(found) == 1 else None
+
+
 def _cached_lists(country, lists):
     for cards, _info in lists.values():
         yield current_cards(country, cards)
-    now = time.time()
     for hit in cardfetch.list_entries(f"standard|{cardfetch.norm(country)}|").values():
-        if now - hit["fetched_at"] < cardfetch.LIST_TTL_HOURS * 3600:
+        if cardfetch.list_fresh(hit):
             yield current_cards(country, hit["cards"])
+
+
+def _by_tm_player(country, row, nation_cards, hit, refused, claimed, old_id, query):
+    pid = row_player(country, row)
+    if not pid:
+        return None
+    own = str(hit.get("id") or "")
+    taken = set(refused) | {c for c in claimed if c != own}
+    cands = []
+    for c in nation_cards:
+        e = standard_numbers.load_entry(c["id"]) if c["id"] not in taken else None
+        if e and str(e.get("tm_id") or "") == str(pid) and standard_numbers._entry_valid(e):
+            cands.append(c)
+    if not cands:
+        return None
+    where = f"nation Standard list, card identified earlier as the row's Transfermarkt player {pid}"
+    ev = None
+    if len({cardfetch.base_id(c["id"]) for c in cands}) > 1:
+        card, ev = settle_by_club(country, row, cands)
+        if not card:
+            return None
+    else:
+        card = cands[0]
+    a = _relink_or_link(row, card, old_id, f"{where} '{card['name']}'", query, club=ev)
+    a["card"] = card
+    return a
+
+
+def _other_holder(country, cache, card_id, card_pos, own_key):
+    for k, e in cache.items():
+        parts = k.split("|")
+        if k != own_key and parts[0] == country and len(parts) > 2 and parts[2] == card_pos \
+                and str(e.get("id")) == str(card_id):
+            return f"{parts[1]} {card_pos}"
+    return None
 
 
 def _moved_card(country, card_id, pos, lists):
@@ -686,7 +864,7 @@ def _efhub_rating(card):
     except efhub.Blocked:
         raise
     except efhub.EfhubError as exc:
-        return None, None, str(exc)
+        return None, None, exc
     return float(entry["rating"]), entry, None
 
 
@@ -707,6 +885,9 @@ def _rate(row, card, card_id, why, query):
     new, entry, err = _efhub_rating(card)
     common = {"old_id": card_id, "new_id": card_id, "ovr": card["ovr"], "max": card.get("max", card["ovr"]),
               "type": card.get("type", "Standard")}
+    if isinstance(err, efhub.DataOnly):
+        return _action("remove", row, old_id=card_id, brief=f"card #{card_id} is data-only (not selectable)",
+                       reason=f"{err}; {why}")
     if err:
         return _action("unresolved", row, **common, reason=f"{why}; efHUB rating failed: {err}")
     common.update(positions_change(row, entry))
@@ -725,6 +906,10 @@ def _relink_or_link(row, card, old_id, where, query, club=None):
     where = f"{where}; {club}" if club else where
     common = {"old_id": old_id, "new_id": card["id"], "ovr": card["ovr"], "max": card.get("max", card["ovr"]),
               "type": card.get("type", "Standard")}
+    if isinstance(err, efhub.DataOnly):
+        return _action("remove", row, old_id=old_id, brief=f"only a data-only {row['position']} card "
+                                                           f"(#{card['id']}, not selectable)",
+                       reason=f"{where}; {err}")
     if err:
         return _action("unresolved", row, **common, reason=f"{where}; efHUB rating failed: {err}")
     common.update(positions_change(row, entry))
@@ -944,7 +1129,10 @@ def upgrade_reason(section, label, occ, compact):
     if occ is None:
         return "VACANT"
     if section == "substitutes" and compact:
-        return f"bench rank {squad_sim.bench_rank(occ, label)}, {occ['rating']:.2f}"
+        rank = squad_sim.bench_rank(occ, label)
+        if rank == 0 and not squad_sim._standard(occ):
+            return None
+        return f"bench rank {rank}, {occ['rating']:.2f}"
     if squad_sim._standard(occ):
         return f"Standard occupant {occ['rating']:.2f}"
     if section != "substitutes":
@@ -1086,20 +1274,28 @@ TIER_NAMES = {"main": "main", "proficient": "proficient", "semi": "semi-proficie
 TIER_CASE = {"main": "", "proficient": " with {slot} proficient", "semi": " with {slot} semi-proficient"}
 
 
-def in_tier(kind, slot, prof, semi):
+def in_tier(kind, slots, prof, semi):
     if kind == "proficient":
-        return slot in prof
+        return any(s in prof for s in slots)
     if kind == "semi":
-        return slot in semi and slot not in prof
+        return any(s in semi for s in slots) and not any(s in prof for s in slots)
     return True
 
 
-def best_case(kind, card, slot):
+def best_case(kind, card, slots):
     if kind == "proficient":
-        return [card["pos"], slot], []
+        return [card["pos"], *slots], []
     if kind == "semi":
-        return [card["pos"]], [slot]
+        return [card["pos"]], list(slots)
     return [card["pos"]], []
+
+
+def merge_by_ovr(iters):
+    seen = set()
+    for c in heapq.merge(*iters, key=lambda c: -c["ovr"]):
+        if c["id"] not in seen:
+            seen.add(c["id"])
+            yield c
 
 
 class Search:
@@ -1212,9 +1408,6 @@ class Search:
         return None
 
     def cards_at(self, positions):
-        """Standard cards at these main positions ([None]: all), highest OVR first. Position lists already
-        cached in full (the sync reads most of them) are used as they are; otherwise pesdb is read by OVR,
-        a page at a time, only as far as the walk gets."""
         everywhere = positions == [None]
         want = list(cardfetch.POSITIONS) if everywhere else list(positions)
         for pos in want:
@@ -1233,6 +1426,15 @@ class Search:
             self.ratings[cid] = _efhub_entry(card)
         e = self.ratings[cid]
         return float(e["rating"]), list(e["prof"]), list(e["semi"])
+
+    def efhub_skip(self, card, exc):
+        if not isinstance(exc, efhub.DataOnly):
+            self.log(card, "!", "skipped", f"efHUB error: {exc}")
+            return
+        shown = self.__dict__.setdefault("data_only_seen", set())
+        if card["id"] not in shown:
+            shown.add(card["id"])
+            self.log(card, "-", "skipped", str(exc))
 
     def free_number(self):
         held = {r[0] for r in self.conn.execute(
@@ -1273,7 +1475,7 @@ class Search:
 
     def identity(self, card, pid):
         try:
-            tm = standard_numbers.tm_club_sync(pid)
+            tm = tm_club(self.country, pid)
         except standard_numbers.ClubLookupFailed:
             tm = None
         return standard_numbers.judge(card, known_club(card) or "", pid, tm, record=False)
@@ -1329,7 +1531,7 @@ class Search:
         except efhub.Blocked:
             raise
         except efhub.EfhubError as exc:
-            self.log(card, "!", "skipped", f"efHUB error: {exc}")
+            self.efhub_skip(card, exc)
             return "skip"
         card["_rating"] = rating
         if round(rating, 2) <= round(float(r["rating"]), 2):
@@ -1344,7 +1546,7 @@ class Search:
         except efhub.Blocked:
             raise
         except efhub.EfhubError as exc:
-            self.log(card, "!", "skipped", f"efHUB error: {exc}")
+            self.efhub_skip(card, exc)
             return "skip"
         card["_rating"] = rating
         i = self._row_index(n)
@@ -1360,9 +1562,6 @@ class Search:
                       "semiproficient_positions = ? WHERE country = ? AND player_id = ? AND position = ?",
                       (card["pos"], rating, ",".join(prof), ",".join(semi), self.country, pid, r["position"]))
         if not forced:
-            # A higher rating alone doesn't make the other card better for the squad: a winger card can drop
-            # out of the squad where the player's midfield card held a bench spot. Keep the current card
-            # when the swap would leave any slot worse. (A card whose own position changed always moves.)
             c.execute("SAVEPOINT relink_probe")
             try:
                 c.execute(*relink_sql)
@@ -1431,7 +1630,7 @@ class Search:
     def numbers(self, card):
         nums = standard_numbers.cached_result(self.country, card)
         if nums is None:
-            nums = asyncio.run(standard_numbers.check_cards(self.country, [card]))[str(card["id"])]
+            nums = standard_numbers.check_cards_sync(self.country, [card])[str(card["id"])]
         if nums.get("status") not in (standard_numbers.NUMBERS, standard_numbers.NO_NUMBERS):
             self.__dict__.setdefault("unresolved", [])
             if not any(c["id"] == card["id"] for c, _w in self.unresolved):
@@ -1554,22 +1753,25 @@ class Search:
 
     def tiers(self, t):
         positions = target_positions(t)
-        if t["section"] == "wildcard" or (t.get("compact") and t["section"] == "substitutes"):
+        if t["section"] == "wildcard":
             return [("main", positions)]
+        if t.get("compact") and t["section"] == "substitutes":
+            occ = t.get("after")
+            rank = squad_sim.bench_rank(occ, t["slot"]) if occ else len(TIERS) - 1
+            return [(k, positions) for k in TIERS[:min(rank, len(TIERS) - 1) + 1]]
         kinds = TIERS if t["section"] == "substitutes" else TIERS[:2]
         return [(k, positions) for k in kinds]
 
     def tier_cards(self, kind, positions):
         if kind == "main":
             return self.cards_at(positions)
-        # pesdb filters by proficiency itself: only other main positions that play the slot, by OVR.
-        # The semi tier reads "semi-proficient or better"; efHUB's positions drop the proficient ones.
-        slot = positions[0]
-        others = [p for p in cardfetch.POSITIONS if p != slot]
+        others = [p for p in cardfetch.POSITIONS if p not in positions]
         level, what = (2, "proficient") if kind == "proficient" else (1, "semi-proficient or better")
-        cards = cardfetch.ranked_cards(self.country, others, plays=(slot, level),
-                                       label=f"other positions {what} at {slot}")
-        return current_iter(self.country, cards, others)
+        iters = [current_iter(self.country, cardfetch.ranked_cards(self.country, others, plays=(slot, level),
+                                                                    label=f"other positions {what} at {slot}"),
+                              others)
+                 for slot in positions]
+        return iters[0] if len(iters) == 1 else merge_by_ovr(iters)
 
     def known_positions(self, card):
         cid = str(card["id"])
@@ -1610,8 +1812,9 @@ class Search:
         self.note("every tier walked; slot left as it is")
 
     def walk(self, t, kind, positions):
-        slot = positions[0]
+        slots = list(positions)
         scope = "all positions" if positions == [None] else "/".join(positions)
+        slot = scope
         cands = self.tier_cards(kind, positions)
         tier = f"tier {TIER_NAMES[kind]} {scope}"
         self.note(f"{tier}: walking by OVR" + ("" if kind == "main" else
@@ -1625,9 +1828,12 @@ class Search:
             card = dict(card)
             if card["id"] in self.planned_ids:
                 continue
+            if _cached_data_only(card):
+                self.efhub_skip(card, efhub.DataOnly(data_only_text(card)))
+                continue
             if kind != "main":
                 known = self.known_positions(card)
-                if known and not in_tier(kind, slot, *known):
+                if known and not in_tier(kind, slots, *known):
                     not_listed += 1
                     continue
             seen = self.__dict__.setdefault("owner_seen", {})
@@ -1659,7 +1865,7 @@ class Search:
                 skipped_in_file.append(f"{card['name']} #{card['id']} ({why})")
                 continue
             best = card["ovr"] + 0.99
-            sim, places = self.probe(card, best, *best_case(kind, card, slot))
+            sim, places = self.probe(card, best, *best_case(kind, card, slots))
             best_verdict = verdict(t, places)
             if best_verdict != "made" and self.probe_as:
                 self.log(card, "-", "skipped", f"best case {best:.2f}{TIER_CASE[kind].format(slot=slot)}: "
@@ -1675,10 +1881,10 @@ class Search:
             except efhub.Blocked:
                 raise
             except efhub.EfhubError as exc:
-                self.log(card, "!", "skipped", f"efHUB error: {exc}")
+                self.efhub_skip(card, exc)
                 continue
             card["_rating"] = rating
-            if not in_tier(kind, slot, prof, semi):
+            if not in_tier(kind, slots, prof, semi):
                 if self.verbose:
                     self.log(card, "-", f"skipped not {TIER_NAMES[kind]}", f"efHUB positions "
                              f"{efhub.format_positions(prof)}, {efhub.format_positions(semi)}")
@@ -1777,27 +1983,30 @@ class Search:
 
     def same_whole_number(self, card, rating, t, kind="main", positions=None):
         level = math.floor(round(rating, 2))
-        slot = (positions or [card["pos"]])[0]
+        slots = list(positions or [card["pos"]])
         pool = self.cards_at([card["pos"]]) if kind == "main" else self.tier_cards(kind, positions)
         for c in pool:
             c = dict(c)
             if c["ovr"] < level - 1:
-                break  # pool runs highest OVR first; reading further would only fetch pages for nothing
-            if c["id"] in self.planned_ids or abs(c["ovr"] - level) > 1 or self.in_file(c):
+                break
+            if c["id"] in self.planned_ids or abs(c["ovr"] - level) > 1 or self.in_file(c) or _cached_data_only(c):
                 continue
             if kind != "main":
                 known = self.known_positions(c)
-                if known and not in_tier(kind, slot, *known):
+                if known and not in_tier(kind, slots, *known):
                     continue
             try:
                 r, prof, semi = self.efhub_entry(c)
             except efhub.Blocked:
                 raise
+            except efhub.DataOnly as exc:
+                self.efhub_skip(c, exc)
+                continue
             except efhub.EfhubError as exc:
                 self.log(c, "!", "skipped (same whole number)", f"efHUB error: {exc}")
                 continue
             c["_rating"] = r
-            if math.floor(round(r, 2)) != level or not in_tier(kind, slot, prof, semi):
+            if math.floor(round(r, 2)) != level or not in_tier(kind, slots, prof, semi):
                 continue
             nums = self.numbers(c)
             if nums.get("transient"):
@@ -2236,12 +2445,26 @@ def show_fetch(site, text):
     print(f"  {site:<10} {text}", flush=True)
 
 
+def data_only_text(card):
+    return (f"data-only card #{card['id']} '{card['name']}': no club, no GP price, level cap 1 (a licence-free "
+            f"name; the game does not offer it for selection)")
+
+
 def _efhub_entry(card):
     before = len(efhub.REQUEST_LOG)
-    entry = efhub.cached_entry(card["id"], ovr=card["ovr"], need_positions=True, pos=card.get("pos"))
+    entry = efhub.cached_entry(card["id"], ovr=card["ovr"], need_positions=True, pos=card.get("pos"),
+                               need_status=True)
     if len(efhub.REQUEST_LOG) > before:
         show_fetch("efhub", f"{card['name']} ({card['pos']}) #{card['id']} {float(entry['rating']):.2f}")
+    if efhub.data_only(entry):
+        if standard_numbers.load_entry(card["id"]):
+            cachedb.standard_tm_delete([str(card["id"])])
+        raise efhub.DataOnly(data_only_text(card))
     return entry
+
+
+def _cached_data_only(card):
+    return efhub.data_only(efhub.load_cache().get(str(int(card["id"]))))
 
 
 def espn_lookup(country, espn_player, existing_names, nation_cards):
@@ -2257,10 +2480,25 @@ def espn_lookup(country, espn_player, existing_names, nation_cards):
                  lambda t=t: current_cards(country, cardfetch.cached_search(t, None, "standard")[0]))
                 for t in espn_search_terms(names)]
     weak, searched = [], []
+    def selectable(cards):
+        out = []
+        for c in cards:
+            try:
+                if not _cached_data_only(c) and not efhub.data_only(
+                        efhub.cached_entry(c["id"], ovr=c["ovr"], pos=c.get("pos"), need_status=True)):
+                    out.append(c)
+            except efhub.Blocked:
+                raise
+            except efhub.EfhubError:
+                out.append(c)
+        return out
+
     for where, load in sources:
         cards = load()
         searched.append(where)
         how, hits = _espn_hits(cards, names)
+        if hits:
+            hits = {b: cs for b, cs in ((b, selectable(cs)) for b, cs in hits.items()) if cs}
         if not hits:
             weak += _espn_weak(cards, names)
             continue
@@ -2318,11 +2556,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
     cardfetch.PROGRESS = show_fetch
     efhub.PROGRESS = show_fetch
+    standard_numbers.PROGRESS = show_fetch
     country = os.path.basename(os.path.normpath(args.country.strip()))
     stats = standard_numbers.STATS
     pesdb0, efhub0 = len(cardfetch.REQUEST_LOG), len(efhub.REQUEST_LOG)
     tm_keys = ("tm_id_searches", "tm_quick_searches", "tm_club_fetches", "tm_scrapes", "tm_history_fetches",
-               "tm_club_searches", "tm_squad_pages", "espn_searches")
+               "tm_club_searches", "tm_squad_pages", "tm_roster_pages", "tm_api", "espn_searches")
     tm0 = {k: stats[k] for k in tm_keys}
     plan = sync_existing(country, dry_run=args.dry_run, out=print, verbose=args.verbose)
     try:
@@ -2355,13 +2594,13 @@ def main(argv=None):
     pesdb, efh = len(cardfetch.REQUEST_LOG) - pesdb0, len(efhub.REQUEST_LOG) - efhub0
     tm = {k: stats[k] - tm0[k] for k in tm_keys}
     if args.verbose or pesdb + efh + sum(tm.values()):
-        tm_total = sum(tm.values()) - tm["espn_searches"]
+        tm_total = sum(tm.values()) - tm["espn_searches"] - tm["tm_api"]
         print(f"  {'requests':<10} pesdb {pesdb}, efHUB {efh}, Transfermarkt {tm_total} "
               f"({tm['tm_id_searches']} id web searches, {tm['tm_quick_searches']} quick searches, "
               f"{tm['tm_club_fetches']} club pages, {tm['tm_scrapes']} scrapes, "
               f"{tm['tm_history_fetches']} transfer-history requests, {tm['tm_club_searches']} club searches, "
-              f"{tm['tm_squad_pages']} squad pages), "
-              f"ESPN searches {tm['espn_searches']}")
+              f"{tm['tm_squad_pages']} squad pages, {tm['tm_roster_pages']} national squad pages; plus "
+              f"{tm['tm_api']} JSON API calls), ESPN searches {tm['espn_searches']}")
     if args.dry_run:
         return plan, result
     code = write_changes(country, plan, result["planned"], pending_before, verbose=args.verbose)

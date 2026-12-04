@@ -3,19 +3,19 @@ Starters:
   CF    Kieffer Moore     CF    72.92  #13
   LWF   Nathan Broadhead  LWF   71.83  #23
   RWF   Gareth Bale       RWF  100.80  #11
-  AMF   Rubin Colwill     AMF   70.54  #17
-  CMF   Josh Sheehan      CMF   70.51  #22
+  AMF   Rubin Colwill     AMF   70.55  #17
+  CMF   Josh Sheehan      CMF   70.52  #22
   DMF   Ethan Ampadu      DMF   74.04  #5
   LB    Neco Williams     LB    94.05  #3
   CB    Joe Rodon         CB    93.30  #6
-  CB    Chris Mepham      CB    73.06  #2
-  RB    Connor Roberts    RB    72.95  #14
-  GK    Karl Darlow       GK    73.22  #1
+  CB    Chris Mepham      CB    72.50  #2
+  RB    Connor Roberts    RB    72.96  #14
+  GK    Karl Darlow       GK    73.23  #1
 
 Substitutes:
   SLOT  PLAYER            POS  RATING  NO.
-  CF    Isaak Davies      LWF   67.40  #24
-  LWF   Lewis Koumas      LWF   69.31  #9
+  CF    Lewis Koumas      LWF   69.32  #20
+  LWF   Rabbi Matondo     LWF   71.49  #9
   RWF   David Brooks      RWF   75.39  #7
   AMF   Harry Wilson      RMF   78.17  #8
   CMF   Dylan Levitt      CMF   69.92  #10
@@ -24,9 +24,9 @@ Substitutes:
   CB    Ben Cabango       CB    72.13  #16
   CB    Tom Lockyer       CB    71.11  #18
   RB    Ronan Kpakio      RB    68.04  #15
-  GK    Danny Ward        GK    72.21  #12
+  GK    Danny Ward        GK    71.66  #12
 
 Wildcard:
   SLOT  PLAYER            POS  RATING  NO.
-  WILD  Daniel James      RWF   73.94  #20
-  WILD  Sorba Thomas      RMF   72.51  #19
+  WILD  Sorba Thomas      RMF   72.52  #19
+  WILD  Isaak Davies      LWF   67.41  #24

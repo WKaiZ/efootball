@@ -2,3 +2,6 @@
 .planning/
 
 .transfermarkt-browser/
+
+cache/pesdb_list.jsonl
+cache/.*.tmp

@@ -1,31 +1,31 @@
 Starters:
   SLOT  PLAYER              POS  RATING  NO.
-  CF    Mostafa Mohamed     CF    73.34  #11
+  CF    Mostafa Mohamed     CF    73.47  #11
   LMF   Omar Marmoush       LMF   95.74  #22
   RMF   Mohamed Salah       RMF   97.93  #10
-  AMF   Zizo                RWF   73.11  #25
+  AMF   Mostafa Fathi       RWF   72.58  #18
   CMF   Emam Ashour         CMF   73.22  #8
   DMF   Hamdy Fathy         DMF   94.20  #14
-  LB    Mohamed Hamdi       LB    72.26  #12
+  LB    Mohamed Hamdi       LB    72.27  #12
   CB    Mohamed Abdelmonem  CB    72.62  #6
   CB    Ramy Rabia          CB    72.48  #5
-  RB    Mohamed Hany        RB    71.29  #3
-  GK    Oufa Shobeir        GK    72.78  #23
+  RB    Mohamed Hany        RB    71.30  #3
+  GK    Mohamed El Shenawy  GK    73.68  #1
 
 Substitutes:
   SLOT  PLAYER              POS  RATING  NO.
-  CF    Osama Faisal        CF    70.73  #7
-  LMF   Ibrahim Adel        LWF   72.28  #20
-  RMF   Mostafa Fathi       RWF   72.58  #18
-  AMF   Mahmoud Saber       CMF   70.34  #21
+  CF    Osama Faisal        CF    70.74  #7
+  LMF   Ibrahim Adel        LWF   72.29  #20
+  RMF   Zizo                RWF   73.97  #25
+  AMF   Mahmoud Saber       CMF   70.35  #21
   CMF   Mohamed Shehata     CMF   70.45  #15
   DMF   Marwan Ateya        DMF   73.41  #19
-  LB    Ahmed Fatouh        LB    71.56  #13
+  LB    Ahmed Fatouh        LB    71.57  #13
   CB    Hossam Abdelmaguid  CB    72.39  #4
-  CB    Yasser Ibrahim      CB    71.59  #2
+  CB    Yasser Ibrahim      CB    71.60  #2
   RB    Tarek Alaa          RB    69.96  #24
-  GK    Mohamed El Shenawy  GK    72.66  #1
+  GK    Oufa Shobeir        GK    72.79  #23
 
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
-  WILD  Mohanad Lasheen     DMF   73.21  #17
+  WILD  Mohanad Lasheen     DMF   73.22  #17

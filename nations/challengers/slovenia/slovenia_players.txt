@@ -9,7 +9,7 @@ Benjamin Verbic, LWF, 71.09, True, Standard, [LWF, LMF, CMF], [CF, SS, AMF, DMF,
 Danijel Sturm, LWF, 69.57, True, Standard, [LWF, CF, RWF, SS], [LMF, AMF, RMF]
 Tjas Begic, LWF, 66.63, True, Standard, [LWF, RWF], [LMF]
 Tomi Horvat, AMF, 70.37, True, Standard, [AMF, CMF], [SS, DMF]
-Tian Nai Koren, AMF, 59.29, False, Standard, [AMF], [SS, CMF]
+Tian Nai Koren, AMF, 64.86, False, Standard, [AMF, LWF], [SS, RWF, LMF, RMF, CMF]
 Sandi Lovrić, CMF, 72.15, True, Standard, [AMF, CMF, DMF], [SS, RMF]
 Adam Gnezda Cerin, CMF, 71.94, True, Standard, [CMF, DMF], [AMF, RWF]
 Timi Max Elsnik, CMF, 71.23, False, Standard, [CMF], [AMF, DMF, RMF, RWF]

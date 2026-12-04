@@ -11,6 +11,7 @@ import urllib.parse
 import urllib.request
 
 import cachedb
+import gamever
 
 SEARCH_URL = "https://pesdb.net/efootball/players/"
 NATIONS_URL = "https://pesdb.net/search-options.php?catalog=nationalities"
@@ -160,9 +161,6 @@ def nation_id(country):
 
 def search(name, pos, page=1, as_of=None, nation=None, ovr=None, availability=None, plays=None,
            sort="time_added"):
-    """pos: one main position or a list of them. plays: (position, level), cards that play that position at
-    pesdb level >= level (2 proficient, 1 semi-proficient); a card's main position counts as level 2.
-    sort: "time_added" or "overall_rating" (both descending)."""
     params = [("name", name)] if name else []
     if availability:
         if availability not in AVAILABILITY:
@@ -204,6 +202,10 @@ def list_entries(prefix=""):
     return cachedb.pesdb_lists(prefix)
 
 
+def list_fresh(entry):
+    return gamever.list_fresh(entry, LIST_TTL_HOURS * 3600)
+
+
 def standard_cards(country, pos=None, availability="standard", min_interval=None, refresh=False):
     if availability not in AVAILABILITY:
         raise ValueError(f"availability must be one of {AVAILABILITY}")
@@ -214,7 +216,7 @@ def standard_cards(country, pos=None, availability="standard", min_interval=None
     interval = LIST_MIN_INTERVAL if min_interval is None else min_interval
     key = f"{availability}|{norm(country)}|{pos}"
     hit = cachedb.pesdb_list_get(key)
-    if hit and not refresh and time.time() - hit["fetched_at"] < LIST_TTL_HOURS * 3600:
+    if hit and not refresh and list_fresh(hit):
         info = {k: hit[k] for k in ("pages", "truncated", "fetched_at", "nation_id")}
         return list(hit["cards"]), {**info, "requests": 0, "cached": True}
 
@@ -237,25 +239,20 @@ def standard_cards(country, pos=None, availability="standard", min_interval=None
                 seen.add(c["id"])
                 cards.append(c)
     entry = {"cards": cards, "pages": page, "truncated": has_next, "fetched_at": time.time(),
-             "nation_id": nation}
+             "nation_id": nation, "gv": gamever.tag()}
     cachedb.pesdb_list_put(key, entry)
     info = {k: entry[k] for k in ("pages", "truncated", "fetched_at", "nation_id")}
     return list(cards), {**info, "requests": requests, "cached": False}
 
 
 def cached_standard_cards(country, pos, availability="standard"):
-    """A complete per-position list from the cache if it is still fresh, else None (never fetches)."""
     hit = cachedb.pesdb_list_get(f"{availability}|{norm(country)}|{pos}")
-    if hit and not hit["truncated"] and time.time() - hit["fetched_at"] < LIST_TTL_HOURS * 3600:
+    if hit and not hit["truncated"] and list_fresh(hit):
         return list(hit["cards"])
     return None
 
 
 def ranked_cards(country, pos=None, plays=None, availability="standard", min_interval=None, label=None):
-    """Cards of a nation, highest OVR first, read from pesdb one page at a time and only as far as the caller
-    iterates. Pages already read are cached (a partial list is stored as truncated, so list_status never
-    treats it as complete) and are replayed before pesdb is asked for more, until LIST_TTL_HOURS runs out.
-    pos: a main position, a list of them, or None for all; plays: (position, level) as in search()."""
     if availability not in AVAILABILITY:
         raise ValueError(f"availability must be one of {AVAILABILITY}")
     positions = [pos] if isinstance(pos, str) else list(pos or [])
@@ -265,8 +262,9 @@ def ranked_cards(country, pos=None, plays=None, availability="standard", min_int
     key = f"{availability}|{norm(country)}|by-ovr:{what}"
     interval = LIST_MIN_INTERVAL if min_interval is None else min_interval
     entry = cachedb.pesdb_list_get(key)
-    if not entry or time.time() - entry["fetched_at"] >= LIST_TTL_HOURS * 3600:
-        entry = {"cards": [], "pages": 0, "truncated": True, "fetched_at": time.time(), "nation_id": None}
+    if not entry or not list_fresh(entry):
+        entry = {"cards": [], "pages": 0, "truncated": True, "fetched_at": time.time(), "nation_id": None,
+                 "gv": gamever.tag()}
     seen = {c["id"] for c in entry["cards"]}
     i = 0
     while True:
@@ -295,9 +293,6 @@ def ranked_cards(country, pos=None, plays=None, availability="standard", min_int
 
 
 def _all_positions(country, availability, min_interval, refresh):
-    # Every card has one main position, so the per-position lists together hold the whole nation.
-    # Built from them rather than pesdb's all-positions list: they are mostly cached already by the
-    # time this is asked for, and big nations (Japan) hit LIST_MAX_PAGES in a single all-positions list.
     cards, seen, infos = [], set(), []
     for pos in POSITIONS:
         found, info = standard_cards(country, pos, availability, min_interval, refresh)
@@ -330,6 +325,8 @@ def _list_index():
             availability, nation, pos = parts[1], None, None
         else:
             continue
+        if not list_fresh(hit):
+            continue
         at = hit.get("fetched_at", 0)
         ids = set()
         for c in hit.get("cards") or []:
@@ -343,9 +340,7 @@ def _list_index():
 
 def list_status(country, card_id):
     seen, nation_lists = _list_index()
-    now = time.time()
-    ttl = LIST_TTL_HOURS * 3600
-    obs = [o for o in seen.get(str(card_id), []) if now - o[0] < ttl]
+    obs = list(seen.get(str(card_id), []))
     if not obs:
         return "unknown", None, None
     at, availability, _nation, card = max(obs, key=lambda o: o[0])
@@ -354,7 +349,7 @@ def list_status(country, card_id):
     nation = norm(country)
     if any(o[2] == nation for o in obs):
         for n, pos, fetched, ids in nation_lists:
-            if n == nation and fetched > at and now - fetched < ttl and pos in (card["pos"], "*") \
+            if n == nation and fetched > at and pos in (card["pos"], "*") \
                     and str(card_id) not in ids:
                 where = "all-positions" if pos == "*" else pos
                 return "missing", card, f"missing from the current {where} list"
@@ -367,7 +362,7 @@ def cached_search(name, pos, availability="standard", min_interval=None, refresh
     interval = LIST_MIN_INTERVAL if min_interval is None else min_interval
     key = f"search|{availability}|{norm(name)}|{pos or '*'}"
     hit = cachedb.pesdb_list_get(key)
-    if hit and not refresh and time.time() - hit["fetched_at"] < LIST_TTL_HOURS * 3600:
+    if hit and not refresh and list_fresh(hit):
         return list(hit["cards"]), {"pages": hit["pages"], "truncated": hit["truncated"],
                                     "requests": 0, "cached": True}
     cards, seen, page, has_next, requests = [], set(), 0, True, 0
@@ -381,7 +376,8 @@ def cached_search(name, pos, availability="standard", min_interval=None, refresh
             if c["id"] not in seen:
                 seen.add(c["id"])
                 cards.append(c)
-    cachedb.pesdb_list_put(key, {"cards": cards, "pages": page, "truncated": has_next, "fetched_at": time.time()})
+    cachedb.pesdb_list_put(key, {"cards": cards, "pages": page, "truncated": has_next, "fetched_at": time.time(),
+                                 "gv": gamever.tag()})
     return list(cards), {"pages": page, "truncated": has_next, "requests": requests, "cached": False}
 
 

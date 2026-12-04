@@ -2,7 +2,7 @@ Starters:
   SLOT  PLAYER                   POS  RATING  NO.
   CF    Dušan Vlahović           CF    95.81  #23
   LWF   Filip Kostic             LMF   74.58  #11
-  RWF   Darko Lazović            LMF   73.74  #22
+  RWF   VACANT
   AMF   Dragan Stojkovic         AMF   98.47  #10
   CMF   Sergej Milinković-Savić  CMF   78.63  #20
   DMF   Aleksandar Stanković     DMF   93.04  #7
@@ -14,18 +14,20 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                   POS  RATING  NO.
-  CF    Dejan Joveljić           CF    75.80  #9
-  LWF   Djordje Despotovic       CF    71.52  #18
-  RWF   Mihailo Ivanović         CF    71.71  #19
-  AMF   Lazar Samardžić          AMF   76.98  #21
-  CMF   Saša Lukić               CMF   75.13  #14
-  DMF   Nemanja Gudelj           DMF   75.26  #6
-  LB    Stefan Bukinac           LB    67.74  #25
+  CF    Dejan Joveljić           CF    75.81  #9
+  LWF   Mihajlo Cvetković        CF    69.64  #18
+  RWF   VACANT
+  AMF   Lazar Samardžić          AMF   76.99  #19
+  CMF   Saša Lukić               CMF   75.13  #22
+  DMF   Nemanja Matić            DMF   74.30  #21
+  LB    Stefan Bukinac           LB    67.75  #25
   CB    Strahinja Erakovic       CB    73.29  #16
-  CB    Uros Spajic              CB    72.48  #24
+  CB    Uros Spajic              CB    72.49  #24
   RB    Jan-Carlo Simić          CB    67.70  #5
   GK    Djordje Petrović         GK    76.54  #1
 
 Wildcard:
   SLOT  PLAYER                   POS  RATING  NO.
-  WILD  Nemanja Maksimovic       CMF   75.01  #13
+  WILD  Nemanja Maksimovic       CMF   75.01  #6
+  WILD  Nemanja Gudelj           DMF   73.61  #8
+  WILD  Ivan Ilić                CMF   72.09  #13

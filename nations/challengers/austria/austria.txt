@@ -1,12 +1,12 @@
 Starters:
   SLOT  PLAYER                 POS  RATING  NO.
   CF    Marko Arnautovic       CF    75.30  #7
-  LWF   Romano Schmid          LWF   76.03  #18
-  RWF   Patrick Wimmer         RWF   73.79  #21
+  LWF   Romano Schmid          LWF   76.04  #18
+  RWF   Patrick Wimmer         RWF   73.80  #21
   AMF   Christoph Baumgartner  AMF   94.18  #10
   CMF   Marcel Sabitzer        CMF   94.04  #9
   DMF   Nicolas Seiwald        DMF   76.52  #6
-  LB    Phillipp Mwene         LB    74.87  #16
+  LB    Phillipp Mwene         LB    74.88  #16
   CB    David Alaba            CB    94.09  #8
   CB    Philipp Lienhart       CB    93.92  #15
   RB    Konrad Laimer          RB    78.38  #20
@@ -14,15 +14,15 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                 POS  RATING  NO.
-  CF    Michael Gregoritsch    CF    73.59  #11
+  CF    Michael Gregoritsch    CF    73.60  #11
   LWF   Thierno Ballo          LWF   70.38  #22
   RWF   Raul Florucz           RWF   72.14  #19
-  AMF   Paul Wanner            AMF   72.54  #24
+  AMF   Paul Wanner            AMF   73.58  #24
   CMF   Xaver Schlager         CMF   77.27  #4
-  DMF   Dejan Ljubicic         DMF   73.21  #14
+  DMF   Dejan Ljubicic         DMF   73.22  #14
   LB    David Schnegg          LB    72.48  #23
   CB    Kevin Danso            CB    77.27  #3
-  CB    Stefan Posch           CB    75.34  #5
+  CB    Stefan Posch           CB    75.35  #5
   RB    VACANT
   GK    Patrick Pentz          GK    73.49  #13
 

@@ -2,15 +2,15 @@ Starters:
   SLOT  PLAYER              POS  RATING  NO.
   CF    Ferenc Puskás       CF    97.11  #14
   LWF   Dániel Sallói       LWF   74.19  #7
-  RWF   Roland Sallai       RMF   74.97  #20
+  RWF   Roland Sallai       RB    73.60  #20
   AMF   Dániel Gazdag       AMF   73.24  #16
   CMF   Alex Tóth           CMF   73.52  #21
   DMF   Áron Csongvai       DMF   70.22  #15
   LB    Milos Kerkez        LB    94.00  #11
   CB    Willi Orbán         CB    95.32  #6
-  CB    Attila Szalai       CB    71.76  #4
+  CB    Attila Szalai       CB    71.77  #4
   RB    Dominik Szoboszlai  RB    95.92  #10
-  GK    Péter Gulácsi       GK    79.67  #1
+  GK    Péter Gulácsi       GK    78.59  #1
 
 Substitutes:
   SLOT  PLAYER              POS  RATING  NO.
@@ -20,7 +20,7 @@ Substitutes:
   AMF   Bence Dárdai        AMF   71.26  #18
   CMF   András Schäfer      CMF   72.34  #13
   DMF   Milán Vitális       CMF   69.02  #8
-  LB    Callum Styles       LB    71.28  #17
+  LB    Callum Styles       LB    71.29  #17
   CB    Botond Balogh       CB    70.58  #3
   CB    Attila Mocsi        CB    69.58  #2
   RB    Bendegúz Bolla      RB    72.44  #26

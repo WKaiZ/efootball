@@ -2,7 +2,7 @@ Starters:
   SLOT  PLAYER                  POS  RATING  NO.
   CF    Yoane Wissa             CF    94.87  #20
   LWF   Michel-Ange Balikwisha  LWF   72.17  #27
-  RWF   Théo Bongonda           RWF   75.15  #21
+  RWF   Cédric Bakambu          CF    74.13  #17
   AMF   Gaël Kakuta             AMF   72.46  #11
   CMF   Noah Sadiki             CMF   94.31  #14
   DMF   Noah Mbamba             DMF   93.12  #10
@@ -10,7 +10,7 @@ Starters:
   CB    Chancel Mbemba          CB    74.54  #22
   CB    Steve Kapuadi           CB    74.49  #3
   RB    Aaron Wan-Bissaka       RB    76.78  #2
-  GK    Lionel Mpasi-Nzau       GK    72.81  #1
+  GK    Matthieu Epolo          GK    72.86  #21
 
 Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
@@ -24,8 +24,8 @@ Substitutes:
   CB    Axel Tuanzebe           CB    73.99  #4
   CB    Willy Kambwala          CB    73.02  #5
   RB    Gédéon Kalulu           RB    71.74  #24
-  GK    Timothy Fayulu          GK    71.35  #16
+  GK    Lionel Mpasi-Nzau       GK    72.81  #1
 
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
-  WILD  Cédric Bakambu          CF    74.13  #17
+  WILD  Fiston Mayele           CF    72.52  #19

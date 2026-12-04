@@ -23,9 +23,6 @@ runs:
       shell: bash
       run: |
         PORT=${{ inputs.port }}
-        # Deliberately no `set -e` at this level: if WARP can't come up we want
-        # the job to carry on without TM_SOCKS_PROXY, not fail. The builders
-        # then find Transfermarkt unreadable, stop early and change nothing.
         setup() (
           set -e
           curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg \

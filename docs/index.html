@@ -451,7 +451,6 @@
       .nation-tools .tool-count { flex-basis:100%; margin-left:0; }
     }
 
-    /* Shared product foundations */
     :root {
       color-scheme:dark;
       --bg:#090c10;
@@ -925,7 +924,7 @@
   };
   const writeTabState = (key, value) => {
     try { sessionStorage.setItem(`callup-tab:${key}`, value); }
-    catch (_) { /* Keep the current page usable when storage is unavailable. */ }
+    catch (_) {}
   };
   let overviewActivity = readTabState("overview-activity", "callups");
   function renderOverview(countries) {

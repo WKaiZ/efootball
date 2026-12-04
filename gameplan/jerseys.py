@@ -3,8 +3,6 @@ from contextlib import contextmanager
 from gameplan.constants import SUB_WING_SLOTS, is_standard
 from gameplan.formation import FORMATION
 
-# Inside jersey_cache(), each player's jersey history is read and digested once instead of on every
-# lookup (a draft asks ~20 times per player). Nothing writes the jersey table during a draft.
 _CACHE = {}
 _DEPTH = [0]
 

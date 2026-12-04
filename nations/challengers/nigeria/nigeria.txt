@@ -8,20 +8,20 @@ Starters:
   DMF   Raphael Onyedika     DMF   94.24  #20
   LB    Bruno Onyemaechi     LB    71.44  #3
   CB    Calvin Bassey        CB    94.26  #21
-  CB    Igoh Ogbu            CB    73.58  #5
+  CB    Emmanuel Fernandez   CB    73.73  #6
   RB    Bright Osayi-Samuel  RB    93.16  #12
   GK    Maduka Okoye         GK    73.41  #1
 
 Substitutes:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Victor Osimhen       CF    97.10  #9
-  LWF   Chidera Ejuke        LWF   75.04  #24
+  LWF   Moses Simon          LWF   75.14  #15
   RWF   Samuel Chukwueze     RWF   94.32  #11
-  AMF   Christantus Uche     AMF   71.27  #7
+  AMF   Christantus Uche     AMF   71.28  #7
   CMF   Fisayo Dele-Bashiru  CMF   93.09  #14
   DMF   Augustine Oladapo    DMF   67.36  #18
-  LB    Zaidu Sanusi         LB    71.34  #15
-  CB    Emmanuel Fernandez   CB    72.73  #6
+  LB    VACANT
+  CB    Igoh Ogbu            CB    73.58  #5
   CB    Kevin Akpoguma       CB    72.37  #22
   RB    Ola Aina             RB    78.03  #2
   GK    Stanley Nwabali      GK    71.36  #23
@@ -29,3 +29,4 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
   WILD  Paul Onuachu         CF    96.37  #19
+  WILD  Chidera Ejuke        LWF   75.04  #24

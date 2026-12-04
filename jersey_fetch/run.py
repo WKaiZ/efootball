@@ -145,7 +145,7 @@ async def fetch_numbers_for_player(
         profile_entry = await _profile_shirt_fallback(player_id, expected_nation_label)
         if profile_entry:
             senior_entries = merge_jersey_entries(profile_entry, senior_entries)
-    if not senior_entries:
+    if not senior_entries and os.environ.get("EFOOTBALL_DEBUG_HTML", "").lower() in {"1", "true", "yes"}:
         os.makedirs(DEBUG_HTML_DIR, exist_ok=True)
         debug_path = os.path.join(DEBUG_HTML_DIR, f"debug_playwright_{player_id}.html")
         try:

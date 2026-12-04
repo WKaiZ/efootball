@@ -279,6 +279,7 @@ MANUAL_ID_OVERRIDES = {
     "paraguay": {
         "diego gomez": {"player_id": "996897", "preserve_name": True},
         "juan caceres": {"player_id": "756494", "preserve_name": True},
+        "fernando martinez": {"DMF": {"player_id": "415845", "preserve_name": True}},
     },
     "scotland": {
         "liam kelly": {"player_id": "208772", "preserve_name": True},

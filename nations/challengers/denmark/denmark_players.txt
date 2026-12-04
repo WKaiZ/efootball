@@ -13,7 +13,7 @@ Morten Hjulmand, DMF, 94.43, True, Highlight, [DMF, CMF], []
 Oliver Provstgaard, CB, 93.99, False, Highlight, [CB], [LB]
 Andreas Christensen, CB, 93.98, False, Highlight, [CB, DMF], [RB]
 Patrick Dorgu, LB, 94.06, False, Highlight, [LB, LMF, LWF], [RB, RWF, RMF]
-Peter Schmeichel, GK, 100.08, False, Epic, [GK], []
+Peter Schmeichel, GK, 99.98, False, Epic, [GK], []
 
 Jacob Bruun Larsen, LWF, 72.58, False, Standard, [LWF, LMF, AMF, RWF, RMF], [CF, SS]
 Mohamed Daramy, LWF, 71.40, True, Standard, [LWF, CF, RWF], [SS, LMF, RMF]

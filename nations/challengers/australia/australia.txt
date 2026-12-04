@@ -1,31 +1,31 @@
 Starters:
   SLOT  PLAYER              POS  RATING  NO.
-  CF    Adam Taggart        CF    71.88  #9
+  CF    Martin Boyle        CF    73.27  #6
   LWF   Craig Goodwin       LWF   72.22  #23
-  RWF   Martin Boyle        RWF   73.49  #6
-  AMF   Connor Metcalfe     AMF   72.17  #8
+  RWF   Nestory Irankunda   RWF   73.36  #10
+  AMF   Anthony Cáceres     AMF   70.53  #7
   CMF   Jackson Irvine      CMF   92.21  #22
-  DMF   Cammy Devlin        DMF   71.60  #14
+  DMF   Kai Trewin          DMF   72.77  #15
   LB    Jordan Bos          LB    93.03  #5
   CB    Harry Souttar       CB    74.30  #19
-  CB    Alessandro Circati  CB    73.30  #3
-  RB    Lewis Miller        RB    70.54  #20
+  CB    Alessandro Circati  CB    73.98  #3
+  RB    Lewis Miller        RB    70.55  #20
   GK    Mathew Ryan         GK    93.92  #1
 
 Substitutes:
   SLOT  PLAYER              POS  RATING  NO.
-  CF    Kusini Yengi        CF    70.33  #11
-  LWF   Mathew Leckie       LWF   72.18  #7
-  RWF   Nestory Irankunda   RWF   72.42  #10
+  CF    Mohamed Touré       CF    71.97  #9
+  LWF   Awer Mabil          LWF   71.50  #11
+  RWF   Connor Metcalfe     CMF   73.02  #8
   AMF   Riley McGree        LMF   72.08  #21
   CMF   Patrick Yazbek      CMF   73.15  #17
-  DMF   Aiden O'Neill       DMF   71.59  #13
-  LB    Aziz Behich         LB    70.55  #16
-  CB    Lucas Herrington    CB    73.20  #25
-  CB    Kai Trewin          CB    72.87  #15
+  DMF   Cammy Devlin        DMF   72.61  #14
+  LB    Aziz Behich         LB    70.56  #16
+  CB    Lucas Herrington    CB    73.21  #25
+  CB    Kye Rowles          CB    72.72  #4
   RB    Ryan Strain         RB    68.27  #2
-  GK    Patrick Beach       GK    72.02  #18
+  GK    Patrick Beach       GK    72.03  #18
 
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
-  WILD  Kye Rowles          CB    72.72  #4
+  WILD  Aiden O'Neill       DMF   72.38  #13

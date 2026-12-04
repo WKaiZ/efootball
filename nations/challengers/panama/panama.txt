@@ -1,32 +1,32 @@
 Starters:
   SLOT  PLAYER                  POS  RATING  NO.
-  CF    Cecilio Waterman        CF    71.31  #18
+  CF    Cecilio Waterman        CF    71.32  #18
   LWF   Ismael Díaz             LWF   73.17  #10
   RWF   César Yanis             RWF   70.56  #21
   AMF   Yoel Bárcenas           AMF   71.42  #11
   CMF   Adalberto Carrasquilla  CMF   73.35  #8
   DMF   Carlos Harvey           DMF   70.71  #14
   LB    Omar Valencia           LB    71.04  #20
-  CB    Andrés Andrade          CB    73.50  #16
-  CB    Jiovany Ramos           CB    70.83  #13
+  CB    Andrés Andrade          CB    73.51  #16
+  CB    Jiovany Ramos           CB    70.84  #13
   RB    Amir Murillo            RB    74.19  #23
-  GK    Orlando Mosquera        GK    69.84  #22
+  GK    Orlando Mosquera        GK    69.85  #22
 
 Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
   CF    Azarías Londoño         CF    70.93  #9
   LWF   José Luis Rodríguez     LWF   72.28  #7
   RWF   Alberto Quintero        RWF   70.15  #19
-  AMF   Edward Cedeño           CMF   65.85  #25
+  AMF   Edward Cedeño           CMF   65.86  #25
   CMF   Cristian Martínez       CMF   69.27  #6
   DMF   VACANT
-  LB    Jorge Gutiérrez         LB    69.65  #15
-  CB    José Córdoba            CB    70.14  #3
+  LB    Jorge Gutiérrez         LB    69.66  #15
+  CB    José Córdoba            CB    70.15  #3
   CB    Fidel Escobar           CB    69.59  #4
   RB    César Blackman          RB    69.30  #2
-  GK    Luis Mejía              GK    69.40  #1
+  GK    Luis Mejía              GK    69.41  #1
 
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
-  WILD  Tomás Rodríguez         CF    70.02  #24
+  WILD  Tomás Rodríguez         CF    70.03  #24
   WILD  José Fajardo            CF    69.64  #17

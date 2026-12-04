@@ -5,7 +5,7 @@ Starters:
   RWF   Przemyslaw Frankowski  RMF   93.22  #19
   AMF   Sebastian Szymański    AMF   93.35  #20
   CMF   Piotr Zielinski        CMF   94.98  #10
-  DMF   Bartosz Slisz          DMF   73.01  #6
+  DMF   Bartosz Slisz          DMF   73.02  #6
   LB    Michal Karbownik       LB    72.33  #16
   CB    Jakub Kiwior           CB    95.40  #14
   CB    Jan Bednarek           CB    75.74  #5
@@ -15,18 +15,18 @@ Starters:
 Substitutes:
   SLOT  PLAYER                 POS  RATING  NO.
   CF    Arkadiusz Milik        CF    93.01  #7
-  LWF   Adrian Benedyczak      LWF   73.25  #23
-  RWF   Konrad Michalak        RWF   70.42  #13
-  AMF   Kacper Kozłowski       AMF   72.23  #17
+  LWF   Jakub Kamiński         LWF   73.68  #13
+  RWF   Michał Skóraś          LWF   72.44  #25
+  AMF   Kacper Kozłowski       AMF   72.24  #17
   CMF   Jakub Piotrowski       CMF   72.71  #8
-  DMF   Krystian Bielik        DMF   71.73  #15
+  DMF   Krystian Bielik        DMF   71.74  #15
   LB    VACANT
-  CB    Tomasz Kędziora        CB    74.32  #4
+  CB    Tomasz Kędziora        CB    74.33  #4
   CB    Paweł Dawidowicz       CB    73.44  #3
   RB    Bartosz Bereszyński    RB    71.72  #18
   GK    Kamil Grabara          GK    77.53  #12
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
-  WILD  Bartłomiej Drągowski   GK    75.45  #22
-  WILD  Karol Swiderski        CF    74.09  #11
+  WILD  Bartłomiej Drągowski   GK    75.46  #22
+  WILD  Krzysztof Piatek       CF    75.31  #23

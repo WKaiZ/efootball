@@ -2,11 +2,11 @@ Starters:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Ramón Sosa           CF    92.99  #7
   LWF   Mauricio             AMF   74.48  #11
-  RWF   Miguel Almirón       RWF   76.20  #10
+  RWF   Miguel Almirón       RWF   76.21  #10
   AMF   Kaku                 AMF   74.76  #17
   CMF   Diego Gómez          CMF   93.21  #8
   DMF   Andrés Cubas         DMF   74.47  #14
-  LB    Santiago Arzamendia  LB    75.22  #23
+  LB    Santiago Arzamendia  LB    75.23  #23
   CB    Gustavo Gómez        CB    94.51  #15
   CB    Omar Alderete        CB    94.43  #3
   RB    Juan Cáceres         RB    73.01  #4
@@ -15,17 +15,17 @@ Starters:
 Substitutes:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Gabriel Ávalos       CF    74.53  #21
-  LWF   Julio Enciso         SS    74.28  #19
-  RWF   Gustavo Caballero    RWF   69.21  #24
-  AMF   Óscar Romero         AMF   72.29  #20
+  LWF   Julio Enciso         SS    74.45  #19
+  RWF   Gustavo Caballero    RWF   69.22  #24
+  AMF   Óscar Romero         AMF   72.30  #20
   CMF   José Florentín       CMF   75.17  #16
   DMF   Braian Ojeda         CMF   74.34  #25
   LB    Alexandro Maidana    LB    69.66  #26
   CB    José Canale          CB    74.40  #13
-  CB    Júnior Alonso        CB    74.09  #6
+  CB    Júnior Alonso        CB    74.10  #6
   RB    Gustavo Velázquez    CB    73.51  #2
   GK    Gastón Olveira       GK    74.07  #22
 
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
-  WILD  Álex Arce            CF    74.29  #18
+  WILD  Álex Arce            CF    74.30  #18

@@ -34,8 +34,6 @@ def choose_formation(conn, roles_by_pos, base_formation=None):
 
 
 def choose_formation_plan(conn, roles_by_pos, base_formation=None):
-    """The chosen slots and the gameplan already built for them (what build_gameplan returns with
-    FORMATION set to those slots)."""
     selected = list(base_formation or DEFAULT_FORMATION)
     FORMATION[:] = selected
     rendered = build_gameplan(conn, roles_by_pos)
@@ -46,8 +44,6 @@ def choose_formation_plan(conn, roles_by_pos, base_formation=None):
     for slot_index, position in enumerate(selected):
         for alternate in _ALTERNATES.get(position, ()):
             current_tier = _rendered_special_tier(rendered, slot_index, position)
-            # The trial only wins with an alternate-position card above current_tier in that slot; when no
-            # such card exists, building it cannot change the choice.
             if best_tier.get(alternate, 0) <= current_tier:
                 continue
 

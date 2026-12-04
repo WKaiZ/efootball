@@ -178,7 +178,6 @@ def _plan(conn, roles_by_pos, slots):
 
 
 def _formation_and_plan(conn, roles_by_pos):
-    """choose_formation, then _plan with those slots, reusing the gameplan choose_formation built for them."""
     slots, rendered = choose_formation_plan(conn, roles_by_pos)
     formation.FORMATION[:] = slots
     return slots, (rendered if roles_by_pos else _plan(conn, roles_by_pos, slots))

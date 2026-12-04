@@ -18,19 +18,19 @@ Substitutes:
   SLOT  PLAYER                 POS  RATING  NO.
   CF    Filippo Inzaghi        CF    98.35  #9
   LWF   Federico Chiesa        LWF   94.39  #14
-  RWF   Gianfranco Zola        SS    99.85  #15
+  RWF   Matteo Politano        RWF   94.89  #23
   AMF   Roberto Baggio         AMF   97.83  #16
   CMF   Nicolò Barella         CMF   96.03  #18
   DMF   Gennaro Gattuso        DMF   98.45  #8
-  LB    Destiny Udogie         LB    94.21  #6
-  CB    Marco Materazzi        CB    99.42  #23
+  LB    Cristiano Biraghi      LB    94.11  #15
   CB    Alessandro Nesta       CB    98.91  #13
+  CB    Franco Baresi          CB    98.40  #6
   RB    Massimo Oddo           RB    98.21  #22
   GK    Gianluigi Donnarumma   GK    99.04  #12
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
-  WILD  Franco Baresi          CB    98.40  #2
+  WILD  Christian Panucci      RB    96.96  #2
 
 Second Squad
 
@@ -38,13 +38,13 @@ Starters:
   SLOT  PLAYER                 POS  RATING  NO.
   CF    Francesco Totti        CF    99.49  #20
   LMF   Federico Dimarco       LMF   98.01  #11
-  RWF   Matteo Politano        RWF   94.89  #7
-  SS    Roberto Baggio         SS    99.61  #10
+  RWF   Federico Bernardeschi  RWF   93.35  #21
+  SS    Gianfranco Zola        SS    99.85  #10
   CMF   Davide Frattesi        CMF   94.09  #17
   DMF   Daniele De Rossi       DMF   98.15  #16
   LB    Paolo Maldini          LB    99.05  #3
+  CB    Marco Materazzi        CB    97.86  #23
   CB    Riccardo Ferri         CB    97.48  #6
-  CB    Leonardo Bonucci       CB    97.17  #19
   RB    Alessandro Costacurta  RB    97.15  #5
   GK    Christian Abbiati      GK    97.74  #12
 
@@ -53,14 +53,14 @@ Substitutes:
   CF    Christian Vieri        CF    98.01  #9
   LMF   Andrea Cambiaso        LMF   94.42  #15
   RWF   Alessio Zerbin         RWF   72.74  #22
-  SS    Giacomo Raspadori      SS    94.07  #18
+  SS    Roberto Baggio         SS    99.61  #18
   CMF   Niccolò Pisilli        CMF   92.12  #14
   DMF   Massimo Ambrosini      DMF   97.01  #8
-  LB    Riccardo Calafiori     LB    96.53  #13
+  LB    Leonardo Spinazzola    LB    94.17  #7
+  CB    Leonardo Bonucci       CB    97.17  #19
   CB    Giorgio Chiellini      CB    96.79  #4
-  CB    Alessandro Bastoni     CB    95.00  #21
-  RB    Christian Panucci      RB    96.96  #2
-  GK    Marco Carnesecchi      GK    96.73  #23
+  RB    Giuseppe Bergomi       RB    96.57  #2
+  GK    Guglielmo Vicario      GK    95.28  #13
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.

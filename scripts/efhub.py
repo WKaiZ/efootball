@@ -9,6 +9,7 @@ import urllib.request
 from datetime import date
 
 import cachedb
+import gamever
 
 BASE_URL = "https://efhub.com"
 PLAYER_URL = BASE_URL + "/players/{id}"
@@ -194,9 +195,14 @@ def parse_player_props(page, card_id=None):
         if "overallRating" not in props and isinstance(ovr, (int, float)):
             props["overallRating"] = int(ovr)
         props["club"] = club_name(player.get("team"))
-        for key in ("age", "height"):
+        for key in ("age", "height", "weight", "weakFootUsage", "weakFootAccuracy"):
             if isinstance(player.get(key), (int, float)):
                 props[f"player_{key}"] = int(player[key])
+        if isinstance(player.get("preferredFoot"), str) and player["preferredFoot"].strip():
+            props["player_foot"] = player["preferredFoot"].strip().lower()
+        for key, name in (("gpValue", "player_gp"), ("levelCap", "player_cap")):
+            if isinstance(player.get(key), (int, float)):
+                props[name] = int(player[key])
     return props
 
 
@@ -276,7 +282,10 @@ def _card_data(card_id):
         rating = rating_from_props(props, get_boosts())
     ovr = props.get("overallRating")
     prof, semi = positions_from_props(props)
-    identity = {"age": props.get("player_age"), "height": props.get("player_height")}
+    identity = {"age": props.get("player_age"), "height": props.get("player_height"),
+                "weight": props.get("player_weight"), "foot": props.get("player_foot"),
+                "wf_usage": props.get("player_weakFootUsage"), "wf_acc": props.get("player_weakFootAccuracy"),
+                "gp": props.get("player_gp"), "cap": props.get("player_cap")}
     return rating, (int(ovr) if isinstance(ovr, (int, float)) else None), prof, semi, props.get("club", ""), identity
 
 
@@ -312,13 +321,14 @@ def list_change(entry, ovr=None, pos=None):
 def _entry_due(entry, ovr, today, pos=None):
     if not entry or "rating" not in entry:
         return True
-    # Compare pesdb's OVR with the pesdb OVR the entry was fetched for: efHUB's own OVR can differ from
-    # pesdb's for the same card (71 vs 73), which made such entries due again on every single lookup.
     known = entry.get("pesdb_ovr")
     if ovr is not None and (entry.get("ovr") if known is None else known) != int(ovr):
         return True
     if list_change(entry, ovr, pos):
         return True
+    due = gamever.card_due(entry)
+    if due is not None:
+        return due
     try:
         age = (today - date.fromisoformat(entry.get("t", ""))).days
     except ValueError:
@@ -326,8 +336,23 @@ def _entry_due(entry, ovr, today, pos=None):
     return age >= TTL_DAYS
 
 
+FINGERPRINT = ("age", "height", "weight", "foot", "wf_usage", "wf_acc")
+
+
+class DataOnly(EfhubError):
+    pass
+
+
+def data_only(entry):
+    return bool(entry) and entry.get("club") == "" and entry.get("gp") == 0 and entry.get("cap") == 1
+
+
+def status_unknown(entry):
+    return bool(entry) and entry.get("club") == "" and ("gp" not in entry or "cap" not in entry)
+
+
 def cached_entry(card_id, ovr=None, refresh=False, need_positions=False, need_club=False, need_identity=False,
-                 pos=None):
+                 pos=None, need_fingerprint=False, need_status=False):
     key = str(int(card_id))
     cache = load_cache()
     today = date.today()
@@ -340,14 +365,19 @@ def cached_entry(card_id, ovr=None, refresh=False, need_positions=False, need_cl
         due = "club" not in entry
     if not due and need_identity:
         due = "age" not in entry or "height" not in entry
+    if not due and need_fingerprint:
+        due = "weight" not in entry
+    if not due and need_status:
+        due = status_unknown(entry)
     if due:
         rating, efhub_ovr, prof, semi, club, identity = _card_data(key)
         entry = {"rating": f"{rating:.2f}", "ovr": efhub_ovr, "t": today.isoformat(),
-                 "prof": prof, "semi": semi, "club": club, "age": identity["age"], "height": identity["height"]}
-        if pos:
-            entry["pesdb_pos"] = pos
-        if ovr is not None:
-            entry["pesdb_ovr"] = int(ovr)
+                 "prof": prof, "semi": semi, "club": club, **identity, "gv": gamever.tag()}
+        old = cache.get(key) or {}
+        if pos or old.get("pesdb_pos"):
+            entry["pesdb_pos"] = pos or old["pesdb_pos"]
+        if ovr is not None or old.get("pesdb_ovr") is not None:
+            entry["pesdb_ovr"] = int(ovr) if ovr is not None else old["pesdb_ovr"]
         cache[key] = entry
         cachedb.efhub_put(key, entry)
         if changes and PROGRESS:
@@ -371,6 +401,18 @@ def cached_club(card_id, ovr=None, refresh=False, pos=None):
 def cached_identity(card_id, ovr=None, pos=None):
     entry = cached_entry(card_id, ovr, need_positions=True, need_club=True, need_identity=True, pos=pos)
     return entry.get("age"), entry.get("height")
+
+
+def cached_fingerprint(card_id, ovr=None, pos=None, fetch=True):
+    if not fetch:
+        entry = load_cache().get(str(int(card_id)))
+        if not entry or "weight" not in entry or _entry_due(entry, ovr, date.today(), pos):
+            return None
+    else:
+        entry = cached_entry(card_id, ovr, need_positions=True, need_club=True, need_identity=True, pos=pos,
+                             need_fingerprint=True)
+    return {k: entry.get(k) for k in FINGERPRINT} | {"rating": float(entry["rating"]), "prof": list(entry["prof"]),
+                                                     "semi": list(entry["semi"])}
 
 
 def format_positions(positions):

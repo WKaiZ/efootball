@@ -1,14 +1,14 @@
 Starters:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Andriy Shevchenko    CF   100.14  #7
-  LWF   Mykhaylo Mudryk      LWF   74.88  #20
-  RWF   Viktor Tsygankov     RWF   75.67  #15
+  LWF   Mykhaylo Mudryk      LWF   74.89  #20
+  RWF   Viktor Tsygankov     RWF   75.68  #15
   AMF   Yegor Yarmolyuk      AMF   93.26  #6
-  CMF   Ruslan Malinovskyi   CMF   74.93  #8
+  CMF   Ruslan Malinovskyi   CMF   74.18  #8
   DMF   Sergiy Sydorchuk     DMF   71.46  #5
   LB    Vitaliy Mykolenko    LB    93.23  #16
   CB    Ilya Zabarnyi        CB    93.77  #13
-  CB    Mykola Matvienko     CB    75.37  #22
+  CB    Mykola Matvienko     CB    75.38  #22
   RB    Yukhym Konoplya      RB    73.20  #2
   GK    Andriy Lunin         GK    91.28  #1
 
@@ -20,12 +20,12 @@ Substitutes:
   AMF   Georgiy Sudakov      AMF   76.49  #14
   CMF   Mykola Shaparenko    CMF   73.22  #10
   DMF   Ivan Kalyuzhnyi      DMF   67.61  #21
-  LB    Oleksandr Zinchenko  LB    74.57  #17
+  LB    Oleksandr Zinchenko  LB    74.58  #17
   CB    Oleksandr Svatok     CB    73.00  #4
-  CB    Valeriy Bondar       CB    71.56  #3
-  RB    Oleksandr Tymchyk    RB    72.04  #18
+  CB    Valeriy Bondar       CB    71.57  #3
+  RB    Oleksandr Tymchyk    RB    72.05  #18
   GK    Anatoliy Trubin      GK    78.66  #12
 
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
-  WILD  Dmytro Riznyk        GK    73.38  #23
+  WILD  Dmytro Riznyk        GK    73.39  #23

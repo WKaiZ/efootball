@@ -1,13 +1,13 @@
 Starters:
   SLOT  PLAYER             POS  RATING  NO.
   CF    VACANT
-  LWF   Arsen Zakharyan    AMF   71.84  #10
-  RWF   Aleksey Miranchuk  AMF   74.47  #11
+  LWF   Arsen Zakharyan    AMF   71.85  #10
+  RWF   Aleksey Miranchuk  AMF   74.48  #11
   AMF   Aleksandr Golovin  AMF   76.72  #17
-  CMF   Aleksey Batrakov   AMF   70.80  #8
+  CMF   VACANT
   DMF   VACANT
   LB    VACANT
-  CB    Roman Neustädter   CB    71.50  #3
+  CB    VACANT
   CB    VACANT
   RB    VACANT
   GK    Matvey Safonov     GK    78.87  #1
@@ -17,7 +17,7 @@ Substitutes:
   CF    VACANT
   LWF   VACANT
   RWF   VACANT
-  AMF   VACANT
+  AMF   Aleksey Batrakov   AMF   74.33  #8
   CMF   VACANT
   DMF   VACANT
   LB    VACANT

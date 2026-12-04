@@ -274,6 +274,7 @@ MANUAL_ID_OVERRIDES = {
     "paraguay": {
         "diego gomez": "996897",
         "juan caceres": "756494",
+        "fernando martinez": {"DMF": "415845"},
     },
     "scotland": {
         "liam kelly": "208772",
@@ -621,4 +622,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
