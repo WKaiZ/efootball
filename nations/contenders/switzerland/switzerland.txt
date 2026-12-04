@@ -51,17 +51,17 @@ Starters:
 Substitutes:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Cedric Itten         CF    72.42  #17
-  LWF   Isaac Schmidt        RB    68.68  #24
-  RWF   Michel Aebischer     CMF   73.38  #20
+  LWF   Isaac Schmidt        RB    67.69  #24
+  RWF   Michel Aebischer     CMF   73.38  #8
   AMF   Uran Bislimi         CMF   72.30  #16
   CMF   Djibril Sow          CMF   75.00  #15
-  DMF   Sandro Lauper        DMF   72.07  #8
+  DMF   Anto Grgic           DMF   72.56  #14
   LB    Jordan Lotomba       RB    72.30  #26
-  CB    Cédric Zesiger       CB    72.82  #14
+  CB    Cédric Zesiger       CB    72.28  #20
   CB    Eray Cömert          CB    71.42  #18
   RB    Silvan Widmer        RB    72.99  #5
-  GK    Jonas Omlin          GK    74.12  #1
+  GK    Yvon Mvogo           GK    74.91  #12
 
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
-  WILD  Yvon Mvogo           GK    73.80  #12
+  WILD  Jonas Omlin          GK    74.12  #1

@@ -21,8 +21,8 @@ Substitutes:
   RWF   Dodi Lukébakio          RWF   76.32  #14
   AMF   Hans Vanaken            AMF   93.99  #20
   CMF   Youri Tielemans         CMF   77.66  #8
-  DMF   Nicolas Raskin          CMF   75.30  #23
-  LB    Maxim De Cuyper         LB    74.31  #5
+  DMF   Nicolas Raskin          CMF   76.09  #23
+  LB    Maxim De Cuyper         LB    74.86  #5
   CB    Arthur Theate           CB    95.49  #2
   CB    Koni De Winter          CB    94.33  #16
   RB    Thomas Meunier          RB    74.37  #15
@@ -45,7 +45,7 @@ Starters:
   LB    Diego Moreira           LMF   74.58  #19
   CB    Brandon Mechele         CB    94.19  #4
   CB    Zeno Debast             CB    93.95  #2
-  RB    Kyriani Sabbe           RB    70.48  #16
+  RB    Kyriani Sabbe           RB    72.40  #16
   GK    Senne Lammens           GK    93.92  #1
 
 Substitutes:
@@ -53,11 +53,11 @@ Substitutes:
   CF    Romelu Lukaku           CF    77.41  #9
   LMF   Thorgan Hazard          LWF   74.26  #11
   RWF   Matias Fernandez-Pardo  LWF   74.68  #26
-  AMF   Dennis Praet            AMF   72.26  #14
+  AMF   Dennis Praet            AMF   71.71  #14
   CMF   Orel Mangala            CMF   74.33  #18
   DMF   Mandela Keita           DMF   71.60  #8
   LB    VACANT
-  CB    Nathan Ngoy             CB    74.06  #15
+  CB    Nathan Ngoy             CB    75.42  #15
   CB    Siebe Van der Heyden    CB    72.53  #25
   RB    VACANT
   GK    Koen Casteels           GK    77.63  #12
@@ -66,4 +66,4 @@ Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
   WILD  Mike Penders            GK    75.63  #13
   WILD  Christian Benteke       CF    74.26  #20
-  WILD  Benito Raman            CF    72.22  #21
+  WILD  Benito Raman            CF    71.24  #21

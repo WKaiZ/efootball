@@ -1,6 +1,7 @@
 {
  "china-pr": {
-  "Tyias Browning": "Jiang Guangtai"
+  "Tyias Browning": "Jiang Guangtai",
+  "Qiuming Wang": "Li Ke"
  },
  "jordan": {
   "Noor Bane Ataya": "Nour Bani Ateyah"
@@ -8,5 +9,26 @@
  "ir-iran": {
   "Mohammadhossein Eslami": "Mohd Hossein Eslami",
   "Dennis Eckert Ayensa": "Dennis Dargahi"
+ },
+ "bahrain": {
+  "Mohamed Al-Hardan": "Mohamed Alhardan"
+ },
+ "iraq": {
+  "Aimar Sher": "Ayad Abed Farhan",
+  "Alai Ghasem": "Mujtaba Muhsen"
+ },
+ "palestine": {
+  "Ahmad Al-Qaq": "Qossay Battat",
+  "Hassan Aladin": "Alaaeddin Hasan"
+ },
+ "united-arab-emirates": {
+  "Rúben Amaral": "Rúben Canedo"
+ },
+ "colombia": {
+  "Andrés Llinás": "Yesid Díaz",
+  "Matías Orozco": "Andrés Shmalbach"
+ },
+ "uruguay": {
+  "Franco Pizzichillo": "R. Fernández Cedrés"
  }
 }

@@ -1,24 +1,24 @@
 Starters:
-  SLOT  PLAYER             POS  RATING  NO.
-  CF    Oday Dabbagh       CF    72.08  #11
-  LWF   Tamer Seyam        LWF   68.14  #9
-  RWF   Mahmoud Abu Warda  RWF   66.17  #10
-  AMF   Moustafa Zeidan    AMF   69.89  #23
-  CMF   Mohammed Rashid    CMF   68.03  #3
-  DMF   Oday Kharoub       DMF   65.69  #6
-  LB    Camilo Saldaña     LB    67.44  #12
-  CB    Yaser Hamed        CB    68.84  #4
-  CB    Michel Termanini   CB    66.92  #15
-  RB    Mus'ab Al-Batat    RB    65.83  #7
-  GK    Rami Hamadeh       GK    67.92  #22
+  SLOT  PLAYER            POS  RATING  NO.
+  CF    Wessam Abou Ali   CF    71.48  #19
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Mohammed Rashid   CMF   68.03  #3
+  DMF   VACANT
+  LB    Ahmad Al-Qaq      LB    66.53  #18
+  CB    Michel Termanini  CB    66.92  #15
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
 
 Substitutes:
-  SLOT  PLAYER             POS  RATING  NO.
-  FW    Wessam Abou Ali    CF    71.48  #19
-  MF    Ataa Jaber         CMF   67.59  #8
-  DF    Samer Jondi        LB    65.65  #14
-  GK    Tawfiq Ali         GK    65.91  #1
+  SLOT  PLAYER            POS  RATING  NO.
+  FW    Hassan Aladin     CF    63.50  #8
+  MF    VACANT
+  DF    VACANT
+  GK    VACANT
 
 Wildcard:
-  SLOT  PLAYER             POS  RATING  NO.
-  WILD  Omar Faraj         CF    68.20  #13
+  SLOT  PLAYER            POS  RATING  NO.
+  WILD  VACANT

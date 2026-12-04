@@ -1,7 +1,7 @@
 Starters:
   SLOT  PLAYER            POS  RATING  NO.
-  CF    Armando Broja     CF    74.56  #9
-  LWF   Anis Mehmeti      LWF   71.56  #24
+  CF    Myrto Uzuni       CF    74.49  #11
+  LWF   Anis Mehmeti      LWF   71.56  #9
   RWF   Arbnor Muja       RWF   72.26  #16
   AMF   Ernest Muci       AMF   94.79  #10
   CMF   Qazim Laci        CMF   73.27  #14
@@ -14,10 +14,10 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER            POS  RATING  NO.
-  FW    Myrto Uzuni       CF    74.49  #11
+  FW    Armando Broja     CF    74.38  #22
   MF    Nedim Bajrami     AMF   72.09  #8
   DF    Marash Kumbulla   CB    71.44  #15
-  GK    Simon Simoni      GK    64.74  #1
+  GK    Simon Simoni      GK    65.59  #1
 
 Wildcard:
   SLOT  PLAYER            POS  RATING  NO.

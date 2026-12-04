@@ -1,12 +1,12 @@
 Starters:
   SLOT  PLAYER                 POS  RATING  NO.
   CF    Uche Ikpeazu           CF    69.54  #9
-  LWF   Melvyn Lorenzen        LWF   69.80  #27
+  LWF   Melvyn Lorenzen        LWF   70.04  #27
   RWF   Shafik Nana Kwikiriza  RWF   65.28  #25
   AMF   Allan Okello           AMF   68.46  #21
   CMF   Bobosi Byaruhanga      CMF   67.43  #6
   DMF   Baba Alhassan          DMF   67.77  #15
-  LB    VACANT
+  LB    Aziz Kayondo           LB    66.87  #23
   CB    Elio Capradossi        CB    70.62  #13
   CB    Toby Sibbick           CB    70.19  #5
   RB    VACANT
@@ -23,4 +23,3 @@ Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
   WILD  Jude Ssemugabi         CF    67.61  #22
   WILD  Ivan Ahimbisibwe       CF    67.29  #28
-  WILD  Khalid Aucho           DMF   65.49  #8

@@ -10,7 +10,7 @@ Starters:
   DMF   João Neves           CMF   95.72  #15
   LB    Nuno Mendes          LB    97.40  #19
   CB    Pepe                 CB    98.20  #3
-  CB    Rúben Dias           CB    96.96  #4
+  CB    Tomás Araújo         CB    95.26  #4
   RB    Nélson Semedo        RB    96.17  #2
   GK    Diogo Costa          GK    95.05  #1
 
@@ -43,20 +43,20 @@ Starters:
   CMF   Bernardo Silva       CMF   95.64  #11
   DMF   Vitinha              DMF   97.75  #23
   LB    João Cancelo         LB    94.50  #20
-  CB    Tomás Araújo         CB    95.26  #4
+  CB    Rúben Dias           CB    94.03  #4
   CB    Gonçalo Inácio       CB    93.99  #3
   RB    João Neves           RB    95.62  #15
   GK    José Sá              GK    75.58  #12
 
 Substitutes:
   SLOT  PLAYER               POS  RATING  NO.
-  CF    Andre Silva          CF    73.33  #9
+  CF    Andre Silva          CF    74.03  #9
   LWF   Matheus Nunes        LWF   93.98  #18
   RMF   Francisco Conceição  RMF   94.37  #14
   AMF   Ricardo Horta        AMF   76.85  #21
   CMF   Mateus Fernandes     CMF   95.30  #6
-  DMF   João Palhinha        DMF   78.20  #16
-  LB    Nazinho              LB    69.62  #5
+  DMF   João Palhinha        DMF   77.34  #16
+  LB    Nazinho              LB    71.37  #5
   CB    Danilo Pereira       CB    93.22  #13
   CB    VACANT
   RB    Diogo Dalot          RB    94.01  #2

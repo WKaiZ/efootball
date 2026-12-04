@@ -3,9 +3,9 @@ Starters:
   CF    Dailon Livramento   CF    70.47  #9
   LWF   Ryan Mendes         LWF   71.57  #20
   RWF   Vasco Lopes         RWF   69.82  #25
-  AMF   David Costa         AMF   65.30  #8
+  AMF   David Costa         AMF   67.44  #8
   CMF   Jamiro Monteiro     CMF   71.25  #10
-  DMF   Ayoni Santos        CMF   63.99  #7
+  DMF   VACANT
   LB    Dylan Tavares       LB    67.68  #16
   CB    Logan Costa         CB    75.22  #5
   CB    Ivanildo Fernandes  CB    69.18  #4
@@ -16,9 +16,10 @@ Substitutes:
   SLOT  PLAYER              POS  RATING  NO.
   FW    Fabrício Garcia     RWF   69.26  #17
   MF    Telmo Arcanjo       RMF   71.91  #18
-  DF    Wagner Pina         RB    71.64  #2
+  DF    Wagner Pina         RB    73.14  #2
   GK    CJ dos Santos       GK    72.14  #23
 
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
-  WILD  Sidny Lopes Cabral  RB    71.26  #13
+  WILD  Sidny Lopes Cabral  RB    72.28  #13
+  WILD  Ayoni Santos        CMF   67.97  #7

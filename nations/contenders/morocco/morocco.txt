@@ -18,11 +18,11 @@ Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
   CF    Ayoub El Kaabi          CF    94.26  #20
   LWF   Eliesse Ben Seghir      LWF   75.27  #13
-  RWF   Munir El Haddadi        RWF   71.65  #9
+  RWF   Gessime Yassine         RWF   73.64  #16
   AMF   Amine Adli              AMF   94.14  #21
   CMF   Azzedine Ounahi         CMF   74.60  #8
-  DMF   Sofyan Amrabat          DMF   77.03  #16
-  LB    Yahia Attiyat Allah     LB    72.80  #25
+  DMF   Sofyan Amrabat          DMF   77.03  #19
+  LB    Souffian El Karouani    LB    73.47  #9
   CB    Issa Diop               CB    75.97  #14
   CB    Jawad El Yamiq          CB    74.27  #18
   RB    Omar El Hilali          RB    94.08  #15
@@ -42,7 +42,7 @@ Starters:
   AMF   Bilal El Khannouss      AMF   94.21  #23
   CMF   Ismael Saibari          AMF   93.24  #11
   DMF   Oussama El Azzouzi      DMF   70.78  #16
-  LB    Souffian El Karouani    LB    73.47  #4
+  LB    Yahia Attiyat Allah     LB    72.80  #25
   CB    Medhi Benatia           CB    94.38  #5
   CB    Chadi Riad              CB    74.06  #18
   RB    Anas Bach               RB    92.44  #3
@@ -57,7 +57,7 @@ Substitutes:
   CMF   Ayyoub Bouaddi          CMF   75.26  #6
   DMF   Youssef Aït Bennasser   DMF   70.48  #15
   LB    Anass Salah-Eddine      LB    71.36  #26
-  CB    Adam Masina             CB    73.22  #25
+  CB    Marwane Saadane         CB    72.27  #4
   CB    Abdelhamid Ait Boudlal  CB    71.92  #27
   RB    Noussair Mazraoui       RB    77.19  #14
   GK    Anas Zniti              GK    71.78  #1

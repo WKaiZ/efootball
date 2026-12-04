@@ -1,24 +1,24 @@
 Starters:
   SLOT  PLAYER                 POS  RATING  NO.
   CF    Abdul Aziz Al-Muqbali  CF    68.73  #9
-  LWF   Al-Mandhar Al-Alawi    LWF   64.02  #15
+  LWF   Zahir Al-Aghbari       LMF   69.83  #8
   RWF   Ahmed Al-Riyami        RWF   66.56  #33
-  AMF   Omar Al-Malki          AMF   65.96  #21
-  CMF   Abdullah Fawaz         CMF   68.99  #12
-  DMF   Harib Al-Saadi         DMF   70.45  #23
-  LB    Ahmed Al-Kaabi         LB    69.61  #14
-  CB    Ahmed Al-Khamisi       CB    68.74  #6
-  CB    Khalid Al-Braiki       CB    68.48  #16
-  RB    Amjad Al-Harthi        RB    67.63  #13
-  GK    Ibrahim Al-Mukhaini    GK    69.08  #1
+  AMF   Omar Al-Malki          AMF   65.71  #21
+  CMF   Arshad Al-Alawi        CMF   68.50  #4
+  DMF   Harib Al-Saadi         DMF   70.25  #23
+  LB    Ahmed Al-Kaabi         LB    69.40  #14
+  CB    Ahmed Al-Khamisi       CB    68.63  #6
+  CB    Mohammed Al-Musalami   CB    66.76  #2
+  RB    Amjad Al-Harthi        RB    67.27  #13
+  GK    Ibrahim Al-Mukhaini    GK    68.72  #1
 
 Substitutes:
   SLOT  PLAYER                 POS  RATING  NO.
   FW    Muhsen Al-Ghassani     CF    67.44  #11
-  MF    Jameel Al-Yahmadi      RMF   70.08  #10
+  MF    Jameel Al-Yahmadi      RMF   70.16  #10
   DF    Ali Al-Busaidi         LB    67.74  #17
   GK    Faiyz Al-Rusheidi      GK    68.05  #18
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
-  WILD  Zahir Al-Aghbari       LMF   69.83  #8
+  WILD  Abdullah Fawaz         CMF   68.45  #12

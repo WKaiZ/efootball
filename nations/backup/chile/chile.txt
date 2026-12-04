@@ -3,7 +3,7 @@ Starters:
   CF    Alexis Sánchez      CF    73.76  #10
   LWF   Bruno Barticciotto  LWF   74.28  #25
   RWF   Darío Osorio        RWF   73.26  #11
-  AMF   Carlos Palacios     AMF   75.06  #9
+  AMF   Diego Valdés        AMF   74.49  #15
   CMF   Williams Alarcón    CMF   74.16  #21
   DMF   Erick Pulgar        DMF   95.61  #13
   LB    Gabriel Suazo       LB    93.22  #17
@@ -15,10 +15,10 @@ Starters:
 Substitutes:
   SLOT  PLAYER              POS  RATING  NO.
   FW    Fernando Zampedri   CF    73.39  #22
-  MF    Diego Valdés        AMF   74.49  #15
+  MF    Charles Aránguiz    CMF   74.14  #20
   DF    Benjamín Kuscevic   CB    73.29  #4
   GK    Lawrence Vigouroux  GK    73.58  #12
 
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
-  WILD  Charles Aránguiz    CMF   74.14  #20
+  WILD  Felipe Loyola       CMF   73.83  #8

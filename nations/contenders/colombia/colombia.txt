@@ -11,14 +11,14 @@ Starters:
   LB    Frank Fabra             LB    74.28  #18
   CB    Jhon Lucumí             CB    94.54  #3
   CB    Yerry Mina              CB    93.36  #13
-  RB    Daniel Muñoz            RB    77.98  #2
+  RB    Daniel Muñoz            RB    76.23  #2
   GK    Camilo Vargas           GK    74.52  #12
 
 Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
   CF    Jhon Durán              CF    77.35  #9
-  LWF   Sebastián Villa         LWF   77.18  #21
-  RWF   Luis Quiñónes           RWF   74.15  #22
+  LWF   Jáminton Campaz         LWF   74.84  #21
+  RWF   Diego Valoyes           RWF   73.10  #22
   AMF   Juan Fernando Quintero  AMF   76.04  #20
   CMF   Sebastián Gómez         CMF   72.97  #5
   DMF   Gustavo Cuéllar         DMF   74.20  #8
@@ -38,7 +38,7 @@ Starters:
   SLOT  PLAYER                  POS  RATING  NO.
   CF    Luis Díaz               LMF   95.17  #7
   LWF   Jhon Arias              LWF   75.27  #10
-  RWF   Diego Valoyes           RWF   73.10  #9
+  RWF   Luis Quiñónes           RWF   73.05  #22
   AMF   James Rodríguez         AMF   74.75  #5
   CMF   Eduard Atuesta          CMF   73.25  #20
   DMF   Juan Portilla           DMF   74.30  #15
@@ -50,16 +50,16 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
-  CF    Jhon Córdoba            CF    77.21  #4
-  LWF   Jáminton Campaz         LWF   74.84  #23
+  CF    Jhon Córdoba            CF    77.21  #9
+  LWF   Luis Sinisterra         LWF   74.35  #17
   RWF   Felipe Pardo            RWF   71.53  #11
   AMF   Jorge Carrascal         AMF   73.89  #8
-  CMF   Jhon Solís              CMF   72.24  #14
-  DMF   Didier Moreno           DMF   72.97  #6
+  CMF   Richard Rios            CMF   72.80  #6
+  DMF   Baldomero Perlaza       CMF   70.66  #25
   LB    Junior Hernández        LB    73.22  #13
-  CB    Brayan Vera             CB    72.18  #16
-  CB    Jeison Murillo          CB    71.62  #22
-  RB    Helibelton Palacios     RB    71.80  #17
+  CB    Felipe Aguilar          CB    72.23  #14
+  CB    Juan Cabal              CB    71.05  #4
+  RB    Helibelton Palacios     RB    72.45  #16
   GK    Devis Vásquez           GK    73.65  #24
 
 Wildcard:

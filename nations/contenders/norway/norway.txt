@@ -18,8 +18,8 @@ Substitutes:
   SLOT  PLAYER                POS  RATING  NO.
   CF    Alexander Sørloth     CF    96.18  #19
   LWF   Antonio Nusa          LWF   93.96  #20
-  RWF   Ola Solbakken         RWF   72.38  #11
-  AMF   Thelo Aasgaard        AMF   70.64  #23
+  RWF   Ola Solbakken         RWF   71.53  #11
+  AMF   Kristian Arnstad      AMF   73.21  #23
   CMF   Hugo Vetlesen         CMF   72.21  #15
   DMF   Patrik Berg           DMF   74.74  #6
   LB    Fredrik Bjørkan       LB    73.17  #25
@@ -51,17 +51,17 @@ Starters:
 Substitutes:
   SLOT  PLAYER                POS  RATING  NO.
   CF    Aune Heggebø          CF    71.23  #15
-  LWF   Kristian Arnstad      LWF   72.15  #19
+  LWF   Kristoffer Velde      LMF   73.41  #7
   RWF   Aron Dønnum           RMF   73.25  #20
-  AMF   Fredrik Ulvestad      CMF   70.99  #8
-  CMF   Sverre Nypan          CMF   71.48  #16
-  DMF   VACANT
+  AMF   Thelo Aasgaard        AMF   70.64  #19
+  CMF   Fredrik Ulvestad      CMF   70.99  #8
+  DMF   Sverre Nypan          CMF   70.49  #16
   LB    David Møller Wolfe    LB    72.28  #5
   CB    Henrik Falchener      CB    71.06  #25
   CB    Colin Rösler          CB    69.34  #21
   RB    Eivind Helland        CB    67.52  #4
-  GK    Viljar Myhra          GK    70.76  #1
+  GK    Viljar Myhra          GK    69.74  #1
 
 Wildcard:
   SLOT  PLAYER                POS  RATING  NO.
-  WILD  Kristoffer Velde      LMF   73.41  #7
+  WILD  VACANT

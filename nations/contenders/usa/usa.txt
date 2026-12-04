@@ -30,7 +30,7 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
-  WILD  Álex Zendejas           RMF   75.10  #26
+  WILD  Ricardo Pepi            CF    75.97  #9
 
 Second Squad
 
@@ -50,8 +50,8 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
-  CF    Ricardo Pepi            CF    74.99  #14
-  LWF   Konrad de la Fuente     LWF   68.53  #20
+  CF    Brandon Vazquez         CF    74.84  #20
+  LWF   Diego Luna              LMF   76.32  #14
   RWF   Paul Arriola            RWF   72.16  #7
   AMF   Paxten Aaronson         AMF   72.92  #21
   CMF   Yunus Musah             CMF   74.52  #6
@@ -64,4 +64,4 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
-  WILD  Roman Celentano         GK    73.73  #24
+  WILD  Álex Zendejas           RMF   75.10  #26
