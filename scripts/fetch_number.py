@@ -8,6 +8,8 @@ sys.path.insert(0, str(ROOT))
 from jersey_fetch.run import main
 
 if __name__ == "__main__":
+    from common import runlock
+    runlock.hold()
     try:
         asyncio.run(main())
     except KeyboardInterrupt:

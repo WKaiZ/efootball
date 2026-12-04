@@ -77,7 +77,7 @@ def get_official_name(conn, player_id):
     return row[0] if row else None
 
 
-def get_manual_override(country_name, player_name, position=None):
+def _override(country_name, player_name, position=None):
     country_overrides = MANUAL_ID_OVERRIDES.get(normalize_name(country_name), {})
     override = country_overrides.get(normalize_name(player_name))
     if not override:
@@ -88,6 +88,16 @@ def get_manual_override(country_name, player_name, position=None):
         pos_key = position.strip().upper()
         return override.get(pos_key) or override.get("default")
     return None
+
+
+def get_manual_override(country_name, player_name, position=None):
+    override = _override(country_name, player_name, position)
+    return override if override and override.get("player_id") else None
+
+
+def get_no_page_override(country_name, player_name, position=None):
+    override = _override(country_name, player_name, position)
+    return override if override and "player_id" in override and not override["player_id"] else None
 
 
 def strip_seeded_head_entries(entries, nation_label):

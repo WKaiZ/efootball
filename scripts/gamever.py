@@ -65,9 +65,9 @@ def tag():
     return cur["version"] if cur else None
 
 
-def _version_on(day):
+def _version_before(day):
     for v in versions():
-        if v["date"] <= day:
+        if v["date"] < day:
             return v["version"]
     return None
 
@@ -80,7 +80,7 @@ def entry_version(entry):
     day = entry.get("t")
     if not day and entry.get("fetched_at"):
         day = date.fromtimestamp(entry["fetched_at"]).isoformat()
-    return _version_on(day) if day else None
+    return _version_before(day) if day else None
 
 
 def list_fresh(entry, fallback_seconds):

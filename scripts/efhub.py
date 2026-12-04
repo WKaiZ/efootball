@@ -412,7 +412,7 @@ def cached_fingerprint(card_id, ovr=None, pos=None, fetch=True):
         entry = cached_entry(card_id, ovr, need_positions=True, need_club=True, need_identity=True, pos=pos,
                              need_fingerprint=True)
     return {k: entry.get(k) for k in FINGERPRINT} | {"rating": float(entry["rating"]), "prof": list(entry["prof"]),
-                                                     "semi": list(entry["semi"])}
+                                                     "semi": list(entry["semi"]), "club": entry.get("club")}
 
 
 def format_positions(positions):

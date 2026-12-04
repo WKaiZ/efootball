@@ -139,12 +139,16 @@ conda activate "$ENV_NAME"
 
 cd "$ROOT_DIR"
 
+exec 9>>"$ROOT_DIR/.workflow.lock"
+export EFOOTBALL_WORKFLOW_LOCK_HELD=1
+
 for country in "${countries[@]}"; do
   group="$(find "$ROOT_DIR/nations" -mindepth 2 -maxdepth 2 -type d -name "$country" 2>/dev/null | head -n 1 | xargs -n 1 dirname | xargs -n 1 basename)" || group=""
   echo
   printf '%s · %s\n' "$country" "${group:-unknown}"
   printf '%s\n' "$(printf '─%.0s' $(seq 1 56))"
 
+  python common/runlock.py acquire 9 "run_workflow.sh pid $$: $country"
   python scripts/fetch_number.py ${fetch_args[@]+"${fetch_args[@]}"} "$country"
   python scripts/fetch_game_data.py "$country"
   if [ -n "$RESCRAPE_FLAG" ]; then
@@ -155,4 +159,5 @@ for country in "${countries[@]}"; do
   python scripts/draft_gameplan.py "$country"
 
   python scripts/prune_db.py
+  python common/runlock.py release 9
 done

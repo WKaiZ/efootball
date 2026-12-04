@@ -30,8 +30,10 @@ from jersey_fetch.names import (
     player_name_alias_variants,
 )
 from jersey_fetch.players_file import country_display_name, position_search_phrase
+from jersey_fetch.constants import MANUAL_ID_OVERRIDES
 from jersey_fetch.storage import (
     get_manual_override,
+    get_no_page_override,
     init_db,
     load_jersey_entries_for_player,
     merge_jersey_entries,
@@ -78,12 +80,38 @@ class ClubLookupFailed(Exception):
     pass
 
 
+_TWIN_RE = re.compile(re.escape(TWIN_HOW) + r" #(\d+)")
+
+
+_TWIN_NAME_RE = re.compile(re.escape(TWIN_HOW) + r" #(\d+) '([^']*)'")
+
+
+def unrelated_names(card_id, name, twin_id, twin_name):
+    cache = efhub.load_cache()
+    if efhub.data_only(cache.get(str(card_id))) or efhub.data_only(cache.get(str(twin_id))):
+        return False
+    return not (_name_words(name) & _name_words(twin_name) or _sound_words(name) & _sound_words(twin_name))
+
+
+def stale_twin(card_id, entry):
+    m = _TWIN_RE.match((entry or {}).get("how") or "")
+    if not m:
+        return False
+    cache = efhub.load_cache()
+    mine, twin = cache.get(str(card_id)) or {}, cache.get(m.group(1)) or {}
+    if clubs.club_clash(mine.get("club"), twin.get("club")):
+        return True
+    named = _TWIN_NAME_RE.match(entry.get("how") or "")
+    return bool(named) and unrelated_names(card_id, entry.get("name") or "", named.group(1), named.group(2))
+
+
 def load_cache():
-    return cachedb.standard_tm_all()
+    return {cid: e for cid, e in cachedb.standard_tm_all().items() if not stale_twin(cid, e)}
 
 
 def load_entry(card_id):
-    return cachedb.standard_tm_get(card_id)
+    entry = cachedb.standard_tm_get(card_id)
+    return None if stale_twin(card_id, entry) else entry
 
 
 def _age_days(day):
@@ -163,6 +191,21 @@ def resolve_override(country, card, names):
         if o:
             return str(o), f"manual override (fetch_game_data) for '{n}'"
     return None, None
+
+
+def no_page_entry(country, card):
+    table = MANUAL_ID_OVERRIDES.get(normalize_name(country)) or {}
+    if not any(isinstance(o, dict) and "player_id" in o and not o["player_id"] for o in table.values()):
+        return None
+    for n in name_candidates(country, card):
+        o = get_no_page_override(country, n, position=card["pos"])
+        if o:
+            espn = f" (ESPN player {o['espn_id']})" if o.get("espn_id") else ""
+            return {"nation": country, "name": card["name"], "pos": card["pos"], "status": NO_NUMBERS,
+                    "how": f"manual override for '{n}'",
+                    "note": f"no Transfermarkt page{espn}, so no national-team numbers",
+                    "t": date.today().isoformat()}
+    return None
 
 
 def _split_seeds(conn, pid, label):
@@ -456,7 +499,7 @@ def backfill_club_ties():
     added = 0
     for cid, e in load_cache().items():
         how = e.get("how") or ""
-        m = re.search(r"(?:^|; )club (.+?) = (.+)$", how)
+        m = re.search(r"(?:^|; )club (.+?) = ([^;]+)", how)
         if not e.get("tm_id") or IDENTITY in how or not m or not clubs.made_up(m.group(1)):
             continue
         tm = re.sub(r" \((?:parent club;|left \d).*\)$", "", m.group(2))
@@ -897,8 +940,12 @@ async def find_tm_id(session, country, card, names=None, extra_names=(), skip_na
                 known = await asyncio.to_thread(known_cards, country, None, roster)
             pid, how = await asyncio.to_thread(roster_fingerprint, card, fp, roster, known, rejected)
             if pid:
-                return pid, how, None, errors
-            rejected["roster"] = f"{ROSTER_HOW}: {how}"
+                j = await fingerprint_check(session, card, pid)
+                if j["ok"]:
+                    return pid, f"{how}; {j['ev']}", None, errors
+                rejected[pid] = f"{ROSTER_HOW} fingerprint -> Transfermarkt {pid} needs a club match: {j['ev']}"
+            else:
+                rejected["roster"] = f"{ROSTER_HOW}: {how}"
         failed = 0
         for term in batch:
             results = await quick_search(session, term)
@@ -1083,16 +1130,22 @@ def reserve_team(name):
     return any(t in clubs.RESERVE or re.fullmatch(r"[uy]\d{2}|sub|formacao", t) for t in clubs.fold(name).split())
 
 
-def pick_clubs(card_club, results):
+def _home(r, label):
+    return bool(label) and nation_labels_equivalent(r.get("country") or "", label)
+
+
+def pick_clubs(card_club, results, label=None):
     fits = [r for r in results if clubs.same_club(card_club, r["name"])]
     firsts = [r for r in fits if not reserve_team(r["name"])]
     exact = [r for r in firsts if clubs.fold(r["name"]) == clubs.fold(card_club)]
     if not firsts or clubs.made_up(card_club) and len(firsts) > 1 and not exact:
         return None
-    main = (exact or firsts)[0]
+    home = [r for r in firsts if _home(r, label)]
+    main = ([r for r in exact if r in home] or home or exact or firsts)[0]
     reserves = [r for r in fits
                 if reserve_team(r["name"]) and r["squad"] != 0 and clubs.same_club(main["name"], r["name"])]
-    return {"id": main["id"], "name": main["name"],
+    reserves.sort(key=lambda r: r.get("country") != main.get("country"))
+    return {"id": main["id"], "name": main["name"], "country": main.get("country") or "",
             "reserve": {"id": reserves[0]["id"], "name": reserves[0]["name"]} if reserves else None}
 
 
@@ -1100,29 +1153,52 @@ def club_search_terms(card_club):
     real = clubs.canonical(card_club)
     if not clubs.made_up(real):
         return [real]
-    ties = list(dict.fromkeys(t["club"] for t in clubs.club_ties(card_club)))
-    if len(ties) == 1:
-        return [ties[0]]
+    ties = list(dict.fromkeys(t["club"].split(";")[0].strip() for t in clubs.club_ties(card_club)))
+    firsts = [t for t in ties if not reserve_team(t)] or ties
+    if len(firsts) == 1:
+        return [firsts[0]]
     return [] if ties else [clubs.place_part(card_club)]
 
 
-async def find_club(session, card_club, errors):
+CLUB_WORDS = {"al", "el", "sc", "fc", "cf", "ac", "afc", "sfc", "scc", "fk", "sk", "cd", "ca", "sd", "ud", "club",
+              "sporting", "athletic", "deportivo", "united", "city", "saudi", "the"}
+
+
+def club_core_term(club):
+    words = [t for t in clubs.fold(club).split() if len(t) >= 4 and t not in CLUB_WORDS]
+    return max(words, key=len) if words else None
+
+
+async def find_club(session, card_club, errors, label=None):
     key = clubs.fold(card_club)
-    hit = cachedb.tm_club_search_get(key)
+    scoped = f"{key}|{normalize_name(label)}" if label else key
+    hit = cachedb.tm_club_search_get(scoped)
     if hit and _fresh(hit.get("t")):
         return hit
-    for term in club_search_terms(card_club):
+    terms = club_search_terms(card_club)
+    real = terms[:1] if terms and not (clubs.made_up(card_club) and terms[0] == clubs.place_part(card_club)) else []
+    core = club_core_term(real[0]) if real else None
+    if core and clubs.fold(core) != clubs.fold(real[0]):
+        terms.append(core)
+    results, found = [], None
+    for term in terms:
         STATS["tm_club_searches"] += 1
         html = await jf_tm.fetch_quick_search_html(session.p, term)
         if not html:
             errors.append(f"Transfermarkt club search '{term}' failed")
             continue
-        found = pick_clubs(card_club if term == clubs.place_part(card_club) else term, parse_club_search(html))
-        if found:
-            found["t"] = date.today().isoformat()
-            cachedb.tm_club_search_put(key, found)
-            return found
-    return None
+        if term == core:
+            results += [r for r in parse_club_search(html) if r["id"] not in {x["id"] for x in results}]
+            found = pick_clubs(real[0], results, label) or found
+        else:
+            results = parse_club_search(html)
+            found = pick_clubs(card_club if term == clubs.place_part(card_club) else term, results, label)
+        if found and _home(found, label) and (found.get("reserve") or term == core or not core):
+            break
+    if found:
+        found["t"] = date.today().isoformat()
+        cachedb.tm_club_search_put(scoped, found)
+    return found
 
 
 def parse_squad(html):
@@ -1172,10 +1248,40 @@ def _name_words(name):
     return {t for t in clubs.fold(name).split() if len(t) >= 3 and t not in cardfetch.PARTICLES}
 
 
+SOUND_COMMON = {"mhmd", "hmd", "bdl", "bdllh", "bdlh", "bd", "l", "ldn", "hsn", "hsyn"}
+SQUAD_HEIGHT_TOLERANCE = 3
+
+
+def _sound(word):
+    s = re.sub(r"[aeiouy]", "", word.replace("q", "k").replace("c", "k"))
+    return re.sub(r"(.)\1+", r"\1", s)
+
+
+def _sound_words(name):
+    return {s for t in _name_words(name) if len(s := _sound(t)) >= 2 and s not in SOUND_COMMON}
+
+
+def _born_year(born):
+    m = re.search(r"\b(\d{4})\b", born or "")
+    return int(m.group(1)) if m else None
+
+
+def squad_fingerprint(card, fp, players):
+    if not fp or fp.get("by") is None or not fp.get("height"):
+        return []
+    fits = [p for p in players if _born_year(p.get("born")) == fp["by"]
+            and card["pos"] in (identity.tm_positions(p.get("pos")) or (set(), set()))[0]]
+    if len(fits) != 1 or not fits[0].get("height"):
+        return []
+    return fits if abs(fits[0]["height"] - fp["height"]) <= SQUAD_HEIGHT_TOLERANCE else []
+
+
 def squad_matches(names, card_age, players):
     words = set().union(*(_name_words(n) for n in names)) if names else set()
+    sounds = set().union(*(_sound_words(n) for n in names)) if names else set()
     hits = [p for p in players
-            if words & _name_words(p["name"]) and clubs.age_matches(card_age, p.get("age")) is not False]
+            if (words & _name_words(p["name"]) or sounds & _sound_words(p["name"]))
+            and clubs.age_matches(card_age, p.get("age")) is not False]
     strict = [p for p in hits if _name_fits(names, p["name"], True)]
     if card_age is None:
         return strict
@@ -1190,11 +1296,12 @@ def _squad_shown(p, team):
 async def squad_search(session, card, club, names, label, rejected, errors):
     if not _known(club):
         return None
-    team = await find_club(session, club, errors)
+    team = await find_club(session, club, errors, label)
     if not team:
         rejected["squad"] = f"Transfermarkt squad page: no Transfermarkt club found for {club}"
         return None
     card_age = (await asyncio.to_thread(card_identity, card))[0]
+    fp = await asyncio.to_thread(card_fp, card)
     teams = [{"id": team["id"], "name": team["name"]}] + ([team["reserve"]] if team.get("reserve") else [])
     looked = []
     for t in teams[:SQUAD_PAGE_LIMIT]:
@@ -1204,6 +1311,9 @@ async def squad_search(session, card, club, names, label, rejected, errors):
             continue
         looked.append(f"{t['name']} [{t['id']}]")
         hits = squad_matches(names, card_age, players)
+        built = not hits
+        if built:
+            hits = squad_fingerprint(card, fp, players)
         if not hits:
             continue
         fits = [{"pid": p["pid"], "name": p["name"], "club": t["name"], "nations": p.get("nations") or []}
@@ -1213,7 +1323,9 @@ async def squad_search(session, card, club, names, label, rejected, errors):
         hit = await _pick_hit(card, judged, fits, True, rejected, names=names, label=label, club_only=True)
         if hit:
             p = next(x for x in hits if x["pid"] == hit[0])
-            how = f"Transfermarkt squad page {t['name']} [{t['id']}] -> {_squad_shown(p, t)}; {hit[1]}"
+            by = (f" by birth year {fp['by']}, position {card['pos']} and height {fp['height']} cm (the name "
+                  f"differs)") if built else ""
+            how = f"Transfermarkt squad page {t['name']} [{t['id']}] -> {_squad_shown(p, t)}{by}; {hit[1]}"
             return hit[0], how, hit[2]
         if "tie" in rejected:
             return None
@@ -1221,7 +1333,8 @@ async def squad_search(session, card, club, names, label, rejected, errors):
             rejected["tie"] = earlier
     if looked:
         rejected["squad"] = (f"Transfermarkt squad page {', '.join(looked)}: no player matching the name and age "
-                             f"{_shown(card_age)} (within 1 year)")
+                             f"{_shown(card_age)} (within 1 year), nor a single player of the card's birth year, "
+                             f"position and height")
     return None
 
 
@@ -1340,7 +1453,7 @@ def card_fp(card, fetch=True):
             return None
         fp = {k: entry.get(k) for k in efhub.FINGERPRINT}
         fp.update(rating=float(entry["rating"]), prof=list(entry.get("prof") or []),
-                  semi=list(entry.get("semi") or []))
+                  semi=list(entry.get("semi") or []), club=entry.get("club"))
     if fp.get("age") is None:
         return None
     fp["year"] = int((entry.get("t") or date.today().isoformat())[:4])
@@ -1372,7 +1485,8 @@ def known_cards(country, conn=None, roster=()):
             out[str(e["id"])] = {"pid": next(iter(pids)), "name": parts[1], "pos": parts[2], "ovr": e.get("ovr"),
                                  "via": "players-file row"}
     for cid, e in load_cache().items():
-        if e.get("nation") == key and e.get("tm_id") and e.get("status") in (NUMBERS, NO_NUMBERS) and cid not in out:
+        if e.get("nation") == key and e.get("tm_id") and e.get("status") in (NUMBERS, NO_NUMBERS) and cid not in out \
+                and not _needs_reverify(e):
             out[cid] = {"pid": str(e["tm_id"]), "name": e.get("name"), "pos": e.get("pos"), "ovr": None,
                         "via": "identified earlier"}
     listed = {}
@@ -1415,7 +1529,7 @@ def twin_of(card, fp, known):
         if cid == str(card["id"]) or not str(k["pid"]).isdigit():
             continue
         kfp = _known_fp(cid, k, fp)
-        if kfp is None or not identity.same_player(fp, kfp):
+        if kfp is None or not identity.same_player(fp, kfp) or unrelated_names(card["id"], card["name"], cid, k["name"]):
             continue
         if not identity.positions_compatible(fp, card["pos"], kfp, k.get("pos") or card["pos"]):
             continue
@@ -1463,14 +1577,34 @@ def _search_name(how):
     return m.group(1) if m else None
 
 
+FINGERPRINT_HOW = "fingerprint ->"
+
+
+def _fingerprint_unchecked(hit):
+    how = hit.get("how") or ""
+    return FINGERPRINT_HOW in how and "; club " not in how
+
+
 def _needs_reverify(hit):
+    if hit.get("tm_id") and _fingerprint_unchecked(hit):
+        return True
     return not (hit.get("club_ok") or not hit.get("tm_id") or hit.get("how", "").startswith("manual override"))
+
+
+async def fingerprint_check(session, card, pid):
+    hit = cached_tm_club(pid)
+    tm = hit["club"] if hit else roster_club(pid) or await tm_club(session.p, pid)
+    return await asyncio.to_thread(judge, card, card_club(card) or "", pid, tm, False)
 
 
 async def _reverify(session, country, card, hit):
     if not _needs_reverify(hit):
         return hit, None
-    ok, ev = await verify_club(session, card, hit["tm_id"])
+    if FINGERPRINT_HOW in (hit.get("how") or ""):
+        await national_roster(session, country)
+        ok, ev = _verdict(await fingerprint_check(session, card, hit["tm_id"]), hit["tm_id"])
+    else:
+        ok, ev = await verify_club(session, card, hit["tm_id"])
     if ok:
         base = re.split(r"; (?:club |identity by |age )", hit["how"])[0]
         hit = {**hit, "club_ok": True, "how": f"{base}; {ev}"}
@@ -1493,6 +1627,9 @@ async def _tm_id_for_card(session, country, card, extra_names=()):
     if (country, cid) in RUN_MISSES:
         STATS["run_memo_hits"] += 1
         return None, RUN_MISSES[(country, cid)]["note"]
+    page = no_page_entry(country, card)
+    if page:
+        return None, page["note"]
     hit = load_entry(cid)
     retry = {}
     if hit and hit.get("nation") == country and _entry_valid(hit):
@@ -1618,6 +1755,9 @@ def cached_result(country, card):
     country = normalize_name(country)
     label = country_display_name(country)
     cid = str(card["id"])
+    page = no_page_entry(country, card)
+    if page:
+        return _result(page, [], cached=True)
     hit = load_entry(cid)
     if not hit or hit.get("nation") != country or not _entry_valid(hit):
         return None
@@ -1642,6 +1782,11 @@ async def _check_card(session, country, card, refresh=False):
     country = normalize_name(country)
     label = country_display_name(country)
     cid = str(card["id"])
+    page = no_page_entry(country, card)
+    if page:
+        if (load_entry(cid) or {}).get("note") != page["note"]:
+            _put(cid, page)
+        return _result(page, [], cached=True)
     if (country, cid) in RUN_MISSES and not refresh:
         STATS["run_memo_hits"] += 1
         entry = RUN_MISSES[(country, cid)]
@@ -1757,4 +1902,6 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    from common import runlock
+    runlock.hold()
     sys.exit(main(sys.argv[1:]))

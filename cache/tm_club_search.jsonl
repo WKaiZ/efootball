@@ -1,8 +1,5 @@
-{"k": "al muharraq sc", "v": {"id": "8546", "name": "Muharraq SC", "reserve": null, "t": "2026-12-03"}}
-{"k": "al nahda", "v": {"id": "28035", "name": "Al-Nahda Club", "reserve": null, "t": "2026-12-04"}}
-{"k": "al shorta sc", "v": {"id": "31184", "name": "Al-Shorta SC (Syria)", "reserve": {"id": "86714", "name": "Al-Shorta SC Youth"}, "t": "2026-12-03"}}
-{"k": "cd nacional", "v": {"id": "982", "name": "CD Nacional", "reserve": {"id": "93496", "name": "CD Nacional B"}, "t": "2026-12-02"}}
-{"k": "cd santa clara", "v": {"id": "2423", "name": "CD Santa Clara", "reserve": {"id": "110983", "name": "CD Santa Clara U23"}, "t": "2026-12-02"}}
-{"k": "cucuta rn", "v": {"id": "13379", "name": "Cúcuta Deportivo", "reserve": {"id": "24479", "name": "Cúcuta Deportivo U20"}, "t": "2026-12-04"}}
-{"k": "pereira ar", "v": {"id": "9811", "name": "Deportivo Pereira", "reserve": {"id": "24483", "name": "Deportivo Pereira U20"}, "t": "2026-12-04"}}
-{"k": "sabadell ab", "v": {"id": "11422", "name": "CE Sabadell FC", "reserve": null, "t": "2026-12-03"}}
+{"k": "air force club|iraq", "v": {"country": "Iraq", "id": "23805", "name": "Al-Quwa Al-Jawiya", "reserve": {"id": "86186", "name": "Al-Quwa Al-Jawiya Youth"}, "t": "2026-12-04"}}
+{"k": "al khaldiya sc|bahrain", "v": {"country": "Bahrain", "id": "86257", "name": "Al-Khaldiya SC", "reserve": {"id": "124607", "name": "Al-Khaldiya SC U19"}, "t": "2026-12-04"}}
+{"k": "al muharraq sc|bahrain", "v": {"country": "Bahrain", "id": "8546", "name": "Muharraq SC", "reserve": {"id": "87334", "name": "Al-Muharraq SC U19"}, "t": "2026-12-04"}}
+{"k": "al shorta sc|iraq", "v": {"country": "Iraq", "id": "13593", "name": "Al-Shorta SC", "reserve": {"id": "86714", "name": "Al-Shorta SC Youth"}, "t": "2026-12-04"}}
+{"k": "cucuta rn|colombia", "v": {"country": "Colombia", "id": "13379", "name": "Cúcuta Deportivo", "reserve": {"id": "24479", "name": "Cúcuta Deportivo U20"}, "t": "2026-12-04"}}

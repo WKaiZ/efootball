@@ -36,7 +36,7 @@ def maybe_note_transfermarkt_waf_once(html: str) -> None:
     if not html_looks_like_waf_challenge(html) or _transfermarkt_waf_hint_printed:
         return
     print(
-        "  Note: Transfermarkt is showing a bot check (HTML still saved under debug_html/ if needed). "
+        f"  {'tm':<10} ! Transfermarkt is showing a bot check (HTML still saved under debug_html/ if needed). "
         "Run with TRANSFERMARKT_INTERACTIVE=1 to complete the check in a saved browser session."
     )
     _transfermarkt_waf_hint_printed = True
@@ -149,7 +149,8 @@ async def _transfermarkt_html_playwright(playwright, url: str):
         await page.wait_for_timeout(1500)
         html = await page.content()
         if interactive and html_looks_like_waf_challenge(html):
-            print("  Complete Transfermarkt's human verification in the browser (waiting up to 5 minutes).", flush=True)
+            print(f"  {'tm':<10} complete Transfermarkt's human verification in the browser (waiting up to 5 minutes)",
+                  flush=True)
             deadline = asyncio.get_running_loop().time() + 300
             while html_looks_like_waf_challenge(html) and asyncio.get_running_loop().time() < deadline:
                 await asyncio.sleep(1)

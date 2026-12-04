@@ -2,6 +2,7 @@ import re
 from datetime import date
 
 import cardfetch
+import clubs
 from jersey_fetch.names import normalize_name
 
 ROSTER_URL = "https://www.transfermarkt.com/-/kader/verein/{club}/saison_id/{season}/plus/1"
@@ -203,6 +204,8 @@ def same_player(a, b, strict=True):
     if not all(a.get(k) is not None and a.get(k) == b.get(k) for k in PLAYER_KEYS):
         return False
     if a.get("weight") is None or b.get("weight") is None or abs(a["weight"] - b["weight"]) > WEIGHT_TOLERANCE:
+        return False
+    if clubs.club_clash(a.get("club"), b.get("club")):
         return False
     return not strict or all(a.get(k) is not None and a.get(k) == b.get(k) for k in ("wf_usage", "wf_acc"))
 

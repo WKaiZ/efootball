@@ -50,7 +50,7 @@ ESPN_POSITION_WORDS = {"G": ("goalkeeper", "keeper"), "D": ("back", "defender"),
 
 
 def espn_player_search(query):
-    print(f"Searching '{query}' on ESPN...")
+    print(f"  {'search':<10} ESPN '{query}'", flush=True)
     try:
         data = espn_request_json(ESPN_SEARCH_URL, params={"query": query, "type": "player", "limit": ESPN_SEARCH_LIMIT})
     except requests.HTTPError as e:
@@ -349,20 +349,20 @@ async def espn_transfermarkt_player_id(player, country_label=None, position_hint
 async def get_transfermarkt_id(player, page, country_label=None, position_hint=None, espn=True, playwright=None):
     wid = await wikidata_transfermarkt_player_id(player, playwright)
     if wid:
-        print(f"  Found ID for {player}: {wid} (Wikidata)")
+        print(f"  {'id':<10} {player} -> Transfermarkt {wid} (Wikidata)", flush=True)
         return wid
 
     searched = set()
     if espn:
         espn_hit = await espn_transfermarkt_player_id(player, country_label, position_hint, searched, playwright)
         if espn_hit:
-            print(f"  Found ID for {player}: {espn_hit} (ESPN search + Transfermarkt quick search)")
+            print(f"  {'id':<10} {player} -> Transfermarkt {espn_hit} (ESPN search + Transfermarkt quick search)", flush=True)
             return espn_hit
 
     if normalize_name(player) not in searched and len(searched) < ESPN_MAX_VARIANTS:
         tm_http = await transfermarkt_http_search_player_id(player, playwright)
         if tm_http:
-            print(f"  Found ID for {player}: {tm_http} (Transfermarkt HTTP search)")
+            print(f"  {'id':<10} {player} -> Transfermarkt {tm_http} (Transfermarkt HTTP search)", flush=True)
             return tm_http
 
     name_normalized = normalize_name(player)
@@ -388,15 +388,15 @@ async def get_transfermarkt_id(player, page, country_label=None, position_hint=N
             m = re.search(r"/spieler/(\d+)", href)
             if m:
                 pid = m.group(1)
-                print(f"  Found ID for {player}: {pid} (Transfermarkt search)")
+                print(f"  {'id':<10} {player} -> Transfermarkt {pid} (Transfermarkt search)", flush=True)
                 return pid
     except Blocked:
         raise
     except Exception as e:
         LOOKUP_ERRORS.append(f"Transfermarkt search {type(e).__name__}")
-        print(f"  Transfermarkt search failed for {player}: {e}")
+        print(f"  {'id':<10} ! Transfermarkt search failed for {player}: {e}", flush=True)
     finally:
         TM_LAST[0] = time.time()
     sources = "Wikidata, ESPN, Transfermarkt" if espn else "Wikidata, Transfermarkt"
-    print(f"  ID not found for {player} ({sources})")
+    print(f"  {'id':<10} {player}: not found ({sources})", flush=True)
     return None

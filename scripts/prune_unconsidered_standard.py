@@ -281,4 +281,6 @@ def main():
 
 
 if __name__ == "__main__":
+    from common import runlock
+    runlock.hold()
     main()

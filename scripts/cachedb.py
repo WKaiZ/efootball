@@ -1,11 +1,13 @@
 import atexit
 import copy
+import fcntl
 import json
 import os
 import sqlite3
 import sys
 import tempfile
 import threading
+from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +20,20 @@ _UMASK = os.umask(0)
 os.umask(_UMASK)
 
 
+_GONE = object()
+
+
+@contextmanager
+def _file_lock():
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    fd = os.open(CACHE_DIR / ".lock", os.O_RDWR | os.O_CREAT, 0o666 & ~_UMASK)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)
+
+
 class Store:
     def __init__(self, name):
         self.name = name
@@ -25,10 +41,9 @@ class Store:
         self.data = None
         self.dirty = False
         self.version = 0
+        self.ops = {}
 
-    def load(self):
-        if self.data is not None:
-            return self.data
+    def _read(self):
         data, lines, ordered, prev = {}, 0, True, None
         try:
             with open(self.path, encoding="utf-8") as fh:
@@ -52,20 +67,26 @@ class Store:
                         data.pop(key, None)
         except FileNotFoundError:
             pass
-        self.data = data
-        self.dirty = not ordered or lines != len(data)
-        return data
+        return data, ordered and lines == len(data)
+
+    def load(self):
+        if self.data is not None:
+            return self.data
+        self.data, clean = self._read()
+        self.dirty = not clean
+        return self.data
 
     def _append(self, records):
-        CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        with open(self.path, "a", encoding="utf-8") as fh:
-            for rec in records:
-                fh.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
+        with _file_lock():
+            with open(self.path, "a", encoding="utf-8") as fh:
+                for rec in records:
+                    fh.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
         self.dirty = True
         self.version += 1
 
     def put(self, key, value):
         self.load()[key] = value
+        self.ops[key] = value
         self._append([{"k": key, "v": value}])
 
     def delete(self, keys):
@@ -73,10 +94,18 @@ class Store:
         gone = [k for k in keys if k in data]
         for k in gone:
             del data[k]
+            self.ops[k] = _GONE
         if gone:
             self._append([{"k": k} for k in gone])
 
     def replace(self, data):
+        current = self.load()
+        for k in current:
+            if k not in data:
+                self.ops[k] = _GONE
+        for k, v in data.items():
+            if k not in current or current[k] != v:
+                self.ops[k] = v
         self.data = dict(data)
         self.version += 1
         self.compact(force=True)
@@ -85,20 +114,30 @@ class Store:
         if self.data is None or not (self.dirty or force):
             return
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        fd, tmp = tempfile.mkstemp(dir=CACHE_DIR, prefix=f".{self.name}.", suffix=".tmp")
-        try:
-            os.chmod(tmp, 0o666 & ~_UMASK)
-            with os.fdopen(fd, "w", encoding="utf-8") as fh:
-                for key in sorted(self.data):
-                    fh.write(json.dumps({"k": key, "v": self.data[key]}, ensure_ascii=False, sort_keys=True) + "\n")
-            os.replace(tmp, self.path)
-        except BaseException:
+        with _file_lock():
+            data, _clean = self._read()
+            for k, v in self.ops.items():
+                if v is _GONE:
+                    data.pop(k, None)
+                else:
+                    data[k] = v
+            fd, tmp = tempfile.mkstemp(dir=CACHE_DIR, prefix=f".{self.name}.", suffix=".tmp")
             try:
-                os.unlink(tmp)
-            except OSError:
-                pass
-            raise
+                os.chmod(tmp, 0o666 & ~_UMASK)
+                with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                    for key in sorted(data):
+                        fh.write(json.dumps({"k": key, "v": data[key]}, ensure_ascii=False, sort_keys=True) + "\n")
+                os.replace(tmp, self.path)
+            except BaseException:
+                try:
+                    os.unlink(tmp)
+                except OSError:
+                    pass
+                raise
+        self.data = data
+        self.ops = {}
         self.dirty = False
+        self.version += 1
 
 
 def store(name):
@@ -270,11 +309,11 @@ def tm_club_search_all():
 
 
 def tm_club_search_put(key, found):
-    unknown = set(found) - {"id", "name", "reserve", "t"}
+    unknown = set(found) - {"id", "name", "country", "reserve", "t"}
     if unknown:
         raise KeyError(f"tm_club_search {key}: no field for {sorted(unknown)}")
-    _put("tm_club_search", key, {"id": found["id"], "name": found["name"], "reserve": found.get("reserve"),
-                                 "t": found["t"]})
+    _put("tm_club_search", key, {"id": found["id"], "name": found["name"], "country": found.get("country") or "",
+                                 "reserve": found.get("reserve"), "t": found["t"]})
 
 
 def tm_squad_get(club_id):

@@ -221,6 +221,18 @@ def identity_gate(country, row, card):
     return ("ok" if ok else "unresolved"), ev
 
 
+def age_refused(country, row, cards):
+    pid, tm = row_club(country, row)
+    if not pid:
+        return []
+    out = []
+    for c in cards:
+        j = standard_numbers.judge(c, known_club(c) or "", pid, tm, record=False)
+        if j["age"] is False:
+            out.append((c, f"{j['ev']} (TM {pid})"))
+    return out
+
+
 def settle_by_club(country, row, cards, weak=False):
     seen, uniq = set(), []
     for c in cards:
@@ -571,7 +583,14 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=(), claimed=fr
             back = hit if cached_conflict else None
             found = match_card(cards, q, pos, rating)
             if not found.get("card"):
-                break
+                aged = age_refused(country, row, found.get("cards") or [])
+                if not aged:
+                    break
+                for c, ev in aged:
+                    conflicts.append(f"#{c['id']} ({where}, '{c['name']}') refused, the ages conflict: {ev}")
+                    refused.add(c["id"])
+                cards = [c for c in cards if c["id"] not in refused]
+                continue
             card = found["card"]
             where_how = f"{where}, {found['how']} '{card['name']}'"
             verdict, ev = identity_gate(country, row, card)
@@ -605,19 +624,15 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=(), claimed=fr
             weak_hints.append(f"{'nation list' if not searched else where.replace('name search', 'search')}: "
                               f"{found['weak']} ({ev})")
 
-    if conflicts:
-        hints = f"; possible: {'; '.join(weak_hints)}" if weak_hints else ""
-        gone = str(hit["id"]) if cached_conflict else old_id
-        return _action("unresolved", row, old_id=gone,
-                       reason=f"{'; '.join(conflicts)}; no other Standard {pos} card of the player found{hints}")
     truncated = " (nation list truncated)" if info.get("truncated") else ""
+    others = f"; other players refused: {'; '.join(conflicts)}" if conflicts else ""
     if old_id:
         support = _unavailable_old_id(query, pos, old_id)
         if support:
             brief = f"no Standard {pos} card{truncated} (card #{old_id} listed unavailable)"
             return _action("remove", row, old_id=old_id, brief=brief,
                            reason=f"card #{old_id} not on nation Standard {pos} list{truncated} and no Standard "
-                                  f"{pos} card for the player in a cross-nationality name search; {support}")
+                                  f"{pos} card for the player in a cross-nationality name search; {support}{others}")
     reissue = find_reissue(country, row, nation_cards, claimed, cache)
     if reissue:
         card, why = reissue
@@ -626,7 +641,12 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=(), claimed=fr
         return _action("remove", row, old_id=old_id,
                        brief=f"card re-issued as data-only '{card['name']}' #{card['id']} (not selectable)",
                        reason=f"{gone}{truncated}; the game keeps it as data-only card #{card['id']} "
-                              f"'{card['name']}' ({why}), which cannot be picked")
+                              f"'{card['name']}' ({why}), which cannot be picked{others}")
+    if conflicts:
+        hints = f"; possible: {'; '.join(weak_hints)}" if weak_hints else ""
+        gone = str(hit["id"]) if cached_conflict else old_id
+        return _action("unresolved", row, old_id=gone,
+                       reason=f"{'; '.join(conflicts)}; no other Standard {pos} card of the player found{hints}")
     if weak_hints:
         return _action("unresolved", row, old_id=old_id,
                        reason="no confident name match; possible: " + "; ".join(weak_hints)
@@ -769,7 +789,21 @@ def _moved_card(country, card_id, pos, lists):
         for c in cards:
             if c["id"] == card_id and c.get("type", "Standard") == "Standard" and c["pos"] != pos:
                 return c
-    return None
+    new = _efhub_main(card_id)
+    if not new or new == pos:
+        return None
+    cards, _info = _nation_list(country, new, lists)
+    return next((c for c in cards if c["id"] == card_id and c.get("type", "Standard") == "Standard"), None)
+
+
+def _efhub_main(card_id):
+    try:
+        entry = efhub.cached_entry(card_id, need_positions=True)
+    except efhub.Blocked:
+        raise
+    except efhub.EfhubError:
+        return None
+    return main_position(entry.get("prof"), None)
 
 
 def _cached_efhub(card):
@@ -825,8 +859,9 @@ def _relink_entry(row, card, old_id, entry, why):
     common = {"old_id": old_id, "new_id": card["id"], "ovr": card["ovr"], "max": card.get("max", card["ovr"]),
               "type": card.get("type", "Standard"), "new_rating": round(float(entry["rating"]), 2)}
     common.update(positions_change(row, entry))
-    if card["pos"] != row["position"]:
-        common["new_pos"] = card["pos"]
+    pos = main_position(entry.get("prof"), card["pos"])
+    if pos != row["position"]:
+        common["new_pos"] = pos
     return _action("relink", row, **common, reason=why)
 
 
@@ -872,6 +907,10 @@ def _split(text):
     return [p for p in text.split(",") if p]
 
 
+def main_position(prof, fallback):
+    return prof[0] if isinstance(prof, list) and prof and prof[0] in cardfetch.POSITIONS else fallback
+
+
 def positions_change(row, entry):
     if not (isinstance(entry.get("prof"), list) and isinstance(entry.get("semi"), list)):
         return {}
@@ -892,10 +931,12 @@ def _rate(row, card, card_id, why, query):
         return _action("unresolved", row, **common, reason=f"{why}; efHUB rating failed: {err}")
     common.update(positions_change(row, entry))
     note = _name_note(query, card)
-    if card.get("pos") and card["pos"] != row["position"]:
-        return _action("relink", row, **common, new_rating=round(new, 2), new_pos=card["pos"],
-                       reason=f"card #{card_id} is now a Standard {card['pos']} card (position changed in an "
-                              f"update); {why}{note}")
+    pos = main_position(entry.get("prof"), card.get("pos"))
+    if pos and pos != row["position"]:
+        source = "" if pos == card.get("pos") else f"; efHUB lists it as {pos}, pesdb's cached list as {card['pos']}"
+        return _action("relink", row, **common, new_rating=round(new, 2), new_pos=pos,
+                       reason=f"card #{card_id} is now a Standard {pos} card (position changed in an "
+                              f"update{source}); {why}{note}")
     if round(new, 2) != round(float(row["rating"]), 2):
         return _action("rating", row, **common, new_rating=round(new, 2), reason=f"efHUB rating; {why}{note}")
     return _action("ok", row, **common, new_rating=round(new, 2), reason=f"{why}{note}")
@@ -914,6 +955,9 @@ def _relink_or_link(row, card, old_id, where, query, club=None):
         return _action("unresolved", row, **common, reason=f"{where}; efHUB rating failed: {err}")
     common.update(positions_change(row, entry))
     common["new_rating"] = round(new, 2)
+    pos = main_position(entry.get("prof"), card["pos"])
+    if pos != row["position"]:
+        common["new_pos"] = pos
     changed = round(new, 2) != round(float(row["rating"]), 2)
     if old_id:
         return _action("relink", row, **common,
@@ -1056,7 +1100,8 @@ def _slim(occ):
 
 def target_key(t):
     b = t["before"] or {}
-    return f"{t['squad']}|{t['section']}|{t['slot']}|{b.get('name')}|{b.get('position')}|{b.get('rating')}"
+    kind = "upgrade" if t.get("upgrade") else "worse"
+    return f"{kind}|{t['squad']}|{t['section']}|{t['slot']}|{b.get('name')}|{b.get('position')}|{b.get('rating')}"
 
 
 def make_target(w, ref_sim, origin):
@@ -1220,6 +1265,20 @@ def verdict(t, places):
     if all(p[0] == ti and p[1] == "wildcard" for p in mine):
         return "out"
     return "elsewhere"
+
+
+def filled(t, places):
+    if t["section"] == "wildcard":
+        return verdict(t, places) == "made"
+    ti = squad_sim.SQUAD_NAMES.index(t["squad"])
+    labels = {t["slot"]}
+    if t.get("compact") and t["section"] == "substitutes":
+        labels |= BENCH[t["slot"]]
+    return any(p[0] == ti and p[1] == t["section"] and p[2] in labels for p in places)
+
+
+def landed(t, places, sim):
+    return verdict(t, places) == "made" and (filled(t, places) or not still_open(t, sim))
 
 
 def _where(sim, places):
@@ -1425,6 +1484,8 @@ class Search:
         if cid not in self.ratings:
             self.ratings[cid] = _efhub_entry(card)
         e = self.ratings[cid]
+        card["pos"] = main_position(e["prof"], card.get("pos"))
+        self.ratings[(str(card["id"]), card["pos"], card["ovr"])] = e
         return float(e["rating"]), list(e["prof"]), list(e["semi"])
 
     def efhub_skip(self, card, exc):
@@ -1549,6 +1610,7 @@ class Search:
             self.efhub_skip(card, exc)
             return "skip"
         card["_rating"] = rating
+        card["pos"] = main_position(prof, card["pos"])
         i = self._row_index(n)
         r = self.rows[i][1]
         pid = self.row_pids[n]
@@ -1638,6 +1700,7 @@ class Search:
         return nums
 
     def add(self, card, rating, prof, semi, nums, outcome, t):
+        card = {**card, "pos": main_position(prof, card["pos"])}
         pid = str(nums["tm_id"])
         if self.conn.execute("SELECT 1 FROM game_data WHERE country = ? AND player_id = ? AND position = ? "
                              "AND card_type != 'Standard'", (self.country, pid, card["pos"])).fetchone():
@@ -1930,13 +1993,22 @@ class Search:
                 self.log(card, "-", "skipped", f"Transfermarkt id {nums['tm_id']} already has a Standard row "
                          f"rated the same or higher (or a {card['pos']} row) in the players file or this run")
                 continue
-            if verdict(t, places) == "made":
+            if landed(t, places, self.sim):
                 self.planned[-1]["outcome"] = "made it"
                 self.log(card, "+", "added (made it)", f"numbers {_nums(nums)}; lands {_where(self.sim, places)}")
                 result = (card, rating)
                 break
+            if verdict(t, places) == "made":
+                self.planned[-1]["outcome"] = "made it"
+                self.log(card, "+", "added (made it)", f"numbers {_nums(nums)}; lands {_where(self.sim, places)}; "
+                         f"{t['section']} {t['slot']} itself is still open, walk continues")
+                continue
             self.log(card, "+", "added (tried)", f"numbers {_nums(nums)}; with real numbers: "
                      f"{_where(self.sim, places)}")
+            if not still_open(t, self.sim):
+                self.note("resolved: no longer open after this addition")
+                result = "resolved"
+                break
         else:
             if self.verbose:
                 self.note(f"{tier}: candidates exhausted")
@@ -1970,7 +2042,7 @@ class Search:
         if verdict(t, places) == "made":
             p["outcome"] = "made it"
             self.log(card, "+", "added (made it)", f"numbers {_nums(nums)}; lands {where}", why)
-            return "made"
+            return "made" if landed(t, places, self.sim) else None
         if not places:
             p["outcome"] = "tried (bonus)"
             self.log(card, "+", "added (tried as bonus)", f"numbers {_nums(nums)}; with real numbers: "
@@ -1984,7 +2056,7 @@ class Search:
     def same_whole_number(self, card, rating, t, kind="main", positions=None):
         level = math.floor(round(rating, 2))
         slots = list(positions or [card["pos"]])
-        pool = self.cards_at([card["pos"]]) if kind == "main" else self.tier_cards(kind, positions)
+        pool = self.cards_at(slots) if kind == "main" else self.tier_cards(kind, positions)
         for c in pool:
             c = dict(c)
             if c["ovr"] < level - 1:
@@ -2610,4 +2682,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    from common import runlock
+    runlock.hold()
     main()

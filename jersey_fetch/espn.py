@@ -224,11 +224,11 @@ def _scan_scoreboard_days(team_id, start_day, end_day, now_utc, event_times, tim
             failed += 1
             status = getattr(exc.response, "status_code", None)
             if status not in (400, 404) and failed <= 3:
-                print(f"  Warning: ESPN scoreboard failed for {day.strftime('%Y%m%d')}: {exc}")
+                print(f"  {'lineup':<10} ! ESPN scoreboard failed for {day.strftime('%Y%m%d')}: {exc}")
         except requests.RequestException as exc:
             failed += 1
             if failed <= 3:
-                print(f"  Warning: ESPN scoreboard failed for {day.strftime('%Y%m%d')}: {exc}")
+                print(f"  {'lineup':<10} ! ESPN scoreboard failed for {day.strftime('%Y%m%d')}: {exc}")
         day -= timedelta(days=1)
     return failed
 
@@ -291,13 +291,13 @@ def resolve_latest_completed_espn_event_id_for_team(
     stale_days = (now.date() - best_dt.date()).days
     if stale_days > 21:
         print(
-            f"  Warning: Latest ESPN lineup source looks stale ({best_dt.date()}). "
+            f"  {'lineup':<10} ! latest ESPN lineup source looks stale ({best_dt.date()}). "
             "Pass --gameid <eventId> if a newer match exists."
         )
     idx = max(0, game_index - 1)
     if idx >= len(sorted_events):
         print(
-            f"  Warning: --game-index {game_index} requested but only {len(sorted_events)} "
+            f"  {'lineup':<10} ! --game-index {game_index} requested but only {len(sorted_events)} "
             "completed match(es) found. Using the oldest available."
         )
         idx = len(sorted_events) - 1
@@ -307,15 +307,15 @@ def resolve_latest_completed_espn_event_id_for_team(
 def fetch_latest_espn_roster(country_label, game_id=None, game_index=1):
     team_id = lookup_espn_team(country_label)
     if not team_id:
-        print(f"Could not resolve ESPN team ID for {country_label}.")
+        print(f"  {'lineup':<10} ! could not resolve ESPN team ID for {country_label}")
         return None
     if game_id:
         event_id = game_id
-        print(f"Using provided gameId {event_id} for {country_label}.")
+        print(f"  {'lineup':<10} using provided gameId {event_id} for {country_label}")
     else:
         event_id = resolve_latest_completed_espn_event_id_for_team(team_id, game_index=game_index)
         if not event_id:
-            print(f"No completed ESPN matches found for {country_label}.")
+            print(f"  {'lineup':<10} ! no completed ESPN matches found for {country_label}")
             return None
     summary = espn_request_json(
         "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/summary", params={"event": event_id}
@@ -326,7 +326,7 @@ def fetch_latest_espn_roster(country_label, game_id=None, game_index=1):
             roster_payload = roster
             break
     if roster_payload is None:
-        print(f"ESPN summary for {country_label} did not include a matching roster.")
+        print(f"  {'lineup':<10} ! ESPN summary for {country_label} did not include a matching roster")
         return None
     athlete_role_cache = {}
     roster = []
@@ -360,7 +360,7 @@ def fetch_latest_espn_roster(country_label, game_id=None, game_index=1):
     print(f"  {'lineup':<10} {match_name} · {date_str} · {lineup_url}")
     if roster and missing_jersey_count == len(roster):
         print(
-            f"  Warning: ESPN roster has no jersey numbers for this match "
+            f"  {'lineup':<10} ! ESPN roster has no jersey numbers for this match "
             f"({missing_jersey_count} player(s)); recent flags will still update, "
             "but squad numbers will not be seeded. Try --game-index 2 for an older match with numbers."
         )

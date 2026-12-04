@@ -5,3 +5,5 @@
 
 cache/pesdb_list.jsonl
 cache/.*.tmp
+cache/.lock
+.workflow.lock

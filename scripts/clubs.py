@@ -44,7 +44,7 @@ EXONYMS = {
     "tottenham": "spurs", "hotspur": "spurs", "wolverhampton": "wolves", "olympiacos": "olympiakos",
 }
 UNKNOWN = ("retired", "without club", "vereinslos", "karriereende", "unknown", "career break", "pause",
-           "no club", "free agent", "dream team")
+           "no club", "free agent", "dream team", "event team")
 
 
 def fold(text):
@@ -263,6 +263,24 @@ def evidence_with_history(card_club, tm_club, loan_from=None, history=None, toda
 def place_part(club):
     words = (club or "").split()
     return " ".join(words[:-1]) if made_up(club) else club
+
+
+def _home(club):
+    words = (club or "").split()
+    while len(words) >= 3 and fold(words[-1]) in REAL_SUFFIX and fold(words[-1]) in RESERVE:
+        words = words[:-1]
+    return fold(" ".join(words[:-1]))
+
+
+def club_clash(a, b):
+    if is_unknown(a) or is_unknown(b):
+        return False
+    fake_a, fake_b = made_up(a), made_up(b)
+    if fake_a and fake_b:
+        return _home(a) != _home(b)
+    if fake_a or fake_b:
+        return False
+    return same_club(a, b) is False
 
 
 def _load_candidates():

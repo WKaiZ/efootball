@@ -5,10 +5,10 @@ Starters:
   RWF   Hashim Ali         RWF   69.46  #20
   AMF   Hassan Al-Haydos   AMF   72.35  #10
   CMF   Abdullah Al-Ahrak  CMF   70.28  #8
-  DMF   Jassem Gaber       DMF   69.82  #5
+  DMF   Jassem Gaber       DMF   69.82  #3
   LB    Homam Al-Amin      LB    70.74  #14
-  CB    Lucas Mendes       CB    73.43  #3
   CB    Boualem Khoukhi    CB    72.44  #16
+  CB    Tarek Salman       CB    70.77  #5
   RB    Pedro Miguel       RB    72.38  #2
   GK    Meshaal Barsham    GK    71.78  #22
 
@@ -16,9 +16,9 @@ Substitutes:
   SLOT  PLAYER             POS  RATING  NO.
   FW    Yusuf Abdurisag    CF    69.68  #9
   MF    Ali Asad           AMF   71.13  #13
-  DF    Tarek Salman       CB    70.77  #4
+  DF    Youssef Ayman      CB    70.39  #15
   GK    Mahmoud Abunada    GK    70.19  #1
 
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
-  WILD  Youssef Ayman      CB    70.39  #15
+  WILD  Dame Traoré        CB    70.26  #19

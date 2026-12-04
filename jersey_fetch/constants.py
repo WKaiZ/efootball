@@ -242,6 +242,16 @@ MANUAL_ID_OVERRIDES = {
     "iraq": {
         "hussein ali": {"player_id": "585325", "preserve_name": True},
         "ali jasim": {"player_id": "877672", "preserve_name": True},
+        "mujtaba muhsen": {"player_id": "1330985", "preserve_name": True},
+    },
+    "oman": {
+        "mohamed al habsi": {"player_id": "674068", "preserve_name": True},
+    },
+    "bahrain": {
+        "bader basheer": {"player_id": "1146830", "preserve_name": True},
+        "rahman ali": {"player_id": "1609844", "preserve_name": True},
+        "ibraheem sanad": {"player_id": None, "espn_id": "410932"},
+        "ameer mahyoub": {"player_id": None, "espn_id": "3141430"},
     },
     "korea-republic": {
         "bong-soo kim": {"player_id": "782763", "preserve_name": True},
