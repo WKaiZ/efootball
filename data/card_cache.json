@@ -19255,15 +19255,6 @@
    "status": "confirmed",
    "t": "2026-11-26"
   },
-  "mali|aliou dieng|DMF|Standard|74": {
-   "id": "112214",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 74,
-   "rating": "74.23",
-   "status": "confirmed",
-   "t": "2026-12-03"
-  },
   "mali|amadou haidara|CMF|Standard|75": {
    "id": "84009345",
    "type": "Standard",
@@ -19481,15 +19472,6 @@
    "ovr": 71,
    "max": 71,
    "rating": "71.26",
-   "status": "confirmed",
-   "t": "2026-12-03"
-  },
-  "mali|sekou koita|CF|Standard|73": {
-   "id": "112228",
-   "type": "Standard",
-   "ovr": 73,
-   "max": 73,
-   "rating": "73.37",
    "status": "confirmed",
    "t": "2026-12-03"
   },
@@ -29584,15 +29566,6 @@
    "status": "confirmed",
    "t": "2026-12-03"
   },
-  "sweden|kristoffer peterson|LWF|Standard|69": {
-   "id": "104260",
-   "type": "Standard",
-   "ovr": 69,
-   "max": 69,
-   "rating": "69.65",
-   "status": "confirmed",
-   "t": "2026-12-02"
-  },
   "sweden|lucas bergvall|CMF|Highlight|93": {
    "asof": "2026-06-30",
    "id": "52893059291530",
@@ -34202,15 +34175,6 @@
    "rating": "78.17",
    "status": "confirmed",
    "t": "2026-12-02"
-  },
-  "wales|isaak davies|LWF|Standard|67": {
-   "id": "143117",
-   "type": "Standard",
-   "ovr": 67,
-   "max": 67,
-   "status": "confirmed",
-   "t": "2026-11-24",
-   "rating": "67.41"
   },
   "wales|jay dasilva|LB|Standard|72": {
    "id": "124329",

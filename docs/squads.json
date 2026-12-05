@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 05:10 UTC",
+ "updated": "2026-12-05 19:09 UTC",
  "source": "https://github.com/WKaiZ/efootball",
  "countries": [
   {
@@ -12063,22 +12063,36 @@
      "squad": "first",
      "section": "wildcard",
      "slot": "WILD",
+     "name": "Ngal'ayel Mukau",
+     "pos": "DMF",
+     "rating": 72.8,
+     "number": 6,
+     "card_type": "Standard",
+     "since": "2026-12-05",
+     "days": 0,
+     "tenureRank": 0,
+     "callups": 2,
+     "joined": "2026-12-05",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/1016015-1741120243.jpg",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/1016015",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/159509_l.png"
+    }
+   ],
+   "dropouts": [
+    {
      "name": "Fiston Mayele",
      "pos": "CF",
      "rating": 72.52,
      "number": 19,
-     "card_type": "Standard",
+     "squad": "first",
+     "section": "wildcard",
      "since": "2026-12-03",
+     "dropped": "2026-12-05",
      "days": 2,
-     "tenureRank": 0,
      "callups": 1,
-     "joined": "2026-12-03",
      "img": "https://img.a.transfermarkt.technology/portrait/big/727157-1761427125.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/727157",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/84059896_l.png"
-    }
-   ],
-   "dropouts": [
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/727157"
+    },
     {
      "name": "Théo Bongonda",
      "pos": "RWF",
@@ -30532,6 +30546,24 @@
     {
      "squad": "first",
      "section": "substitutes",
+     "slot": "RWF",
+     "name": "Fousseni Diabaté",
+     "pos": "RWF",
+     "rating": 70.32,
+     "number": 19,
+     "card_type": "Standard",
+     "since": "2026-12-05",
+     "days": 0,
+     "tenureRank": 0,
+     "callups": 2,
+     "joined": "2026-12-05",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/364861-1791194653.jpg",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/364861",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/114868_l.png"
+    },
+    {
+     "squad": "first",
+     "section": "substitutes",
      "slot": "AMF",
      "name": "Martial Tia",
      "pos": "AMF",
@@ -30690,24 +30722,6 @@
      "img": "https://img.a.transfermarkt.technology/portrait/big/543387-1693826399.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/543387",
      "card": "https://efimg.com/efootballhub22/images/player_cards/126496_l.png"
-    },
-    {
-     "squad": "first",
-     "section": "wildcard",
-     "slot": "WILD",
-     "name": "Aliou Dieng",
-     "pos": "DMF",
-     "rating": 74.23,
-     "number": 3,
-     "card_type": "Standard",
-     "since": "2026-12-03",
-     "days": 2,
-     "tenureRank": 0,
-     "callups": 2,
-     "joined": "2026-12-03",
-     "img": "https://img.a.transfermarkt.technology/portrait/big/410427-1615125228.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/410427",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/112214_l.png"
     }
    ],
    "dropouts": [
@@ -35176,7 +35190,7 @@
      "card_type": "Epic",
      "since": "2026-08-20",
      "days": 107,
-     "tenureRank": 0,
+     "tenureRank": 3,
      "callups": 1,
      "joined": "2026-08-20",
      "img": "https://img.a.transfermarkt.technology/portrait/big/3133-1714049981.jpg",
@@ -35565,22 +35579,36 @@
      "squad": "first",
      "section": "wildcard",
      "slot": "WILD",
+     "name": "Umar Sadiq",
+     "pos": "CF",
+     "rating": 75.5,
+     "number": 24,
+     "card_type": "Standard",
+     "since": "2026-12-05",
+     "days": 0,
+     "tenureRank": 0,
+     "callups": 1,
+     "joined": "2026-12-05",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/337715-1728040426.jpg",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/337715",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/108270_l.png"
+    }
+   ],
+   "dropouts": [
+    {
      "name": "Chidera Ejuke",
      "pos": "LWF",
      "rating": 75.04,
      "number": 24,
-     "card_type": "Standard",
+     "squad": "first",
+     "section": "wildcard",
      "since": "2026-06-13",
+     "dropped": "2026-12-05",
      "days": 175,
-     "tenureRank": 3,
      "callups": 1,
-     "joined": "2026-06-13",
      "img": "https://img.a.transfermarkt.technology/portrait/big/500067-1706264992.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/500067",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/84018673_l.png"
-    }
-   ],
-   "dropouts": [
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/500067"
+    },
     {
      "name": "Zaidu Sanusi",
      "pos": "LB",
@@ -47332,19 +47360,19 @@
      "squad": "first",
      "section": "substitutes",
      "slot": "AMF",
-     "name": "Kristoffer Peterson",
-     "pos": "LWF",
-     "rating": 69.65,
-     "number": 24,
+     "name": "Samuel Gustafson",
+     "pos": "DMF",
+     "rating": 71.45,
+     "number": 17,
      "card_type": "Standard",
-     "since": "2026-11-15",
-     "days": 20,
+     "since": "2026-12-05",
+     "days": 0,
      "tenureRank": 0,
      "callups": 2,
-     "joined": "2026-11-15",
-     "img": "https://img.a.transfermarkt.technology/portrait/big/186704-1764159537.png",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/186704",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/104260_l.png"
+     "joined": "2026-12-05",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/255473-1774735117.JPG",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/255473",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/114216_l.png"
     },
     {
      "squad": "first",
@@ -47476,22 +47504,36 @@
      "squad": "first",
      "section": "wildcard",
      "slot": "WILD",
+     "name": "Niclas Eliasson",
+     "pos": "RMF",
+     "rating": 73.11,
+     "number": 24,
+     "card_type": "Standard",
+     "since": "2026-12-05",
+     "days": 0,
+     "tenureRank": 0,
+     "callups": 1,
+     "joined": "2026-12-05",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/251813-1754429364.png",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/251813",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/118302_l.png"
+    }
+   ],
+   "dropouts": [
+    {
      "name": "Viktor Gyökeres",
      "pos": "CF",
      "rating": 94.54,
      "number": 17,
-     "card_type": "Highlight",
+     "squad": "first",
+     "section": "wildcard",
      "since": "2026-11-15",
+     "dropped": "2026-12-05",
      "days": 20,
-     "tenureRank": 0,
      "callups": 3,
-     "joined": "2026-11-15",
      "img": "https://img.a.transfermarkt.technology/portrait/big/325443-1737581896.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/325443",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/52903528230854_l.png"
-    }
-   ],
-   "dropouts": [
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/325443"
+    },
     {
      "name": "Besfort Zeneli",
      "pos": "CMF",
@@ -47561,6 +47603,20 @@
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/579284-1758534148.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/579284"
+    },
+    {
+     "name": "Hugo Larsson",
+     "pos": "CMF",
+     "rating": 95.31,
+     "number": 20,
+     "squad": "first",
+     "section": "starters",
+     "since": "2026-06-30",
+     "dropped": "2026-09-01",
+     "days": 63,
+     "callups": 1,
+     "img": "https://img.a.transfermarkt.technology/portrait/big/931838-1696509259.jpg",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/931838"
     },
     {
      "name": "Sebastian Nanasi",
@@ -55456,19 +55512,19 @@
      "squad": "first",
      "section": "wildcard",
      "slot": "WILD",
-     "name": "Isaak Davies",
-     "pos": "LWF",
-     "rating": 67.41,
-     "number": 24,
+     "name": "Tom King",
+     "pos": "GK",
+     "rating": 70.34,
+     "number": 21,
      "card_type": "Standard",
-     "since": "2026-09-04",
-     "days": 92,
+     "since": "2026-12-05",
+     "days": 0,
      "tenureRank": 0,
      "callups": 1,
-     "joined": "2026-09-04",
-     "img": "https://img.a.transfermarkt.technology/portrait/big/547039-1660247889.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/547039",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/143117_l.png"
+     "joined": "2026-12-05",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/215810-1774468851.jpg",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/215810",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/104731_l.png"
     }
    ],
    "dropouts": [
@@ -55513,6 +55569,20 @@
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/470607-1692959021.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/470607"
+    },
+    {
+     "name": "Rhys Norrington-Davies",
+     "pos": "LB",
+     "rating": 70.25,
+     "number": 15,
+     "squad": "first",
+     "section": "substitutes",
+     "since": "2026-06-30",
+     "dropped": "2026-08-15",
+     "days": 46,
+     "callups": 1,
+     "img": "https://img.a.transfermarkt.technology/portrait/big/543164-1790544384.jpg",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/543164"
     }
    ],
    "vacant": []
