@@ -234,6 +234,7 @@ MANUAL_ID_OVERRIDES = {
     "guinea": {
         "sekou sylla": "587333",
         "ousmane camara": "827950",
+        "ibrahima sory bangoura": "1038348",
     },
     "guatemala": {
         "antonio lopez": "599909",
@@ -246,6 +247,9 @@ MANUAL_ID_OVERRIDES = {
     "iraq": {
         "hussein ali": "585325",
         "ali jasim": "877672",
+    },
+    "bahrain": {
+        "sayed ahmed jaafar": "63346",
     },
     "korea-republic": {
         "bong-soo kim": "782763",
@@ -263,6 +267,7 @@ MANUAL_ID_OVERRIDES = {
         "daniel pereira": "856498",
         "alexander gonzalez": "147562",
         "ruben ramirez": "308810",
+        "cristian casseres": "467632",
     },
     "norway": {
         "patrik berg": "308439",

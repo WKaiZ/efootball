@@ -55,9 +55,11 @@ RATED = {"Standard", "Highlight"}
 NATION_LABELS = {
     "central-african-republic": "Central African Rep.",
     "dpr-korea": "Korea DPR",
+    "gambia": "The Gambia",
     "hong-kong": "Hong Kong, China",
     "macau-china": "Macau",
     "st-lucia": "Saint Lucia",
+    "st-vincent-and-grenadines": "St Vincent & Grenadines",
     "turks-and-caicos-islands": "Turks and Caicos Is.",
     "usa": "United States",
 }

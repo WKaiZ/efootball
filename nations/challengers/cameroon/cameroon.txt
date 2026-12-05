@@ -1,31 +1,31 @@
 Starters:
-  SLOT  PLAYER                  POS  RATING  NO.
-  CF    Samuel Eto'o            CF    99.80  #9
-  LWF   Nicolas Moumi Ngamaleu  LWF   73.85  #13
-  RWF   Bryan Mbeumo            RWF   98.62  #10
-  AMF   Olivier Ntcham          CMF   73.00  #21
-  CMF   Frank Anguissa          CMF   93.93  #8
-  DMF   Carlos Baleba           DMF   78.08  #17
-  LB    Nouhou                  LB    74.68  #5
-  CB    Enzo Boyomo             CB    94.56  #22
-  CB    Enzo Ebosse             CB    74.47  #24
-  RB    Enzo Tchato             RB    69.97  #26
-  GK    André Onana             GK    77.27  #23
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Samuel Eto'o              CF    99.80  #9
+  LWF   Nicolas Moumi Ngamaleu    LWF   73.85  #13
+  RWF   Bryan Mbeumo              RWF   98.62  #10
+  AMF   Olivier Ntcham            CMF   73.00  #21
+  CMF   Frank Anguissa            CMF   93.93  #8
+  DMF   Carlos Baleba             DMF   78.08  #17
+  LB    Nouhou                    LB    74.68  #5
+  CB    Enzo Boyomo               CB    94.56  #22
+  CB    Enzo Ebosse               CB    74.47  #24
+  RB    Enzo Tchato               RB    69.97  #26
+  GK    André Onana               GK    77.27  #23
 
 Substitutes:
-  SLOT  PLAYER                  POS  RATING  NO.
-  CF    Vincent Aboubakar       CF    75.27  #20
-  LWF   Georges-Kevin N'Koudou  LWF   73.43  #7
-  RWF   Christian Bassogog      RWF   73.25  #11
-  AMF   Junior Dina Ebimbe      RMF   72.98  #25
-  CMF   Arthur Avom             CMF   73.35  #15
-  DMF   Boris Enow              DMF   72.59  #14
-  LB    Darlin Yongwa           LB    73.18  #18
-  CB    Christopher Wooh        CB    74.38  #4
-  CB    Gerzino Nyamsi          CB    73.75  #6
-  RB    Junior Tchamadeu        RB    69.90  #2
-  GK    Devis Epassy            GK    71.55  #1
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Vincent Aboubakar         CF    75.27  #20
+  LWF   Georges-Kevin N'Koudou    LWF   73.43  #7
+  RWF   Christian Bassogog        RWF   73.25  #11
+  AMF   Junior Dina Ebimbe        RMF   72.98  #25
+  CMF   Arthur Avom               CMF   73.35  #15
+  DMF   Boris Enow                DMF   72.59  #14
+  LB    Darlin Yongwa             LB    73.18  #18
+  CB    Christopher Wooh          CB    74.38  #4
+  CB    Gerzino Nyamsi            CB    73.75  #6
+  RB    Junior Tchamadeu          RB    69.90  #2
+  GK    Devis Epassy              GK    71.55  #1
 
 Wildcard:
-  SLOT  PLAYER                  POS  RATING  NO.
-  WILD  Patrick Soko            RWF   72.24  #12
+  SLOT  PLAYER                    POS  RATING  NO.
+  WILD  Jean-Charles Castelletto  CB    72.85  #12

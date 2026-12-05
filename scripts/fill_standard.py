@@ -626,6 +626,12 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=(), claimed=fr
 
     truncated = " (nation list truncated)" if info.get("truncated") else ""
     others = f"; other players refused: {'; '.join(conflicts)}" if conflicts else ""
+    copy = find_copy(country, row, nation_cards, claimed, refused)
+    if copy:
+        card, why = copy
+        a = _relink_or_link(row, card, old_id, f"nation Standard list, '{card['name']}' {why}", query)
+        a["card"] = card
+        return _after_conflict(a, "; ".join(conflicts))
     if old_id:
         support = _unavailable_old_id(query, pos, old_id)
         if support:
@@ -738,6 +744,37 @@ def find_reissue(country, row, nation_cards, claimed, cache):
             found.append((c, f"same rating {fp['rating']:.2f} and positions as the row; {identity.fp_text(fp)}"))
         elif same:
             found.append((c, f"same efHUB player as the {same['pos']} card of {same['name']}: {identity.fp_text(fp)}"))
+    return found[0] if len(found) == 1 else None
+
+
+def find_copy(country, row, nation_cards, claimed, refused):
+    level = int(float(row["rating"]))
+    cands = [c for c in nation_cards if str(c["id"]) not in claimed and c["id"] not in refused
+             and abs(c["ovr"] - level) <= REISSUE_OVR_GAP and c.get("type", "Standard") == "Standard"
+             and c["pos"] == row["position"]]
+    if not cands:
+        return None
+    pid, facts = _row_facts(country, row)
+    if not pid or (facts.get("by") is None and not facts.get("by_range")):
+        return None
+    prof, semi = set(_split(row["proficient_positions"])), set(_split(row["semiproficient_positions"]))
+    found = []
+    for c in cands:
+        try:
+            entry = efhub.cached_entry(c["id"], ovr=c["ovr"], need_positions=True, pos=c["pos"], need_status=True)
+        except efhub.Blocked:
+            raise
+        except efhub.EfhubError:
+            continue
+        if efhub.data_only(entry):
+            continue
+        fp = standard_numbers.card_fp(c)
+        if fp is None or _facts_conflict(fp, facts):
+            continue
+        if round(fp["rating"], 2) == round(float(row["rating"]), 2) and set(fp["prof"]) == prof \
+                and set(fp["semi"]) == semi:
+            found.append((c, f"same rating {fp['rating']:.2f} and positions as the row, and the card fits "
+                             f"Transfermarkt {pid}: {identity.fp_text(fp)}"))
     return found[0] if len(found) == 1 else None
 
 

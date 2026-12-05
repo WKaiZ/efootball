@@ -1194,7 +1194,7 @@ def _resolve_fotmob(all_players, cache):
     todo, seen = [], set()
     for c, p in all_players:
         key = f"{c}|{norm(p['name'])}"
-        if fm_cache.get(key) or tm_cache.get(p.get("tm_id")):
+        if fm_cache.get(key) or fm_cache.get(key) is False or tm_cache.get(p.get("tm_id")):
             continue
         if key in seen:
             continue

@@ -230,6 +230,7 @@ MANUAL_ID_OVERRIDES = {
     "guinea": {
         "sekou sylla": {"player_id": "587333", "preserve_name": True},
         "ousmane camara": {"player_id": "827950", "preserve_name": True},
+        "ibrahima sory bangoura": {"player_id": "1038348", "preserve_name": True},
     },
     "guatemala": {
         "antonio lopez": {"player_id": "599909", "preserve_name": True},
@@ -252,6 +253,7 @@ MANUAL_ID_OVERRIDES = {
         "rahman ali": {"player_id": "1609844", "preserve_name": True},
         "ibraheem sanad": {"player_id": None, "espn_id": "410932"},
         "ameer mahyoub": {"player_id": None, "espn_id": "3141430"},
+        "sayed ahmed jaafar": {"player_id": "63346", "preserve_name": True},
     },
     "korea-republic": {
         "bong-soo kim": {"player_id": "782763", "preserve_name": True},
@@ -272,6 +274,7 @@ MANUAL_ID_OVERRIDES = {
         "daniel pereira": {"player_id": "856498", "preserve_name": True},
         "alexander gonzalez": {"player_id": "147562", "preserve_name": True},
         "ruben ramirez": {"player_id": "308810", "preserve_name": True},
+        "cristian casseres": {"player_id": "467632", "preserve_name": True},
     },
     "norway": {
         "patrik berg": {"player_id": "308439", "preserve_name": True},
