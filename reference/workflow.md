@@ -37,10 +37,11 @@ cache/                       scraper caches (scripts/cachedb.py), one JSON-lines
   tm_quick.jsonl             Transfermarkt quick-search results by term (14 days)
   tm_club_search.jsonl, tm_squad.jsonl   Transfermarkt club search results and club squad pages
   club_alias_candidate.jsonl votes for club aliases not yet saved to club_aliases.json
-  espn_lineup.jsonl          each nation's latest ESPN match and squad (reused for EFOOTBALL_ESPN_LINEUP_TTL_DAYS)
+  espn_lineup.jsonl          each nation's latest ESPN match and squad (reused until a newer match has been played)
+  espn_schedule.jsonl        each nation's ESPN team id, latest played match and scheduled matches (weekly job)
   standard_pending.jsonl     unfinished auto-fill searches, resumed on the next run
 run_workflow.sh              local workflow wrapper
-.github/workflows/           site.yml (build on push to main), tm-probe.yml (diagnostic)
+.github/workflows/           site.yml (build on push to main), next-matches.yml (weekly ESPN schedule), tm-probe.yml (diagnostic)
 ```
 
 Groups follow the FIFA men's ranking: `contenders` (1-20), `challengers` (21-50), `backup` (51-100), `reserve` (101+). Slugs follow FIFA labels (`cabo-verde`, `korea-republic`); scripts take a bare slug such as `france`.
@@ -86,6 +87,10 @@ Photo misses are logged as `null` (the page loaded but shows no photo; given up 
 
 Drafting squads and scraping jersey numbers happen locally with `run_workflow.sh`.
 
+## Match schedule
+
+`.github/workflows/next-matches.yml` runs every Wednesday at 06:00 UTC, the morning after an international window ends (and on manual dispatch). It runs `scripts/fetch_next_matches.py`, which writes `cache/espn_schedule.jsonl` and commits it to `main` only when something changed. For every nation with a populated players file it records the ESPN team id (taken from the caches, or looked up), the newest played men's match and every scheduled match, from the team's ESPN schedule (2 requests per nation) and the scoreboards of the last `ESPN_SCHEDULE_BOARD_DAYS` (8) days, shared by all nations. The scoreboards catch a match ESPN added and played between two weekly runs, and that match then counts as the newest played one. Many nations have nothing scheduled until a few weeks before a window; the next weekly run adds it. A full run takes about 340 ESPN requests and 80 s. Run `python3 scripts/fetch_next_matches.py [<slug> ...]` locally to refresh it by hand.
+
 ## Standard auto-fill
 
 Special cards are added to `<country>_players.txt` by hand; the workflow never adds, removes or edits non-Standard rows. `run_workflow.sh` runs `scripts/fill_standard.py` after `fetch_game_data.py` and before `prune_unconsidered_standard.py`, so prune deletes any added row that can never be selected.
@@ -129,7 +134,7 @@ Preview: `python scripts/fill_standard.py --dry-run <country>` prints every plan
 `scripts/fetch_number.py` (the first step of `run_workflow.sh`) rewrites the `RECENT` column on every run, not only with `--refetch` or `--lineup-only`.
 
 - **Latest squad**: the same match `--refetch` uses: the roster of the nation's most recent completed ESPN match (or the one `--game-index` / `--gameid` picks), as listed, with no merging of other matches. Women's matches are skipped (ESPN files some under the men's team, and the team lookup now refuses a women's team whose slug is `<nation>_women` or whose league is a women's competition such as `fifa.wwcq`; Uzbekistan resolved to the women's team 20908 instead of 2570), and when the latest match lists no players for the nation every row is set `False`, as `--refetch` does (15 nations as of 2026-12-05: Afghanistan, Bangladesh, Brunei, Chad, Hong Kong, India, Lebanon, Malaysia, Mongolia, Oman, Palestine, São Tomé and Príncipe, Suriname, Turkmenistan, Vietnam). A match that lists only the starting XI is used as it is, as `--refetch` does.
-- **Cache**: the squad, the ESPN team id and the players' ESPN roles are cached in `cache/espn_lineup.jsonl`, keyed by nation, including a latest match with no players. A rerun within `EFOOTBALL_ESPN_LINEUP_TTL_DAYS` (default 3) sends no ESPN requests (about 0.03 s instead of about 10 s and 33–40 requests, most of them a 14-day scoreboard scan and one role lookup per substitute). `--refetch`, `--lineup-only`, `--game-index` and `--gameid` always fetch again; an entry fetched for an older match (`--game-index`, `--gameid`) is reused by `fill_standard.py` in the same run but never by a later plain run. If ESPN fails, the cached squad is used.
+- **Cache**: the squad, the ESPN team id and the players' ESPN roles are cached in `cache/espn_lineup.jsonl`, keyed by nation, including a latest match with no players. The cached squad is reused until `cache/espn_schedule.jsonl` (see Match schedule) shows a newer match that has ended: one that kicked off at least `EFOOTBALL_ESPN_RESULT_DELAY_HOURS` (3) hours ago, is not the cached match, and kicked off more than that long before the squad was fetched. The next run then fetches once (about 6–20 s and 17–40 ESPN requests, most of them a 14-day scoreboard scan and one role lookup per substitute), and every later run reuses that until the following match ends (about 0.03 s, no ESPN requests). The cached line says what it is waiting for: "next match 2027-03-27", "no next match on ESPN yet", or "no schedule entry" for a nation the weekly job has not seen (its squad is reused, or fetched if there is none). `--refetch`, `--lineup-only`, `--game-index` and `--gameid` always fetch again; an entry fetched for an older match (`--game-index`, `--gameid`) is reused by `fill_standard.py` in the same run but never by a later plain run. If ESPN fails, the cached squad is used.
 - **Matching, first pass**: the existing ESPN matcher compares each squad player with the players-file names (initials, either name order, family name first, small spelling differences), plus `PLAYER_NAME_ALIASES` and `ESPN_EVENT_PLAYER_NAME_OVERRIDES` in `jersey_fetch/constants.py`. `PLAYER_NAME_ALIASES` is keyed by nation slug and now also applies to nations whose ESPN label differs from the slug (`ir-iran`, `china-pr`).
 - **Matching, second pass**: squad players still unmatched are compared only with rows still unmatched, and a pair must be unique both ways:
   - the same name apart from hyphens and apostrophes ("Amjad Al Harthi" is "Amjad Al-Harthi") matches outright;
@@ -203,7 +208,8 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 | `EFOOTBALL_TM_NOTFOUND_RETRY_DAYS` | `14` | Days before a card no source could identify is searched again |
 | `EFOOTBALL_TM_ROSTER_TTL_DAYS` | `14` | Days a current-season national squad page is reused (past seasons: a year) |
 | `EFOOTBALL_TM_QUICK_TTL_DAYS` | `14` | Days a Transfermarkt quick-search result is reused |
-| `EFOOTBALL_ESPN_LINEUP_TTL_DAYS` | `3` | Days a nation's cached latest ESPN match and squad is reused before ESPN is asked again |
+| `EFOOTBALL_ESPN_RESULT_DELAY_HOURS` | `3` | Hours after kickoff before a scheduled match counts as played and the cached ESPN squad is fetched again |
+| `ESPN_SCHEDULE_BOARD_DAYS` | `8` | Days of ESPN scoreboards `fetch_next_matches.py` scans for matches missing from team schedules |
 | `EFOOTBALL_CACHE_DIR` | `cache/` | Where the scraper caches live |
 | `EFOOTBALL_DEBUG_HTML` | unset | `1` saves Transfermarkt pages with no national numbers under `debug_html/` |
 | `SQUAD_SIM_DB` | `pes.db` | Database used by `scripts/squad_sim.py` when run directly |
@@ -213,6 +219,7 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 - `scripts/efootball_build.py`: builds the site JSON, photos, card images, and squad history.
 - `scripts/draft_gameplan.py`: drafts a nation's squad(s) into `<country>.txt`.
 - `scripts/fetch_number.py`: refreshes the `RECENT` column from the cached latest ESPN squad (`jersey_fetch/lineup.py`) and loads Transfermarkt jersey history into `pes.db`.
+- `scripts/fetch_next_matches.py`: records each nation's latest played and scheduled ESPN matches in `cache/espn_schedule.jsonl` (run weekly by `next-matches.yml`).
 - `scripts/fetch_game_data.py`: loads `<country>_players.txt` into `pes.db`.
 - `scripts/prune_unconsidered_standard.py`: removes Standard rows that can never be selected.
 - `scripts/fill_standard.py`: syncs Standard rows with pesdb/efHUB and adds Standard cards for slots that got worse.

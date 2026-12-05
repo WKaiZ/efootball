@@ -4,7 +4,7 @@ import sqlite3
 import sys
 import time
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -27,7 +27,7 @@ from jersey_fetch.matching import (
 from jersey_fetch.names import nation_labels_equivalent, normalize_name
 from jersey_fetch.players_file import country_display_name, local_position_role, parse_recent_flag
 
-TTL_DAYS = float(os.environ.get("EFOOTBALL_ESPN_LINEUP_TTL_DAYS", "3"))
+RESULT_DELAY = timedelta(hours=float(os.environ.get("EFOOTBALL_ESPN_RESULT_DELAY_HOURS", "3")))
 CARD_NAMES_PATH = ROOT / "data" / "card_names.json"
 
 
@@ -35,12 +35,36 @@ def _stamp():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
-def _age_days(entry):
+def _when(text):
     try:
-        then = datetime.fromisoformat(entry["t"])
-    except (KeyError, TypeError, ValueError):
+        return datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone(timezone.utc)
+    except (AttributeError, TypeError, ValueError):
         return None
-    return (datetime.now(timezone.utc) - then).total_seconds() / 86400
+
+
+def _due(key):
+    sched = cachedb.get("espn_schedule", key)
+    if not sched:
+        return None, None
+    now = datetime.now(timezone.utc)
+    ready = [ev for ev in [sched.get("last"), *(sched.get("next") or [])]
+             if ev and _when(ev.get("date")) and _when(ev["date"]) + RESULT_DELAY <= now]
+    return sched, max(ready, key=lambda ev: ev["date"], default=None)
+
+
+def _stale(entry, due):
+    if due is None or entry.get("event_id") == due["id"]:
+        return False
+    fetched = _when(entry.get("t"))
+    return fetched is None or fetched < _when(due["date"]) + RESULT_DELAY
+
+
+def _schedule_note(sched):
+    if not sched:
+        return "no schedule entry, run scripts/fetch_next_matches.py"
+    upcoming = [ev for ev in sched.get("next") or [] if _when(ev.get("date")) and
+                _when(ev["date"]) + RESULT_DELAY > datetime.now(timezone.utc)]
+    return f"next match {upcoming[0]['date'][:10]}" if upcoming else "no next match on ESPN yet"
 
 
 def _as_match(entry):
@@ -62,16 +86,17 @@ def latest_lineup(country, refresh=False, game_id=None, game_index=1, quiet=Fals
     label = country_display_name(country)
     pinned = bool(game_id) or game_index != 1
     entry = cachedb.get("espn_lineup", key)
-    age = _age_days(entry) if entry else None
+    sched, due = _due(key)
     reusable = reuse_pinned or not (entry or {}).get("pinned")
-    if entry and not refresh and not pinned and reusable and age is not None and age < TTL_DAYS:
+    if entry and not refresh and not pinned and reusable and not _stale(entry, due):
+        note = f"cached {entry['t'][:10]}, {_schedule_note(sched)}"
         if "roster" not in entry:
             if not quiet:
-                print(f"  {'lineup':<10} no ESPN match for {label} (cached {entry['t'][:10]}); "
-                      f"recent flags left as they are", flush=True)
+                print(f"  {'lineup':<10} no ESPN match for {label} ({note}); recent flags left as they are",
+                      flush=True)
             return None
         if not quiet:
-            _show(entry, f" (cached {entry['t'][:10]})")
+            _show(entry, f" ({note})")
         return _as_match(entry)
     roles = {p["athlete_id"]: p["role"] for p in (entry or {}).get("roster", [])
              if p.get("athlete_id") and p.get("role")}
