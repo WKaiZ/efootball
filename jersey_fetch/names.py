@@ -34,11 +34,14 @@ def nation_labels_equivalent(a, b):
 
 
 def player_name_alias_variants(country_label, name):
-    from jersey_fetch.constants import PLAYER_NAME_ALIASES
+    from jersey_fetch.constants import COUNTRY_DISPLAY_NAMES, PLAYER_NAME_ALIASES
 
     key = normalize_name(name)
     variants = {key} if key else set()
-    groups = PLAYER_NAME_ALIASES.get(normalize_name(country_label or ""), [])
+    country = normalize_name(country_label or "")
+    slugs = {country, country.replace(" ", "-")}
+    slugs |= {slug for slug, label in COUNTRY_DISPLAY_NAMES.items() if normalize_name(label) == country}
+    groups = [group for slug in sorted(slugs) for group in PLAYER_NAME_ALIASES.get(slug, [])]
     for group in groups:
         group_norm = {normalize_name(g) for g in group}
         if key in group_norm:

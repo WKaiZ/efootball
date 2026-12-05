@@ -8,7 +8,7 @@ Filip Stanković, GK, 93.36, False, Highlight, [GK], []
 
 Dejan Joveljić, CF, 75.81, False, Standard, [CF], [SS]
 Mihailo Ivanović, CF, 71.72, False, Standard, [CF, SS], [AMF]
-Mihajlo Cvetković, CF, 69.64, False, Standard, [CF], [LWF, SS, AMF]
+Mihajlo Cvetković, CF, 69.64, True, Standard, [CF], [LWF, SS, AMF]
 Lazar Samardžić, AMF, 76.99, True, Standard, [AMF, CMF], [SS]
 Dusan Tadic, AMF, 76.02, True, Standard, [LWF, LMF, CF, SS, RWF, RMF, AMF], [CMF]
 Filip Kostic, LMF, 74.58, False, Standard, [LWF, LMF, LB], [AMF, RWF]

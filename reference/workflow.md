@@ -37,6 +37,7 @@ cache/                       scraper caches (scripts/cachedb.py), one JSON-lines
   tm_quick.jsonl             Transfermarkt quick-search results by term (14 days)
   tm_club_search.jsonl, tm_squad.jsonl   Transfermarkt club search results and club squad pages
   club_alias_candidate.jsonl votes for club aliases not yet saved to club_aliases.json
+  espn_lineup.jsonl          each nation's latest ESPN match and squad (reused for EFOOTBALL_ESPN_LINEUP_TTL_DAYS)
   standard_pending.jsonl     unfinished auto-fill searches, resumed on the next run
 run_workflow.sh              local workflow wrapper
 .github/workflows/           site.yml (build on push to main), tm-probe.yml (diagnostic)
@@ -56,7 +57,7 @@ Pelé, CF, 99.81, False, Epic, [CF, SS], [AMF]
 ```
 
 - `MAIN_POS`: `GK, CB, LB, RB, LWB, RWB, DMF, CMF, AMF, LMF, RMF, LWF, RWF, SS, CF`.
-- `RECENT`: `True` if the player is in the latest national-team squad (rewritten from ESPN by the workflow).
+- `RECENT`: `True` if the player is in the latest national-team squad. Every workflow run rewrites it from ESPN's latest match (see [Recent flags](#recent-flags)).
 - `CARD_TYPE`: `Epic`, `BigTime`, `Showtime`, `Highlight`, or `Standard`.
 
 ### `<country>.txt`
@@ -94,7 +95,7 @@ Special cards are added to `<country>_players.txt` by hand; the workflow never a
 3. **Search.** For each worse slot, the nation's pesdb Standard cards (`availability=standard`) at the slot's position are walked from the highest OVR down; wildcard searches use all positions, and a backup bench slot (FW, MF, DF, GK) walks every position of its group, tier by tier like the drafter: main positions, then proficient, then semi-proficient (one pesdb list per group position, merged by OVR). Tiers below the slot's current occupant are skipped, and a bench slot held by a special card at its main position is not searched. Cards are read only as far as the walk gets: a position list the run already holds in full (the sync reads most of them) is used as it is; otherwise pesdb is asked for the list sorted by OVR (`sort=overall_rating`), one page at a time, and the pages already read are cached until the next game update (pesdb's Updates page names the current version; one check per hour) and replayed before pesdb is asked for more (a partial list never counts as proof that a card is missing). The proficient and semi-proficient tiers ask pesdb only for the nation's other main positions that play the slot: for LWF, every `pos[]` but LWF with `lwf[min]=2`, or `lwf[min]=1` for semi-proficient, where efHUB's positions then drop the proficient ones. Cards already in the file are skipped. A higher-rated card of a player who already has a Standard row replaces that row only when the swap leaves no slot worse: a winger card can miss the squad where the player's midfield card held a bench spot. A card whose own position changed in an update always replaces its row. A card's position is efHUB's registered main position (the first entry of its cached positions) whenever that differs from the cached pesdb list: pesdb lists fetched on the release day of an update can still show the old position (Maxim De Cuyper's Standard card moved from LB to LMF in 6.2 while the cached LB list still held it), and the sync moves the row to efHUB's position. Before any Transfermarkt request, each candidate is pre-screened at OVR + 0.99 with a unique number, then at its exact efHUB rating. If even the best case isn't selected in the target's squad or an earlier one, the search stops, since lower cards can't do better. If the best case is selected for a different slot (for example an earlier squad's bench), the card is still checked at its exact rating and skipped if that misses the target too, and the walk goes on: a card that is too good for the target says nothing about the cards below it. A candidate also needs national-team numbers from Transfermarkt. The search stops at the first card that makes the squad in the target slot itself; a card landing in another slot of the bench group's positions in a different section (a bench FW search whose card lands at starting CF) is kept and the walk goes on, since the bench slot is still open. Other cards at the target's positions (every position of a bench group) with the same whole-number rating and numbers are added too, and tried cards with numbers are kept (prune decides). A tier stops as soon as a card's best case isn't selected at all (other slots get their own searches); a card that reaches the target in its best case but whose exact rating lands in a different slot is added as a bonus.
 4. **Knock-ons.** After each added card, any slot it made worse becomes a new search target. Worse-slot targets and upgrade targets are told apart in the run's dedup key, so a knock-on on a slot that also had an upgrade search is still searched.
 
-New rows are written as `Name, POS, RATING, RECENT, Standard, [proficient], [semi-proficient]` with the Transfermarkt name, `card_cache.json` is seeded with the card, and the file is sorted and reloaded into `pes.db`. If a site blocks or rate-limits the run, unfinished targets go to `cache/standard_pending.jsonl` and resume next run.
+New rows are written as `Name, POS, RATING, RECENT, Standard, [proficient], [semi-proficient]` with the Transfermarkt name (`RECENT` is copied from the player's other rows, or else matched against the nation's latest ESPN squad as in [Recent flags](#recent-flags), and the in-memory draft that decides the search uses the same flag), `card_cache.json` is seeded with the card, and the file is sorted and reloaded into `pes.db`. If a site blocks or rate-limits the run, unfinished targets go to `cache/standard_pending.jsonl` and resume next run.
 
 Data sources:
 
@@ -123,6 +124,24 @@ When no rule can confirm a player the evidence supports (a placeholder birth dat
 
 Preview: `python scripts/fill_standard.py --dry-run <country>` prints every planned add, remove, rating update and search, with request counts per site. It leaves the players file, `card_cache.json` and `game_data` alone, but still fills the site caches, stores Transfermarkt lookups for candidates in `cache/standard_tm.jsonl` and records unfinished targets in `cache/standard_pending.jsonl` (marked `dry_run`); the next run resumes them.
 
+## Recent flags
+
+`scripts/fetch_number.py` (the first step of `run_workflow.sh`) rewrites the `RECENT` column on every run, not only with `--refetch` or `--lineup-only`.
+
+- **Latest squad**: the same match `--refetch` uses: the roster of the nation's most recent completed ESPN match (or the one `--game-index` / `--gameid` picks), as listed, with no merging of other matches. Women's matches are skipped (ESPN files some under the men's team, and the team lookup now refuses a women's team whose slug is `<nation>_women` or whose league is a women's competition such as `fifa.wwcq`; Uzbekistan resolved to the women's team 20908 instead of 2570), and when the latest match lists no players for the nation every row is set `False`, as `--refetch` does (15 nations as of 2026-12-05: Afghanistan, Bangladesh, Brunei, Chad, Hong Kong, India, Lebanon, Malaysia, Mongolia, Oman, Palestine, São Tomé and Príncipe, Suriname, Turkmenistan, Vietnam). A match that lists only the starting XI is used as it is, as `--refetch` does.
+- **Cache**: the squad, the ESPN team id and the players' ESPN roles are cached in `cache/espn_lineup.jsonl`, keyed by nation, including a latest match with no players. A rerun within `EFOOTBALL_ESPN_LINEUP_TTL_DAYS` (default 3) sends no ESPN requests (about 0.03 s instead of about 10 s and 33–40 requests, most of them a 14-day scoreboard scan and one role lookup per substitute). `--refetch`, `--lineup-only`, `--game-index` and `--gameid` always fetch again; an entry fetched for an older match (`--game-index`, `--gameid`) is reused by `fill_standard.py` in the same run but never by a later plain run. If ESPN fails, the cached squad is used.
+- **Matching, first pass**: the existing ESPN matcher compares each squad player with the players-file names (initials, either name order, family name first, small spelling differences), plus `PLAYER_NAME_ALIASES` and `ESPN_EVENT_PLAYER_NAME_OVERRIDES` in `jersey_fetch/constants.py`. `PLAYER_NAME_ALIASES` is keyed by nation slug and now also applies to nations whose ESPN label differs from the slug (`ir-iran`, `china-pr`).
+- **Matching, second pass**: squad players still unmatched are compared only with rows still unmatched, and a pair must be unique both ways:
+  - the same name apart from hyphens and apostrophes ("Amjad Al Harthi" is "Amjad Al-Harthi") matches outright;
+  - otherwise, under another name of the row's own player (the Transfermarkt display and full name from the cached profile, plus the first given name with each later name, the official name in `pes.db`, the pesdb card names identified as that player in `cache/standard_tm.jsonl`, the pesdb name in `data/card_names.json`), or when every word of one name appears in order in the other and the first names agree ("Moses Atede" is "Moses Atede Jona", "Mohamed Cherif Haidara" is "Mohamed Haidara"), with the ESPN position group fitting the row;
+  - a one-word row name may match a closely spelled word of the ESPN name ("Kelliano" is "Manuel Keliano").
+
+  Except for the identical-name case, Transfermarkt must confirm the player, from cached data only: the ESPN shirt number is one of his national numbers (in `pes.db`, the cached national squad pages or his national career), or, when ESPN or Transfermarkt has no number to compare, he is on the nation's Transfermarkt squad page for this or last season or a current national player. Numbers that disagree reject the match (Iraq's "Hussein Ali", #2/#3, is not ESPN's "Hussein Ali Al-Saedi", #9), and a one-word match needs the number to agree. Given names must agree, so brothers stay apart: Australia's Kasey Bos is not Jordan Bos, and Diesel Herrington is not Lucas Herrington.
+- **Hints**: a squad player with the same first name, position group, surname initial and a Transfermarkt number of an unmatched row is reported as a hint and left `False`. If it is the same player, add a `PLAYER_NAME_ALIASES` entry (Equatorial Guinea's Esteban Orozco, born Esteban Obiang Obono, and Qatar's Homam Al-Amin, full name Homam Elamin Mohamed Ahmed, were added this way).
+- **Output**: the run prints how many squad players matched, each second-pass match with its evidence, unconfirmed matches, hints, which rows changed to `True` or `False`, and the squad players with no row. `EXCLUDE_FROM_ESPN_RECENT` still forces a name to `False`.
+- **Rows added by the Standard search** get `RECENT` from the player's other rows, or else from the same matching against the cached squad, confirmed with the card's Transfermarkt numbers. The in-memory draft that decides whether a card makes it uses that flag, and prune judges the row the same way. The search itself has no cross-run memory of its verdicts, so a flag change that opens or closes a slot for a Standard card is picked up on the next run.
+- **Numbers and new players**: ESPN jersey numbers are still seeded into `pes.db` only with `--lineup-only` or `--refetch`, and squad players with no row are looked up on pesdb only with `--refetch`.
+
 ## Card images
 
 Card art comes from efHUB, found through pesdb.net's player search by name and main position, and is cached in `data/card_cache.json`. The site falls back to the player photo, then initials.
@@ -146,8 +165,8 @@ Setup: `conda create -n pes python=3.11 -y && conda activate pes && pip install 
 ./run_workflow.sh                       # every nation with player rows
 ./run_workflow.sh france germany        # specific nations
 ./run_workflow.sh backup                # a whole group
-./run_workflow.sh --lineup-only france  # refresh ESPN recent flags/numbers only
-./run_workflow.sh --refetch france      # refresh lineup + reseed numbers; scrape new players
+./run_workflow.sh --lineup-only france  # refetch the ESPN lineup; refresh RECENT and seed numbers only
+./run_workflow.sh --refetch france      # refetch the lineup + reseed numbers; scrape new players
 ./run_workflow.sh --rescrape france     # full Transfermarkt re-scrape (slow)
 python3 scripts/draft_gameplan.py france  # redraft from existing pes.db data
 python3 scripts/efootball_build.py        # rebuild the site JSON
@@ -184,6 +203,7 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 | `EFOOTBALL_TM_NOTFOUND_RETRY_DAYS` | `14` | Days before a card no source could identify is searched again |
 | `EFOOTBALL_TM_ROSTER_TTL_DAYS` | `14` | Days a current-season national squad page is reused (past seasons: a year) |
 | `EFOOTBALL_TM_QUICK_TTL_DAYS` | `14` | Days a Transfermarkt quick-search result is reused |
+| `EFOOTBALL_ESPN_LINEUP_TTL_DAYS` | `3` | Days a nation's cached latest ESPN match and squad is reused before ESPN is asked again |
 | `EFOOTBALL_CACHE_DIR` | `cache/` | Where the scraper caches live |
 | `EFOOTBALL_DEBUG_HTML` | unset | `1` saves Transfermarkt pages with no national numbers under `debug_html/` |
 | `SQUAD_SIM_DB` | `pes.db` | Database used by `scripts/squad_sim.py` when run directly |
@@ -192,7 +212,7 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 
 - `scripts/efootball_build.py`: builds the site JSON, photos, card images, and squad history.
 - `scripts/draft_gameplan.py`: drafts a nation's squad(s) into `<country>.txt`.
-- `scripts/fetch_number.py`: ESPN lineup flags and Transfermarkt jersey history into `pes.db`.
+- `scripts/fetch_number.py`: refreshes the `RECENT` column from the cached latest ESPN squad (`jersey_fetch/lineup.py`) and loads Transfermarkt jersey history into `pes.db`.
 - `scripts/fetch_game_data.py`: loads `<country>_players.txt` into `pes.db`.
 - `scripts/prune_unconsidered_standard.py`: removes Standard rows that can never be selected.
 - `scripts/fill_standard.py`: syncs Standard rows with pesdb/efHUB and adds Standard cards for slots that got worse.

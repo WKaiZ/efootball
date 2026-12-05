@@ -450,6 +450,12 @@ PLAYER_NAME_ALIASES = {
     "israel": [
         ("Gabi Kanichowsky", "Gavriel Kanichowsky"),
     ],
+    "equatorial-guinea": [
+        ("Esteban Orozco", "Esteban Obiang", "Esteban Orozco Fernández", "Esteban Obiang Obono"),
+    ],
+    "qatar": [
+        ("Homam Al-Amin", "Homam Ahmed", "Homam Elamin", "Homam Elamin Mohamed Ahmed"),
+    ],
 }
 
 ESPN_EVENT_PLAYER_NAME_OVERRIDES = {

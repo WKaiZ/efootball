@@ -15688,6 +15688,15 @@
    "status": "confirmed",
    "t": "2026-11-26"
   },
+  "iraq|murad mohammed|LWF|Standard|67": {
+   "id": "16922787",
+   "type": "Standard",
+   "ovr": 67,
+   "max": 67,
+   "rating": "67.47",
+   "status": "confirmed",
+   "t": "2026-12-05"
+  },
   "iraq|saad abdulameer|DMF|Standard|69": {
    "id": "16821574",
    "type": "Standard",
@@ -19255,6 +19264,15 @@
    "status": "confirmed",
    "t": "2026-11-26"
   },
+  "mali|amadou dante|LB|Standard|69": {
+   "id": "84047281",
+   "type": "Standard",
+   "ovr": 69,
+   "max": 69,
+   "rating": "69.56",
+   "status": "confirmed",
+   "t": "2026-12-05"
+  },
   "mali|amadou haidara|CMF|Standard|75": {
    "id": "84009345",
    "type": "Standard",
@@ -19475,14 +19493,14 @@
    "status": "confirmed",
    "t": "2026-12-03"
   },
-  "mali|sikou niakate|CB|Standard|71": {
-   "id": "116050",
+  "mali|sikou niakate|CB|Standard|73": {
+   "id": "84002130",
    "type": "Standard",
-   "ovr": 71,
-   "max": 71,
-   "rating": "71.28",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.38",
    "status": "confirmed",
-   "t": "2026-12-02"
+   "t": "2026-12-05"
   },
   "mali|woyo coulibaly|RB|Standard|71": {
    "id": "84018791",
@@ -30493,6 +30511,15 @@
    "rating": "69.99",
    "status": "confirmed",
    "t": "2026-11-30"
+  },
+  "tanzania|simon msuva|CF|Standard|66": {
+   "id": "84065653",
+   "type": "Standard",
+   "ovr": 66,
+   "max": 66,
+   "rating": "66.24",
+   "status": "confirmed",
+   "t": "2026-12-05"
   },
   "tanzania|yakoub suleiman ali|GK|Standard|66": {
    "id": "84064730",

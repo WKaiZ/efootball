@@ -10,7 +10,8 @@ from playwright.async_api import async_playwright
 
 from jersey_fetch.constants import DEBUG_HTML_DIR
 from jersey_fetch.discovery import get_transfermarkt_id
-from jersey_fetch.espn import espn_seed_entry, fetch_latest_espn_roster, map_recent_players_with_unmatched
+from jersey_fetch.espn import espn_seed_entry
+from jersey_fetch.lineup import alt_names, evidence, file_flags, file_pids, latest_lineup, match_recent, report
 from jersey_fetch.names import (
     invalid_transfermarkt_title,
     nation_country_names_for_filter,
@@ -375,20 +376,26 @@ async def main():
         players.append(name)
     player_profiles = build_local_player_profiles(raw_lines)
     player_search_hints = build_local_player_search_hints(raw_lines)
-    latest_match = None
     recent_flags = {}
     recent_numbers = {}
     unmatched = []
-    if lineup_only or force_refetch:
-        latest_match = fetch_latest_espn_roster(country_label, game_id, game_index=game_index)
-        recent_flags, recent_numbers, unmatched = map_recent_players_with_unmatched(player_profiles, latest_match)
+    latest_match = latest_lineup(
+        country_name, refresh=lineup_only or force_refetch, game_id=game_id, game_index=game_index
+    )
+    if latest_match:
+        keys = list(player_profiles)
+        keyed_pids = file_pids(country_name)
+        result = match_recent(player_profiles, latest_match, alt_names(country_name, keys, keyed_pids),
+                              evidence(country_name, keyed_pids))
+        recent_flags, recent_numbers, unmatched = result["flags"], result["numbers"], result["unmatched"]
+        report(player_profiles, file_flags(raw_lines), result)
         if recent_flags:
             raw_lines, changed = rewrite_players_txt(raw_lines, recent_flags=recent_flags)
             if changed:
                 with open(players_file, "w", encoding="utf-8") as f:
                     for ln in raw_lines:
                         f.write(ln + "\n")
-                print(f"  {'lineup':<10} recent flags updated")
+                print(f"  {'recent':<10} RECENT column updated in {os.path.basename(players_file)}")
     if lineup_only:
         print(f"  {'fetch':<10} Transfermarkt skipped (--lineup-only)")
         conn = init_db()
@@ -403,7 +410,7 @@ async def main():
     preset_row_ids = {}
     scrape_ids = set()
     espn_added = []
-    if unmatched:
+    if unmatched and force_refetch:
         raw_lines, espn_added = await add_espn_standard_players(
             conn, country_name, country_label, players_file, raw_lines, unmatched, latest_match,
             player_rows, recent_flags, recent_numbers, preset_row_ids, scrape_ids,

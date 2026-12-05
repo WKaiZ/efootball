@@ -27,6 +27,8 @@ import standard_numbers
 from efootball_build import card_key, norm as _norm
 from fetch_game_data import load_player_id_map, parse_line, replace_country_game_data, resolve_players_file
 from gameplan.constants import DB_PATH
+from jersey_fetch import lineup
+from jersey_fetch.names import normalize_name
 from jersey_fetch.players_file import country_display_name, local_position_role
 from prune_unconsidered_standard import _resolve_input_player_id
 
@@ -1427,7 +1429,43 @@ class Search:
         self.seen = set()
         self.incomplete = []
         self.relinked = []
+        self.lineup = lineup.latest_lineup(country, quiet=True, reuse_pinned=True)
+        self.recent_alts = {}
+        if self.lineup:
+            profiles, keyed = self._recent_profiles()
+            self.recent_alts = lineup.alt_names(country, list(profiles), keyed)
         self.sim = self.simulate()
+
+    def _recent_profiles(self):
+        profiles, keyed = {}, {}
+        entries = [(r["name"], r["position"], _split(r["proficient_positions"]),
+                    _split(r["semiproficient_positions"]), self.row_pids.get(n)) for n, r in self.rows]
+        entries += [(p["tm_name"], p["pos"], p["prof"], p["semi"], p["tm_id"]) for p in self.planned]
+        for name, pos, prof, semi, pid in entries:
+            key = normalize_name(name)
+            profile = profiles.setdefault(key, {"name": name, "roles": set()})
+            profile["roles"] |= lineup.row_profile(name, [pos, *prof, *semi])["roles"]
+            if pid:
+                keyed.setdefault(key, set()).add(str(pid))
+        return profiles, keyed
+
+    def recent_for(self, pid, card, tm_name, prof, semi, numbers=()):
+        same = [bool(r["recent"]) for n, r in self.rows if self.row_pids.get(n) == pid]
+        same += [p["recent"] for p in self.planned if p["tm_id"] == pid]
+        if same:
+            return any(same)
+        if not self.lineup:
+            return False
+        profiles, keyed = self._recent_profiles()
+        key = normalize_name(tm_name)
+        profile = profiles.setdefault(key, {"name": tm_name, "roles": set()})
+        profile["roles"] |= lineup.row_profile(tm_name, [card["pos"], *prof, *semi])["roles"]
+        keyed.setdefault(key, set()).add(str(pid))
+        mine = lineup.alt_names(self.country, [key], keyed, extra={key: [card["name"]]})
+        self.recent_alts[key] = self.recent_alts.get(key, set()) | mine[key]
+        confirm = lineup.evidence(self.country, keyed, {key: [int(n) for n in numbers if str(n).isdigit()]})
+        result = lineup.match_recent(profiles, self.lineup, self.recent_alts, confirm)
+        return bool(result["flags"].get(key))
 
     def _file_index(self):
         cache = load_card_cache()
@@ -1791,12 +1829,16 @@ class Search:
             tm_name = new
             renamed = True
             c.execute("UPDATE players SET name = ? WHERE player_id = ?", (new, pid))
+        recent = self.recent_for(pid, card, tm_name, prof, semi, nums.get("numbers") or ())
+        if recent:
+            c.execute("UPDATE game_data SET recent = 1 WHERE country = ? AND player_id = ? AND position = ?",
+                      (self.country, pid, card["pos"]))
         before = self.sim
         self.sim = self.simulate()
         places = placements(self.sim, pid, card["pos"])
         self.planned.append({
             "name": card["name"], "tm_name": tm_name, "tm_id": pid, "pos": card["pos"],
-            "rating": round(rating, 2), "recent": False, "card_id": card["id"], "ovr": card["ovr"],
+            "rating": round(rating, 2), "recent": recent, "card_id": card["id"], "ovr": card["ovr"],
             "max": card.get("max", card["ovr"]), "type": card.get("type", "Standard"),
             "prof": prof, "semi": semi, "numbers": nums["numbers"], "outcome": outcome,
             "target": f"{t['squad']} {t['section']} {t['slot']}", "where": _where(self.sim, places),

@@ -8,7 +8,7 @@ Fredrik Jensen, AMF, 72.55, True, Standard, [AMF, CMF, RWF], [CF, SS, LWF, LMF, 
 Roman Eremenko, AMF, 72.18, True, Standard, [AMF, CMF, SS, LMF, RMF], [CF, DMF]
 Kaan Kairinen, CMF, 71.08, False, Standard, [CMF], [AMF, DMF]
 Matti Peltola, DMF, 72.40, False, Standard, [CMF, DMF, CB], [RB]
-Ville Koski, CB, 70.44, False, Standard, [CB, DMF], [RB]
+Ville Koski, CB, 70.44, True, Standard, [CB, DMF], [RB]
 Robert Ivanov, CB, 69.88, True, Standard, [CB], [DMF]
 Arttu Hoskonen, CB, 69.81, True, Standard, [CB], [RB]
 Miro Tenho, CB, 69.48, False, Standard, [CB], []

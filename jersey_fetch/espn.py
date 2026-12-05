@@ -24,6 +24,9 @@ from jersey_fetch.matching import (
 )
 from jersey_fetch.names import normalize_name, nation_label_variants, player_name_alias_variants
 
+REQUESTS = [0]
+
+
 def espn_request_json(url, params=None, timeout=None):
     if timeout is None:
         timeout = float(os.environ.get("ESPN_REQUEST_TIMEOUT", "30"))
@@ -31,6 +34,7 @@ def espn_request_json(url, params=None, timeout=None):
     base_delay = float(os.environ.get("ESPN_RETRY_BACKOFF_SEC", "1.0"))
     retry_status = {429, 502, 503, 504}
     for attempt in range(max_retries):
+        REQUESTS[0] += 1
         try:
             r = requests.get(url, params=params, headers=HEADERS, timeout=timeout)
         except (requests.Timeout, requests.ConnectionError):
@@ -50,7 +54,7 @@ def is_womens_espn_competition(text):
     if "wworldq" in low:
         return False
     return any(
-        (marker in low for marker in ("women", "women's", "womens", "wworld", "shebelieves", "femen", "femin"))
+        (marker in low for marker in ("women", "women's", "womens", "wworld", "wwc", "shebelieves", "femen", "femin"))
     )
 
 @functools.lru_cache(maxsize=128)
@@ -63,7 +67,7 @@ def espn_team_slug(team_id):
 
 def is_espn_womens_national_team_id(team_id):
     slug = espn_team_slug(str(team_id))
-    return bool(slug) and slug.endswith(".w")
+    return bool(slug) and (slug.endswith(".w") or "women" in slug.lower())
 
 def _espn_team_match_names(country_label):
     return nation_label_variants(country_label)
@@ -233,10 +237,7 @@ def _scan_scoreboard_days(team_id, start_day, end_day, now_utc, event_times, tim
     return failed
 
 
-def resolve_latest_completed_espn_event_id_for_team(
-    team_id, max_days_back=120, chunk_days=14, game_index=1
-):
-    del chunk_days
+def completed_espn_events_for_team(team_id, max_days_back=120):
     now = datetime.now(timezone.utc)
     event_times = {}
     latest_sched_dt = None
@@ -282,56 +283,91 @@ def resolve_latest_completed_espn_event_id_for_team(
             _scan_scoreboard_days(
                 team_id, oldest, end_date, now, event_times, scoreboard_timeout
             )
-
-    if not event_times:
-        return None
-
-    sorted_events = sorted(event_times.items(), key=lambda kv: kv[1], reverse=True)
-    _, best_dt = sorted_events[0]
-    stale_days = (now.date() - best_dt.date()).days
-    if stale_days > 21:
-        print(
-            f"  {'lineup':<10} ! latest ESPN lineup source looks stale ({best_dt.date()}). "
-            "Pass --gameid <eventId> if a newer match exists."
-        )
-    idx = max(0, game_index - 1)
-    if idx >= len(sorted_events):
-        print(
-            f"  {'lineup':<10} ! --game-index {game_index} requested but only {len(sorted_events)} "
-            "completed match(es) found. Using the oldest available."
-        )
-        idx = len(sorted_events) - 1
-    return sorted_events[idx][0]
+    return sorted(event_times.items(), key=lambda kv: kv[1], reverse=True)
 
 
-def fetch_latest_espn_roster(country_label, game_id=None, game_index=1):
-    team_id = lookup_espn_team(country_label)
+def _summary_date(summary):
+    raw = summary.get("header", {}).get("competitions", [{}])[0].get("date", "")
+    if not raw:
+        return "Unknown"
+    try:
+        return datetime.fromisoformat(raw.replace("Z", "+00:00")).date().isoformat()
+    except ValueError:
+        return raw[:10]
+
+
+def _womens_summary(summary):
+    league = summary.get("header", {}).get("league", {}) or {}
+    slug = (league.get("slug") or "").lower()
+    return is_womens_espn_competition(league.get("name") or "") or "wwc" in slug or ".w." in f".{slug}."
+
+
+def _team_players(summary, team_id):
+    for roster in summary.get("rosters", []):
+        if str(roster.get("team", {}).get("id")) == str(team_id):
+            return roster.get("roster", []) or []
+    return None
+
+
+def fetch_latest_espn_roster(country_label, game_id=None, game_index=1, team_id=None, known_roles=None):
+    if not team_id or normalize_name(country_label) in ESPN_TEAM_ID_OVERRIDES:
+        team_id = lookup_espn_team(country_label)
+    known_roles = known_roles or {}
     if not team_id:
         print(f"  {'lineup':<10} ! could not resolve ESPN team ID for {country_label}")
         return None
     if game_id:
-        event_id = game_id
-        print(f"  {'lineup':<10} using provided gameId {event_id} for {country_label}")
+        print(f"  {'lineup':<10} using provided gameId {game_id} for {country_label}")
+        candidates = [str(game_id)]
     else:
-        event_id = resolve_latest_completed_espn_event_id_for_team(team_id, game_index=game_index)
-        if not event_id:
+        events = completed_espn_events_for_team(team_id)
+        if not events:
             print(f"  {'lineup':<10} ! no completed ESPN matches found for {country_label}")
             return None
-    summary = espn_request_json(
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/summary", params={"event": event_id}
-    )
-    roster_payload = None
-    for roster in summary.get("rosters", []):
-        if str(roster.get("team", {}).get("id")) == str(team_id):
-            roster_payload = roster
-            break
-    if roster_payload is None:
+        start = max(0, game_index - 1)
+        if start >= len(events):
+            print(
+                f"  {'lineup':<10} ! --game-index {game_index} requested but only {len(events)} "
+                "completed match(es) found. Using the oldest available."
+            )
+            start = len(events) - 1
+        candidates = [eid for eid, _dt in events[start:]]
+    chosen = None
+    for event_id in candidates:
+        summary = espn_request_json(
+            "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/summary", params={"event": event_id}
+        )
+        if _womens_summary(summary) and not game_id:
+            print(f"  {'lineup':<10} skipped women's match {event_id} ({_summary_date(summary)}) filed under the "
+                  f"{country_label} team")
+            continue
+        chosen = (event_id, summary)
+        break
+    if chosen is None:
+        print(f"  {'lineup':<10} ! no completed men's ESPN match found for {country_label}")
+        return None
+    event_id, summary = chosen
+    date_str = _summary_date(summary)
+    players = _team_players(summary, team_id)
+    if players is None:
         print(f"  {'lineup':<10} ! ESPN summary for {country_label} did not include a matching roster")
         return None
+    if not players:
+        print(f"  {'lineup':<10} ! ESPN match {event_id} ({date_str}) lists no {country_label} players; "
+              f"every row is set False")
+    try:
+        stale_days = (datetime.now(timezone.utc).date() - datetime.fromisoformat(date_str).date()).days
+    except ValueError:
+        stale_days = 0
+    if stale_days > 21:
+        print(
+            f"  {'lineup':<10} ! latest ESPN lineup source looks stale ({date_str}). "
+            "Pass --gameid <eventId> if a newer match exists."
+        )
     athlete_role_cache = {}
     roster = []
     missing_jersey_count = 0
-    for player in roster_payload.get("roster", []):
+    for player in players:
         aliases = build_espn_player_aliases(player)
         if not aliases:
             continue
@@ -343,21 +379,11 @@ def fetch_latest_espn_roster(country_label, game_id=None, game_index=1):
         role = espn_lineup_role(player.get("position", {}).get("abbreviation"))
         if role is None and athlete_id:
             if athlete_id not in athlete_role_cache:
-                athlete_role_cache[athlete_id] = fetch_espn_athlete_role(athlete_id)
+                athlete_role_cache[athlete_id] = known_roles.get(athlete_id) or fetch_espn_athlete_role(athlete_id)
             role = athlete_role_cache[athlete_id]
-        roster.append({"aliases": aliases, "jersey": jersey, "role": role})
+        roster.append({"aliases": aliases, "jersey": jersey, "role": role, "athlete_id": athlete_id or None})
     lineup_url = f"https://www.espn.com/soccer/lineups/_/gameId/{event_id}"
     match_name = summary.get("header", {}).get("competitions", [{}])[0].get("name") or f"Match {event_id}"
-    match_date = summary.get("header", {}).get("competitions", [{}])[0].get("date", "")
-    if match_date:
-        try:
-            dt = datetime.fromisoformat(match_date.replace("Z", "+00:00"))
-            date_str = dt.date().isoformat()
-        except Exception:
-            date_str = match_date[:10]
-    else:
-        date_str = "Unknown"
-    print(f"  {'lineup':<10} {match_name} · {date_str} · {lineup_url}")
     if roster and missing_jersey_count == len(roster):
         print(
             f"  {'lineup':<10} ! ESPN roster has no jersey numbers for this match "
@@ -366,6 +392,8 @@ def fetch_latest_espn_roster(country_label, game_id=None, game_index=1):
         )
     return {
         "event_id": str(event_id),
+        "team_id": str(team_id),
+        "match_name": match_name,
         "date": date_str,
         "season": str(summary.get("header", {}).get("season", {}).get("year", "2026")),
         "country": country_label,

@@ -7,7 +7,7 @@ Mikael Anderson, LWF, 71.33, True, Standard, [LWF, LMF, CMF], [CF, SS, AMF, DMF,
 Kristian Hlynsson, AMF, 72.05, True, Standard, [AMF, CMF], [LWF, SS, RWF, RMF, DMF]
 Willum Thór Willumsson, AMF, 69.54, False, Standard, [AMF, RMF], [CF, SS, CMF, RWF]
 Bjarki Bjarkason, LMF, 68.86, False, Standard, [LWF, LMF, RWF, RMF], [CMF]
-Mikael Egill Ellertsson, CMF, 70.50, False, Standard, [LMF, CMF, RWF], [LWF, AMF, DMF, RMF, LB]
+Mikael Egill Ellertsson, CMF, 70.50, True, Standard, [LMF, CMF, RWF], [LWF, AMF, DMF, RMF, LB]
 Thórir Jóhann Helgason, CMF, 69.54, True, Standard, [CMF, AMF], [DMF, SS]
 Andri Fannar Baldursson, DMF, 68.95, False, Standard, [CMF, DMF], []
 Daníel Leó Grétarsson, CB, 69.46, True, Standard, [CB], [LB]

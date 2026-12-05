@@ -10,7 +10,7 @@ Wojciech Szczesny, GK, 94.45, False, Highlight, [GK], []
 
 Krzysztof Piatek, CF, 75.31, False, Standard, [CF], [SS]
 Jakub Kamiński, LWF, 73.68, False, Standard, [LWF, RWF], [LMF, AMF, RMF]
-Michał Skóraś, LWF, 72.44, False, Standard, [LWF, RWF], [CF, SS, LMF, AMF, RMF]
+Michał Skóraś, LWF, 72.44, True, Standard, [LWF, RWF], [CF, SS, LMF, AMF, RMF]
 Przemysław Płacheta, RWF, 69.81, False, Standard, [RWF, LWF, LMF, RMF], [LB]
 Mateusz Bogusz, AMF, 73.97, False, Standard, [AMF, RWF, RMF, CF, SS], [LWF, LMF, CMF]
 Kacper Kozłowski, AMF, 72.24, False, Standard, [AMF, CMF], [LWF, RWF, SS, LMF, RMF]
