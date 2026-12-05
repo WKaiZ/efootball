@@ -15598,15 +15598,6 @@
    "status": "confirmed",
    "t": "2026-11-26"
   },
-  "iraq|bassam shakir|AMF|Standard|64": {
-   "id": "16940700",
-   "type": "Standard",
-   "ovr": 64,
-   "max": 64,
-   "rating": "64.42",
-   "status": "confirmed",
-   "t": "2026-12-04"
-  },
   "iraq|frans putros|CB|Standard|67": {
    "id": "16900568",
    "type": "Standard",
@@ -19279,15 +19270,6 @@
    "ovr": 75,
    "max": 75,
    "rating": "75.65",
-   "status": "confirmed",
-   "t": "2026-12-03"
-  },
-  "mali|check keita|CB|Standard|71": {
-   "id": "158571",
-   "type": "Standard",
-   "ovr": 71,
-   "max": 71,
-   "rating": "71.70",
    "status": "confirmed",
    "t": "2026-12-03"
   },
@@ -30440,15 +30422,6 @@
    "status": "confirmed",
    "t": "2026-12-04"
   },
-  "tanzania|denis kibu|RWF|Standard|67": {
-   "id": "84064731",
-   "type": "Standard",
-   "ovr": 67,
-   "max": 67,
-   "rating": "67.97",
-   "status": "confirmed",
-   "t": "2026-11-30"
-  },
   "tanzania|feisal salum|AMF|Standard|67": {
    "id": "84064756",
    "type": "Standard",
@@ -30475,15 +30448,6 @@
    "rating": "67.29",
    "status": "confirmed",
    "t": "2026-11-30"
-  },
-  "tanzania|kelvin john|RWF|Standard|67": {
-   "id": "84032813",
-   "type": "Standard",
-   "ovr": 67,
-   "max": 67,
-   "rating": "67.42",
-   "status": "confirmed",
-   "t": "2026-12-04"
   },
   "tanzania|lusajo mwaikenda|RB|Standard|67": {
    "id": "84064740",
