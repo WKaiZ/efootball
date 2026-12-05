@@ -5300,7 +5300,22 @@
   "657784": "https://img.a.transfermarkt.technology/portrait/big/657784-1745938163.jpg",
   "744586": "https://img.a.transfermarkt.technology/portrait/big/744586-1771694640.jpg",
   "63346": "https://img.a.transfermarkt.technology/portrait/big/63346-1689162036.JPG",
-  "1038348": "https://img.a.transfermarkt.technology/portrait/big/1038348-1714046294.png"
+  "1038348": "https://img.a.transfermarkt.technology/portrait/big/1038348-1714046294.png",
+  "548347": "https://img.a.transfermarkt.technology/portrait/big/548347-1750955335.png",
+  "934974": "https://img.a.transfermarkt.technology/portrait/big/934974-1773652533.jpg",
+  "192605": "https://img.a.transfermarkt.technology/portrait/big/192605-1772671981.jpg",
+  "434676": "https://img.a.transfermarkt.technology/portrait/big/434676-1771758834.jpg",
+  "480796": "https://img.a.transfermarkt.technology/portrait/big/480796-1712327212.png",
+  "195271": "https://img.a.transfermarkt.technology/portrait/big/195271-1737545052.png",
+  "1087411": "https://img.a.transfermarkt.technology/portrait/big/1087411-1706462657.jpg",
+  "494236": "https://img.a.transfermarkt.technology/portrait/big/494236-1760514135.JPG",
+  "415273": "https://img.a.transfermarkt.technology/portrait/big/415273-1646998434.jpg",
+  "290951": "https://img.a.transfermarkt.technology/portrait/big/290951-1501505531.jpg",
+  "459843": "https://img.a.transfermarkt.technology/portrait/big/459843-1732642659.jpg",
+  "343781": "https://img.a.transfermarkt.technology/portrait/big/343781-1761423707.png",
+  "595247": "https://img.a.transfermarkt.technology/portrait/big/595247-1707398186.jpg",
+  "1111215": "https://img.a.transfermarkt.technology/portrait/big/1111215-1791800881.jpg",
+  "723008": "https://img.a.transfermarkt.technology/portrait/big/723008-1753297729.jpg"
  },
  "tm_null": {
   "1146046": 3,
@@ -5389,7 +5404,9 @@
   "521129": 3,
   "1179260": 3,
   "208164": 3,
-  "1115028": 3
+  "1115028": 3,
+  "1337831": 1,
+  "310671": 1
  },
  "tm_err": {}
 }
