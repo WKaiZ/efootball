@@ -16,7 +16,7 @@ Substitutes:
   SLOT  PLAYER             POS  RATING  NO.
   CF    El Bilal Touré     CF    74.31  #9
   LWF   Moussa Yeo         LWF   68.60  #20
-  RWF   VACANT
+  RWF   Fousseni Diabaté   RWF   70.32  #19
   AMF   Martial Tia        AMF   68.28  #12
   CMF   Amadou Haidara     CMF   75.65  #4
   DMF   Mohamed Camara     DMF   75.78  #14
@@ -29,4 +29,3 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
   WILD  Cheick Doucouré    DMF   75.45  #18
-  WILD  Aliou Dieng        DMF   74.23  #3

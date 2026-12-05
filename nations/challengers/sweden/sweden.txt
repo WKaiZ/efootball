@@ -17,7 +17,7 @@ Substitutes:
   CF    Alexander Isak       CF    96.84  #9
   LWF   Jesper Karlsson      LWF   72.67  #14
   RWF   Anthony Elanga       RWF   93.93  #13
-  AMF   Kristoffer Peterson  LWF   69.65  #24
+  AMF   Samuel Gustafson     DMF   71.45  #17
   CMF   Yasin Ayari          CMF   93.83  #18
   DMF   Jens Cajuste         DMF   74.18  #20
   LB    Gabriel Gudmundsson  LB    74.56  #5
@@ -28,4 +28,4 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
-  WILD  Viktor Gyökeres      CF    94.54  #17
+  WILD  Niclas Eliasson      RMF   73.11  #24

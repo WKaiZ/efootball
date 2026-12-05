@@ -199,6 +199,8 @@
     .feed-more { padding:.6rem 1rem; font-family:var(--mono); font-size:.7rem; color:var(--dim); border-top:1px solid var(--line); }
 
     .rank-row { grid-template-columns:2rem minmax(0,13rem) minmax(0,1fr) 3.4rem; }
+    .rank-row.has-move { grid-template-columns:2rem 2.4rem minmax(0,13rem) minmax(0,1fr) 3.4rem; }
+    .rank-move { font-family:var(--mono); font-size:.7rem; color:var(--dim); white-space:nowrap; }
     .rank-n { font-family:var(--mono); font-size:.74rem; color:var(--dim); }
     .rank-nation { display:flex; align-items:center; gap:.5rem; min-width:0; font-weight:500; }
     .rank-nation .nm { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -283,7 +285,8 @@
     }
     @media (max-width:700px) { .pitch { min-width:640px; } }
     @media (max-width:520px) { .xi-node { width:70px; } .xi-photo { width:40px; height:40px; }
-                               .rank-row { grid-template-columns:1.6rem minmax(0,1fr) 3rem; } .rank-row .bar { display:none; } }
+                               .rank-row { grid-template-columns:1.6rem minmax(0,1fr) 3rem; } .rank-row .bar { display:none; }
+                               .rank-row.has-move { grid-template-columns:1.6rem 2.2rem minmax(0,1fr) 3rem; } }
 
     .psearch { position:relative; flex:1; max-width:360px; display:flex; align-items:center; gap:.5rem; align-self:center;
                border:1px solid var(--line-2); background:var(--bg); padding:0 .6rem; margin:0 1.25rem; }
@@ -386,9 +389,10 @@
     .mover-row:hover { background:var(--panel-2); text-decoration:none; }
     .mover-ranks { font-family:var(--mono); font-size:.74rem; color:var(--muted); text-align:right; }
     .mover-delta { font-family:var(--mono); font-size:.78rem; text-align:right; }
-    .mover-delta.up { color:#4ade80; } .mover-delta.down { color:#f87171; }
+    .mover-delta.up, .rank-move.up { color:#4ade80; } .mover-delta.down, .rank-move.down { color:#f87171; }
     .spark { width:84px; height:24px; overflow:visible; }
     .spark path { fill:none; stroke:var(--accent); stroke-width:1.5; vector-effect:non-scaling-stroke; }
+    @media (max-width:520px) { .mover-row { grid-template-columns:minmax(0,1fr) 48px auto auto; gap:.5rem; } .mover-row .spark { width:48px; } }
     .strength { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:start; }
     .strength-list { border-right:1px solid var(--line); min-width:0; max-height:330px; overflow-y:auto; }
     .strength-chart { min-width:0; position:sticky; top:64px; align-self:start; }
@@ -909,8 +913,9 @@
     const max = rated.length ? rated[0].avg : 0, min = rated.length ? rated[rated.length - 1].avg : 0;
     const width = (v) => v <= 0 ? 0 : max === min ? 100 : 8 + 92 * (v - min) / (max - min);
     return expandList(rows.map(({ c, avg, count }, i) => `
-      <a class="rank-row" href="#${esc(c.id)}" data-id="${esc(c.id)}" data-tier="${esc(c.group || "")}" title="${esc(`${c.name} · ${avg.toFixed(1)} ${strengthLabel} · ${count}/${STARTING_XI_SIZE} starter slots filled; empty slots count as 0`)}">
+      <a class="rank-row has-move" href="#${esc(c.id)}" data-id="${esc(c.id)}" data-tier="${esc(c.group || "")}" title="${esc(`${c.name} · ${avg.toFixed(1)} ${strengthLabel} · ${count}/${STARTING_XI_SIZE} starter slots filled; empty slots count as 0`)}">
         <span class="rank-n">${String(i + 1).padStart(2, "0")}</span>
+        <span class="rank-move"></span>
         <span class="rank-nation"><span>${c.flag||""}</span><span class="nm">${esc(c.name)}</span>${tierLabel(c)}</span>
         <span class="bar"><i style="width:${width(avg).toFixed(1)}%"></i></span>
         <span class="num">${avg > 0 ? avg.toFixed(1) : "0"}</span>
@@ -945,7 +950,7 @@
             <button type="button" data-days="7">7 days</button><button type="button" data-days="30">30 days</button></div>
             <div id="movers"><div class="feed-more">loading history…</div></div>`)}
       </div>
-      ${panel("Strength rankings", "average of 11 first-squad starter slots · empty slots count as 0", `<div class="strength">
+      ${panel("Strength rankings", `average of 11 first-squad starter slots · empty slots count as 0 · <span id="rank-window">▲▼ rank change, last ${moverDays} days</span>`, `<div class="strength">
           <div class="strength-list" id="rankings">${rankingsHTML(rows)}</div>
           <div class="strength-chart" id="nation-chart"><div class="feed-more">loading history…</div></div>
         </div>`)}`;
@@ -980,10 +985,13 @@
         moversBox.innerHTML = chartBox.innerHTML = `<div class="feed-more">Couldn't load history.</div>`;
         return;
       }
+      const series = nationRankSeries(h, allCountries);
       const seg = moversBox.previousElementSibling;
       const drawMovers = () => {
         seg.querySelectorAll("button").forEach(b => b.classList.toggle("active", +b.dataset.days === moverDays));
         moversBox.innerHTML = moversHTML(h, allCountries, moverDays);
+        paintRankMoves(list, nationMoves(series, moverDays), moverDays);
+        document.getElementById("rank-window").textContent = `▲▼ rank change, last ${moverDays} days`;
       };
       seg.addEventListener("click", e => {
         const b = e.target.closest("button");
@@ -993,7 +1001,6 @@
       });
       drawMovers();
 
-      const series = nationRankSeries(h, allCountries);
       const drawChart = () => {
         const c = allCountries.find(x => x.id === selected);
         if (!c) return;
@@ -1622,7 +1629,7 @@
     return ranks;
   }
 
-  const MOVER_MAX = 4;
+  const MOVER_MAX = 3;
   function moversHTML(h, countries, days) {
     const today = new Date().toISOString().slice(0, 10);
     const then = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
@@ -1668,6 +1675,33 @@
     const down = moves.filter(m => m.delta < 0).sort((a, b) => a.delta - b.delta).slice(0, MOVER_MAX);
     return `<div class="mover-label">climbers</div>${up.map(row).join("") || `<div class="feed-more">No climbers.</div>`}
       <div class="mover-label">fallers</div>${down.map(row).join("") || `<div class="feed-more">No fallers.</div>`}`;
+  }
+
+  function nationMoves(series, days) {
+    const today = new Date().toISOString().slice(0, 10);
+    const then = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+    const rankOn = (points, day) => {
+      let hit = null;
+      for (const p of points) { if (p.d <= day) hit = p; else break; }
+      return hit;
+    };
+    const moves = new Map();
+    for (const [id, points] of Object.entries(series)) {
+      const before = rankOn(points, then), now = rankOn(points, today);
+      if (before && now && before.listed && now.listed) moves.set(id, { from: before.rank, to: now.rank, delta: before.rank - now.rank });
+    }
+    return moves;
+  }
+  function paintRankMoves(list, moves, days) {
+    list.querySelectorAll(".rank-row").forEach(r => {
+      const el = r.querySelector(".rank-move");
+      if (!el) return;
+      const m = moves.get(r.dataset.id);
+      el.className = `rank-move${m && m.delta > 0 ? " up" : m && m.delta < 0 ? " down" : ""}`;
+      el.textContent = !m ? "" : m.delta > 0 ? `▲${m.delta}` : m.delta < 0 ? `▼${-m.delta}` : "–";
+      el.title = !m ? `no first-squad starters ${days} days ago`
+        : m.delta ? `#${m.from} → #${m.to} over the last ${days} days` : `no change over the last ${days} days`;
+    });
   }
 
   function cardOrder(cards, current) {

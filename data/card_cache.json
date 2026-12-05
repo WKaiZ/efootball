@@ -7440,6 +7440,15 @@
    "t": "2026-11-23",
    "rating": "72.17"
   },
+  "congo-dr|ngal'ayel mukau|DMF|Standard|72": {
+   "id": "159509",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.80",
+   "status": "confirmed",
+   "t": "2026-12-04"
+  },
   "congo-dr|noah mbamba|DMF|Highlight|93": {
    "id": "105901008761190",
    "type": "Highlight",
@@ -19318,6 +19327,15 @@
    "status": "confirmed",
    "t": "2026-11-26"
   },
+  "mali|fousseni diabate|RWF|Standard|70": {
+   "id": "114868",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.32",
+   "status": "confirmed",
+   "t": "2026-12-04"
+  },
   "mali|gaoussou diarra|LWF|Standard|70": {
    "id": "177713",
    "type": "Standard",
@@ -22167,6 +22185,15 @@
    "status": "confirmed",
    "t": "2026-12-03"
   },
+  "nigeria|chibuzo nwoko|DMF|Standard|63": {
+   "id": "186378",
+   "type": "Standard",
+   "ovr": 63,
+   "max": 63,
+   "rating": "63.93",
+   "status": "confirmed",
+   "t": "2026-12-04"
+  },
   "nigeria|chidera ejuke|LWF|Standard|75": {
    "id": "84018673",
    "type": "Standard",
@@ -22193,6 +22220,24 @@
    "status": "confirmed",
    "t": "2026-11-24",
    "rating": "71.28"
+  },
+  "nigeria|christian akpan|CMF|Standard|63": {
+   "id": "168881",
+   "type": "Standard",
+   "ovr": 63,
+   "max": 63,
+   "rating": "63.49",
+   "status": "confirmed",
+   "t": "2026-12-04"
+  },
+  "nigeria|ebube duru|LB|Standard|67": {
+   "id": "172502",
+   "type": "Standard",
+   "ovr": 67,
+   "max": 67,
+   "rating": "67.53",
+   "status": "confirmed",
+   "t": "2026-12-04"
   },
   "nigeria|emmanuel fernandez|CB|Standard|73": {
    "id": "147022",
@@ -22231,6 +22276,15 @@
    "status": "confirmed",
    "t": "2026-11-24",
    "rating": "73.58"
+  },
+  "nigeria|isaac james|LB|Standard|65": {
+   "id": "175894",
+   "type": "Standard",
+   "ovr": 65,
+   "max": 65,
+   "rating": "65.77",
+   "status": "confirmed",
+   "t": "2026-12-04"
   },
   "nigeria|jay-jay okocha|AMF|EpicBigTime|": {
    "asof": "2026-08-20",
@@ -22327,6 +22381,15 @@
    "t": "2026-11-26",
    "rating": "71.36"
   },
+  "nigeria|taiwo awoniyi|CF|Standard|75": {
+   "id": "114024",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 75,
+   "rating": "75.88",
+   "status": "confirmed",
+   "t": "2026-12-04"
+  },
   "nigeria|tijani babangida|RWF|EpicBigTime|": {
    "asof": "2026-08-20",
    "id": "88045487392207",
@@ -22336,6 +22399,24 @@
    "t": "2026-11-23",
    "type": "Epic",
    "rating": "96.81"
+  },
+  "nigeria|umar sadiq|CF|Standard|75": {
+   "id": "108270",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 88,
+   "rating": "75.50",
+   "status": "confirmed",
+   "t": "2026-12-04"
+  },
+  "nigeria|victor boniface|CF|Standard|78": {
+   "id": "157836",
+   "type": "Standard",
+   "ovr": 78,
+   "max": 78,
+   "rating": "78.39",
+   "status": "confirmed",
+   "t": "2026-12-04"
   },
   "nigeria|victor osimhen|CF|EpicBigTime|": {
    "asof": "2026-06-13",
@@ -26752,6 +26833,15 @@
    "type": "Highlight",
    "rating": "93.04"
   },
+  "serbia|boris radunovic|GK|Standard|72": {
+   "id": "109144",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.80",
+   "status": "confirmed",
+   "t": "2026-12-05"
+  },
   "serbia|dejan joveljic|CF|Standard|75": {
    "id": "135416",
    "type": "Standard",
@@ -29251,6 +29341,15 @@
    "status": "confirmed",
    "t": "2026-11-30"
   },
+  "sweden|alexander bernhardsson|RMF|Standard|72": {
+   "id": "174217",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.88",
+   "status": "confirmed",
+   "t": "2026-12-05"
+  },
   "sweden|alexander isak|CF|Highlight|96": {
    "asof": "2026-07-23",
    "id": "52891985494407",
@@ -29280,6 +29379,15 @@
    "t": "2026-11-23",
    "type": "Trending",
    "rating": "93.93"
+  },
+  "sweden|anton saletros|CMF|Standard|73": {
+   "id": "125379",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.17",
+   "status": "confirmed",
+   "t": "2026-12-05"
   },
   "sweden|benjamin nygren|AMF|Standard|75": {
    "id": "132067",
@@ -29411,6 +29519,15 @@
    "status": "confirmed",
    "t": "2026-12-03"
   },
+  "sweden|hugo larsson|CMF|Standard|76": {
+   "id": "170416",
+   "type": "Standard",
+   "ovr": 76,
+   "max": 76,
+   "rating": "76.63",
+   "status": "confirmed",
+   "t": "2026-12-05"
+  },
   "sweden|isak hien|CB|Highlight|93": {
    "asof": "2026-06-30",
    "id": "105782628739319",
@@ -29420,6 +29537,15 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "93.44"
+  },
+  "sweden|jacob ondrejka|LMF|Standard|72": {
+   "id": "164463",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.10",
+   "status": "confirmed",
+   "t": "2026-12-05"
   },
   "sweden|jens cajuste|DMF|Standard|74": {
    "id": "125984",
@@ -29487,6 +29613,15 @@
    "type": "Highlight",
    "rating": "93.18"
   },
+  "sweden|niclas eliasson|RMF|Standard|73": {
+   "id": "118302",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.11",
+   "status": "confirmed",
+   "t": "2026-12-05"
+  },
   "sweden|noel tornqvist|GK|Standard|73": {
    "id": "181506",
    "type": "Standard",
@@ -29533,6 +29668,15 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "91.44"
+  },
+  "sweden|samuel gustafson|DMF|Standard|71": {
+   "id": "114216",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.45",
+   "status": "confirmed",
+   "t": "2026-12-05"
   },
   "sweden|sebastian nanasi|LMF|Highlight|93": {
    "asof": "2026-06-30",
@@ -34169,6 +34313,15 @@
    "status": "confirmed",
    "t": "2026-12-03"
   },
+  "wales|rhys norrington-davies|LB|Standard|70": {
+   "id": "120378",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.25",
+   "status": "confirmed",
+   "t": "2026-12-05"
+  },
   "wales|ronan kpakio|RB|Standard|68": {
    "id": "172185",
    "type": "Standard",
@@ -34187,6 +34340,15 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
+  "wales|ryan hedges|RWF|Standard|70": {
+   "id": "115165",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.31",
+   "status": "confirmed",
+   "t": "2026-12-05"
+  },
   "wales|sorba thomas|RMF|Standard|72": {
    "id": "142784",
    "type": "Standard",
@@ -34195,6 +34357,15 @@
    "status": "confirmed",
    "t": "2026-11-24",
    "rating": "72.52"
+  },
+  "wales|tom king|GK|Standard|70": {
+   "id": "104731",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.34",
+   "status": "confirmed",
+   "t": "2026-12-05"
   },
   "wales|tom lockyer|CB|Standard|71": {
    "id": "16900422",
