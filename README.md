@@ -28,7 +28,7 @@ python3 -m http.server -d docs 8000         # preview the site at http://localho
 - Groups follow the FIFA men's ranking: `contenders` (1–20), `challengers` (21–50), `backup` (51–100), `reserve` (101+).
 - Drafting and jersey-number scraping (ESPN lineups, Transfermarkt history) run only on your machine. Commit the results and push to `main`.
 - On every push to `main`, GitHub Actions (`.github/workflows/site.yml`) runs `scripts/efootball_build.py`. It rebuilds the JSON in `docs/`, fetches player photos and card art, and commits them back, and GitHub Pages serves `docs/`.
-- Every Wednesday, `.github/workflows/next-matches.yml` records each nation's latest and upcoming ESPN matches in `cache/espn_schedule.jsonl`, so local runs fetch a nation's latest squad from ESPN only after a newer match has been played.
+- Every hour, `.github/workflows/matchday.yml` keeps each nation's latest and upcoming ESPN matches in `cache/espn_schedule.jsonl` (a full refresh once a week) and runs `./run_workflow.sh --refetch` for each nation whose match ended at least 3 hours ago, records its next match, commits, and rebuilds the site. Local runs fetch a nation's latest squad from ESPN only after a newer match has been played. Pull before running the workflow locally, since the job commits `pes.db`.
 - File formats, the Standard-card auto-fill, card matching, environment variables and the script list are in [reference/workflow.md](reference/workflow.md). Draft rules are in [reference/draft_gameplan_rules.txt](reference/draft_gameplan_rules.txt).
 
 ## Still to do

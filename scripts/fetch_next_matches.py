@@ -1,6 +1,7 @@
 import os
 import sys
 import time
+from contextlib import redirect_stdout
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -13,7 +14,7 @@ for path in (ROOT, ROOT / "scripts"):
 
 import cachedb
 
-from jersey_fetch import espn
+from jersey_fetch import espn, lineup
 from jersey_fetch.constants import ESPN_TEAM_ID_OVERRIDES
 from jersey_fetch.espn import espn_request_json, is_womens_espn_competition, lookup_espn_team
 from jersey_fetch.names import normalize_name
@@ -22,6 +23,10 @@ from jersey_fetch.players_file import country_display_name
 SCHEDULE_URL = "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/teams/{}/schedule"
 SCOREBOARD_URL = "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
 BOARD_DAYS = int(os.environ.get("ESPN_SCHEDULE_BOARD_DAYS", "8"))
+MAX_DUE = int(os.environ.get("MATCHDAY_MAX_NATIONS", "30"))
+ENDED_WINDOW = timedelta(days=3)
+FULL_EVERY = timedelta(days=float(os.environ.get("ESPN_SCHEDULE_FULL_DAYS", "7")))
+FULL_MARK = "_full_refresh"
 
 
 def populated_nations():
@@ -57,9 +62,9 @@ def _event(raw, team_id):
             "state": state}
 
 
-def recent_boards(today):
+def recent_boards(today, days=BOARD_DAYS):
     events = []
-    for back in range(BOARD_DAYS):
+    for back in range(days):
         day = today - timedelta(days=back)
         try:
             board = espn_request_json(SCOREBOARD_URL, params={"dates": day.strftime("%Y%m%d"), "limit": 500})
@@ -95,11 +100,9 @@ def nation_entry(team_id, board):
     return {"team_id": team_id, "last": strip(played[-1]) if played else None, "next": [strip(e) for e in upcoming]}
 
 
-def main(argv):
-    nations = argv or populated_nations()
+def refresh(nations, now, board_days=BOARD_DAYS):
     started = time.monotonic()
-    now = datetime.now(timezone.utc)
-    board = recent_boards(now.date())
+    board = recent_boards(now.date(), board_days)
     changed = failed = 0
     for slug in nations:
         label = country_display_name(slug)
@@ -124,7 +127,53 @@ def main(argv):
               + (f"{nxt['date'][:10]} {nxt['name']}{more}" if nxt else "not scheduled on ESPN yet"))
     print(f"  {'schedule':<10} {len(nations)} nation(s), {changed} changed, {failed} failed, "
           f"{espn.REQUESTS[0]} ESPN requests, {time.monotonic() - started:.1f}s")
-    return 1 if failed == len(nations) else 0
+    return failed
+
+
+def ended(sched, now):
+    for ev in (sched or {}).get("next") or []:
+        kickoff = _kickoff(ev.get("date") or "")
+        if kickoff and kickoff + lineup.RESULT_DELAY <= now <= kickoff + ENDED_WINDOW:
+            return True
+    return False
+
+
+def full_refresh(nations, now):
+    failed = refresh(nations, now)
+    if failed < len(nations):
+        cachedb.put("espn_schedule", FULL_MARK, {"t": now.replace(microsecond=0).isoformat()})
+    return failed
+
+
+def full_due(now):
+    last = _kickoff((cachedb.get("espn_schedule", FULL_MARK) or {}).get("t") or "")
+    return last is None or now - last >= FULL_EVERY
+
+
+def due(nations, now):
+    finished = [slug for slug in nations if ended(cachedb.get("espn_schedule", slug), now)]
+    if full_due(now):
+        full_refresh(populated_nations(), now)
+    elif finished:
+        refresh(finished, now, board_days=4)
+    picked = [slug for slug in nations if lineup.needs_refetch(slug)]
+    if len(picked) > MAX_DUE:
+        print(f"  {'due':<10} {len(picked)} nation(s) due; refetching {MAX_DUE} now, the rest next run")
+    print(f"  {'due':<10} {' '.join(picked[:MAX_DUE]) or 'none'}")
+    return picked[:MAX_DUE]
+
+
+def main(argv):
+    now = datetime.now(timezone.utc)
+    if argv[:1] == ["--due"]:
+        with redirect_stdout(sys.stderr):
+            picked = due(argv[1:] or populated_nations(), now)
+        print(" ".join(picked))
+        return 0
+    if argv:
+        return 1 if refresh(argv, now) == len(argv) else 0
+    nations = populated_nations()
+    return 1 if full_refresh(nations, now) == len(nations) else 0
 
 
 if __name__ == "__main__":

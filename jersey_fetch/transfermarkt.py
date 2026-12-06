@@ -42,11 +42,21 @@ def maybe_note_transfermarkt_waf_once(html: str) -> None:
     _transfermarkt_waf_hint_printed = True
 
 
+def _socks_proxy():
+    return os.environ.get("TM_SOCKS_PROXY", "").strip()
+
+
+def _curl_proxy():
+    return {"proxy": f"socks5h://{_socks_proxy()}"} if _socks_proxy() else {}
+
+
 async def launch_chromium(playwright, *, headless=True, hardened=False):
     launch_args = []
     if hardened:
         launch_args.append("--disable-blink-features=AutomationControlled")
     opts = {"headless": headless}
+    if _socks_proxy():
+        opts["proxy"] = {"server": f"socks5://{_socks_proxy()}"}
     if launch_args:
         opts["args"] = launch_args
     channel = os.environ.get("PLAYWRIGHT_BROWSER_CHANNEL", "").strip()
@@ -85,6 +95,7 @@ def try_transfermarkt_html_curl(url: str, *, require_grid=False):
         resp = curl_requests.get(
             url,
             impersonate="chrome",
+            **_curl_proxy(),
             timeout=60,
             allow_redirects=True,
             headers={
@@ -255,6 +266,7 @@ def try_tmapi_json(url, params=None):
         resp = curl_requests.get(
             url,
             impersonate="chrome",
+            **_curl_proxy(),
             timeout=60,
             headers={
                 "Accept": "application/json",

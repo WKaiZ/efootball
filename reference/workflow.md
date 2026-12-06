@@ -38,10 +38,10 @@ cache/                       scraper caches (scripts/cachedb.py), one JSON-lines
   tm_club_search.jsonl, tm_squad.jsonl   Transfermarkt club search results and club squad pages
   club_alias_candidate.jsonl votes for club aliases not yet saved to club_aliases.json
   espn_lineup.jsonl          each nation's latest ESPN match and squad (reused until a newer match has been played)
-  espn_schedule.jsonl        each nation's ESPN team id, latest played match and scheduled matches (weekly job)
+  espn_schedule.jsonl        each nation's ESPN team id, latest played match and scheduled matches (matchday.yml)
   standard_pending.jsonl     unfinished auto-fill searches, resumed on the next run
 run_workflow.sh              local workflow wrapper
-.github/workflows/           site.yml (build on push to main), next-matches.yml (weekly ESPN schedule), tm-probe.yml (diagnostic)
+.github/workflows/           site.yml (build on push to main), matchday.yml (hourly: ESPN schedule, refetch nations whose match ended), tm-probe.yml (diagnostic)
 ```
 
 Groups follow the FIFA men's ranking: `contenders` (1-20), `challengers` (21-50), `backup` (51-100), `reserve` (101+). Slugs follow FIFA labels (`cabo-verde`, `korea-republic`); scripts take a bare slug such as `france`.
@@ -89,8 +89,22 @@ Drafting squads and scraping jersey numbers happen locally with `run_workflow.sh
 
 ## Match schedule
 
-`.github/workflows/next-matches.yml` runs every Wednesday at 06:00 UTC, the morning after an international window ends (and on manual dispatch). It runs `scripts/fetch_next_matches.py`, which writes `cache/espn_schedule.jsonl` and commits it to `main` only when something changed. For every nation with a populated players file it records the ESPN team id (taken from the caches, or looked up), the newest played men's match and every scheduled match, from the team's ESPN schedule (2 requests per nation) and the scoreboards of the last `ESPN_SCHEDULE_BOARD_DAYS` (8) days, shared by all nations. The scoreboards catch a match ESPN added and played between two weekly runs, and that match then counts as the newest played one. Many nations have nothing scheduled until a few weeks before a window; the next weekly run adds it. A full run takes about 340 ESPN requests and 80 s. Run `python3 scripts/fetch_next_matches.py [<slug> ...]` locally to refresh it by hand.
+`.github/workflows/matchday.yml` keeps `cache/espn_schedule.jsonl` current and refetches squads after matches. It runs every hour at :20 (and on manual dispatch). Once a week (when the last full refresh, kept under the key `_full_refresh`, is `ESPN_SCHEDULE_FULL_DAYS` (7) or more days old) its first step, `scripts/fetch_next_matches.py --due`, refreshes every nation with a populated players file: the ESPN team id (taken from the caches, or looked up), the newest played men's match and every scheduled match, from the team's ESPN schedule (2 requests per nation) and the scoreboards of the last `ESPN_SCHEDULE_BOARD_DAYS` (8) days, shared by all nations. The scoreboards catch a match ESPN added and played between two refreshes, and that match then counts as the newest played one. Many nations have nothing scheduled until a few weeks before a window; the next refresh adds it. A full refresh takes about 340 ESPN requests and 80 s, and the file is committed only when something changed. Run `python3 scripts/fetch_next_matches.py [<slug> ...]` locally to refresh it by hand.
 
+The schedule refresh and the refetches live in one workflow so they never run at the same time: both write the schedule file, and GitHub cancels a pending run of a concurrency group when a newer one queues, so two workflows sharing a group could silently drop the weekly refresh.
+
+### Refetch after a match
+
+Manual dispatch takes an optional list of nation slugs to refetch now. GitHub cannot start a workflow at an arbitrary time, so the hourly run does nothing until a match has ended:
+
+1. `python3 scripts/fetch_next_matches.py --due` reads `cache/espn_schedule.jsonl` and, apart from the weekly refresh, sends no request unless a scheduled match kicked off between `EFOOTBALL_ESPN_RESULT_DELAY_HOURS` (3) hours and 3 days ago. Only those nations' schedules are fetched again (2 requests each, plus 4 shared scoreboards), which moves a finished match to "latest played" and leaves the next one at the front. It then prints every nation whose cached ESPN squad is older than its newest played match, by the same rule as a local run, at most `MATCHDAY_MAX_NATIONS` (30) per run; the rest wait for the next hour. A check with nothing due takes a few seconds; if only the schedule changed (ESPN had not yet marked the match finished), the schedule is committed and the next hour looks again.
+2. For each due nation, one after another: `./run_workflow.sh --refetch <nation>`, in a conda env `pes` built from `requirements.txt`, with Transfermarkt reached through the WARP proxy (`TM_SOCKS_PROXY`, which `jersey_fetch/transfermarkt.py` now passes to curl_cffi and Chromium when it is set). A nation that fails is reported and the others still run; the job fails at the end so GitHub sends a notice. Setting up the env takes about 2.5 minutes. A nation whose ESPN squad all matches rows takes well under a minute, but `--refetch` searches pesdb for every squad player without a row (2 searches each plus the nation's 13 Standard list pages, 6 s apart, and `cache/pesdb_list.jsonl` is not committed), so Jamaica with 21 such players took about 7 minutes in a test run.
+3. `python3 scripts/fetch_next_matches.py <nations>` records the match as played and the next one.
+4. One commit of `nations/`, `pes.db`, `cache/` and `data/`, pushed with the rebase retry of `.github/actions/commit-push`, then `site.yml` is started (a push made by a workflow does not trigger other workflows).
+
+Matches that end together are handled in one run, one nation at a time, with one commit. Runs never overlap (concurrency group `matchday`; a run queued behind a long one is replaced by the newest, which recomputes the same list from `main`). Nothing marks a nation done except its committed squad, so if a push fails (for example `pes.db` changed on `main` in the meantime), the next hourly run starts from the new `main` and refetches it again.
+
+Because this job commits `pes.db`, the players files and the caches, pull before running `run_workflow.sh` locally, or a local run and the bot will both change `pes.db`, which git cannot merge.
 ## Standard auto-fill
 
 Special cards are added to `<country>_players.txt` by hand; the workflow never adds, removes or edits non-Standard rows. `run_workflow.sh` runs `scripts/fill_standard.py` after `fetch_game_data.py` and before `prune_unconsidered_standard.py`, so prune deletes any added row that can never be selected.
@@ -210,6 +224,9 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 | `EFOOTBALL_TM_QUICK_TTL_DAYS` | `14` | Days a Transfermarkt quick-search result is reused |
 | `EFOOTBALL_ESPN_RESULT_DELAY_HOURS` | `3` | Hours after kickoff before a scheduled match counts as played and the cached ESPN squad is fetched again |
 | `ESPN_SCHEDULE_BOARD_DAYS` | `8` | Days of ESPN scoreboards `fetch_next_matches.py` scans for matches missing from team schedules |
+| `MATCHDAY_MAX_NATIONS` | `30` | Most nations `matchday.yml` refetches in one run |
+| `ESPN_SCHEDULE_FULL_DAYS` | `7` | Days between full schedule refreshes in `fetch_next_matches.py --due` |
+| `TM_SOCKS_PROXY` | unset | `host:port` of a SOCKS5 proxy for every Transfermarkt request (set by the WARP action on GitHub) |
 | `EFOOTBALL_CACHE_DIR` | `cache/` | Where the scraper caches live |
 | `EFOOTBALL_DEBUG_HTML` | unset | `1` saves Transfermarkt pages with no national numbers under `debug_html/` |
 | `SQUAD_SIM_DB` | `pes.db` | Database used by `scripts/squad_sim.py` when run directly |
@@ -219,7 +236,7 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 - `scripts/efootball_build.py`: builds the site JSON, photos, card images, and squad history.
 - `scripts/draft_gameplan.py`: drafts a nation's squad(s) into `<country>.txt`.
 - `scripts/fetch_number.py`: refreshes the `RECENT` column from the cached latest ESPN squad (`jersey_fetch/lineup.py`) and loads Transfermarkt jersey history into `pes.db`.
-- `scripts/fetch_next_matches.py`: records each nation's latest played and scheduled ESPN matches in `cache/espn_schedule.jsonl` (run weekly by `next-matches.yml`).
+- `scripts/fetch_next_matches.py`: records each nation's latest played and scheduled ESPN matches in `cache/espn_schedule.jsonl` for every nation (or the given slugs); with `--due`, as run hourly by `matchday.yml`, refreshes the whole schedule once a week and otherwise only nations whose match just ended, then prints the nations whose squad needs a refetch.
 - `scripts/fetch_game_data.py`: loads `<country>_players.txt` into `pes.db`.
 - `scripts/prune_unconsidered_standard.py`: removes Standard rows that can never be selected.
 - `scripts/fill_standard.py`: syncs Standard rows with pesdb/efHUB and adds Standard cards for slots that got worse.

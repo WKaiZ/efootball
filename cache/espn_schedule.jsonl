@@ -1,3 +1,4 @@
+{"k": "_full_refresh", "v": {"t": "2026-12-05T23:33:29+00:00"}}
 {"k": "afghanistan", "v": {"last": {"date": "2026-06-10T16:00Z", "id": "401875463", "name": "Afghanistan at Pakistan"}, "next": [], "t": "2026-12-05T23:15:21+00:00", "team_id": "5780"}}
 {"k": "albania", "v": {"last": {"date": "2026-11-15T17:00Z", "id": "401861173", "name": "Albania at Belarus"}, "next": [], "t": "2026-12-05T23:15:21+00:00", "team_id": "585"}}
 {"k": "algeria", "v": {"last": {"date": "2026-11-17T16:00Z", "id": "401927136", "name": "Algeria at Togo"}, "next": [{"date": "2027-03-24T18:00Z", "id": "401927155", "name": "Algeria at Zambia"}, {"date": "2027-03-28T18:00Z", "id": "401927121", "name": "Burundi at Algeria"}], "t": "2026-12-05T23:15:21+00:00", "team_id": "624"}}

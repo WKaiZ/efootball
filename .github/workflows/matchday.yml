@@ -1,0 +1,131 @@
+name: ESPN schedule and post-match refetch
+
+on:
+  schedule:
+    - cron: "20 * * * *"
+  workflow_dispatch:
+    inputs:
+      nations:
+        description: "Nation slugs to refetch now, space separated (blank = every nation whose match has ended)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: matchday
+  cancel-in-progress: false
+
+jobs:
+  refetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Find nations whose match has ended
+        id: due
+        env:
+          REQUESTED: ${{ inputs.nations }}
+        run: |
+          pip install -q requests
+          if [ -n "$REQUESTED" ]; then
+            picked=""
+            read -ra asked <<< "$REQUESTED"
+            for nation in "${asked[@]}"; do
+              if [[ "$nation" =~ ^[a-z][a-z-]*$ ]] && ls -d nations/*/"$nation" >/dev/null 2>&1; then
+                picked="$picked $nation"
+              else
+                echo "::warning::not a nation folder: $nation"
+              fi
+            done
+          else
+            picked="$(python3 scripts/fetch_next_matches.py --due)"
+          fi
+          read -ra list <<< "$picked"
+          picked="${list[*]}"
+          echo "nations=$picked" >> "$GITHUB_OUTPUT"
+          echo "Nations to refetch: ${picked:-none}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save the match schedule when nothing is due
+        if: steps.due.outputs.nations == ''
+        run: git add cache/espn_schedule.jsonl
+
+      - name: Commit the match schedule
+        if: steps.due.outputs.nations == ''
+        uses: ./.github/actions/commit-push
+        with:
+          message: "chore: update ESPN match schedule"
+
+      - uses: conda-incubator/setup-miniconda@v3
+        if: steps.due.outputs.nations != ''
+        with:
+          activate-environment: pes
+          python-version: "3.12"
+          auto-activate-base: false
+
+      - name: Install requirements
+        if: steps.due.outputs.nations != ''
+        shell: bash -el {0}
+        run: |
+          pip install -q -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Route Transfermarkt requests around the runner IP block
+        if: steps.due.outputs.nations != ''
+        uses: ./.github/actions/warp-proxy
+
+      - name: Refetch each nation, then update its schedule
+        id: run
+        if: steps.due.outputs.nations != ''
+        shell: bash -el {0}
+        env:
+          NATIONS: ${{ steps.due.outputs.nations }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: |
+          read -ra list <<< "$NATIONS"
+          failed=""
+          for nation in "${list[@]}"; do
+            echo "::group::$nation"
+            start=$(date +%s)
+            if ./run_workflow.sh --refetch "$nation"; then
+              echo "- $nation: refetched in $(( $(date +%s) - start ))s" >> "$GITHUB_STEP_SUMMARY"
+            else
+              failed="${failed:+$failed }$nation"
+              echo "- $nation: run_workflow.sh failed" >> "$GITHUB_STEP_SUMMARY"
+            fi
+            echo "::endgroup::"
+          done
+          python scripts/fetch_next_matches.py "${list[@]}" || echo "::warning::schedule update failed"
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
+
+      - name: Stage changes
+        if: steps.due.outputs.nations != ''
+        run: git add nations pes.db cache data
+
+      - name: Commit and push
+        if: steps.due.outputs.nations != ''
+        uses: ./.github/actions/commit-push
+        with:
+          message: "chore: refetch squads after matches (${{ steps.due.outputs.nations }})"
+
+      - name: Rebuild the site
+        if: steps.due.outputs.nations != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            gh workflow run site.yml --ref main
+          fi
+
+      - name: Report failed nations
+        if: steps.run.outputs.failed != ''
+        run: |
+          echo "::error::run_workflow.sh failed for: ${{ steps.run.outputs.failed }}"
+          exit 1

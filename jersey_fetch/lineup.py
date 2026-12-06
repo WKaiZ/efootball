@@ -42,21 +42,34 @@ def _when(text):
         return None
 
 
-def _due(key):
-    sched = cachedb.get("espn_schedule", key)
+def _schedule(key):
+    return cachedb.get("espn_schedule", key)
+
+
+def _newer(ev, entry):
+    have = entry.get("date") or ""
+    have = have if have[:1].isdigit() else ""
+    return bool(ev) and ev.get("id") != entry.get("event_id") and ev.get("date", "")[:10] > have
+
+
+def _stale(entry, sched):
     if not sched:
-        return None, None
-    now = datetime.now(timezone.utc)
-    ready = [ev for ev in [sched.get("last"), *(sched.get("next") or [])]
-             if ev and _when(ev.get("date")) and _when(ev["date"]) + RESULT_DELAY <= now]
-    return sched, max(ready, key=lambda ev: ev["date"], default=None)
-
-
-def _stale(entry, due):
-    if due is None or entry.get("event_id") == due["id"]:
         return False
-    fetched = _when(entry.get("t"))
-    return fetched is None or fetched < _when(due["date"]) + RESULT_DELAY
+    now = datetime.now(timezone.utc)
+    fetched = _when(entry.get("t")) or datetime.min.replace(tzinfo=timezone.utc)
+    last = sched.get("last")
+    if _newer(last, entry) and fetched < (_when(sched.get("t")) or now):
+        return True
+    for ev in sched.get("next") or []:
+        kickoff = _when(ev.get("date"))
+        if kickoff and kickoff + RESULT_DELAY <= now and _newer(ev, entry) and fetched < kickoff + RESULT_DELAY:
+            return True
+    return False
+
+
+def needs_refetch(key):
+    entry = cachedb.get("espn_lineup", key)
+    return not entry or bool(entry.get("pinned")) or _stale(entry, _schedule(key))
 
 
 def _schedule_note(sched):
@@ -86,9 +99,9 @@ def latest_lineup(country, refresh=False, game_id=None, game_index=1, quiet=Fals
     label = country_display_name(country)
     pinned = bool(game_id) or game_index != 1
     entry = cachedb.get("espn_lineup", key)
-    sched, due = _due(key)
+    sched = _schedule(key)
     reusable = reuse_pinned or not (entry or {}).get("pinned")
-    if entry and not refresh and not pinned and reusable and not _stale(entry, due):
+    if entry and not refresh and not pinned and reusable and not _stale(entry, sched):
         note = f"cached {entry['t'][:10]}, {_schedule_note(sched)}"
         if "roster" not in entry:
             if not quiet:
