@@ -17,7 +17,6 @@ import cachedb
 import cardfetch
 import clubs
 import efhub
-import fetch_game_data
 import identity
 from jersey_fetch import run as jf_run
 from jersey_fetch import transfermarkt as jf_tm
@@ -187,9 +186,6 @@ def resolve_override(country, card, names):
         o = get_manual_override(country, n, position=pos)
         if o:
             return o["player_id"], f"manual override (jersey_fetch) for '{n}'"
-        o = fetch_game_data.get_manual_override(country, n, position=pos)
-        if o:
-            return str(o), f"manual override (fetch_game_data) for '{n}'"
     return None, None
 
 

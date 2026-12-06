@@ -101,6 +101,7 @@ MANUAL_ID_OVERRIDES = {
         "richard king": {"player_id": "909017", "preserve_name": True},
     },
     "portugal": {
+        "otavio": {"player_id": "231289", "preserve_name": True},
         "alberto costa": {"player_id": "877139", "preserve_name": True},
         "pepe": {"player_id": "14132", "preserve_name": True},
         "andre silva": {"player_id": "198008", "preserve_name": True},

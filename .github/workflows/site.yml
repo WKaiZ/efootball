@@ -31,16 +31,23 @@ jobs:
       - name: Route Transfermarkt requests around the runner IP block
         uses: ./.github/actions/warp-proxy
 
-      - name: Build squads.json
+      - name: Build and publish from current main
         env:
           EFOOTBALL_TM_LIMIT: ${{ inputs.tm_limit }}
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
-        run: python3 scripts/efootball_build.py
-
-      - name: Stage changes
-        run: git add docs/squads.json docs/players.json docs/history.json data
-
-      - name: Commit and push
-        uses: ./.github/actions/commit-push
-        with:
-          message: "chore: update eFootball squad data"
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout --detach FETCH_HEAD
+            python3 scripts/efootball_build.py
+            git add docs/squads.json docs/players.json docs/history.json data
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "chore: update eFootball squad data"
+            if git push origin HEAD:main; then exit 0; fi
+            git restore --worktree -- cache
+            echo "Push failed on attempt $attempt. Rebuilding from current main."
+          done
+          exit 1

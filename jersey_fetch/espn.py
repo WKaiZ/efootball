@@ -395,7 +395,8 @@ def fetch_latest_espn_roster(country_label, game_id=None, game_index=1, team_id=
         "team_id": str(team_id),
         "match_name": match_name,
         "date": date_str,
-        "season": str(summary.get("header", {}).get("season", {}).get("year", "2026")),
+        "season": str((summary.get("header", {}).get("season") or {}).get("year") or
+                      (date_str[:4] if date_str[:4].isdigit() else "")),
         "country": country_label,
         "lineup_url": lineup_url,
         "roster": roster,

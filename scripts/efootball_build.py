@@ -11,6 +11,12 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
+
+from jersey_fetch.storage import get_manual_override
+
 import cardfetch
 import imgcache
 import tmfetch
@@ -30,8 +36,6 @@ TM_BLOCK_ABORT = int(os.environ.get("EFOOTBALL_TM_BLOCK_ABORT", "3"))
 TM_BLOCKED_WAIT = float(os.environ.get("TM_BLOCKED_WAIT", "45"))
 TM_BLOCKED_RETRIES = int(os.environ.get("TM_BLOCKED_RETRIES", "2"))
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
 DATA_DIR = os.path.join(ROOT, "data")
 SQUADS_PATH = os.path.join(ROOT, "docs", "squads.json")
 PLAYERS_PATH = os.path.join(ROOT, "docs", "players.json")
@@ -717,25 +721,19 @@ def load_game_data(db_path):
     conn.close()
     return rows, cards
 
-def find_tm_id(rows, player, override):
+def find_tm_id(rows, player, override, country):
     if override:
         return str(override)
+    shared = get_manual_override(country, player["name"], player["pos"])
+    if shared:
+        return str(shared["player_id"])
     target = norm(player["name"])
-    for pid, name, pos, _ in rows:
-        if pos == player["pos"] and norm(name) == target:
-            return pid
-    cands = [r for r in rows if r[2] == player["pos"] and abs(r[3] - player["rating"]) < 0.01]
-    if len(cands) == 1:
-        return cands[0][0]
-    if len(cands) > 1:
-        for pid, name, _, _ in cands:
-            if target in norm(name) or norm(name) in target:
-                return pid
-        return cands[0][0]
-    for pid, name, _, _ in rows:
-        if norm(name) == target:
-            return pid
-    return None
+    exact = {pid for pid, name, pos, _ in rows if norm(name) == target and pos == player["pos"]}
+    if len(exact) == 1:
+        return exact.pop()
+    named = {pid for pid, name, _, _ in rows if norm(name) == target}
+    return named.pop() if len(named) == 1 else None
+
 
 def load_cache():
     if not os.path.exists(CACHE_PATH):
@@ -928,17 +926,17 @@ def build():
                   if not str(k).startswith("_")}
             for p in players:
                 p["fm_id"] = fm_cache.get(f"{c}|{norm(p['name'])}")
-                p["tm_id"] = find_tm_id(game_data.get(c, []), p, ov.get(norm(p["name"])))
+                p["tm_id"] = find_tm_id(game_data.get(c, []), p, ov.get(norm(p["name"])), c)
                 p["card_type"] = card_types.get((c, p["tm_id"], p["pos"])) or "Standard"
             dropouts = apply_player_history(c, players, texts, pool_texts, pool_now, today)
             pool = parse_pool(pool_now) if pool_now is not None else {}
             for d in dropouts:
-                d["tm_id"] = find_tm_id(game_data.get(c, []), d, ov.get(norm(d["name"])))
+                d["tm_id"] = find_tm_id(game_data.get(c, []), d, ov.get(norm(d["name"])), c)
             for key, entry in pool.items():
                 best = entry["rows"][0]
                 entry["tm_id"] = find_tm_id(game_data.get(c, []),
                                             {"name": entry["name"], "pos": best[0], "rating": best[1]},
-                                            ov.get(key))
+                                            ov.get(key), c)
             pools[c] = list(pool.values())
             histories[c] = card_history(
                 texts, pool_texts, squad_now, pool_now, today)

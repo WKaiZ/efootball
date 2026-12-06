@@ -7,13 +7,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-import gameplan.formation as formation
+from common.country_locator import resolve_country_dir
 from gameplan.builder import build_gameplan
 from gameplan.constants import DB_PATH
 from gameplan.models import Assignment
 from gameplan.jerseys import jersey_cache, jersey_prefs_for_player
 from gameplan.candidates import report_candidates
-from gameplan.data import load_roles, resolve_country_paths
+from gameplan.data import load_roles
 from gameplan.formation_selection import choose_formation_plan
 
 
@@ -150,7 +150,6 @@ def format_squad(starter_asg, sub_asg, wildcard_asgs, slots, *, starters_only=Fa
 
 
 SQUADS_PER_GROUP = {"contenders": 2}
-CONTENDER_SQUADS = SQUADS_PER_GROUP["contenders"]
 SQUAD_NAMES = ["First", "Second", "Third"]
 
 
@@ -171,16 +170,11 @@ def _exclude_cards(roles_by_pos, used_cards):
     return filtered
 
 
-def _plan(conn, roles_by_pos, slots):
-    if not roles_by_pos:
-        return [None] * len(slots), [None] * len(slots), []
-    return build_gameplan(conn, roles_by_pos)
-
-
-def _formation_and_plan(conn, roles_by_pos):
+def _formation_and_plan(conn, roles_by_pos, candidate_observer):
     slots, rendered = choose_formation_plan(conn, roles_by_pos)
-    formation.FORMATION[:] = slots
-    return slots, (rendered if roles_by_pos else _plan(conn, roles_by_pos, slots))
+    if candidate_observer is not None:
+        rendered = build_gameplan(conn, roles_by_pos, candidate_observer=candidate_observer)
+    return slots, rendered
 
 
 def _country_group(out_path):
@@ -188,22 +182,18 @@ def _country_group(out_path):
     return os.path.basename(os.path.dirname(country_dir))
 
 
-def _squad_count(out_path):
-    return SQUADS_PER_GROUP.get(_country_group(out_path), 1)
-
-
 def _display_width(text):
     return sum(0 if unicodedata.combining(ch) else 2 if unicodedata.east_asian_width(ch) in "WF" else 1 for ch in text)
 
 
-def draft_squads(conn, roles_by_pos, group):
+def draft_squads(conn, roles_by_pos, group, candidate_observer=None):
     with jersey_cache():
-        return _draft_squads(conn, roles_by_pos, group)
+        return _draft_squads(conn, roles_by_pos, group, candidate_observer)
 
 
-def _draft_squads(conn, roles_by_pos, group):
+def _draft_squads(conn, roles_by_pos, group, candidate_observer):
     squad_count = SQUADS_PER_GROUP.get(group, 1)
-    primary_formation, (starter_asg, sub_asg, wildcard_asgs) = _formation_and_plan(conn, roles_by_pos)
+    primary_formation, (starter_asg, sub_asg, wildcard_asgs) = _formation_and_plan(conn, roles_by_pos, candidate_observer)
 
     if squad_count > 1:
         squads = [(primary_formation, starter_asg, sub_asg, wildcard_asgs)]
@@ -211,12 +201,12 @@ def _draft_squads(conn, roles_by_pos, group):
         while len(squads) < squad_count:
             _slots, _st, _sb, _wc = squads[-1]
             remaining = _exclude_cards(remaining, _squad_card_keys(_st, _sb, _wc))
-            slots, (st, sb, wc) = _formation_and_plan(conn, remaining)
+            slots, (st, sb, wc) = _formation_and_plan(conn, remaining, candidate_observer)
             squads.append((slots, st, sb, wc))
         return squads
 
     if group == "backup":
-        sub_asg, wildcard_asgs = compact_backup(conn, roles_by_pos, starter_asg)
+        sub_asg, wildcard_asgs = compact_backup(conn, roles_by_pos, starter_asg, candidate_observer)
     return [(primary_formation, starter_asg, sub_asg, wildcard_asgs)]
 
 
@@ -261,7 +251,7 @@ def main():
     try:
         country_folder = sys.argv[1] if len(sys.argv) > 1 else "belgium"
         country_name = os.path.basename(os.path.normpath(country_folder.strip()))
-        _formation_file, out_path = resolve_country_paths(country_folder)
+        out_path = os.path.join(resolve_country_dir(country_folder), f"{country_name}.txt")
 
         roles_by_pos = load_roles(conn, country_name)
         if not roles_by_pos:

@@ -41,7 +41,6 @@ class Store:
         self.data = None
         self.dirty = False
         self.version = 0
-        self.ops = {}
 
     def _read(self):
         data, lines, ordered, prev = {}, 0, True, None
@@ -86,7 +85,6 @@ class Store:
 
     def put(self, key, value):
         self.load()[key] = value
-        self.ops[key] = value
         self._append([{"k": key, "v": value}])
 
     def delete(self, keys):
@@ -94,29 +92,22 @@ class Store:
         gone = [k for k in keys if k in data]
         for k in gone:
             del data[k]
-            self.ops[k] = _GONE
         if gone:
             self._append([{"k": k} for k in gone])
 
     def replace(self, data):
         current = self.load()
-        for k in current:
-            if k not in data:
-                self.ops[k] = _GONE
-        for k, v in data.items():
-            if k not in current or current[k] != v:
-                self.ops[k] = v
-        self.data = dict(data)
-        self.version += 1
-        self.compact(force=True)
+        changes = {k: _GONE for k in current if k not in data}
+        changes.update({k: v for k, v in data.items() if k not in current or current[k] != v})
+        self.compact(changes)
 
-    def compact(self, force=False):
-        if self.data is None or not (self.dirty or force):
+    def compact(self, changes=None):
+        if self.data is None or not (self.dirty or changes):
             return
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         with _file_lock():
             data, _clean = self._read()
-            for k, v in self.ops.items():
+            for k, v in (changes or {}).items():
                 if v is _GONE:
                     data.pop(k, None)
                 else:
@@ -135,7 +126,6 @@ class Store:
                     pass
                 raise
         self.data = data
-        self.ops = {}
         self.dirty = False
         self.version += 1
 
@@ -376,8 +366,7 @@ def migrate(db_path=DB_PATH, drop=True, out=print):
         def keep(ns, key, value):
             s = store(ns)
             if key not in s.load():
-                s.load()[key] = value
-                s.dirty = True
+                s.put(key, value)
                 moved[ns] = moved.get(ns, 0) + 1
 
         if "pesdb_list" in have:
@@ -432,25 +421,21 @@ def migrate(db_path=DB_PATH, drop=True, out=print):
                 keep("tm_squad", r["club_id"], {"name": r["name"], "players": players.get(r["club_id"], []),
                                                 "t": r["t"]})
         if "club_alias_candidate" in have:
+            votes = {}
             for r in rows("SELECT * FROM club_alias_candidate ORDER BY rowid"):
-                s = store("club_alias_candidate")
                 vote = {"tm": r["tm_id"], "cards": json.loads(r["cards"]), "clubs": json.loads(r["clubs"])}
                 if r["basis"] is not None:
                     vote["by"] = r["basis"]
-                s.load().setdefault(r["card_club"], []).append(vote)
-                s.dirty = True
-                moved["club_alias_candidate"] = moved.get("club_alias_candidate", 0) + 1
+                votes.setdefault(r["card_club"], []).append(vote)
+            for club, entries in votes.items():
+                keep("club_alias_candidate", club, entries)
         if "standard_pending" in have:
-            s = store("standard_pending")
+            pending = {}
             for r in rows("SELECT * FROM standard_pending ORDER BY country, idx"):
-                if r["country"] in s.load() and not s.load()[r["country"]].get("_migrating"):
-                    continue
-                entry = s.load().setdefault(r["country"], {"t": r["t"], "targets": [], "_migrating": True})
+                entry = pending.setdefault(r["country"], {"t": r["t"], "targets": []})
                 entry["targets"].append(json.loads(r["target"]))
-                s.dirty = True
-                moved["standard_pending"] = moved.get("standard_pending", 0) + 1
-            for entry in s.load().values():
-                entry.pop("_migrating", None)
+            for country, entry in pending.items():
+                keep("standard_pending", country, entry)
         flush()
         out(f"  {'cache':<10} moved into {CACHE_DIR.name}/: " +
             (", ".join(f"{n} {ns}" for ns, n in sorted(moved.items())) or "nothing new"))

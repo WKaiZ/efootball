@@ -3,301 +3,21 @@ import os
 import re
 import sqlite3
 import sys
-import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from common.country_locator import resolve_country_dir
-from jersey_fetch.names import nation_labels_equivalent
-from jersey_fetch.players_file import country_display_name
+from jersey_fetch.names import nation_labels_equivalent, normalize_name
+from jersey_fetch.players_file import country_display_name, resolve_players_file
+from jersey_fetch.storage import get_manual_override as jersey_override
+from jersey_fetch.text_utils import levenshtein
 
 DB_PATH = str(ROOT / "pes.db")
 VALID_POSITIONS = frozenset(
     {"GK", "CB", "LB", "RB", "LWB", "RWB", "DMF", "CMF", "AMF",
      "LMF", "RMF", "LWF", "RWF", "SS", "CF"}
 )
-
-MANUAL_ID_OVERRIDES = {
-    "argentina": {
-        "nico gonzalez": "486031",
-        "emiliano martinez": "111873",
-        "flaco lopez": "844797",
-        "lisandro lopez": "125019",
-        "nacho fernandez": "50669",
-    },
-    "australia": {
-        "mohamed toure": "742770",
-    },
-    "austria": {
-        "hannes wolf": "321070",
-    },
-    "myanmar": {
-        "wai lin aung": "735947",
-    },
-    "malaysia": {
-        "endrick": "452164",
-    },
-    "luxembourg": {
-        "diego duarte": "885845",
-    },
-    "hong-kong": {
-        "dudu": "447999",
-        "juninho": "451232",
-        "fernando": "254761",
-    },
-    "dpr-korea": {
-        "hun ri": "551941",
-    },
-    "brunei": {
-        "abdul hariz": "577168",
-    },
-    "chad": {
-        "franky tchaouna": "1571727",
-    },
-    "bolivia": {
-        "roberto fernandez": "598101",
-        "moises villarroel": "431863",
-    },
-    "brazil": {
-        "endrick": "971570",
-        "savio": "743591",
-        "joao pedro": "626724",
-        "gabriel": "435338",
-        "ederson": "607854",
-        "vitinho": "468249",
-        "pepe": "520662",
-        "pedro": "432895",
-        "allan": "126422",
-        "carlos augusto": "585982",
-        "murillo": "1005649",
-        "zico": "117619",
-        "estevao": "1056993",
-        "wesley": "964580",
-        "dodo": "401529",
-        "ze roberto": "89",
-        "denilson": "7660",
-        "cassio": "50144",
-        "alisson": "105470",
-        "alex sandro": "79960",
-        "rafael": "68097",
-        "igor thiago": "739443",
-        "paulinho": "428791",
-        "leo pereira": "288431",
-        "otavio": "997947",
-        "danilo santos": "808509",
-        "serginho": "5819",
-    },
-    "bulgaria": {
-        "stanislav ivanov": "412537",
-    },
-    "burkina-faso": {
-        "lassina traore": "551695",
-        "mohamed konate": "457743",
-    },
-    "cabo-verde": {
-        "david costa": "1160599",
-        "ivanildo fernandes": "340524",
-    },
-    "finland": {
-        "fredrik jensen": "249157",
-    },
-    "honduras": {
-        "david ruiz": "914681",
-        "luis lopez": "314941",
-    },
-    "jamaica": {
-        "richard king": "909017",
-    },
-    "portugal": {
-        "alberto costa": "877139",
-        "pepe": "14132",
-        "andre silva": "198008",
-        "joao moutinho": "29364",
-        "otavio": "231289",
-        "joao mario": "537602",
-    },
-    "spain": {
-        "nacho fernandez": "58884",
-        "adama traore": "204103",
-        "victor munoz": "935231",
-        "roberto fernandez": "720518",
-        "pepelu": "328480",
-    },
-    "france": {
-        "lucas hernandez": "281963",
-    },
-    "canada": {
-        "cristian gutierrez": "385104",
-        "cristhian gutierrez": "385104",
-    },
-    "cote-divoire": {
-        "mohamed kone": "911985",
-        "junior diaz": "1009596",
-    },
-    "ecuador": {
-        "joao ortiz": "348630",
-    },
-    "ir-iran": {
-        "mehdi shiri": "280298",
-    },
-    "chile": {
-        "sebastian perez": "103253",
-        "diego sanchez": "179532",
-        "matias fernandez": "402519",
-        "nicolas fernandez": "549597",
-        "carlos palacios": "571219",
-        "marcelo morales": "841340",
-    },
-    "china-pr": {
-        "serginho": "329013",
-        "fernandinho": "230937",
-        "alan": "73460",
-    },
-    "italy": {
-        "luca pellegrini": "346567",
-        "alessandro romano": "911224",
-    },
-    "colombia": {
-        "juan quintero": "323838",
-        "jhon solis": "742521",
-        "alvaro montero": "292985",
-        "luis suarez": "424784",
-        "david silva": "74071",
-        "richard rios": "735573",
-        "yeimar gomez andrade": "343359",
-        "juan mosquera": "659826",
-        "carlos cuesta": "474589",
-        "andres mosquera": "100379",
-        "sebastian gomez": "570522",
-    },
-    "senegal" : {
-        "pape fall": "1176295",
-        "idrissa gueye": {"CF": "1178488", "DMF": "126665"},
-        'souleymane basse': '1111045',
-        'el hadji malick diouf': '1111589',
-        'formose mendy': "649023",
-    },
-    "mexico": {
-        "luis gabriel rey": "686445",
-        "henry martin": "286339",
-        "erick sanchez": "370875",
-        "johan vasquez": "532937",
-        "german berterame": "401572",
-    },
-    "romania": {
-        "nicolae stanciu": "148372",
-    },
-    "mali": {
-        "mamadou fofana": "402004",
-        "ousmane camara": "804711",
-        "adama traore": {"RWF": "364405", "AMF": "262608"},
-        "ousmane diallo": "1060545",
-        "mamadou doumbia": "1101539",
-    },
-    "mozambique": {
-        "domingues": "64298",
-        "nene": "615702",
-        "guima": "305425",
-    },
-    "uruguay": {
-        "luis suarez": "44352",
-        "sebastian caceres": "532389",
-        "jose luis rodriguez": "430339",
-        "emiliano martinez": "707447",
-        "agustin alvarez": "812625",
-        "fernando muslera": "58088",
-        "christhian stuani": "59323",
-        "maximiliano araujo": "572675",
-        "juan rodriguez vega": "1228231",
-    },
-    "switzerland": {
-        "joel monteiro": "410787",
-    },
-    "denmark": {
-        "filip jørgensen": "585323",
-    },
-    "egypt": {
-        "mohamed hamdi": "369901",
-        "trezeguet": "234189",
-    },
-    "united-arab-emirates": {
-        "fabio lima": "179054",
-    },
-    "england": {
-        "alex scott": "855256",
-    },
-    "germany": {
-        "jamie leweling": "518505",
-    },
-    "guinea": {
-        "sekou sylla": "587333",
-        "ousmane camara": "827950",
-        "ibrahima sory bangoura": "1038348",
-    },
-    "guatemala": {
-        "antonio lopez": "599909",
-        "jose morales": "354673",
-        "luis moran": "690420",
-    },
-    "guinea-bissau": {
-        "beto": "595809",
-    },
-    "iraq": {
-        "hussein ali": "585325",
-        "ali jasim": "877672",
-    },
-    "bahrain": {
-        "sayed ahmed jaafar": "63346",
-    },
-    "korea-republic": {
-        "bong-soo kim": "782763",
-        "tae-hwan kim": "156009",
-        "tae-hyeon kim": {"CB": "645847", "RB": "508366"},
-    },
-    "kosovo": {
-        "ermal krasniqi": "606893",
-    },
-    "usa": {
-        "mauricio pineda": "345621",
-    },
-    "venezuela": {
-        "david martinez": "988222",
-        "daniel pereira": "856498",
-        "alexander gonzalez": "147562",
-        "ruben ramirez": "308810",
-        "cristian casseres": "467632",
-    },
-    "norway": {
-        "patrik berg": "308439",
-    },
-    "panama": {
-        "cristian martinez": "419247",
-        "jose luis rodriguez": "425028",
-    },
-    "paraguay": {
-        "diego gomez": "996897",
-        "juan caceres": "756494",
-        "fernando martinez": {"DMF": "415845"},
-    },
-    "scotland": {
-        "liam kelly": "208772",
-    },
-    "st-vincent-and-grenadines": {
-        "andrew johnson": "1305202",
-    },
-    "timor-leste": {
-        "joao pedro": "632164",
-    },
-}
-
-
-def normalize_name(name):
-    nfkd = unicodedata.normalize("NFKD", name)
-    no_accents = "".join(ch for ch in nfkd if not unicodedata.combining(ch))
-    return re.sub(r"\s+", " ", no_accents).strip().lower()
-
 
 def create_game_data_table(conn):
     cur = conn.cursor()
@@ -316,7 +36,6 @@ def create_game_data_table(conn):
         )
         """
     )
-    conn.commit()
 
 
 def init_db(conn):
@@ -325,31 +44,31 @@ def init_db(conn):
         "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'game_data'"
     )
     has_table = cur.fetchone() is not None
-    if not has_table:
+    legacy = cur.execute("SELECT 1 FROM sqlite_master WHERE name='game_data_legacy' AND type='table'").fetchone()
+    columns = {row[1] for row in cur.execute("PRAGMA table_info(game_data)")}
+    if "country" in columns and not legacy:
+        return
+    cur.execute("SAVEPOINT migrate_game_data")
+    try:
+        if has_table and "country" not in columns:
+            if legacy:
+                raise ValueError("Both unscoped game_data and game_data_legacy exist")
+            cur.execute("ALTER TABLE game_data RENAME TO game_data_legacy")
+            legacy = True
         create_game_data_table(conn)
-        return
-
-    cur.execute("PRAGMA table_info(game_data)")
-    columns = [row[1] for row in cur.fetchall()]
-    if "country" in columns:
-        return
-
-    cur.execute("ALTER TABLE game_data RENAME TO game_data_legacy")
-    create_game_data_table(conn)
-    cur.execute(
-        """
-        INSERT INTO game_data (
-            country, player_id, position, rating, recent, card_type,
-            proficient_positions, semiproficient_positions
-        )
-        SELECT
-            '__legacy__', player_id, position, rating, recent, card_type,
-            proficient_positions, semiproficient_positions
-        FROM game_data_legacy
-        """
-    )
-    cur.execute("DROP TABLE game_data_legacy")
-    conn.commit()
+        if legacy:
+            cur.execute("""
+                INSERT INTO game_data (country, player_id, position, rating, recent,
+                                       card_type, proficient_positions, semiproficient_positions)
+                SELECT '__legacy__', player_id, position, rating, recent, card_type,
+                       proficient_positions, semiproficient_positions FROM game_data_legacy
+            """)
+            cur.execute("DROP TABLE game_data_legacy")
+    except BaseException:
+        cur.execute("ROLLBACK TO migrate_game_data")
+        raise
+    finally:
+        cur.execute("RELEASE migrate_game_data")
 
 
 def load_player_id_map(conn):
@@ -370,16 +89,8 @@ def load_player_id_map(conn):
 
 
 def get_manual_override(country_name, player_name, position=None):
-    country_overrides = MANUAL_ID_OVERRIDES.get(normalize_name(country_name), {})
-    override = country_overrides.get(normalize_name(player_name))
-    if not override:
-        return None
-    if isinstance(override, dict):
-        if position:
-            pos_key = position.strip().upper()
-            return override.get(pos_key) or override.get("default")
-        return None
-    return override
+    override = jersey_override(country_name, player_name, position)
+    return override["player_id"] if override else None
 
 
 def jersey_history_matches_country(conn, player_id, country_label):
@@ -393,27 +104,26 @@ def jersey_history_matches_country(conn, player_id, country_label):
     return any(nation_labels_equivalent(country_label, item) for item in countries), countries
 
 
-def levenshtein(a, b):
-    if a == b:
-        return 0
-    if not a:
-        return len(b)
-    if not b:
-        return len(a)
-    prev = list(range(len(b) + 1))
-    for i, ca in enumerate(a, start=1):
-        curr = [i]
-        for j, cb in enumerate(b, start=1):
-            cost = 0 if ca == cb else 1
-            curr.append(
-                min(
-                    prev[j] + 1,
-                    curr[j - 1] + 1,
-                    prev[j - 1] + cost,
-                )
-            )
-        prev = curr
-    return prev[-1]
+def resolve_row_id(conn, country, row, name_map, ambiguous_names, line_number):
+    name = row["name"]
+    override = get_manual_override(country, name, row["position"])
+    if override:
+        return str(override)
+    key = normalize_name(name)
+    if key in ambiguous_names:
+        raise ValueError(f"Line {line_number}: ambiguous player name '{name}'")
+    player_id = name_map.get(key)
+    if player_id is None:
+        distances = [(levenshtein(key, candidate), pid) for candidate, pid in name_map.items()]
+        nearest = min((distance for distance, _ in distances), default=3)
+        ids = {pid for distance, pid in distances if distance == nearest and nearest <= 2}
+        if len(ids) != 1:
+            raise ValueError(f"Line {line_number}: no unique player_id for '{name}'")
+        player_id = ids.pop()
+    matches, nations = jersey_history_matches_country(conn, player_id, country_display_name(country))
+    if not matches:
+        raise ValueError(f"Line {line_number}: '{name}' has jersey history for {', '.join(nations)} only")
+    return str(player_id)
 
 
 def parse_positions_list(raw):
@@ -505,7 +215,7 @@ def replace_country_game_data(conn, country_name, rows):
         conn.execute("DELETE FROM game_data WHERE country = ?", (country_name,))
         conn.executemany(
             """
-            INSERT OR REPLACE INTO game_data
+            INSERT INTO game_data
                 (country, player_id, position, rating, recent, card_type,
                  proficient_positions, semiproficient_positions)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -519,17 +229,10 @@ def replace_country_game_data(conn, country_name, rows):
         raise
 
 
-def resolve_players_file(country_folder):
-    folder = resolve_country_dir(country_folder)
-    country_name = os.path.basename(os.path.normpath(folder))
-    return os.path.join(folder, f"{country_name}_players.txt")
-
-
 def main():
     country_folder = sys.argv[1] if len(sys.argv) > 1 else "belgium"
     txt_path = resolve_players_file(country_folder)
     country_name = os.path.basename(os.path.normpath(country_folder.strip()))
-    country_label = country_display_name(country_name)
     if not os.path.exists(txt_path):
         print(f"Players file not found: {txt_path}")
         sys.exit(1)
@@ -542,12 +245,12 @@ def main():
             print("Warning: 'players' table is empty; cannot map names to player_ids.")
 
         weird_lines = []
-        skipped_no_id = 0
 
         with open(txt_path, "r", encoding="utf-8") as f:
             lines = [ln.rstrip("\n") for ln in f]
 
         prepared_rows = []
+        first_line = {}
 
         for idx, line in enumerate(lines, start=1):
             stripped = line.strip()
@@ -559,41 +262,17 @@ def main():
                 weird_lines.append(data["error"])
                 continue
 
-            norm_name = normalize_name(data["name"])
-            manual_player_id = get_manual_override(country_name, data["name"], position=data["position"])
-            if manual_player_id:
-                player_id = manual_player_id
-            elif norm_name in name_map and norm_name not in ambiguous_names:
-                player_id = name_map[norm_name]
-            else:
-                best_key = None
-                best_dist = 999
-                for key in name_map.keys():
-                    d = levenshtein(norm_name, key)
-                    if d < best_dist:
-                        best_dist = d
-                        best_key = key
+            try:
+                player_id = resolve_row_id(conn, country_name, data, name_map, ambiguous_names, idx)
+            except ValueError as exc:
+                weird_lines.append(str(exc))
+                continue
 
-                if best_key is None or best_dist > 2:
-                    skipped_no_id += 1
-                    weird_lines.append(
-                        f"Line {idx}: no player_id found in DB for name '{data['name']}' (closest distance {best_dist})"
-                    )
-                    continue
-
-                player_id = name_map[best_key]
-
-            if not manual_player_id:
-                nation_matches, stored_nations = jersey_history_matches_country(
-                    conn, player_id, country_label
-                )
-                if not nation_matches:
-                    skipped_no_id += 1
-                    weird_lines.append(
-                        f"Line {idx}: name '{data['name']}' matched player_id {player_id}, but its stored jersey history is only for {', '.join(stored_nations)}; refusing a cross-nation match for {country_label}"
-                    )
-                    continue
-
+            key = (player_id, data["position"])
+            if key in first_line:
+                weird_lines.append(f"Lines {first_line[key]} and {idx} resolve to player {player_id} at {key[1]}")
+                continue
+            first_line[key] = idx
             prepared_rows.append((
                 country_name,
                 player_id,
@@ -616,10 +295,7 @@ def main():
             raise SystemExit(1)
 
         replace_country_game_data(conn, country_name, prepared_rows)
-        summary = f"{len(prepared_rows)} rows"
-        if skipped_no_id:
-            summary += f" · {skipped_no_id} skipped (no player_id)"
-        print(f"  {'game data':<10} {summary}")
+        print(f"  {'game data':<10} {len(prepared_rows)} rows")
 
     finally:
         conn.close()

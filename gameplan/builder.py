@@ -23,7 +23,7 @@ def _recent_soft_reserved_numbers(conn, starters, subs):
     out = set()
     for p in starters + subs:
         if p is not None and p.recent:
-            mr, _, _ = load_jersey_stats(conn, p.player_id)
+            mr, _ = load_jersey_stats(conn, p.player_id)
             if mr is not None:
                 out.add(mr)
     return out
@@ -208,6 +208,7 @@ def build_gameplan(conn, roles_by_pos, candidate_observer=None):
             best_player = None
             best_number = None
             best_rating = -1e18
+            best_reassignment = None
             number_failed = []
 
             for i in open_slots:
@@ -265,8 +266,9 @@ def build_gameplan(conn, roles_by_pos, candidate_observer=None):
                         blocked_numbers,
                         fallback_reserved=recent_soft_reserved,
                     )
+                    reassignment = None
                     if num is None and r.recent and allow_swap:
-                        num = try_free_jersey_via_swap(
+                        num, reassignment = try_free_jersey_via_swap(
                             conn,
                             r,
                             used_numbers,
@@ -282,6 +284,7 @@ def build_gameplan(conn, roles_by_pos, candidate_observer=None):
                         best_slot = i
                         best_player = r
                         best_number = num
+                        best_reassignment = reassignment
                         best_rating = r.rating
 
             for failed_role, failed_slot in number_failed:
@@ -307,10 +310,14 @@ def build_gameplan(conn, roles_by_pos, candidate_observer=None):
             if moved_from_sub_idx is not None and allow_from_subs:
                 subs[moved_from_sub_idx] = None
 
+            if best_reassignment:
+                holder_id, alternate = best_reassignment
+                assignments[holder_id] = alternate
             target_list[best_slot] = best_player
             used_ids.add(best_player.player_id)
             assignments[best_player.player_id] = best_number
-            used_numbers.add(best_number)
+            used_numbers.clear()
+            used_numbers.update(assignments.values())
             if update_blocked and blocked_numbers is not None:
                 blocked_numbers.add(best_number)
 
@@ -679,4 +686,7 @@ def build_gameplan(conn, roles_by_pos, candidate_observer=None):
             wildcard_used_numbers.add(num)
             wildcard_used_ids.add(candidate.player_id)
 
+    numbers = [a.jersey for a in starter_asg + sub_asg + wildcard_asgs if a is not None]
+    if len(numbers) != len(set(numbers)):
+        raise RuntimeError("Duplicate jersey number in drafted squad")
     return starter_asg, sub_asg, wildcard_asgs

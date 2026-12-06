@@ -46,7 +46,7 @@ def _schedule(key):
     return cachedb.get("espn_schedule", key)
 
 
-def _newer(ev, entry):
+def newer_match(ev, entry):
     have = entry.get("date") or ""
     have = have if have[:1].isdigit() else ""
     return bool(ev) and ev.get("id") != entry.get("event_id") and ev.get("date", "")[:10] > have
@@ -58,11 +58,11 @@ def _stale(entry, sched):
     now = datetime.now(timezone.utc)
     fetched = _when(entry.get("t")) or datetime.min.replace(tzinfo=timezone.utc)
     last = sched.get("last")
-    if _newer(last, entry) and fetched < (_when(sched.get("t")) or now):
+    if newer_match(last, entry) and fetched < (_when(sched.get("t")) or now):
         return True
     for ev in sched.get("next") or []:
         kickoff = _when(ev.get("date"))
-        if kickoff and kickoff + RESULT_DELAY <= now and _newer(ev, entry) and fetched < kickoff + RESULT_DELAY:
+        if kickoff and kickoff + RESULT_DELAY <= now and newer_match(ev, entry) and fetched < kickoff + RESULT_DELAY:
             return True
     return False
 

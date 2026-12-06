@@ -1,50 +1,51 @@
-from __future__ import annotations
-
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 
-def load_stage(path: str, stage: int):
-    try:
-        raw = subprocess.check_output(
-            ["git", "show", f":{stage}:{path}"], stderr=subprocess.DEVNULL
-        )
-    except subprocess.CalledProcessError:
-        return None
-    return json.loads(raw)
+CACHE_DEPTH = {
+    "data/card_cache.json": 2,
+    "data/img_cache.json": 2,
+    "data/tm_img_cache.json": 2,
+}
+MISSING = object()
 
 
-def deep_merge(base, overlay):
-    if isinstance(base, dict) and isinstance(overlay, dict):
-        out = dict(base)
-        for key, value in overlay.items():
-            out[key] = deep_merge(out[key], value) if key in out else value
-        return out
-    return overlay
+def load_stage(path, stage):
+    result = subprocess.run(["git", "show", f":{stage}:{path}"], capture_output=True)
+    return json.loads(result.stdout) if result.returncode == 0 else MISSING
 
 
-def main(argv: list[str]) -> int:
-    if len(argv) != 2:
-        print("usage: merge_json_conflict.py <path>", file=sys.stderr)
-        return 2
-    path = argv[1]
-    ours = load_stage(path, 2)
-    theirs = load_stage(path, 3)
-    if ours is None and theirs is None:
-        print(f"no conflict stages for {path}", file=sys.stderr)
-        return 1
-    if ours is None:
-        merged = theirs
-    elif theirs is None:
-        merged = ours
+def merge(base, upstream, local, depth, key=""):
+    if local == base or upstream == local:
+        return upstream
+    if upstream == base:
+        return local
+    if depth and isinstance(upstream, dict) and isinstance(local, dict):
+        if base is MISSING:
+            base = {}
+        if isinstance(base, dict):
+            merged = {}
+            for name in sorted(base.keys() | upstream.keys() | local.keys()):
+                value = merge(base.get(name, MISSING), upstream.get(name, MISSING),
+                              local.get(name, MISSING), depth - 1, f"{key}/{name}")
+                if value is not MISSING:
+                    merged[name] = value
+            return merged
+    raise ValueError(f"Conflicting edits to cache record {key or '/'}")
+
+
+def main(path):
+    if path not in CACHE_DEPTH:
+        raise ValueError(f"No automatic merge defined for {path}")
+    base, upstream, local = (load_stage(path, i) for i in (1, 2, 3))
+    merged = merge(base, upstream, local, CACHE_DEPTH[path])
+    if merged is MISSING:
+        Path(path).unlink(missing_ok=True)
     else:
-        merged = deep_merge(ours, theirs)
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(merged, fh, ensure_ascii=False, indent=1)
-        fh.write("\n")
-    return 0
+        Path(path).write_text(json.dumps(merged, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv))
+    main(sys.argv[1])

@@ -1372,7 +1372,10 @@
 
   let historyLoad = null;
   const loadHistory = () => historyLoad || (historyLoad =
-    fetch(HISTORY_URL + "?v=" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null));
+    fetch(HISTORY_URL + "?v=" + Date.now()).then(r => {
+      if (!r.ok) throw new Error("History unavailable");
+      return r.json();
+    }).catch(() => { historyLoad = null; return null; }));
 
   const hc = (text, cls = "") => `<span class="hc ${cls}">${text}</span>`;
   const moved = (from, to) => Math.abs(to - from) > 1;

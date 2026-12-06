@@ -112,14 +112,14 @@ def next_candidate_for_sub_wing(
 
 def try_free_jersey_via_swap(conn, candidate, used_numbers, assignments, lineup_players, starter_ids=None):
     if not candidate.recent:
-        return None
+        return None, None
     _, prefs = jersey_prefs_for_player(conn, candidate)
     rev = {v: k for k, v in assignments.items()}
     pid_to_player = {p.player_id: p for p in lineup_players if p is not None}
     protected = set(starter_ids) if starter_ids else set()
     for num in prefs:
         if num not in used_numbers:
-            return num
+            return num, None
         holder_id = rev.get(num)
         if holder_id is None:
             continue
@@ -132,11 +132,8 @@ def try_free_jersey_via_swap(conn, candidate, used_numbers, assignments, lineup_
         for alt in holder_prefs:
             if alt == num or alt in used_numbers:
                 continue
-            assignments[holder_id] = alt
-            used_numbers.discard(num)
-            used_numbers.add(alt)
-            return num
-    return None
+            return num, (holder_id, alt)
+    return None, None
 
 def _pick_replacement_sub(slot, roles_by_pos, used_ids, excluded, candidate_observer=None):
     if slot in SUB_WING_SLOTS:

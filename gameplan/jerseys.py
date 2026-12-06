@@ -43,19 +43,18 @@ def _pref_list(nums):
 
 
 def load_jersey_stats(conn, player_id):
-    most_recent, overall_prefs, recent_prefs = _cached("stats", conn, player_id,
-                                                       lambda: _jersey_stats(_jersey_numbers(conn, player_id)))
-    return most_recent, list(overall_prefs), list(recent_prefs)
+    most_recent, overall_prefs = _cached(
+        "stats", conn, player_id, lambda: _jersey_stats(_jersey_numbers(conn, player_id))
+    )
+    return most_recent, list(overall_prefs)
 
 
 def _jersey_stats(all_nums):
     if not all_nums:
-        return None, [], []
+        return None, []
     most_recent = all_nums[0]
-    recent_slice = all_nums[:10]
     overall_prefs = _pref_list(all_nums)
-    recent_prefs = _pref_list(recent_slice)
-    return most_recent, overall_prefs, recent_prefs
+    return most_recent, overall_prefs
 
 
 def _ordered_unique_jersey_sequence(conn, player_id):
@@ -75,7 +74,7 @@ def card_priority(card_type):
 
 
 def jersey_prefs_for_player(conn, p):
-    most_recent, overall_prefs, _recent_prefs = load_jersey_stats(conn, p.player_id)
+    most_recent, overall_prefs = load_jersey_stats(conn, p.player_id)
     ct = p.card_type.lower()
     if ct == "epic":
         prefs = overall_prefs

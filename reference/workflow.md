@@ -85,11 +85,13 @@ The formation starts from `CF, LWF, RWF, AMF, CMF, DMF, LB, CB, CB, RB, GK` and 
 
 Photo misses are logged as `null` (the page loaded but shows no photo; given up after 3, counted in `tm_null` in `data/tm_img_cache.json`) or `blocked` (no route reached the page; retried next run, nothing counted). To settle them by hand, ask Transfermarkt's JSON API: `https://tmapi.transfermarkt.technology/player/<id>` has a `portraitUrl` exactly when the player has a photo, and it answers when the HTML pages are blocked. Put a found URL under `transfermarkt` and remove the id from `tm_null`. The FotMob fallback in `data/img_cache.json` (key `<country>|<lowercased name without accents>`) is a name-only search that can pick a namesake, so check its birth date (the `birthDate` in the player page's ld+json) against Transfermarkt's `lifeDates.dateOfBirth`. Search Vietnamese, Korean and Chinese names surname first. A key set to `false` means the player has no photo: the build never searches it again and shows initials. A `null` key is searched again on every build.
 
-Drafting squads and scraping jersey numbers happen locally with `run_workflow.sh`.
+Local runs and the hourly matchday job both use `run_workflow.sh` to draft squads and scrape jersey numbers.
 
 ## Match schedule
 
 `.github/workflows/matchday.yml` keeps `cache/espn_schedule.jsonl` current and refetches squads after matches. It runs every hour at :20 (and on manual dispatch). Once a week (when the last full refresh, kept under the key `_full_refresh`, is `ESPN_SCHEDULE_FULL_DAYS` (7) or more days old) its first step, `scripts/fetch_next_matches.py --due`, refreshes every nation with a populated players file: the ESPN team id (taken from the caches, or looked up), the newest played men's match and every scheduled match, from the team's ESPN schedule (2 requests per nation) and the scoreboards of the last `ESPN_SCHEDULE_BOARD_DAYS` (8) days, shared by all nations. The scoreboards catch a match ESPN added and played between two refreshes, and that match then counts as the newest played one. Many nations have nothing scheduled until a few weeks before a window; the next refresh adds it. A full refresh takes about 340 ESPN requests and 80 s, and the file is committed only when something changed. Run `python3 scripts/fetch_next_matches.py [<slug> ...]` locally to refresh it by hand.
+
+Failed schedule lookups are retried on the next hourly run. A full refresh that cannot reach any nation fails the schedule check.
 
 The schedule refresh and the refetches live in one workflow so they never run at the same time: both write the schedule file, and GitHub cancels a pending run of a concurrency group when a newer one queues, so two workflows sharing a group could silently drop the weekly refresh.
 
@@ -102,7 +104,7 @@ Manual dispatch takes an optional list of nation slugs to refetch now. GitHub ca
 3. `python3 scripts/fetch_next_matches.py <nations>` records the match as played and the next one.
 4. One commit of `nations/`, `pes.db`, `cache/` and `data/`, pushed with the rebase retry of `.github/actions/commit-push`, then `site.yml` is started (a push made by a workflow does not trigger other workflows).
 
-Matches that end together are handled in one run, one nation at a time, with one commit. Runs never overlap (concurrency group `matchday`; a run queued behind a long one is replaced by the newest, which recomputes the same list from `main`). Nothing marks a nation done except its committed squad, so if a push fails (for example `pes.db` changed on `main` in the meantime), the next hourly run starts from the new `main` and refetches it again.
+Matches that end together are handled in one run, one nation at a time, with one commit. Runs never overlap (concurrency group `matchday`; a run queued behind a long one is replaced by the newest, which recomputes the same list from `main`). Each successful draft records its lineup match ID in `cache/matchday.jsonl`. A failed run restores that nation’s input, database and cache edits to the previous successful checkpoint and marks the nation for retry. The completion record and squad data are pushed together.
 
 Because this job commits `pes.db`, the players files and the caches, pull before running `run_workflow.sh` locally, or a local run and the bot will both change `pes.db`, which git cannot merge.
 ## Standard auto-fill

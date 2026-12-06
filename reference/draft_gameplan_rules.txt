@@ -68,7 +68,7 @@ Additional ordering notes
 
 3) How each card-type chooses numbers
   - Epic:
-    - Preference list is based on MOST-WORN jersey number over all stored history.
+    - Preference list is based on MOST-WORN jersey number over all stored senior international history, including appearances for another nation.
     - Tie-break among equal wear counts: earlier in stored jersey order (newest entries first in the DB ordering used by the script).
   - BigTime / Showtime / Highlight / Standard:
     - **Number preference list** (all except Epic): jersey history order from the DB (newest → older), with duplicates removed while preserving that order (BigTime, Showtime, Highlight, and Standard use this same preference shape in code).

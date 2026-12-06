@@ -33,7 +33,10 @@ args=("$@")
 i=0
 while [ $i -lt ${#args[@]} ]; do
   arg="${args[$i]}"
-  if [ "$arg" = "--refetch" ] || [ "$arg" = "--refresh" ] || [ "$arg" = "--no-cache" ]; then
+  if [ "$arg" = "--help" ] || [ "$arg" = "-h" ]; then
+    usage
+    exit 0
+  elif [ "$arg" = "--refetch" ] || [ "$arg" = "--refresh" ] || [ "$arg" = "--no-cache" ]; then
     REFETCH_FLAG="--refetch"
   elif [ "$arg" = "--rescrape" ]; then
     RESCRAPE_FLAG="--rescrape"
@@ -151,6 +154,10 @@ for country in "${countries[@]}"; do
   python common/runlock.py acquire 9 "run_workflow.sh pid $$: $country"
   python scripts/fetch_number.py ${fetch_args[@]+"${fetch_args[@]}"} "$country"
   python scripts/fetch_game_data.py "$country"
+  if [ -n "$LINEUP_ONLY_FLAG" ]; then
+    python common/runlock.py release 9
+    continue
+  fi
   if [ -n "$RESCRAPE_FLAG" ]; then
     python scripts/standard_numbers.py "$country" --clear
   fi

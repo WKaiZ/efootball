@@ -29,10 +29,6 @@ def _card_tier(role):
     return _SPECIAL_TIER.get(role.card_type.strip().upper(), 0)
 
 
-def choose_formation(conn, roles_by_pos, base_formation=None):
-    return choose_formation_plan(conn, roles_by_pos, base_formation)[0]
-
-
 def choose_formation_plan(conn, roles_by_pos, base_formation=None):
     selected = list(base_formation or DEFAULT_FORMATION)
     FORMATION[:] = selected

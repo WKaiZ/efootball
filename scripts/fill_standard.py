@@ -25,12 +25,11 @@ import sort_players
 import squad_sim
 import standard_numbers
 from efootball_build import card_key, norm as _norm
-from fetch_game_data import load_player_id_map, parse_line, replace_country_game_data, resolve_players_file
+from fetch_game_data import load_player_id_map, parse_line, replace_country_game_data, resolve_players_file, resolve_row_id
 from gameplan.constants import DB_PATH
 from jersey_fetch import lineup
 from jersey_fetch.names import normalize_name
 from jersey_fetch.players_file import country_display_name, local_position_role
-from prune_unconsidered_standard import _resolve_input_player_id
 
 CARD_CACHE_PATH = ROOT / "data" / "card_cache.json"
 CARD_NAMES_PATH = ROOT / "data" / "card_names.json"
@@ -160,7 +159,7 @@ def row_player(country, row):
         name_map, ambiguous = _ID_MAP["map"]
         data = {"name": row["name"], "position": row["position"]}
         try:
-            return str(_resolve_input_player_id(conn, country, data, name_map, ambiguous, row["line"]))
+            return str(resolve_row_id(conn, country, data, name_map, ambiguous, row["line"]))
         except ValueError:
             return None
     finally:
@@ -346,10 +345,6 @@ def clash_rename(country, row, card, base, why):
     a["seed"] = True
     a["reason"] = f"{base['reason']}; '{row['name']}' resolves to pes.db player {pid_row}, card is Transfermarkt {tm_pid}"
     return a
-
-
-def _label(row):
-    return f"{row['name']} ({row['position']} {row['rating']:.2f})"
 
 
 def sync_existing(country, dry_run=True, out=None, verbose=False):
@@ -1102,7 +1097,7 @@ def load_memory_game_data(conn, country, rows):
     name_map, ambiguous = load_player_id_map(conn)
     prepared = []
     for n, data in rows:
-        pid = _resolve_input_player_id(conn, country, data, name_map, ambiguous, n)
+        pid = resolve_row_id(conn, country, data, name_map, ambiguous, n)
         prepared.append((country, pid, data["position"], data["rating"], 1 if data["recent"] else 0,
                          data["card_type"], data["proficient_positions"], data["semiproficient_positions"]))
     replace_country_game_data(conn, country, prepared)
@@ -1515,7 +1510,7 @@ class Search:
     def _same_card_row(self, occ):
         name_map, ambiguous = load_player_id_map(self.conn)
         try:
-            pid = str(_resolve_input_player_id(self.conn, self.country, {"name": occ["name"],
+            pid = str(resolve_row_id(self.conn, self.country, {"name": occ["name"],
                                                "position": occ["position"]}, name_map, ambiguous, 0))
         except ValueError:
             return None
@@ -2368,7 +2363,7 @@ def check_added(country, added):
         for p in added:
             data = {"name": p["tm_name"], "position": p["pos"]}
             try:
-                pid = _resolve_input_player_id(conn, country, data, name_map, ambiguous, 0)
+                pid = resolve_row_id(conn, country, data, name_map, ambiguous, 0)
             except ValueError as exc:
                 skipped.append((p, str(exc)))
                 continue

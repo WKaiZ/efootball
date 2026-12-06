@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -91,12 +93,19 @@ jobs:
         run: |
           read -ra list <<< "$NATIONS"
           failed=""
+          git add cache/espn_schedule.jsonl
           for nation in "${list[@]}"; do
+            checkpoint=$(git write-tree)
             echo "::group::$nation"
             start=$(date +%s)
-            if ./run_workflow.sh --refetch "$nation"; then
+            if ./run_workflow.sh --refetch "$nation" && python scripts/fetch_next_matches.py --complete "$nation"; then
+              git add nations pes.db cache data
               echo "- $nation: refetched in $(( $(date +%s) - start ))s" >> "$GITHUB_STEP_SUMMARY"
             else
+              git add nations pes.db cache data
+              git restore --source="$checkpoint" --staged --worktree -- nations pes.db cache data
+              python scripts/fetch_next_matches.py --retry "$nation"
+              git add cache/matchday.jsonl
               failed="${failed:+$failed }$nation"
               echo "- $nation: run_workflow.sh failed" >> "$GITHUB_STEP_SUMMARY"
             fi
