@@ -894,15 +894,15 @@
    "type": "Trending",
    "rating": "92.93"
   },
-  "argentina|giuliano simeone|RMF|Highlight|96": {
-   "asof": "2026-09-17",
-   "id": "52902991380314",
-   "max": 97,
-   "ovr": 96,
-   "status": "confirmed",
-   "t": "2026-11-23",
-   "type": "Trending",
-   "rating": "96.52"
+  "argentina|giuliano simeone|RMF|Showtime|": {
+   "id": "106798388494170",
+   "type": "Showtime",
+   "ovr": 84,
+   "max": 86,
+   "rating": "96.92",
+   "status": "likely",
+   "t": "2026-12-07",
+   "asof": "2026-12-06"
   },
   "argentina|giuliano simeone|RWF|Highlight|94": {
    "asof": "2026-03-20",

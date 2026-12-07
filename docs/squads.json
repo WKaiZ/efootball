@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 02:26 UTC",
+ "updated": "2026-12-07 04:40 UTC",
  "source": "https://github.com/WKaiZ/efootball",
  "countries": [
   {
@@ -1643,17 +1643,17 @@
      "slot": "WILD",
      "name": "Giuliano Simeone",
      "pos": "RMF",
-     "rating": 96.52,
+     "rating": 96.92,
      "number": 16,
-     "card_type": "Highlight",
-     "since": "2026-10-10",
-     "days": 58,
+     "card_type": "Showtime",
+     "since": "2026-12-06",
+     "days": 1,
      "tenureRank": 0,
      "callups": 2,
      "joined": "2026-06-09",
      "img": "https://img.a.transfermarkt.technology/portrait/big/742201-1741120599.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/742201",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/52902991380314_l.png"
+     "card": "https://efimg.com/efootballhub22/images/player_cards/106798388494170_l.png"
     },
     {
      "squad": "second",
