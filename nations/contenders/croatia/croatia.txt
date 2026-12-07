@@ -3,14 +3,14 @@ First Squad
 Starters:
   SLOT  PLAYER             POS  RATING  NO.
   CF    Ante Budimir       CF    93.98  #11
-  LWF   Ivan Perisic       LMF   94.38  #14
+  LWF   Martin Baturina    LMF   94.04  #16
   RWF   Marco Pasalic      RWF   94.24  #19
   AMF   Nikola Vlašić      AMF   94.99  #13
   CMF   Luka Modrić        CMF   98.25  #10
   DMF   Petar Sučić        DMF   93.75  #17
-  LB    Josko Gvardiol     LB    95.77  #4
+  LB    Ivan Perisic       LB    93.99  #14
+  CB    Josko Gvardiol     CB    95.36  #4
   CB    Luka Vuskovic      CB    94.56  #3
-  CB    Martin Erlić       CB    93.06  #25
   RB    Josip Stanisic     RB    94.10  #2
   GK    Dominik Livakovic  GK    94.29  #1
 
@@ -22,10 +22,10 @@ Substitutes:
   AMF   Mario Pašalić      AMF   94.26  #15
   CMF   Mateo Kovacic      CMF   94.19  #8
   DMF   Nikola Moro        DMF   93.15  #7
-  LB    Domagoj Bradarić   LB    72.50  #16
+  LB    Domagoj Bradarić   LB    72.50  #24
+  CB    Martin Erlić       CB    93.06  #25
   CB    Josip Sutalo       CB    76.06  #6
-  CB    Marin Pongracic    CB    75.70  #22
-  RB    Kristijan Jakic    DMF   73.31  #18
+  RB    Ivan Smolcic       RB    70.37  #22
   GK    Dominik Kotarski   GK    74.64  #23
 
 Wildcard:
@@ -38,14 +38,14 @@ Starters:
   SLOT  PLAYER             POS  RATING  NO.
   CF    Bruno Petkovic     CF    74.39  #7
   LWF   VACANT
-  RWF   VACANT
+  RWF   Ivan Perisic       RWF   93.94  #14
   AMF   Petar Sučić        AMF   93.99  #17
   CMF   Martin Baturina    CMF   94.17  #16
   DMF   Luka Modrić        DMF   94.05  #10
-  LB    Ivan Perisic       LB    93.99  #14
-  CB    Josko Gvardiol     CB    95.36  #4
+  LB    Josko Gvardiol     LB    94.01  #4
+  CB    Marin Pongracic    CB    75.70  #3
   CB    Duje Caleta-Car    CB    72.45  #5
-  RB    Ivan Smolcic       RB    70.37  #13
+  RB    VACANT
   GK    Ivor Pandur        GK    73.89  #12
 
 Substitutes:
@@ -55,7 +55,7 @@ Substitutes:
   RWF   VACANT
   AMF   Toni Fruk          AMF   70.47  #19
   CMF   Nikola Moro        CMF   74.88  #8
-  DMF   Toma Bašić         CMF   72.49  #11
+  DMF   Kristijan Jakic    DMF   73.31  #18
   LB    VACANT
   CB    Filip Uremovic     CB    71.97  #2
   CB    VACANT
@@ -64,4 +64,4 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
-  WILD  VACANT
+  WILD  Toma Bašić         CMF   72.49  #11
