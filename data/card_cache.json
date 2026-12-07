@@ -8252,15 +8252,15 @@
    "type": "Pinned",
    "rating": "95.36"
   },
-  "croatia|josko gvardiol|LB|Highlight|95": {
-   "asof": "2026-03-22",
-   "id": "52869705368672",
-   "max": null,
-   "ovr": null,
-   "status": "confirmed",
-   "t": "2026-11-22",
-   "type": "Pinned",
-   "rating": "95.77"
+  "croatia|josko gvardiol|LB|Highlight|94": {
+   "id": "105905303716960",
+   "type": "Highlight",
+   "ovr": 94,
+   "max": 94,
+   "rating": "94.01",
+   "status": "likely",
+   "t": "2026-12-07",
+   "asof": "2026-12-06"
   },
   "croatia|karlo letica|GK|Standard|72": {
    "id": "125369",
