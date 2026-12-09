@@ -66,3 +66,37 @@ Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
   WILD  Mike Penders            GK    75.63  #13
   WILD  Christian Benteke       CF    74.26  #20
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Benito Raman            CF    71.24  #21
+  LWF   Leandro Trossard        LWF   77.85  #10
+  RWF   Cyril Ngonge            RWF   74.06  #22
+  AMF   Charles De Ketelaere    AMF   94.99  #17
+  CMF   Bryan Heynen            CMF   74.59  #19
+  DMF   Charles Vanhoutte       DMF   73.30  #15
+  LB    VACANT
+  CB    Christian Kabasele      CB    74.10  #18
+  CB    Matte Smets             CB    73.53  #23
+  RB    VACANT
+  GK    Davy Roef               GK    73.89  #1
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Dante Vanzeir           CF    71.23  #16
+  LWF   Malick Fofana           LWF   75.50  #9
+  RWF   Julien Duranville       LWF   72.06  #14
+  AMF   Yari Verschaeren        AMF   71.29  #11
+  CMF   Arne Engels             CMF   74.03  #8
+  DMF   Birger Verstraete       DMF   70.77  #7
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    Arnaud Bodart           GK    73.64  #12
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  Jari De Busser          GK    72.32  #13

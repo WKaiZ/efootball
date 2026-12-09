@@ -142,29 +142,32 @@ conda activate "$ENV_NAME"
 
 cd "$ROOT_DIR"
 
-exec 9>>"$ROOT_DIR/.workflow.lock"
 export EFOOTBALL_WORKFLOW_LOCK_HELD=1
+
+run_country() {
+  local country="$1"
+  exec 8>>"$ROOT_DIR/.workflow.active"
+  python common/runlock.py shared 8
+  python scripts/fetch_number.py ${fetch_args[@]+"${fetch_args[@]}"} "$country"
+  python scripts/fetch_game_data.py "$country"
+  if [ -z "$LINEUP_ONLY_FLAG" ]; then
+    if [ -n "$RESCRAPE_FLAG" ]; then
+      python scripts/standard_numbers.py "$country" --clear
+    fi
+    python scripts/fill_standard.py "$country"
+    python scripts/prune_unconsidered_standard.py "$country"
+    python scripts/draft_gameplan.py "$country"
+  fi
+  exec 8>&-
+  if [ -z "$LINEUP_ONLY_FLAG" ]; then
+    python common/runlock.py prune
+  fi
+}
 
 for country in "${countries[@]}"; do
   group="$(find "$ROOT_DIR/nations" -mindepth 2 -maxdepth 2 -type d -name "$country" 2>/dev/null | head -n 1 | xargs -n 1 dirname | xargs -n 1 basename)" || group=""
   echo
   printf '%s · %s\n' "$country" "${group:-unknown}"
   printf '%s\n' "$(printf '─%.0s' $(seq 1 56))"
-
-  python common/runlock.py acquire 9 "run_workflow.sh pid $$: $country"
-  python scripts/fetch_number.py ${fetch_args[@]+"${fetch_args[@]}"} "$country"
-  python scripts/fetch_game_data.py "$country"
-  if [ -n "$LINEUP_ONLY_FLAG" ]; then
-    python common/runlock.py release 9
-    continue
-  fi
-  if [ -n "$RESCRAPE_FLAG" ]; then
-    python scripts/standard_numbers.py "$country" --clear
-  fi
-  python scripts/fill_standard.py "$country"
-  python scripts/prune_unconsidered_standard.py "$country"
-  python scripts/draft_gameplan.py "$country"
-
-  python scripts/prune_db.py
-  python common/runlock.py release 9
+  run_country "$country"
 done

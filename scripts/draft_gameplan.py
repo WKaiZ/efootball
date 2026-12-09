@@ -247,7 +247,7 @@ def render_lines(lines):
 
 
 def main():
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=600)
     try:
         country_folder = sys.argv[1] if len(sys.argv) > 1 else "belgium"
         country_name = os.path.basename(os.path.normpath(country_folder.strip()))

@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
   WILD  Jonas Omlin          GK    74.12  #1
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Dan Ndoye            RMF   93.40  #11
+  LWF   Christian Witzig     LMF   69.43  #6
+  RWF   Samuel Ballet        RWF   71.25  #9
+  AMF   Alvyn Sanches        AMF   71.47  #23
+  CMF   Filip Ugrinic        CMF   74.25  #15
+  DMF   Sandro Lauper        DMF   72.07  #8
+  LB    VACANT
+  CB    Adrian Bajrami       CB    72.25  #3
+  CB    Gregory Wüthrich     CB    70.81  #22
+  RB    Zachary Athekame     RB    71.93  #16
+  GK    Anthony Racioppi     GK    73.49  #1
+
+Substitutes:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Andi Zeqiri          CF    72.30  #14
+  LWF   Joel Monteiro        RMF   71.06  #19
+  RWF   Albian Ajeti         CF    68.84  #17
+  AMF   VACANT
+  CMF   Simon Sohm           CMF   71.72  #7
+  DMF   VACANT
+  LB    VACANT
+  CB    Stefan Gartenmann    CB    70.18  #26
+  CB    Roggerio Nyakossi    CB    67.80  #5
+  RB    Sascha Britschgi     RB    71.15  #2
+  GK    Marvin Keller        GK    72.51  #21
+
+Wildcard:
+  SLOT  PLAYER               POS  RATING  NO.
+  WILD  David von Ballmoos   GK    71.10  #12

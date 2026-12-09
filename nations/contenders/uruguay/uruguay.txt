@@ -1,68 +1,106 @@
 First Squad
 
 Starters:
-  SLOT  PLAYER                  POS  RATING  NO.
-  CF    Luis Suárez             CF    98.73  #9
-  LWF   Darwin Núñez            CF    97.19  #11
-  RWF   Facundo Torres          RWF   94.23  #21
-  AMF   Giorgian de Arrascaeta  AMF   93.85  #10
-  CMF   Federico Valverde       CMF   98.93  #8
-  DMF   Manuel Ugarte           DMF   94.12  #5
-  LB    Mathías Olivera         LB    95.01  #16
-  CB    Ronald Araujo           CB    96.80  #4
-  CB    Leandro Cabrera         CB    92.93  #19
-  RB    Santiago Mouriño        RB    93.48  #15
-  GK    Fernando Muslera        GK    94.30  #23
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Luis Suárez              CF    98.73  #9
+  LWF   Darwin Núñez             CF    97.19  #11
+  RWF   Facundo Torres           RWF   94.23  #21
+  AMF   Giorgian de Arrascaeta   AMF   93.85  #10
+  CMF   Federico Valverde        CMF   98.93  #8
+  DMF   Manuel Ugarte            DMF   94.12  #5
+  LB    Mathías Olivera          LB    95.01  #16
+  CB    Ronald Araujo            CB    96.80  #4
+  CB    Leandro Cabrera          CB    92.93  #19
+  RB    Santiago Mouriño         RB    93.48  #15
+  GK    Fernando Muslera         GK    94.30  #23
 
 Substitutes:
-  SLOT  PLAYER                  POS  RATING  NO.
-  CF    Martín Satriano         CF    93.09  #26
-  LWF   Brian Rodríguez         LWF   73.61  #18
-  RWF   Cristian Olivera        RWF   73.66  #6
-  AMF   Rodrigo Zalazar         AMF   76.87  #17
-  CMF   Nicolás de la Cruz      CMF   95.32  #7
-  DMF   Lucas Torreira          DMF   78.11  #14
-  LB    Joaquín Piquerez        LB    94.91  #22
-  CB    José María Giménez      CB    78.24  #2
-  CB    Santiago Bueno          CB    74.38  #24
-  RB    Guillermo Varela        RB    91.99  #13
-  GK    Thiago Cardozo          GK    76.60  #12
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Martín Satriano          CF    93.09  #26
+  LWF   Brian Rodríguez          LWF   73.61  #18
+  RWF   Cristian Olivera         RWF   73.66  #6
+  AMF   Rodrigo Zalazar          AMF   76.87  #17
+  CMF   Nicolás de la Cruz       CMF   95.32  #7
+  DMF   Lucas Torreira           DMF   78.11  #14
+  LB    Joaquín Piquerez         LB    94.91  #22
+  CB    José María Giménez       CB    78.24  #2
+  CB    Santiago Bueno           CB    74.38  #24
+  RB    Guillermo Varela         RB    91.99  #13
+  GK    Thiago Cardozo           GK    76.60  #12
 
 Wildcard:
-  SLOT  PLAYER                  POS  RATING  NO.
-  WILD  Maximiliano Araujo      LB    93.98  #20
+  SLOT  PLAYER                   POS  RATING  NO.
+  WILD  Maximiliano Araujo       LB    93.98  #20
 
 Second Squad
 
 Starters:
-  SLOT  PLAYER                  POS  RATING  NO.
-  CF    Diego Forlán            CF    98.33  #10
-  LWF   Maximiliano Araujo      LMF   93.96  #20
-  RWF   Agustín Canobbio        RMF   93.00  #19
-  AMF   Wiston Fernández        CMF   70.29  #7
-  CMF   Nahitan Nández          CMF   75.09  #14
-  DMF   Rodrigo Bentancur       DMF   77.50  #6
-  LB    Matías Viña             LB    73.88  #17
-  CB    Santiago Mouriño        CB    74.30  #15
-  CB    Sebastian Caceres       CB    73.74  #3
-  RB    Federico Valverde       RB    95.52  #8
-  GK    Sergio Rochet           GK    75.67  #1
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Diego Forlán             CF    98.33  #10
+  LWF   Maximiliano Araujo       LMF   93.96  #20
+  RWF   Agustín Canobbio         RMF   93.00  #19
+  AMF   Wiston Fernández         CMF   70.29  #7
+  CMF   Nahitan Nández           CMF   75.09  #14
+  DMF   Rodrigo Bentancur        DMF   77.50  #6
+  LB    Matías Viña              LB    73.88  #17
+  CB    Santiago Mouriño         CB    74.30  #15
+  CB    Sebastian Caceres        CB    73.74  #3
+  RB    Federico Valverde        RB    95.52  #8
+  GK    Sergio Rochet            GK    75.67  #1
 
 Substitutes:
-  SLOT  PLAYER                  POS  RATING  NO.
-  CF    Federico Viñas          CF    74.11  #21
-  LWF   Christhian Stuani       CF    73.16  #11
-  RWF   Matías Abaldo           RWF   73.49  #22
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Federico Viñas           CF    74.11  #21
+  LWF   Christhian Stuani        CF    73.16  #11
+  RWF   Matías Abaldo            RWF   73.49  #22
   AMF   VACANT
-  CMF   Gabriel Neves           CMF   74.04  #18
-  DMF   Mauro Arambarri         DMF   76.15  #5
-  LB    Juan Manuel Sanabria    LB    73.70  #25
-  CB    Sebastián Boselli       CB    73.41  #29
-  CB    Federico Ricca          CB    73.07  #2
-  RB    Giovanni González       RB    73.17  #13
-  GK    Santiago Mele           GK    74.55  #12
+  CMF   Gabriel Neves            CMF   74.04  #18
+  DMF   Mauro Arambarri          DMF   76.15  #5
+  LB    Juan Manuel Sanabria     LB    73.70  #25
+  CB    Sebastián Boselli        CB    73.41  #29
+  CB    Federico Ricca           CB    73.07  #2
+  RB    Giovanni González        RB    73.17  #13
+  GK    Santiago Mele            GK    74.55  #12
 
 Wildcard:
-  SLOT  PLAYER                  POS  RATING  NO.
-  WILD  Cristopher Fiermarín    GK    74.03  #23
-  WILD  Jose Luis Rodriguez     RB    72.94  #4
+  SLOT  PLAYER                   POS  RATING  NO.
+  WILD  Cristopher Fiermarín     GK    74.03  #23
+  WILD  Jose Luis Rodriguez      RB    72.94  #4
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Miguel Merentiel         CF    76.23  #19
+  LWF   Joaquín Lavega           LWF   69.29  #17
+  RWF   Federico Valverde        RMF   96.02  #8
+  AMF   VACANT
+  CMF   Fabricio Díaz            CMF   70.08  #22
+  DMF   Emiliano Martinez        DMF   73.32  #15
+  LB    Marcelo Saracchi         LB    72.30  #3
+  CB    Juan Rodríguez Vega      CB    71.19  #24
+  CB    Facundo González         CB    70.65  #26
+  RB    Agustín Sant'Anna        RB    73.13  #14
+  GK    Mauro Silveira           GK    72.88  #1
+
+Substitutes:
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Michael Santos           CF    73.00  #20
+  LWF   David Terans             SS    75.07  #21
+  RWF   Agustín Canobbio         RWF   74.00  #18
+  AMF   Nicolás López            SS    73.06  #7
+  CMF   VACANT
+  DMF   Facundo Bernal           DMF   71.74  #5
+  LB    VACANT
+  CB    Hugo Magallanes          CB    70.04  #2
+  CB    VACANT
+  RB    Mateo Ponte              RB    71.83  #28
+  GK    Ignacio de Arruabarrena  GK    72.67  #12
+
+Wildcard:
+  SLOT  PLAYER                   POS  RATING  NO.
+  WILD  Agustin Alvarez          CF    72.33  #9
+  WILD  Facundo Pellistri        RWF   71.48  #11
+  WILD  Gastón Guruceaga         GK    71.01  #23
+  WILD  Luciano Rodríguez        CF    70.69  #25
+  WILD  Kevin Amaro              RB    70.56  #4

@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
   WILD  Toma Bašić         CMF   72.49  #11
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    Matija Frigan      CF    71.20  #20
+  LWF   Ivan Perisic       LMF   94.38  #14
+  RWF   VACANT
+  AMF   Martin Baturina    AMF   93.99  #16
+  CMF   Petar Sučić        CMF   93.99  #17
+  DMF   VACANT
+  LB    VACANT
+  CB    Toni Datkovic      CB    69.75  #4
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER             POS  RATING  NO.
+  WILD  VACANT

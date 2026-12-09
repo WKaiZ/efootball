@@ -64,4 +64,41 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
-  WILD  Demba Thiam            GK    70.68  #30
+  WILD  Abdoulaye Ndiaye       CB    70.83  #10
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Mbaye Diagne           CF    73.53  #9
+  LWF   Cheikh Sabaly          LWF   72.41  #12
+  RWF   Ismaïla Sarr           RMF   93.52  #18
+  AMF   VACANT
+  CMF   Habib Diarra           CMF   74.24  #21
+  DMF   Nampalys Mendy         DMF   71.42  #6
+  LB    Layousse Samb          LB    65.80  #13
+  CB    Sadibou Sané           CB    71.60  #4
+  CB    Formose Mendy          CB    70.39  #2
+  RB    Bouna Sarr             RB    70.31  #20
+  GK    Demba Thiam            GK    70.68  #30
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Cherif Ndiaye          CF    72.39  #15
+  LWF   Ousseynou Niang        LWF   71.76  #22
+  RWF   Keita Baldé            CF    72.03  #7
+  AMF   Samba Diba             CMF   66.50  #8
+  CMF   Dominique Mendy        CMF   67.33  #10
+  DMF   Mamadou Loum           DMF   68.75  #14
+  LB    Assane Dioussé         DMF   68.44  #24
+  CB    Massiré Sylla          CB    68.84  #29
+  CB    VACANT
+  RB    VACANT
+  GK    Mamour Ndiaye          GK    68.65  #16
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  Mame Thiam             CF    72.32  #27
+  WILD  M'Baye Niang           CF    71.40  #19
+  WILD  Pape Sy                GK    68.63  #23
+  WILD  Mamadou Lamine Camara  DMF   67.49  #28

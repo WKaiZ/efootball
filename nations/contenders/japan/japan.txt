@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
   WILD  Shunsuke Nakamura  AMF   96.64  #14
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    Koki Ogawa         CF    95.34  #19
+  LMF   Ryunosuke Sato     LMF   93.07  #27
+  RWF   Junya Ito          RWF   94.46  #14
+  AMF   Takefusa Kubo      AMF   96.71  #20
+  CMF   Shunta Tanaka      DMF   93.85  #3
+  DMF   Wataru Endo        DMF   95.06  #6
+  LB    Ryoya Ogawa        LB    70.73  #16
+  CB    Yugo Tatsuta       CB    91.98  #22
+  CB    Tsukasa Shiotani   CB    90.72  #18
+  RB    Yuto Nagatomo      LMF   92.33  #5
+  GK    Tomoki Hayakawa    GK    96.23  #23
+
+Substitutes:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    Yoichiro Kakitani  CF    93.97  #11
+  LMF   Daiki Suga         LMF   71.00  #2
+  RWF   Ritsu Doan         RWF   78.22  #10
+  AMF   Yuito Suzuki       AMF   94.23  #8
+  CMF   Reo Hatate         CMF   75.03  #21
+  DMF   Ao Tanaka          DMF   92.85  #17
+  LB    Daiki Sugioka      LB    69.23  #13
+  CB    Ko Itakura         CB    75.28  #4
+  CB    Junnosuke Suzuki   CB    71.83  #25
+  RB    Ryoya Morishita    RB    72.33  #24
+  GK    Keisuke Osako      GK    94.37  #12
+
+Wildcard:
+  SLOT  PLAYER             POS  RATING  NO.
+  WILD  Yuki Soma          AMF   93.60  #7

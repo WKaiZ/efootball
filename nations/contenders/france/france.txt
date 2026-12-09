@@ -65,3 +65,38 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                POS  RATING  NO.
   WILD  Maghnes Akliouche     RMF   95.45  #25
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Éric Cantona          CF    99.67  #18
+  LWF   Lucas Da Cunha        LWF   93.32  #21
+  RWF   Michael Olise         RWF   97.00  #11
+  SS    Antoine Griezmann     SS    97.99  #7
+  CMF   Eduardo Camavinga     CMF   95.07  #6
+  DMF   Boubacar Kamara       DMF   95.46  #14
+  LB    Mikaël Silvestre      LB    93.78  #13
+  CB    Leny Yoro             CB    95.55  #17
+  CB    Loïc Badé             CB    95.53  #4
+  RB    Nordi Mukiele         RB    93.98  #5
+  GK    Lucas Chevalier       GK    94.29  #23
+
+Substitutes:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Ousmane Dembélé       CF    99.48  #12
+  LWF   Bradley Barcola       LWF   79.97  #25
+  RWF   Florian Thauvin       RWF   94.33  #8
+  SS    Désiré Doué           SS    97.33  #20
+  CMF   Mattéo Guendouzi      CMF   94.98  #19
+  DMF   VACANT
+  LB    Ferland Mendy         LB    93.67  #3
+  CB    Benjamin Pavard       CB    94.56  #2
+  CB    Jérémy Jacquet        CB    94.53  #22
+  RB    Jonathan Clauss       RB    93.04  #15
+  GK    Guillaume Restes      GK    75.91  #1
+
+Wildcard:
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  Olivier Giroud        CF    94.00  #9
+  WILD  Maxence Lacroix       CB    93.57  #26

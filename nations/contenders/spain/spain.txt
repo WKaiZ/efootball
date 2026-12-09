@@ -1,67 +1,101 @@
 First Squad
 
 Starters:
-  SLOT  PLAYER            POS  RATING  NO.
-  CF    Raúl              CF    98.86  #7
-  LMF   Andrés Iniesta    LMF  100.29  #6
-  RWF   Lamine Yamal      RWF   99.72  #10
-  AMF   Dani Olmo         AMF   97.79  #21
-  CMF   Xavi              CMF   98.16  #8
-  DMF   Rodri             DMF   99.11  #16
-  LB    Marc Cucurella    LB    99.01  #22
-  CB    Gerard Piqué      CB    98.90  #3
-  CB    Pau Cubarsí       CB    97.54  #5
-  RB    Albert Ferrer     RB    96.99  #2
-  GK    Unai Simón        GK    99.79  #23
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Raúl                CF    98.86  #7
+  LMF   Andrés Iniesta      LMF  100.29  #6
+  RWF   Lamine Yamal        RWF   99.72  #10
+  AMF   Dani Olmo           AMF   97.79  #21
+  CMF   Xavi                CMF   98.16  #8
+  DMF   Rodri               DMF   99.11  #16
+  LB    Marc Cucurella      LB    99.01  #22
+  CB    Gerard Piqué        CB    98.90  #3
+  CB    Pau Cubarsí         CB    97.54  #5
+  RB    Albert Ferrer       RB    96.99  #2
+  GK    Unai Simón          GK    99.79  #23
 
 Substitutes:
-  SLOT  PLAYER            POS  RATING  NO.
-  CF    Diego Costa       CF    98.81  #19
-  LMF   Nico Williams     LMF   96.40  #17
-  RWF   Ferran Torres     CF    96.88  #18
-  AMF   Mikel Merino      AMF   95.53  #15
-  CMF   Pedri             CMF   97.43  #20
-  DMF   Xabi Alonso       DMF   96.19  #14
-  LB    Sergi Barjuan     LB    98.36  #11
-  CB    Dean Huijsen      CB    96.56  #4
-  CB    Yeray Álvarez     CB    95.10  #26
-  RB    Pedro Porro       RB    94.61  #12
-  GK    Joan García       GK    99.09  #13
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Diego Costa         CF    98.81  #19
+  LMF   Nico Williams       LMF   96.40  #17
+  RWF   Ferran Torres       CF    96.88  #18
+  AMF   Mikel Merino        AMF   95.53  #15
+  CMF   Pedri               CMF   97.43  #20
+  DMF   Xabi Alonso         DMF   96.19  #14
+  LB    Sergi Barjuan       LB    98.36  #11
+  CB    Dean Huijsen        CB    96.56  #4
+  CB    Yeray Álvarez       CB    95.10  #26
+  RB    Pedro Porro         RB    94.61  #12
+  GK    Joan García         GK    99.09  #13
 
 Wildcard:
-  SLOT  PLAYER            POS  RATING  NO.
-  WILD  David Raya        GK    98.82  #1
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  David Raya          GK    98.82  #1
 
 Second Squad
 
 Starters:
-  SLOT  PLAYER            POS  RATING  NO.
-  CF    David Villa       CF    98.57  #7
-  LWF   Álex Baena        LWF   96.32  #15
-  RMF   Lamine Yamal      RMF   98.94  #10
-  AMF   Oihan Sancet      AMF   96.61  #19
-  CMF   Andrés Iniesta    CMF   97.70  #6
-  DMF   Sergio Busquets   DMF   98.11  #5
-  LB    Jordi Alba        LB    97.74  #18
-  CB    Eric García       CB    95.96  #4
-  CB    Marc Pubill       CB    95.57  #2
-  RB    Marcos Llorente   RB    96.97  #14
-  GK    Iker Casillas     GK    98.59  #1
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    David Villa         CF    98.57  #7
+  LWF   Álex Baena          LWF   96.32  #15
+  RMF   Lamine Yamal        RMF   98.94  #10
+  AMF   Oihan Sancet        AMF   96.61  #19
+  CMF   Andrés Iniesta      CMF   97.70  #6
+  DMF   Sergio Busquets     DMF   98.11  #5
+  LB    Jordi Alba          LB    97.74  #18
+  CB    Eric García         CB    95.96  #4
+  CB    Marc Pubill         CB    95.57  #2
+  RB    Marcos Llorente     RB    96.97  #14
+  GK    Iker Casillas       GK    98.59  #1
 
 Substitutes:
-  SLOT  PLAYER            POS  RATING  NO.
-  CF    Fernando Torres   CF    98.11  #9
-  LWF   Ferran Torres     LWF   95.99  #21
-  RMF   Pedro Porro       RMF   95.01  #12
-  AMF   Marco Asensio     AMF   95.97  #11
-  CMF   Thiago Alcántara  CMF   95.98  #22
-  DMF   Xavi              DMF   97.06  #8
-  LB    Alejandro Balde   LB    95.80  #3
-  CB    Marcos Alonso     CB    94.91  #17
-  CB    Aymeric Laporte   CB    94.54  #24
-  RB    Óscar Mingueza    RB    76.14  #16
-  GK    Josep Martínez    GK    95.15  #13
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Fernando Torres     CF    98.11  #9
+  LWF   Ferran Torres       LWF   95.99  #21
+  RMF   Pedro Porro         RMF   95.01  #12
+  AMF   Marco Asensio       AMF   95.97  #11
+  CMF   Thiago Alcántara    CMF   95.98  #22
+  DMF   Xavi                DMF   97.06  #8
+  LB    Alejandro Balde     LB    95.80  #3
+  CB    Marcos Alonso       CB    94.91  #17
+  CB    Aymeric Laporte     CB    94.54  #24
+  RB    Óscar Mingueza      RB    76.14  #16
+  GK    Josep Martínez      GK    95.15  #13
 
 Wildcard:
-  SLOT  PLAYER            POS  RATING  NO.
-  WILD  Nico Williams     LWF   95.76  #20
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  Nico Williams       LWF   95.76  #20
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Fernando Morientes  CF    97.96  #10
+  LWF   Andrés Iniesta      LWF   93.71  #6
+  RWF   Yéremy Pino         SS    95.33  #11
+  AMF   Raúl                AMF   96.98  #7
+  CMF   Guti                CMF   97.40  #14
+  DMF   Pep Guardiola       DMF   96.05  #4
+  LB    Fran García         LB    95.38  #17
+  CB    Carles Puyol        CB    95.87  #5
+  CB    Robin Le Normand    CB    94.98  #3
+  RB    Marc Pubill         RB    95.06  #2
+  GK    Álex Remiro         GK    95.02  #13
+
+Substitutes:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Gerard Moreno       CF    95.17  #9
+  LWF   Victor Munoz        LWF   93.19  #19
+  RWF   Isco                AMF   94.99  #22
+  AMF   Álex Baena          AMF   95.22  #15
+  CMF   Fabián Ruiz         CMF   95.97  #8
+  DMF   Martín Zubimendi    DMF   95.98  #18
+  LB    Alejandro Grimaldo  LB    94.98  #12
+  CB    Marc Bartra         CB    93.94  #21
+  CB    Iñigo Martínez      CB    77.49  #16
+  RB    Daniel Carvajal     RB    75.87  #20
+  GK    Kepa Arrizabalaga   GK    93.37  #1
+
+Wildcard:
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  Fermín López        AMF   95.07  #25

@@ -6,7 +6,7 @@ from jersey_fetch.names import normalize_name, nation_country_names_for_filter, 
 
 
 def init_db():
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=600)
     cur = conn.cursor()
     cur.execute(
         """

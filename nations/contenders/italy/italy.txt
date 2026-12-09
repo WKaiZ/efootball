@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
   WILD  Alex Meret             GK    95.11  #26
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Roberto Baggio         CF    96.94  #10
+  LWF   Mattia Zaccagni        LWF   95.99  #20
+  RWF   Domenico Berardi       RWF   93.34  #11
+  AMF   Nicolò Zaniolo         AMF   95.92  #18
+  CMF   Tommaso Pobega         CMF   93.26  #4
+  DMF   Sandro Tonali          DMF   96.44  #8
+  LB    Riccardo Calafiori     LB    96.53  #5
+  CB    Alessandro Buongiorno  CB    95.28  #23
+  CB    Alessandro Bastoni     CB    95.00  #6
+  RB    Giovanni Di Lorenzo    RB    95.14  #22
+  GK    Marco Carnesecchi      GK    96.73  #12
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Gianluca Scamacca      CF    95.43  #9
+  LWF   Pio Esposito           CF    95.22  #15
+  RWF   Samuele Inácio         SS    93.21  #19
+  AMF   Lorenzo Pellegrini     AMF   93.99  #7
+  CMF   Fabio Miretti          CMF   73.92  #24
+  DMF   Demetrio Albertini     DMF   96.16  #14
+  LB    Federico Dimarco       LB    94.23  #13
+  CB    Giorgio Scalvini       CB    94.78  #3
+  CB    Gianluca Mancini       CB    94.01  #17
+  RB    Raoul Bellanova        RB    94.20  #2
+  GK    Wladimiro Falcone      GK    93.97  #21
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  Bryan Cristante        DMF   94.34  #16

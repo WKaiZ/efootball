@@ -15,7 +15,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=600)
     try:
         referenced = {str(r[0]) for r in conn.execute("SELECT DISTINCT player_id FROM game_data")}
         if not referenced:

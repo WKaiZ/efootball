@@ -237,7 +237,7 @@ def main():
         print(f"Players file not found: {txt_path}")
         sys.exit(1)
 
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=600)
     try:
         init_db(conn)
         name_map, ambiguous_names = load_player_id_map(conn)

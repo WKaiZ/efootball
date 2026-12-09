@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import cachedb
 import cardfetch
 import clubs
+from common import runlock
 import efhub
 import fetch_game_data
 import identity
@@ -1105,7 +1106,7 @@ def load_memory_game_data(conn, country, rows):
 
 
 def set_player_name(pid, name):
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=600)
     try:
         with conn:
             if conn.execute("SELECT 1 FROM players WHERE player_id = ?", (str(pid),)).fetchone():
@@ -1201,7 +1202,22 @@ def still_open(t, sim):
         if i >= 1 + squad_sim._vacancies(sq):
             return False
         return _same(cur[i] if i < len(cur) else None, b)
-    return any(s["slot"] == t["slot"] and _same(s["occupant"], b) for s in sq[t["section"]] or [])
+    slots = [s for s in sq[t["section"]] or [] if s["slot"] == t["slot"]]
+    if any(_same(s["occupant"], b) for s in slots):
+        return True
+    return any(_reopen_upgrade(t, s["occupant"], sq) for s in slots)
+
+
+def _reopen_upgrade(t, occ, sq):
+    if occ is None or squad_sim._standard(occ):
+        return False
+    compact = t["section"] == "substitutes" and bool(sq["compact_bench"])
+    reason = upgrade_reason(t["section"], t["slot"], occ, compact)
+    if reason is None:
+        return False
+    slim = _slim(occ)
+    t.update(before=slim, after=slim, reason=f"upgrade: {reason}")
+    return True
 
 
 def upgrade_reason(section, label, occ, compact):
@@ -2489,6 +2505,11 @@ def reload_nation(country):
 
 
 def write_changes(country, plan, planned, pending_before, out=print, verbose=False):
+    with runlock.section(f"write_changes {country}"):
+        return _write_changes(country, plan, planned, pending_before, out, verbose)
+
+
+def _write_changes(country, plan, planned, pending_before, out=print, verbose=False):
     players_path = resolve_players_file(country)
     for p in planned:
         if p.get("db_name"):
@@ -2691,6 +2712,11 @@ def espn_row(p):
 def seed_espn_caches(country, added, out=print):
     if not added:
         return
+    with runlock.section(f"seed_espn_caches {country}"):
+        _seed_espn_caches(country, added, out)
+
+
+def _seed_espn_caches(country, added, out=print):
     raw_cache, raw_names = _read_bytes(CARD_CACHE_PATH), _read_bytes(CARD_NAMES_PATH)
     cache, stats, seeded = update_card_cache(country, [], added, raw_cache, date.today().isoformat())
     names, alias_added, notes = update_card_names(country, added, raw_names)
@@ -2767,6 +2793,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    from common import runlock
     runlock.hold()
     main()

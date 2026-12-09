@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
   WILD  David Beckham           CMF   98.06  #7
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Harry Kane              CF    97.43  #9
+  LMF   Jesse Lingard           LMF   95.07  #10
+  RWF   Bukayo Saka             RWF   96.91  #25
+  AMF   Cole Palmer             AMF   96.78  #20
+  CMF   Bryan Robson            CMF   97.84  #7
+  DMF   Jordan Henderson        DMF   96.28  #14
+  LB    Lewis Hall              LB    94.08  #3
+  CB    Ezri Konsa              CB    95.57  #5
+  CB    Lewis Dunk              CB    95.00  #15
+  RB    Tino Livramento         RB    93.40  #12
+  GK    James Trafford          GK    76.13  #13
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Ollie Watkins           CF    79.13  #21
+  LMF   Jack Grealish           LMF   93.95  #19
+  RWF   Phil Foden              RWF   96.16  #17
+  AMF   James Maddison          AMF   95.20  #11
+  CMF   Paul Scholes            CMF   97.33  #8
+  DMF   Marc Guéhi              DMF   95.41  #16
+  LB    Myles Lewis-Skelly      LB    92.94  #22
+  CB    Fikayo Tomori           CB    94.99  #18
+  CB    Jarell Quansah          CB    94.03  #6
+  RB    Kieran Trippier         RB    74.68  #2
+  GK    Aaron Ramsdale          GK    75.40  #1
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  Jarrod Bowen            RMF   96.02  #23

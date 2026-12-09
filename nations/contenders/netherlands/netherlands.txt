@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                    POS  RATING  NO.
   WILD  Ruud van Nistelrooy       CF    95.78  #9
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                    POS  RATING  NO.
+  SS    Dennis Bergkamp           SS   100.68  #10
+  LWF   Memphis Depay             CF    94.60  #17
+  RWF   Steven Berghuis           RWF   93.93  #11
+  SS    Ruud Gullit               SS    98.08  #7
+  CMF   Joey Veerman              CMF   93.82  #8
+  DMF   Frenkie de Jong           DMF   95.88  #21
+  LB    Quilindschy Hartman       LB    74.16  #12
+  CB    Sven Botman               CB    94.99  #14
+  CB    Teun Koopmeiners          CB    93.99  #20
+  RB    Jordan Teze               RB    92.13  #3
+  GK    Nick Olij                 GK    75.46  #13
+
+Substitutes:
+  SLOT  PLAYER                    POS  RATING  NO.
+  SS    Joshua Zirkzee            SS    73.59  #9
+  LWF   Ruben van Bommel          LWF   73.88  #19
+  RWF   Calvin Stengs             RWF   72.96  #18
+  SS    Steven Bergwijn           AMF   73.34  #25
+  CMF   Donny van de Beek         CMF   93.18  #16
+  DMF   Ryan Gravenberch          DMF   95.68  #6
+  LB    Tyrell Malacia            LB    72.39  #5
+  CB    Sepp van den Berg         CB    75.42  #4
+  CB    Youri Baas                CB    74.45  #22
+  RB    Lutsharel Geertruida      RB    76.55  #2
+  GK    Marco Bizot               GK    74.87  #23
+
+Wildcard:
+  SLOT  PLAYER                    POS  RATING  NO.
+  WILD  Donyell Malen             CF    94.55  #15

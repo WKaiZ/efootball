@@ -1,67 +1,101 @@
 First Squad
 
 Starters:
-  SLOT  PLAYER             POS  RATING  NO.
-  CF    Raúl Jiménez       CF    93.90  #9
-  LWF   Hirving Lozano     LWF   73.22  #13
-  RWF   Roberto Alvarado   RWF   75.06  #18
-  AMF   Jordán Carrillo    AMF   72.26  #27
-  CMF   Erick Sanchez      CMF   74.67  #14
-  DMF   Edson Álvarez      DMF   76.14  #21
-  LB    Bryan González     LB    71.51  #11
-  CB    Rafa Márquez       CB    96.20  #4
-  CB    Israel Reyes       CB    74.18  #15
-  RB    Julián Araujo      RB    73.19  #22
-  GK    Luis Malagón       GK    75.55  #1
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Raúl Jiménez        CF    93.90  #9
+  LWF   Hirving Lozano      LWF   73.22  #13
+  RWF   Roberto Alvarado    RWF   75.06  #18
+  AMF   Jordán Carrillo     AMF   72.26  #27
+  CMF   Erick Sanchez       CMF   74.67  #14
+  DMF   Edson Álvarez       DMF   76.14  #21
+  LB    Bryan González      LB    71.51  #11
+  CB    Rafa Márquez        CB    96.20  #4
+  CB    Israel Reyes        CB    74.18  #15
+  RB    Julián Araujo       RB    73.19  #22
+  GK    Luis Malagón        GK    75.55  #1
 
 Substitutes:
-  SLOT  PLAYER             POS  RATING  NO.
-  CF    Julián Quiñones    CF    79.01  #16
-  LWF   Isaías Violante    LMF   71.19  #26
-  RWF   German Berterame   CF    76.29  #19
-  AMF   Santiago Sandoval  AMF   67.52  #28
-  CMF   Álvaro Fidalgo     CMF   74.21  #8
-  DMF   Luis Romo          DMF   75.17  #7
-  LB    Mateo Chávez       LB    71.40  #20
-  CB    Diego Campillo     CB    73.58  #3
-  CB    Johan Vasquez      CB    73.36  #5
-  RB    Kevin Álvarez      RB    73.01  #2
-  GK    Raúl Rangel        GK    73.85  #12
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Julián Quiñones     CF    79.01  #16
+  LWF   Isaías Violante     LMF   71.19  #26
+  RWF   German Berterame    CF    76.29  #19
+  AMF   Santiago Sandoval   AMF   67.52  #28
+  CMF   Álvaro Fidalgo      CMF   74.21  #8
+  DMF   Luis Romo           DMF   75.17  #7
+  LB    Mateo Chávez        LB    71.40  #20
+  CB    Diego Campillo      CB    73.58  #3
+  CB    Johan Vasquez       CB    73.36  #5
+  RB    Kevin Álvarez       RB    73.01  #2
+  GK    Raúl Rangel         GK    73.85  #12
 
 Wildcard:
-  SLOT  PLAYER             POS  RATING  NO.
-  WILD  Henry Martin       CF    75.14  #6
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  Henry Martin        CF    75.14  #6
 
 Second Squad
 
 Starters:
-  SLOT  PLAYER             POS  RATING  NO.
-  CF    Santiago Gimenez   CF    74.85  #11
-  LWF   Efraín Álvarez     AMF   70.28  #20
-  RWF   Hugo Camberos      RWF   69.41  #21
-  AMF   Omar Govea         CMF   72.37  #8
-  CMF   Brian Gutiérrez    CMF   73.79  #26
-  DMF   Alan Cervantes     DMF   73.31  #13
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Santiago Gimenez    CF    74.85  #11
+  LWF   Efraín Álvarez      AMF   70.28  #20
+  RWF   Hugo Camberos       RWF   69.41  #21
+  AMF   Omar Govea          CMF   72.37  #8
+  CMF   Brian Gutiérrez     CMF   73.79  #26
+  DMF   Alan Cervantes      DMF   73.31  #13
   LB    VACANT
-  CB    Ramón Juárez       CB    72.52  #15
-  CB    Luis Gabriel Rey   CB    67.89  #16
-  RB    Rodrigo Huescas    RB    72.26  #3
-  GK    Rodolfo Cota       GK    72.54  #12
+  CB    Ramón Juárez        CB    72.52  #15
+  CB    Luis Gabriel Rey    CB    67.89  #16
+  RB    Rodrigo Huescas     RB    72.26  #3
+  GK    Rodolfo Cota        GK    72.54  #12
 
 Substitutes:
-  SLOT  PLAYER             POS  RATING  NO.
-  CF    Ángel Sepúlveda    CF    73.33  #18
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Ángel Sepúlveda     CF    73.33  #18
   LWF   VACANT
   RWF   VACANT
   AMF   VACANT
-  CMF   Obed Vargas        CMF   73.38  #7
-  DMF   Jonathan González  DMF   69.98  #6
+  CMF   Obed Vargas         CMF   73.38  #7
+  DMF   Jonathan González   DMF   69.98  #6
   LB    VACANT
   CB    VACANT
   CB    VACANT
   RB    VACANT
-  GK    Álex Padilla       GK    71.10  #29
+  GK    Álex Padilla        GK    71.10  #29
 
 Wildcard:
-  SLOT  PLAYER             POS  RATING  NO.
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  VACANT
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Rogelio Funes Mori  CF    72.30  #11
+  LWF   VACANT
+  RWF   VACANT
+  AMF   Alexis Gutiérrez    AMF   71.57  #15
+  CMF   Héctor Herrera      CMF   72.63  #16
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    Dagoberto Espinoza  RB    70.60  #13
+  GK    Fernando Tapia      GK    71.55  #12
+
+Substitutes:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER              POS  RATING  NO.
   WILD  VACANT

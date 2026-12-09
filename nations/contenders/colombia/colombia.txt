@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
   WILD  Duván Zapata            CF    76.29  #19
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Kevin Viveros           CF    75.58  #20
+  LWF   Luis Sinisterra         LWF   74.35  #9
+  RWF   Marino Hinestroza       RWF   71.92  #7
+  AMF   Juan Manuel Rengifo     AMF   73.66  #19
+  CMF   Jhon Solís              CMF   72.24  #14
+  DMF   Matheus Uribe           DMF   73.99  #15
+  LB    Deiver Machado          LB    72.88  #22
+  CB    Yeimar Gomez Andrade    CB    73.45  #3
+  CB    Andrés Llinás           CB    73.43  #2
+  RB    Juan Mosquera           RB    71.58  #4
+  GK    Iván Arboleda           GK    73.17  #1
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Alfredo Morelos         CF    74.60  #27
+  LWF   Sebastián Villa         LWF   74.26  #21
+  RWF   Camilo Durán            CF    73.45  #11
+  AMF   Edwin Cardona           AMF   73.31  #10
+  CMF   Víctor Cantillo         CMF   72.10  #8
+  DMF   Didier Moreno           DMF   72.11  #6
+  LB    Samuel Velásquez        LB    69.44  #17
+  CB    Willer Ditta            CB    73.30  #18
+  CB    Brayan Vera             CB    72.18  #16
+  RB    Daniel Muñoz            RMF   76.23  #13
+  GK    Alejandro Rodríguez     GK    68.73  #12
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  Óscar Cortés            LWF   73.36  #24

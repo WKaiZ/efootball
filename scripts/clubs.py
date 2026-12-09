@@ -6,6 +6,7 @@ from datetime import date
 from pathlib import Path
 
 import cachedb
+from common import runlock
 
 ALIASES_PATH = Path(__file__).resolve().parents[1] / "data" / "club_aliases.json"
 ALIAS_MIN_PLAYERS = 2
@@ -149,6 +150,11 @@ def canonical(club):
 
 
 def save_alias(card_club, tm_club):
+    with runlock.section("club alias"):
+        return _save_alias(card_club, tm_club)
+
+
+def _save_alias(card_club, tm_club):
     global _aliases
     try:
         with open(ALIASES_PATH, encoding="utf-8") as f:

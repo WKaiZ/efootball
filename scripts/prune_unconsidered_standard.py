@@ -89,7 +89,7 @@ def prune_country(country_arg, dry_run=False):
 
     country = os.path.basename(os.path.dirname(players_path))
     group = os.path.basename(os.path.dirname(os.path.dirname(players_path)))
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=600)
     original_content = Path(players_path).read_text(encoding="utf-8")
     try:
         lines, file_cards = _input_standard_cards(conn, players_path, country, group)

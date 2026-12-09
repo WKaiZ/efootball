@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
   WILD  Álex Zendejas           RMF   75.10  #26
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Christian Pulisic       CF    96.09  #10
+  LWF   Konrad de la Fuente     LWF   68.53  #20
+  RWF   Tyler Boyd              RWF   69.68  #21
+  AMF   Matko Miljevic          AMF   75.18  #11
+  CMF   Sebastian Berhalter     CMF   74.19  #14
+  DMF   Wil Trapp               DMF   73.02  #6
+  LB    DeJuan Jones            LB    73.86  #15
+  CB    Matt Miazga             CB    73.07  #4
+  CB    Aaron Long              CB    72.54  #3
+  RB    Alex Freeman            RB    73.02  #16
+  GK    Roman Celentano         GK    73.73  #24
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Haji Wright             CF    74.61  #19
+  LWF   Jesús Ferreira          SS    73.71  #9
+  RWF   Taylor Booth            RWF   69.61  #22
+  AMF   Brenden Aaronson        AMF   73.14  #8
+  CMF   Jack McGlynn            CMF   74.18  #7
+  DMF   Adri Mehmeti            DMF   69.34  #13
+  LB    Kristoffer Lund         LB    71.18  #23
+  CB    George Campbell         CB    71.58  #18
+  CB    Neil Pierre             CB    68.43  #12
+  RB    Bryan Reynolds          RB    72.02  #5
+  GK    Sean Johnson            GK    73.47  #25
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  Luca de la Torre        CMF   73.16  #17
