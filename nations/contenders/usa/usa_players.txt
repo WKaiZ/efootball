@@ -5,6 +5,7 @@ Christian Pulisic, LWF, 95.31, True, Highlight, [LWF, RWF], [AMF, LMF, RMF, SS, 
 Christian Pulisic, RWF, 96.98, True, Highlight, [LWF, RWF, SS, AMF], [LMF, RMF, CMF]
 Christian Pulisic, AMF, 96.31, True, Highlight, [LWF, AMF, RWF], [LMF, RMF, SS, CMF]
 Malik Tillman, AMF, 93.99, True, Highlight, [AMF, CMF, SS, CF], [LWF, LMF]
+Christian Pulisic, LMF, 93.25, True, Highlight, [LWF, AMF, RWF, LMF], [RMF, SS, CMF, CF]
 Weston McKennie, RMF, 93.98, True, Highlight, [LMF, AMF, CMF, DMF, RMF, RB], [CB, RWF]
 Weston McKennie, CMF, 95.00, True, Highlight, [LMF, AMF, CMF, DMF, RMF, RB, LB, RWF, LWF, CF, SS], [CB]
 Johnny Cardoso, CMF, 94.23, False, Highlight, [DMF, CMF, AMF], [SS, RMF]
