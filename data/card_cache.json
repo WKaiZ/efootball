@@ -17878,15 +17878,6 @@
    "type": "Highlight",
    "rating": "93.05"
   },
-  "italy|kevin lasagna|CF|Standard|71": {
-   "id": "103034",
-   "type": "Standard",
-   "ovr": 71,
-   "max": 71,
-   "rating": "71.38",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
   "italy|leonardo bonucci|CB|EpicBigTime|": {
    "asof": "2026-03-22",
    "id": "88038776537399",
@@ -18219,15 +18210,6 @@
    "type": "Epic",
    "rating": "99.05"
   },
-  "italy|patrick cutrone|CF|Standard|73": {
-   "id": "109253",
-   "type": "Standard",
-   "ovr": 73,
-   "max": 73,
-   "rating": "73.07",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
   "italy|pio esposito|CF|Highlight|95": {
    "asof": "2026-10-08",
    "id": "105890808235204",
@@ -18373,15 +18355,6 @@
    "ovr": 63,
    "max": 63,
    "rating": "63.57",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
-  "italy|simone pafundi|AMF|Standard|70": {
-   "id": "155652",
-   "type": "Standard",
-   "ovr": 70,
-   "max": 70,
-   "rating": "70.70",
    "status": "confirmed",
    "t": "2026-12-09"
   },
