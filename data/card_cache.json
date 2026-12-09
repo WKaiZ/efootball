@@ -675,6 +675,15 @@
    "type": "Showtime",
    "rating": "94.21"
   },
+  "argentina|agustin marchesin|GK|Standard|76": {
+   "id": "41546",
+   "type": "Standard",
+   "ovr": 76,
+   "max": 76,
+   "rating": "76.46",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
   "argentina|agustin rossi|GK|Highlight|93": {
    "asof": "2026-03-20",
    "bad": [
@@ -784,6 +793,24 @@
    "type": "Epic",
    "rating": "95.02"
   },
+  "argentina|eduardo salvio|RMF|Standard|74": {
+   "id": "41083",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.18",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
+  "argentina|emanuel mammana|CB|Standard|75": {
+   "id": "61130",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 75,
+   "rating": "75.33",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
   "argentina|emiliano buendia|LWF|Highlight|95": {
    "asof": "2026-10-11",
    "id": "105895371580975",
@@ -802,6 +829,15 @@
    "type": "Standard",
    "rating": "81.16"
   },
+  "argentina|enzo barrenechea|DMF|Standard|74": {
+   "id": "133701",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.57",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
   "argentina|enzo fernandez|CMF|Showtime|": {
    "asof": "2026-07-30",
    "id": "106788456363289",
@@ -811,6 +847,15 @@
    "type": "Showtime",
    "rating": "98.78"
   },
+  "argentina|equi fernandez|DMF|Standard|74": {
+   "id": "140305",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.94",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
   "argentina|exequiel palacios|CMF|Standard|77": {
    "id": "110608",
    "ovr": 77,
@@ -818,6 +863,15 @@
    "t": "2026-11-23",
    "type": "Standard",
    "rating": "77.89"
+  },
+  "argentina|facundo cambeses|GK|Standard|76": {
+   "id": "111295",
+   "type": "Standard",
+   "ovr": 76,
+   "max": 76,
+   "rating": "76.55",
+   "status": "confirmed",
+   "t": "2026-12-08"
   },
   "argentina|facundo medina|CB|Standard|76": {
    "id": "114719",
@@ -865,6 +919,24 @@
    "t": "2026-11-23",
    "type": "Epic",
    "rating": "96.48"
+  },
+  "argentina|gabriel mercado|CB|Standard|74": {
+   "id": "42452",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.56",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
+  "argentina|gabriel rojas|LMF|Standard|77": {
+   "id": "111067",
+   "type": "Standard",
+   "ovr": 77,
+   "max": 77,
+   "rating": "77.04",
+   "status": "confirmed",
+   "t": "2026-12-08"
   },
   "argentina|geronimo rulli|GK|Standard|78": {
    "id": "60059",
@@ -959,6 +1031,15 @@
    "type": "Epic",
    "rating": "97.89"
   },
+  "argentina|joaquin correa|SS|Standard|74": {
+   "id": "60068",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.42",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
   "argentina|jonathan silva|LB|Standard|71": {
    "id": "60061",
    "max": 71,
@@ -1019,6 +1100,15 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
+  "argentina|kevin lomonaco|CB|Standard|75": {
+   "id": "141112",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 75,
+   "rating": "75.53",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
   "argentina|kevin mac allister|CB|Standard|76": {
    "id": "111456",
    "type": "Standard",
@@ -1038,6 +1128,15 @@
    "type": "Showtime",
    "rating": "96.19"
   },
+  "argentina|lautaro rivero|CB|Standard|74": {
+   "id": "168964",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.03",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
   "argentina|leandro paredes|DMF|Highlight|93": {
    "asof": "2026-06-11",
    "id": "105852690280748",
@@ -1056,6 +1155,15 @@
    "t": "2026-11-23",
    "type": "Standard",
    "rating": "76.01"
+  },
+  "argentina|leonel di placido|RB|Standard|72": {
+   "id": "61098",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.88",
+   "status": "confirmed",
+   "t": "2026-12-08"
   },
   "argentina|lionel messi|CF|EpicBigTime|": {
    "asof": "2026-03-20",
@@ -1089,6 +1197,15 @@
    "type": "BigTime",
    "rating": "101.33"
   },
+  "argentina|lisandro lopez|CB|Standard|75": {
+   "id": "45582",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 75,
+   "rating": "75.42",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
   "argentina|lisandro martinez|CB|Showtime|": {
    "asof": "2026-07-04",
    "id": "106782282337313",
@@ -1108,6 +1225,15 @@
    "asof": "2026-05-20",
    "rating": "94.98"
   },
+  "argentina|lucas martinez quarta|CB|Standard|75": {
+   "id": "108669",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 88,
+   "rating": "75.30",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
   "argentina|marcos acuna|LB|Highlight|92": {
    "asof": "2026-03-20",
    "id": "105692434371477",
@@ -1117,6 +1243,15 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "92.25"
+  },
+  "argentina|marcos rojo|CB|Standard|74": {
+   "id": "41174",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 87,
+   "rating": "74.19",
+   "status": "confirmed",
+   "t": "2026-12-08"
   },
   "argentina|marcos senesi|CB|Standard|77": {
    "id": "111073",
@@ -1221,6 +1356,15 @@
    "type": "Highlight",
    "rating": "94.16"
   },
+  "argentina|nico gonzalez|RWF|Standard|77": {
+   "id": "116541",
+   "type": "Standard",
+   "ovr": 77,
+   "max": 91,
+   "rating": "77.05",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
   "argentina|nico paz|AMF|Showtime|": {
    "asof": "2026-05-17",
    "id": "106777182101070",
@@ -1229,6 +1373,15 @@
    "t": "2026-11-23",
    "type": "Showtime",
    "rating": "98.59"
+  },
+  "argentina|nicolas dominguez|CMF|Standard|76": {
+   "id": "115535",
+   "type": "Standard",
+   "ovr": 76,
+   "max": 76,
+   "rating": "76.01",
+   "status": "confirmed",
+   "t": "2026-12-08"
   },
   "argentina|nicolas otamendi|CB|Highlight|95": {
    "approx": true,
@@ -1283,6 +1436,15 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "94.37"
+  },
+  "argentina|rodrigo battaglia|DMF|Standard|74": {
+   "id": "60687",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.03",
+   "status": "confirmed",
+   "t": "2026-12-08"
   },
   "argentina|rodrigo de paul|CMF|Highlight|95": {
    "asof": "2026-03-20",
@@ -1339,6 +1501,15 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
+  "argentina|tomas palacios|CB|Standard|75": {
+   "id": "144286",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 75,
+   "rating": "75.46",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
   "argentina|valentin barco|CMF|Standard|75": {
    "id": "146165",
    "type": "Standard",
@@ -1357,6 +1528,24 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "94.11"
+  },
+  "argentina|walter benitez|GK|Standard|76": {
+   "id": "60109",
+   "type": "Standard",
+   "ovr": 76,
+   "max": 89,
+   "rating": "76.19",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
+  "argentina|walter kannemann|CB|Standard|74": {
+   "id": "60159",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.76",
+   "status": "confirmed",
+   "t": "2026-12-08"
   },
   "armenia|grant-leon ranos|CF|Standard|67": {
    "id": "161185",
@@ -3630,6 +3819,15 @@
    "type": "Highlight",
    "rating": "94.04"
   },
+  "brazil|david luiz|CB|Standard|74": {
+   "id": "35207",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.69",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
   "brazil|david neres|RWF|Highlight|93": {
    "asof": "2026-07-23",
    "id": "52891985493661",
@@ -3659,6 +3857,15 @@
    "t": "2026-11-23",
    "type": "Epic",
    "rating": "97.90"
+  },
+  "brazil|diego carlos|CB|Standard|76": {
+   "id": "103268",
+   "type": "Standard",
+   "ovr": 76,
+   "max": 76,
+   "rating": "76.42",
+   "status": "confirmed",
+   "t": "2026-12-08"
   },
   "brazil|dodo|RB|Highlight|94": {
    "asof": "2026-03-22",
@@ -3759,6 +3966,15 @@
    "type": "Highlight",
    "rating": "94.10"
   },
+  "brazil|fabinho|DMF|Standard|77": {
+   "id": "63607",
+   "type": "Standard",
+   "ovr": 77,
+   "max": 77,
+   "rating": "77.35",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
   "brazil|fabio|GK|Highlight|93": {
    "asof": "2026-10-22",
    "id": "53991228575687",
@@ -3807,6 +4023,24 @@
    "t": "2026-11-23",
    "type": "Trending",
    "rating": "94.02"
+  },
+  "brazil|gabriel martinelli|LWF|Standard|77": {
+   "id": "16909734",
+   "type": "Standard",
+   "ovr": 77,
+   "max": 77,
+   "rating": "77.27",
+   "status": "confirmed",
+   "t": "2026-12-08"
+  },
+  "brazil|gabriel paulista|CB|Standard|74": {
+   "id": "58691",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.07",
+   "status": "confirmed",
+   "t": "2026-12-08"
   },
   "brazil|gabriel|CB|EpicBigTime|": {
    "asof": "2026-05-07",
@@ -3897,6 +4131,15 @@
    "rating": "71.04",
    "status": "confirmed",
    "t": "2026-12-02"
+  },
+  "brazil|juan jesus|CB|Standard|74": {
+   "id": "42429",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.74",
+   "status": "confirmed",
+   "t": "2026-12-08"
   },
   "brazil|juliano belletti|RB|EpicBigTime|": {
    "asof": "2026-03-22",
@@ -3996,6 +4239,15 @@
    "rating": "75.19",
    "status": "confirmed",
    "t": "2026-12-02"
+  },
+  "brazil|lucas verissimo|CB|Standard|75": {
+   "id": "110681",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 75,
+   "rating": "75.98",
+   "status": "confirmed",
+   "t": "2026-12-08"
   },
   "brazil|luiz henrique|RWF|Highlight|95": {
    "asof": "2026-06-07",
@@ -4136,6 +4388,15 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "95.54"
+  },
+  "brazil|otavio|DMF|Standard|74": {
+   "id": "101455",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.01",
+   "status": "confirmed",
+   "t": "2026-12-08"
   },
   "brazil|pablo maia|DMF|Highlight|93": {
    "asof": "2026-10-30",
@@ -14186,6 +14447,15 @@
    "rating": "69.91",
    "status": "confirmed",
    "t": "2026-12-02"
+  },
+  "guinea|ousmane diabate|DMF|Standard|67": {
+   "id": "181670",
+   "type": "Standard",
+   "ovr": 67,
+   "max": 67,
+   "rating": "67.30",
+   "status": "confirmed",
+   "t": "2026-12-08"
   },
   "guinea|saidou sow|CB|Standard|70": {
    "id": "140084",

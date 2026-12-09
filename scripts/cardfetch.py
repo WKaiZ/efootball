@@ -1,3 +1,4 @@
+import difflib
 import functools
 import html
 import json
@@ -383,6 +384,9 @@ def cached_search(name, pos, availability="standard", min_interval=None, refresh
     return list(cards), {"pages": page, "truncated": has_next, "requests": requests, "cached": False}
 
 
+FIRST_NAME_SIMILARITY = 0.7
+
+
 def _edit_distance(a, b):
     prev = list(range(len(b) + 1))
     for i, ca in enumerate(a, 1):
@@ -405,6 +409,19 @@ def _token_match(a, b):
     return limit > 0 and _edit_distance(a, b) <= limit
 
 
+def _short_form(a, b):
+    short, long = sorted((a, b), key=len)
+    if len(short) < 2 or short[:2] != long[:2]:
+        return False
+    rest = iter(long)
+    return all(ch in rest for ch in short)
+
+
+def _first_names_alike(a, b):
+    return (_token_match(a, b) or _short_form(a, b) or _phonetic_token(a) == _phonetic_token(b)
+            or difflib.SequenceMatcher(None, a, b).ratio() >= FIRST_NAME_SIMILARITY)
+
+
 def _tokens_match(short, long):
     used = set()
     for tok in short:
@@ -424,7 +441,7 @@ def name_score(want, got):
     short, long = (a, b) if len(a) <= len(b) else (b, a)
     if _tokens_match(short, long):
         return 2
-    if len(a) == len(b) == 2 and a[1] == b[1] and a[0][0] == b[0][0]:
+    if len(a) == len(b) == 2 and a[1] == b[1] and a[0][0] == b[0][0] and _first_names_alike(a[0], b[0]):
         return 2
 
     phonetic_a = [_phonetic_token(token) for token in a]

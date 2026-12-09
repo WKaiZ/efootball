@@ -180,6 +180,15 @@ def by_fingerprint(roster, fp, pos, ref_year, exclude=()):
     return None, cands, f"several national squad players fit: {shown}"
 
 
+def roster_conflict(p, fp, pos):
+    if not fp or position_fits(p.get("pos"), fp, pos) is not False:
+        return None
+    height, tm_height = fp.get("height"), p.get("height")
+    if height is None or tm_height is None or abs(height - tm_height) <= HEIGHT_TOLERANCE:
+        return None
+    return (f"squad page lists {p.get('pos')} at {tm_height} cm; the card is {pos} at {height} cm")
+
+
 def describe(p):
     bits = [f"born {p.get('born', '?')}"]
     if p.get("height"):

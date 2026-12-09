@@ -16,10 +16,10 @@ Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
   FW    Ousmane Camara          CF    69.91  #8
   MF    Ibrahima Sory Bangoura  DMF   69.53  #17
-  DF    Aguibou Camara          CB    69.82  #18
+  DF    Ibrahim Diakité         RB    68.43  #12
   GK    VACANT
 
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
-  WILD  Ibrahim Diakité         RB    68.43  #12
   WILD  Mohamed Cherif Haidara  CMF   68.15  #24
+  WILD  Ousmane Diabate         DMF   67.30  #19

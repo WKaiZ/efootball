@@ -1527,12 +1527,26 @@ class Search:
             return ("Epic" if group == "EpicBigTime" else group), "from card_cache.json"
         return "Epic", "unknown, ranked as non-Standard"
 
+    def row_pid(self, r):
+        return next((self.row_pids.get(n) for n, x in self.rows
+                     if x["name"] == r["name"] and x["position"] == r["position"]), None)
+
+    def row_is_card(self, r, pid, card):
+        q = self.aliases.get(_norm(r["name"]), r["name"])
+        if not (cardfetch.name_score(q, card["name"]) >= 2 or cardfetch.loose_score(q, card["name"]) == 3):
+            return False
+        if len(cardfetch.norm(q).split()) >= len(cardfetch.norm(card["name"]).split()):
+            return True
+        tm = (standard_numbers.club_entry(pid) if pid else None) or {}
+        names = [n for n in (tm.get("name"), tm.get("full_name")) if n and len(cardfetch.norm(n).split()) > 1]
+        return any(cardfetch.name_score(n, card["name"]) >= 2
+                   or cardfetch.loose_score(n, card["name"]) == 3 for n in names)
+
     def in_file(self, card):
         if card["id"] in self.file_ids:
             return f"card #{card['id']} already linked to a players-file row"
         for r in self.file_by_pos.get(card["pos"], []):
-            q = self.aliases.get(_norm(r["name"]), r["name"])
-            if cardfetch.name_score(q, card["name"]) >= 2 or cardfetch.loose_score(q, card["name"]) == 3:
+            if self.row_is_card(r, self.row_pid(r), card):
                 return f"players file has {r['name']} ({r['position']} {r['card_type']} {r['rating']:.2f})"
         return None
 
@@ -1588,11 +1602,9 @@ class Search:
         if tm_id:
             return None, None
         for (n, r) in self.rows:
-            q = self.aliases.get(_norm(r["name"]), r["name"])
-            if cardfetch.name_score(q, card["name"]) >= 2 or cardfetch.loose_score(q, card["name"]) == 3:
-                pid = self.row_pids.get(n)
-                if pid:
-                    return pid, f"players file has {r['name']} ({r['position']} {r['card_type']})"
+            pid = self.row_pids.get(n)
+            if pid and self.row_is_card(r, pid, card):
+                return pid, f"players file has {r['name']} ({r['position']} {r['card_type']})"
         return None, None
 
     def multi_squad(self):
@@ -1630,8 +1642,7 @@ class Search:
         named = []
         for n, r in self.standard_rows():
             pid = self.row_pids.get(n)
-            q = self.aliases.get(_norm(r["name"]), r["name"])
-            if pid and (cardfetch.name_score(q, card["name"]) >= 2 or cardfetch.loose_score(q, card["name"]) == 3):
+            if pid and self.row_is_card(r, pid, card):
                 named.append((n, r, pid))
         if self.multi_squad():
             named = [x for x in named if x[1]["position"] == card["pos"]]

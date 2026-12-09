@@ -54,6 +54,7 @@ STATS = {"tm_id_searches": 0, "tm_scrapes": 0, "tm_club_fetches": 0, "tm_quick_s
          "cache_hits": 0, "override_hits": 0, "tm_rows_reused": 0, "invalidated": 0, "run_memo_hits": 0}
 HISTORY_URL = jf_tm.TMAPI_BASE + "/transfer/history/player/{pid}"
 ROSTER_HOW = "Transfermarkt national squad"
+ROSTER_NAME_HEIGHT = 3
 TWIN_HOW = "twin of card"
 TRUSTED_HOW = ("manual override", "get_transfermarkt_id", "pes.db", "quick search", "name+club web search",
                "ESPN search", "Transfermarkt squad page", ROSTER_HOW, TWIN_HOW)
@@ -917,7 +918,10 @@ async def find_tm_id(session, country, card, names=None, extra_names=(), skip_na
     fp = card_fp(card, fetch=False)
     hit = roster_by_name(names, roster, fp)
     if hit and hit[0] not in rejected:
-        return hit[0], hit[1], None, errors
+        ok, ev = await roster_name_check(session, country, card, hit[0], fp)
+        if ok:
+            return hit[0], f"{hit[1]}; {ev}", None, errors
+        rejected[hit[0]] = ev
     known = None
     if fp and fp.get("weight") is not None:
         known = await asyncio.to_thread(known_cards, country, None, roster)
@@ -1568,6 +1572,25 @@ def roster_by_name(names, roster, fp):
 
 
 
+async def roster_name_check(session, country, card, pid, fp=None):
+    roster = await national_roster(session, country)
+    p = next((x for x in roster or [] if x["pid"] == str(pid)), None)
+    fp = fp or card_fp(card, fetch=False)
+    conflict = identity.roster_conflict(p, fp, card["pos"]) if p else None
+    if conflict:
+        return False, f"identity mismatch ({pid}): {conflict}"
+    j = await fingerprint_check(session, card, str(pid))
+    verdict = _verdict(j, pid)
+    if verdict[0] is not True and j["age"] and p and fp:
+        height, tm_height = fp.get("height"), p.get("height")
+        fits = identity.position_fits(p.get("pos"), fp, card["pos"])
+        if (height is not None and tm_height is not None and abs(height - tm_height) <= ROSTER_NAME_HEIGHT
+                and fits is not False):
+            return True, (f"club not confirmed ({j['ev']}); name, age, height ({height} cm, squad page "
+                          f"{tm_height} cm) and position agree with the squad page")
+    return verdict
+
+
 def _search_name(how):
     m = re.match(r"get_transfermarkt_id\('([^']*)'", how or "")
     return m.group(1) if m else None
@@ -1581,8 +1604,13 @@ def _fingerprint_unchecked(hit):
     return FINGERPRINT_HOW in how and "; club " not in how
 
 
+def _roster_name_unchecked(hit):
+    how = hit.get("how") or ""
+    return how.startswith(f"{ROSTER_HOW} name") and "; club " not in how
+
+
 def _needs_reverify(hit):
-    if hit.get("tm_id") and _fingerprint_unchecked(hit):
+    if hit.get("tm_id") and (_fingerprint_unchecked(hit) or _roster_name_unchecked(hit)):
         return True
     return not (hit.get("club_ok") or not hit.get("tm_id") or hit.get("how", "").startswith("manual override"))
 
@@ -1596,7 +1624,9 @@ async def fingerprint_check(session, card, pid):
 async def _reverify(session, country, card, hit):
     if not _needs_reverify(hit):
         return hit, None
-    if FINGERPRINT_HOW in (hit.get("how") or ""):
+    if _roster_name_unchecked(hit):
+        ok, ev = await roster_name_check(session, country, card, hit["tm_id"])
+    elif FINGERPRINT_HOW in (hit.get("how") or ""):
         await national_roster(session, country)
         ok, ev = _verdict(await fingerprint_check(session, card, hit["tm_id"]), hit["tm_id"])
     else:

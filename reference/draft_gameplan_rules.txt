@@ -97,12 +97,12 @@ Starter replacement rule (when jerseys fail)
 - Vacant sub slots may also use an extra swap routine in code (reassign another sub to free a number) before remaining `VACANT`.
   - That swap must not displace a substitute who is already on their MAIN position for their slot (e.g. a proficient RB fill cannot steal a MAIN LB's jersey and kick them off the bench).
 
-Contender Second Squad
-- Contender nations only: after the First Squad is finalized, draft a Second Squad with the same selection and jersey rules.
-- Card exclusion: any card used in the First Squad (identified by `player_id` + main position) cannot be used again. A different-position card of the same player may still be selected.
+Contender Second and Third Squads
+- Contender nations only: after the First Squad is finalized, draft a Second Squad and then a Third Squad with the same selection and jersey rules.
+- Card exclusion: any card used in an earlier squad (identified by `player_id` + main position) cannot be used again. A different-position card of the same player may still be selected.
 - Within each squad, `player_id` uniqueness still applies (no duplicate person inside one squad).
-- Jersey numbers are assigned independently for the Second Squad and may overlap First Squad numbers.
-- Challenger nations do not run a second pass.
+- Jersey numbers are assigned independently for each squad and may overlap other squads' numbers.
+- Challenger nations draft only one squad.
 
 Data source
 - All necessary information is pulled from the SQLite database (players, game_data, jersey history).

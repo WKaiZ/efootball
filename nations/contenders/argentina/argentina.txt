@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                POS  RATING  NO.
   WILD  Lautaro Martínez      CF    96.19  #22
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Lionel Messi          CF    99.24  #10
+  LWF   Matías Vargas         LWF   74.15  #26
+  RWF   Matías Soulé          AMF   94.99  #28
+  AMF   Paulo Dybala          AMF   95.00  #21
+  CMF   Giovani Lo Celso      AMF   92.93  #11
+  DMF   Santiago Ascacíbar    DMF   76.14  #15
+  LB    Milton Casco          LB    72.77  #14
+  CB    Marcos Senesi         CB    77.24  #2
+  CB    Tomás Palacios        CB    75.46  #32
+  RB    Gonzalo Montiel       RB    93.00  #4
+  GK    Facundo Cambeses      GK    76.55  #1
+
+Substitutes:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Gabriel Batistuta     CF    96.48  #9
+  LWF   Joaquín Correa        SS    74.42  #19
+  RWF   Nico González         RWF   77.05  #24
+  AMF   Thiago Almada         AMF   77.06  #16
+  CMF   Nicolás Domínguez     CMF   76.01  #13
+  DMF   Equi Fernández        DMF   74.94  #5
+  LB    Gabriel Rojas         LMF   77.04  #3
+  CB    Lisandro López        CB    75.42  #25
+  CB    Walter Kannemann      CB    74.76  #6
+  RB    Leonel Di Plácido     RB    72.88  #30
+  GK    Agustín Marchesín     GK    76.46  #12
+
+Wildcard:
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  Lucas Boyé            CF    94.98  #22
