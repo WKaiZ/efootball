@@ -793,15 +793,6 @@
    "type": "Epic",
    "rating": "95.02"
   },
-  "argentina|eduardo salvio|RMF|Standard|74": {
-   "id": "41083",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 74,
-   "rating": "74.18",
-   "status": "confirmed",
-   "t": "2026-12-08"
-  },
   "argentina|emanuel mammana|CB|Standard|75": {
    "id": "61130",
    "type": "Standard",
@@ -14311,15 +14302,6 @@
    "rating": "71.39",
    "status": "confirmed",
    "t": "2026-12-04"
-  },
-  "guinea|aguibou camara|CB|Standard|69": {
-   "id": "186689",
-   "type": "Standard",
-   "ovr": 69,
-   "max": 69,
-   "rating": "69.82",
-   "status": "confirmed",
-   "t": "2026-12-03"
   },
   "guinea|aliou balde|LWF|Standard|69": {
    "id": "142867",
@@ -34864,5 +34846,11 @@
    "t": "2026-11-30"
   }
  },
- "miss": {}
+ "miss": {
+  "brazil|savinho|RWF|Highlight|95": {
+   "n": 1,
+   "t": "2026-12-09",
+   "asof": "2026-12-09"
+  }
+ }
 }
