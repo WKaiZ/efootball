@@ -85,13 +85,13 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER               POS  RATING  NO.
-  CF    Vitinha              CF    72.80  #23
+  CF    João Félix           SS    79.17  #11
   LWF   Pedro Gonçalves      LWF   77.86  #9
   RWF   Francisco Trincão    RWF   78.17  #20
   AMF   Bernardo Silva       AMF   81.00  #10
-  CMF   Rodrigo Mora         AMF   74.48  #24
+  CMF   André Gomes          CMF   73.08  #21
   DMF   Josué                AMF   74.01  #18
-  LB    Cédric Soares        RB    72.79  #21
+  LB    VACANT
   CB    VACANT
   CB    VACANT
   RB    João Mário           RB    75.26  #19
@@ -99,5 +99,5 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
-  WILD  João Félix           SS    79.17  #11
+  WILD  Rodrigo Mora         AMF   74.48  #24
   WILD  Geovany Quenda       RWF   73.36  #13

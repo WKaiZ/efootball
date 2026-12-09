@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                 POS  RATING  NO.
   CF    Marko Arnautovic       CF    75.30  #7
@@ -30,3 +32,37 @@ Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
   WILD  Sasa Kalajdzic         CF    73.40  #25
   WILD  Marco Friedl           CB    73.40  #2
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Adrian Grbic           CF    69.31  #7
+  LWF   Hannes Wolf            LWF   74.17  #17
+  RWF   Alessandro Schöpf      CMF   71.99  #26
+  AMF   Marcel Sabitzer        LMF   95.33  #9
+  CMF   VACANT
+  DMF   Florian Grillitsch     DMF   72.75  #10
+  LB    Maximilian Ullmann     LB    71.19  #2
+  CB    Samson Baidoo          CB    75.01  #3
+  CB    Felix Bacher           CB    74.49  #14
+  RB    Valentino Lazaro       RMF   73.98  #22
+  GK    Tobias Lawal           GK    72.64  #12
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Arnel Jakupovic        CF    67.48  #4
+  LWF   Alexander Prass        LMF   72.19  #8
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Flavius Daniliuc       CB    72.49  #21
+  CB    Michael Svoboda        CB    72.06  #23
+  RB    VACANT
+  GK    Nicolas Schmid         GK    71.76  #13
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  Heinz Lindner          GK    70.47  #1

@@ -1379,6 +1379,7 @@ def save_pending(data):
 
 
 TIERS = ("main", "proficient", "semi")
+MAX_ROUNDS = 8
 TIER_NAMES = {"main": "main", "proficient": "proficient", "semi": "semi-proficient"}
 TIER_CASE = {"main": "", "proficient": " with {slot} proficient", "semi": " with {slot} semi-proficient"}
 
@@ -2214,19 +2215,36 @@ class Search:
             self.out(f"  {'search':<10} {len(worse)} slot(s) worse than {self.country}.txt, {ups} upgrade target(s)"
                      + (f", {resumed} pending target(s) resumed" if pending else ""))
         stopped = None
-        while self.queue:
-            t = self.queue[0]
-            try:
-                self.run_target(t)
-            except INTERRUPTS as exc:
-                stopped = f"{type(exc).__module__}.{type(exc).__name__}: {exc}"
+        for round_no in range(1, MAX_ROUNDS + 1):
+            planned_before = len(self.planned) + len(self.relinked)
+            while self.queue:
+                t = self.queue[0]
+                try:
+                    self.run_target(t)
+                except INTERRUPTS as exc:
+                    stopped = f"{type(exc).__module__}.{type(exc).__name__}: {exc}"
+                    break
+                self.queue.pop(0)
+            if stopped or len(self.planned) + len(self.relinked) == planned_before:
                 break
-            self.queue.pop(0)
+            for w in squad_sim.worse_slots(base, self.sim):
+                self.enqueue(make_target(w, base, f"round {round_no + 1}"))
+            for t in upgrade_targets(self.sim, [t for t in self.queue if not t.get("upgrade")]):
+                self.enqueue(t)
+            if not self.queue:
+                break
+            if round_no == MAX_ROUNDS:
+                self.out(f"  {'search':<10} ! ERROR: no convergence after {MAX_ROUNDS} rounds; {len(self.queue)} "
+                         f"slot(s) were still changing, so another run may add or move rows")
+                self.not_converged = True
+                break
+            self.out(f"  {'search':<10} round {round_no + 1}: {len(self.queue)} slot(s) changed by earlier additions")
         left = self.queue + [t for t in self.incomplete if t not in self.queue]
         self.update_pending(left, pending)
         if stopped:
             self.out(f"  {'search':<10} ! stopped: {stopped}; {len(left)} target(s) saved to standard_pending")
         return {"worse": worse, "planned": self.planned, "stopped": stopped, "pending": left,
+                "not_converged": getattr(self, "not_converged", False),
                 "unresolved": self.unresolved, "relinked": self.relinked}
 
     def update_pending(self, left, previous):
@@ -2789,6 +2807,10 @@ def main(argv=None):
     code = write_changes(country, plan, result["planned"], pending_before, verbose=args.verbose)
     if code:
         raise SystemExit(code)
+    if result.get("not_converged"):
+        print(f"  {'search':<10} ! ERROR: {country} did not converge within {MAX_ROUNDS} rounds; "
+              f"changes were written, rerun to settle it", file=sys.stderr, flush=True)
+        raise SystemExit(3)
     return plan, result
 
 

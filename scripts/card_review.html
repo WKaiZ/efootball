@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Card review</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: dark; --bg:#0f1115; --panel:#171a20; --line:#2a2e36; --ink:#e8eaee; --muted:#9aa1ad; --ok:#4ade80; --warn:#f59e0b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.4 system-ui, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:14px 20px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  h1 { font-size:18px; margin:0; }
+  #count { color:var(--warn); font-weight:600; }
+  select, input { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; }
+  main { max-width:1100px; margin:0 auto; padding:16px 20px 60px; }
+  .row { background:var(--panel); border:1px solid var(--line); border-radius:10px; margin-bottom:12px; overflow:hidden; }
+  .row.done { opacity:.45; }
+  .top { display:flex; gap:16px; padding:12px; align-items:center; }
+  .top img { width:110px; border-radius:6px; background:#0b0d10; min-height:150px; }
+  .info { flex:1; min-width:0; }
+  .info b { font-size:16px; }
+  .meta { color:var(--muted); margin-top:2px; }
+  .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:999px; border:1px solid var(--warn); color:var(--warn); margin-left:8px; }
+  .tag.approx { border-color:#f87171; color:#f87171; }
+  .row.done .tag { border-color:var(--ok); color:var(--ok); }
+  .actions { display:flex; flex-direction:column; gap:8px; }
+  button { border-radius:7px; border:1px solid var(--line); background:#222731; color:var(--ink); padding:8px 14px; font:inherit; cursor:pointer; }
+  button.ok { background:#14532d; border-color:var(--ok); }
+  button:hover { filter:brightness(1.2); }
+  .picker { border-top:1px solid var(--line); padding:12px; display:none; }
+  .picker.open { display:block; }
+  .bar { display:flex; gap:8px; margin-bottom:10px; }
+  .bar input { flex:1; }
+  .msg { color:var(--warn); margin:6px 0; min-height:1.2em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; }
+  .item { border:2px solid var(--line); border-radius:8px; padding:6px; text-align:center; cursor:pointer; background:#12151a; }
+  .item:hover { border-color:var(--warn); }
+  .item.cur { border-color:var(--ok); }
+  .item img { width:100%; border-radius:4px; min-height:120px; background:#0b0d10; }
+  .item small { display:block; margin-top:4px; color:var(--muted); }
+  .empty { text-align:center; color:var(--muted); padding:60px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Card review</h1>
+  <span id="count"></span>
+  <select id="country"><option value="">All nations</option></select>
+  <a href="/index.html" style="color:var(--muted)">open site</a>
+</header>
+<main id="list"><div class="empty">Loading...</div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const post = async (url, body) => {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+};
+let cards = [];
+const left = () => cards.filter((c) => !c.done).length;
+
+function render() {
+  const sel = $("#country").value;
+  const shown = cards.filter((c) => !sel || c.country === sel);
+  $("#count").textContent = `${left()} to review`;
+  const list = $("#list");
+  list.innerHTML = "";
+  if (!shown.length) {
+    list.innerHTML = '<div class="empty">Nothing to review.</div>';
+    return;
+  }
+  for (const c of shown) list.appendChild(row(c));
+}
+
+function row(c) {
+  const el = document.createElement("div");
+  el.className = "row" + (c.done ? " done" : "");
+  el.innerHTML = `
+    <div class="top">
+      <img src="${c.img}" alt="">
+      <div class="info">
+        <b>${c.name}</b><span class="tag${c.reason === "approximate" && !c.done ? " approx" : ""}">${c.done ? "confirmed" : c.reason}</span>
+        <div class="meta">${c.country} · ${c.pos} · ${c.type} · rating ${Number(c.rating).toFixed(2)}</div>
+        <div class="meta">current: ${c.card_type || ""} · OVR ${c.ovr ?? "?"}/${c.max ?? "?"} · #${c.id}</div>
+      </div>
+      <div class="actions">
+        <button class="ok">Confirm</button>
+        <button class="change">Change...</button>
+      </div>
+    </div>
+    <div class="picker">
+      <div class="bar"><input placeholder="search another name on pesdb"><button class="go">Search</button></div>
+      <div class="msg"></div><div class="grid"></div>
+    </div>`;
+  const picker = $(".picker", el), msg = $(".msg", el), grid = $(".grid", el);
+  const finish = (patch) => { Object.assign(c, patch, { done: true }); render(); };
+
+  $(".ok", el).onclick = async () => {
+    try {
+      await post("/api/confirm", c);
+      finish({});
+    } catch (e) { alert(e.message); }
+  };
+
+  const load = async (search) => {
+    msg.textContent = "Loading cards from pesdb...";
+    grid.innerHTML = "";
+    try {
+      const { cards: found } = await post("/api/candidates", { ...c, search });
+      msg.textContent = found.length ? `${found.length} card(s). Click the correct one.` : "No cards found. Try another name.";
+      for (const f of found) {
+        const it = document.createElement("div");
+        it.className = "item" + (String(f.id) === String(c.id) ? " cur" : "");
+        it.innerHTML = `<img loading="lazy" src="${f.img}"><small>${f.name}<br>${f.type} · ${f.pos} · OVR ${f.ovr}/${f.max}<br>#${f.id}</small>`;
+        it.onclick = async () => {
+          msg.textContent = "Saving...";
+          try {
+            await post("/api/pick", { ...c, card: f });
+            finish({ id: f.id, img: f.img, card_type: f.type, ovr: f.ovr, max: f.max });
+          } catch (e) { msg.textContent = "Error: " + e.message; }
+        };
+        grid.appendChild(it);
+      }
+    } catch (e) { msg.textContent = "Error: " + e.message; }
+  };
+
+  let loaded = false;
+  $(".change", el).onclick = () => {
+    picker.classList.toggle("open");
+    if (!loaded) { loaded = true; load(""); }
+  };
+  $(".go", el).onclick = () => load($("input", el).value.trim());
+  return el;
+}
+
+(async () => {
+  try {
+    ({ cards } = await (await fetch("/api/likely")).json());
+  } catch (e) {
+    $("#list").innerHTML = `<div class="empty">Error: ${e.message}</div>`;
+    return;
+  }
+  const countries = [...new Set(cards.map((c) => c.country))];
+  for (const n of countries) $("#country").insertAdjacentHTML("beforeend", `<option>${n}</option>`);
+  $("#country").onchange = render;
+  render();
+})();
+</script>
+</body>
+</html>

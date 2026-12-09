@@ -534,7 +534,8 @@ def identity_facts(card, pid):
     tm_age, tm_height = prof.get("age"), prof.get("height")
     facts = (f"age {_shown(age)} {_sign(age, tm_age, 1)} {_shown(tm_age)}, "
              f"height {_shown(height)} {_sign(height, tm_height, 1)} {_shown(tm_height)}")
-    return clubs.age_matches(age, tm_age), facts
+    gap = None if None in (height, tm_height) else abs(height - tm_height)
+    return clubs.age_matches(age, tm_age), facts, gap
 
 
 def _known(club):
@@ -542,7 +543,7 @@ def _known(club):
 
 
 def judge(card, card_club_name, pid, tm, strong=True, record=True):
-    age_ok, facts = identity_facts(card, pid)
+    age_ok, facts, height_gap = identity_facts(card, pid)
     if age_ok is False:
         _c, club_ev = clubs.evidence(card_club_name, tm)
         return {"ok": False, "age": False, "club": None, "tie": None,
@@ -556,6 +557,8 @@ def judge(card, card_club_name, pid, tm, strong=True, record=True):
         ok, ev = True, f"{club_ev}; {facts}"
     elif not strong:
         ok, ev = (False if club_ok is False else None), f"weak name match needs a club match: {club_ev}; {facts}"
+    elif age_ok and club_ok is False and height_gap is not None and height_gap > identity.HEIGHT_TOLERANCE:
+        ok, ev = False, f"height conflict with a club mismatch ({facts}); {club_ev}"
     elif age_ok:
         ok, ev = True, f"{AGE_ONLY} ({facts}); {club_ev}"
         if club_ok is False and clubs.made_up(card_club_name):

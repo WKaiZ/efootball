@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                    POS  RATING  NO.
   CF    Samuel Eto'o              CF    99.80  #9
@@ -29,3 +31,38 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                    POS  RATING  NO.
   WILD  Jean-Charles Castelletto  CB    72.85  #12
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Bryan Mbeumo              CF    95.20  #10
+  LWF   Danny Namaso              LWF   72.53  #14
+  RMF   Samuel Eto'o              RMF   96.09  #9
+  AMF   Karl Etta Eyong           CF    70.33  #21
+  CMF   Olivier Kemen             CMF   72.14  #20
+  DMF   Petrus Boumal             DMF   72.43  #17
+  LB    Lilian Njoh               LB    70.88  #25
+  CB    Oumar Gonzalez            CB    73.07  #15
+  CB    Harold Moukoudi           CB    73.03  #2
+  RB    Malcom Bokele             CB    72.44  #4
+  GK    Simon Omossola            GK    70.43  #1
+
+Substitutes:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Eric-Maxim Choupo-Moting  CF    75.44  #13
+  LWF   Ignatius Ganago           CF    70.76  #12
+  RMF   Patrick Soko              RWF   72.24  #7
+  AMF   VACANT
+  CMF   Jean Onana                CMF   71.91  #8
+  DMF   Martin Hongla             DMF   70.98  #19
+  LB    Mahamadou Nagida          LB    68.54  #18
+  CB    Michael Ngadeu            CB    72.14  #5
+  CB    Guy-Marcelin Kilama       CB    71.59  #3
+  RB    Che Malone                CB    71.44  #6
+  GK    Simon Ngapandouetnbu      GK    69.92  #23
+
+Wildcard:
+  SLOT  PLAYER                    POS  RATING  NO.
+  WILD  Christian Kofane          CF    70.55  #26
+  WILD  Stephane Keller           CB    70.18  #24

@@ -6,7 +6,25 @@ def _name_token_is_initial_abbrev(tok):
     return len(tok) == 2 and tok[1] == "." and tok[0].isalpha()
 
 
-def _espn_token_equiv(local_tok, espn_tok):
+SHORT_SURNAME_LENGTH = 7
+
+
+def _consonants(token):
+    out = []
+    for ch in token:
+        if ch in "aeiouy" or (out and out[-1] == ch):
+            continue
+        out.append(ch)
+    return "".join(out)
+
+
+def _surname_edits(a, b):
+    if min(len(a), len(b)) >= SHORT_SURNAME_LENGTH or _consonants(a) == _consonants(b):
+        return 2
+    return 1
+
+
+def _espn_token_equiv(local_tok, espn_tok, surname=False):
     if local_tok == espn_tok:
         return True
     if min(len(local_tok), len(espn_tok)) == 1 and max(len(local_tok), len(espn_tok)) > 1:
@@ -29,7 +47,7 @@ def _espn_token_equiv(local_tok, espn_tok):
         return True
     if (
         min(len(local_tok), len(espn_tok)) >= 4
-        and levenshtein(local_tok, espn_tok) <= 2
+        and levenshtein(local_tok, espn_tok) <= (_surname_edits(local_tok, espn_tok) if surname else 2)
         and local_tok[0] == espn_tok[0]
     ):
         return True
@@ -39,9 +57,9 @@ def _espn_token_equiv(local_tok, espn_tok):
 def _surname_tokens_compatible(local_last, espn_last):
     if local_last == espn_last:
         return True
-    if _espn_token_equiv(local_last, espn_last):
+    if _espn_token_equiv(local_last, espn_last, surname=True):
         return True
-    if min(len(local_last), len(espn_last)) >= 4 and levenshtein(local_last, espn_last) <= 2:
+    if min(len(local_last), len(espn_last)) >= 4 and levenshtein(local_last, espn_last) <= _surname_edits(local_last, espn_last):
         return True
     return False
 
@@ -51,7 +69,7 @@ def _local_tokens_match_espn_ordered_subsequence(local_tokens, espn_tokens):
     for et in espn_tokens:
         if i >= len(local_tokens):
             break
-        if _espn_token_equiv(local_tokens[i], et):
+        if _espn_token_equiv(local_tokens[i], et, surname=i == len(local_tokens) - 1):
             i += 1
     return i == len(local_tokens)
 

@@ -228,8 +228,10 @@ def parse_squad_file(text, players_rows, country=None, group=None, strict=True):
             )
 
     if group is None:
-        if len(squads) > 1:
+        if len(squads) > 2:
             group = "contenders"
+        elif len(squads) == 2:
+            group = "challengers"
         elif squads and squads[0]["compact_bench"]:
             group = "backup"
         elif squads and squads[0]["substitutes"] is None:

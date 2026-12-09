@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER              POS  RATING  NO.
   CF    Martin Boyle        CF    73.27  #6
@@ -29,3 +31,38 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
   WILD  Aiden O'Neill       DMF   72.38  #13
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Ante Suto           CF    70.19  #25
+  LWF   Mathew Leckie       LWF   72.19  #7
+  RWF   Cristian Volpato    RWF   71.27  #20
+  AMF   Riley McGree        LMF   72.08  #14
+  CMF   Ajdin Hrustic       CMF   70.72  #10
+  DMF   Massimo Luongo      DMF   71.48  #8
+  LB    Callum Elder        LB    69.55  #3
+  CB    Milos Degenek       CB    72.48  #2
+  CB    Jason Geria         CB    72.32  #6
+  RB    Kealey Adamson      RB    67.49  #21
+  GK    Joe Gauci           GK    71.98  #12
+
+Substitutes:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Mitchell Duke       CF    69.45  #15
+  LWF   Chris Ikonomidis    LWF   70.22  #17
+  RWF   Jacob Italiano      RMF   70.11  #4
+  AMF   Kusini Yengi        CF    68.58  #11
+  CMF   Keanu Baccus        CMF   70.19  #26
+  DMF   Kenny Dougall       DMF   69.92  #13
+  LB    Kasey Bos           LB    65.84  #5
+  CB    Curtis Good         CB    70.85  #23
+  CB    Bailey Wright       CB    68.92  #9
+  RB    VACANT
+  GK    Paul Izzo           GK    70.66  #1
+
+Wildcard:
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  Tom Glover          GK    69.95  #18
+  WILD  Ben Folami          LMF   69.85  #22

@@ -87,9 +87,9 @@ Substitutes:
   CF    Haji Wright             CF    74.61  #19
   LWF   Jesús Ferreira          SS    73.71  #9
   RWF   Taylor Booth            RWF   69.61  #22
-  AMF   Brenden Aaronson        AMF   73.14  #8
+  AMF   Luca de la Torre        CMF   73.16  #17
   CMF   Jack McGlynn            CMF   74.18  #7
-  DMF   Adri Mehmeti            DMF   69.34  #13
+  DMF   James Sands             DMF   72.63  #8
   LB    Kristoffer Lund         LB    71.18  #23
   CB    George Campbell         CB    71.58  #18
   CB    Neil Pierre             CB    68.43  #12
@@ -98,4 +98,4 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
-  WILD  Luca de la Torre        CMF   73.16  #17
+  WILD  Jordan Morris           CF    73.13  #13

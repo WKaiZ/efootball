@@ -1,31 +1,69 @@
+First Squad
+
 Starters:
-  SLOT  PLAYER            POS  RATING  NO.
-  CF    Ibrahim Maza      AMF   94.08  #10
-  LWF   Adil Boulbina     LWF   64.72  #18
-  RWF   Riyad Mahrez      RWF   78.92  #7
-  AMF   Farès Chaïbi      AMF   94.20  #8
-  CMF   Hicham Boudaoui   CMF   94.17  #14
-  DMF   Nabil Bentaleb    CMF   93.41  #19
-  LB    Rayan Aït-Nouri   LB    93.99  #15
-  CB    Ramy Bensebaini   CB    95.48  #21
-  CB    Aïssa Mandi       CB    75.50  #2
-  RB    Youcef Atal       RB    72.66  #20
-  GK    Luca Zidane       GK    72.40  #23
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Ibrahim Maza           AMF   94.08  #10
+  LWF   Adil Boulbina          LWF   64.72  #18
+  RWF   Riyad Mahrez           RWF   78.92  #7
+  AMF   Farès Chaïbi           AMF   94.20  #8
+  CMF   Hicham Boudaoui        CMF   94.17  #14
+  DMF   Nabil Bentaleb         CMF   93.41  #19
+  LB    Rayan Aït-Nouri        LB    93.99  #15
+  CB    Ramy Bensebaini        CB    95.48  #21
+  CB    Aïssa Mandi            CB    75.50  #2
+  RB    Youcef Atal            RB    72.66  #20
+  GK    Luca Zidane            GK    72.40  #23
 
 Substitutes:
-  SLOT  PLAYER            POS  RATING  NO.
-  CF    Amine Gouiri      CF    76.29  #9
-  LWF   Adam Ounas        RWF   73.29  #12
-  RWF   Anis Hadj Moussa  RWF   76.09  #26
-  AMF   Houssem Aouar     AMF   76.21  #11
-  CMF   Adem Zorgane      CMF   75.41  #6
-  DMF   Ismaël Bennacer   DMF   77.32  #22
-  LB    Jaouen Hadjam     LB    72.72  #13
-  CB    Ahmed Touba       CB    73.30  #4
-  CB    Zineddine Belaid  CB    71.58  #5
-  RB    Rafik Belghali    RB    71.94  #17
-  GK    Anthony Mandréa   GK    71.50  #1
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Amine Gouiri           CF    76.29  #9
+  LWF   Adam Ounas             RWF   73.29  #12
+  RWF   Anis Hadj Moussa       RWF   76.09  #26
+  AMF   Houssem Aouar          AMF   76.21  #11
+  CMF   Adem Zorgane           CMF   75.41  #6
+  DMF   Ismaël Bennacer        DMF   77.32  #22
+  LB    Jaouen Hadjam          LB    72.72  #13
+  CB    Ahmed Touba            CB    73.30  #4
+  CB    Zineddine Belaid       CB    71.58  #5
+  RB    Rafik Belghali         RB    71.94  #17
+  GK    Anthony Mandréa        GK    71.50  #1
 
 Wildcard:
-  SLOT  PLAYER            POS  RATING  NO.
-  WILD  Ilan Kebbal       RWF   74.29  #24
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  Ilan Kebbal            RWF   74.29  #24
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Mohamed Amoura         CF    75.00  #11
+  LWF   Farès Chaïbi           LMF   94.37  #8
+  RWF   Badredine Bouanani     RWF   72.45  #17
+  AMF   Himad Abdelli          AMF   74.61  #13
+  CMF   Ismaël Bennacer        CMF   76.15  #10
+  DMF   Ahmed Kashi            DMF   70.34  #5
+  LB    Yasser Larouci         LB    70.40  #12
+  CB    Samir Chergui          CB    70.83  #2
+  CB    Sohaib Naïr            CB    69.52  #25
+  RB    Mohamed Farsi          RB    71.57  #3
+  GK    Mehdi Jeannin          GK    67.58  #1
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Baghdad Bounedjah      CF    74.72  #9
+  LWF   Abde Rebbach           LWF   71.66  #15
+  RWF   Mohamed Belloumi       RWF   72.26  #20
+  AMF   Abdelkahar Kadri       AMF   72.69  #18
+  CMF   Haris Belkebla         CMF   73.23  #14
+  DMF   Yacine Titraoui        CMF   73.01  #24
+  LB    VACANT
+  CB    Ramiz Zerrouki         CMF   71.34  #6
+  CB    VACANT
+  RB    Kevin Van Den Kerkhof  RB    71.42  #23
+  GK    Oussama Benbout        GK    65.67  #16
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  Ilan Kebbal            AMF   71.63  #21
+  WILD  Ibrahim Maza           CF    71.51  #30
+  WILD  Mounsef Bakrar         CF    70.79  #22
