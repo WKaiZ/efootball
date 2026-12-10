@@ -16480,6 +16480,15 @@
    "type": "Epic",
    "rating": "99.05"
   },
+  "germany|ilkay gundogan|CMF|Standard|75": {
+   "id": "45945",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 86,
+   "rating": "75.00",
+   "status": "confirmed",
+   "t": "2026-12-10"
+  },
   "germany|jamal musiala|AMF|Highlight|97": {
    "asof": "2026-03-18",
    "id": "52883395582736",
@@ -16638,6 +16647,15 @@
    "t": "2026-11-23",
    "type": "Epic",
    "rating": "99.39"
+  },
+  "germany|kerem demirbay|CMF|Standard|73": {
+   "id": "132147",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 85,
+   "rating": "73.16",
+   "status": "confirmed",
+   "t": "2026-12-10"
   },
   "germany|kevin schade|LWF|Highlight|94": {
    "asof": "2026-06-11",
@@ -16955,6 +16973,15 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "95.13"
+  },
+  "germany|suat serdar|CMF|Standard|73": {
+   "id": "125870",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.11",
+   "status": "confirmed",
+   "t": "2026-12-10"
   },
   "germany|thilo kehrer|CB|Standard|76": {
    "id": "113284",

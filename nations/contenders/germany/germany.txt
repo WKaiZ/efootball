@@ -2,10 +2,10 @@ First Squad
 
 Starters:
   SLOT  PLAYER                  POS  RATING  NO.
-  CF    Karl-Heinz Rummenigge   CF    99.39  #8
+  CF    Karl-Heinz Rummenigge   CF    99.39  #11
   LMF   Jamal Musiala           LMF   97.68  #14
   RWF   Karim Adeyemi           RWF   98.52  #19
-  AMF   Mario Götze             AMF   99.43  #11
+  AMF   Uli Hoeneß              AMF   98.18  #8
   CMF   Lothar Matthäus         CMF   99.60  #10
   DMF   Bastian Schweinsteiger  DMF   98.08  #7
   LB    David Raum              LB    94.18  #22
@@ -39,7 +39,7 @@ Starters:
   CF    Miroslav Klose          CF    97.85  #11
   LWF   Serge Gnabry            LWF   95.13  #20
   RWF   Jamal Musiala           RWF   96.48  #14
-  AMF   Uli Hoeneß              AMF   98.18  #16
+  AMF   Mario Götze             AMF   97.57  #19
   CMF   Felix Nmecha            CMF   96.78  #8
   DMF   Lothar Matthäus         DMF   96.95  #10
   LB    David Raum              LMF   93.96  #22
@@ -50,11 +50,11 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
-  CF    Mario Götze             CF    97.60  #19
-  LWF   Karim Adeyemi           LWF   95.00  #24
+  CF    Jonathan Burkardt       CF    95.09  #7
+  LWF   Karim Adeyemi           LWF   95.00  #16
   RWF   Florian Wirtz           SS    95.90  #17
   AMF   Thomas Müller           AMF   95.36  #13
-  CMF   Nadiem Amiri            CMF   93.48  #7
+  CMF   İlkay Gündoğan          CMF   75.00  #21
   DMF   Franz Beckenbauer       DMF   96.90  #5
   LB    VACANT
   CB    Robert Andrich          CB    94.99  #23
@@ -64,15 +64,15 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
-  WILD  Kai Havertz             AMF   95.17  #21
   WILD  Deniz Undav             CF    94.96  #26
+  WILD  Kevin Schade            LWF   94.09  #9
 
 Third Squad
 
 Starters:
   SLOT  PLAYER                  POS  RATING  NO.
-  CF    Nick Woltemade          CF    97.41  #11
-  LWF   Kevin Schade            LWF   94.09  #9
+  CF    Mario Götze             CF    97.60  #11
+  LWF   Serge Gnabry            AMF   94.13  #20
   RWF   Leroy Sané              RWF   94.89  #19
   AMF   Jamal Musiala           AMF   97.02  #10
   CMF   Pascal Groß             CMF   93.89  #13
@@ -85,11 +85,11 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
-  CF    Jonathan Burkardt       CF    95.09  #7
-  LWF   Marco Reus              AMF   78.19  #21
+  CF    Maximilian Beier        CF    93.72  #14
+  LWF   Timo Werner             LWF   75.06  #9
   RWF   Thomas Müller           SS    76.97  #25
-  AMF   Serge Gnabry            AMF   94.13  #20
-  CMF   Leon Goretzka           CMF   78.14  #14
+  AMF   Kai Havertz             AMF   95.17  #7
+  CMF   Suat Serdar             CMF   73.11  #15
   DMF   Robert Andrich          DMF   95.11  #8
   LB    VACANT
   CB    Anton Stach             DMF   93.14  #4
