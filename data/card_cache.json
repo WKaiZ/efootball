@@ -4630,10 +4630,10 @@
    "type": "Epic",
    "ovr": 85,
    "max": 100,
-   "rating": "98.01",
+   "rating": "96.90",
    "status": "confirmed",
    "t": "2026-12-10",
-   "asof": "2026-12-09"
+   "asof": "2026-12-10"
   },
   "brazil|alisson santana|RWF|Standard|71": {
    "id": "160942",
@@ -15123,9 +15123,9 @@
    "type": "Epic",
    "ovr": 88,
    "max": 103,
+   "rating": "100.43",
    "status": "confirmed",
    "t": "2026-12-10",
-   "rating": "101.38",
    "asof": "2026-12-10"
   },
   "france|guillaume restes|GK|Standard|75": {
@@ -16589,15 +16589,6 @@
    "type": "Pinned",
    "rating": "95.99"
   },
-  "germany|julian brandt|AMF|Standard|78": {
-   "id": "60928",
-   "type": "Standard",
-   "ovr": 78,
-   "max": 78,
-   "rating": "78.15",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
   "germany|kai havertz|AMF|Highlight|95": {
    "asof": "2026-07-30",
    "id": "52896280461130",
@@ -16756,15 +16747,6 @@
    "t": "2026-12-09",
    "asof": "2026-12-03"
   },
-  "germany|marco reus|AMF|Standard|78": {
-   "id": "45944",
-   "type": "Standard",
-   "ovr": 78,
-   "max": 78,
-   "rating": "78.19",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
   "germany|marco reus|LMF|EpicBigTime|": {
    "asof": "2026-03-18",
    "id": "88036360631160",
@@ -16780,10 +16762,10 @@
    "type": "Epic",
    "ovr": 86,
    "max": 101,
-   "rating": "99.43",
+   "rating": "97.57",
    "status": "confirmed",
    "t": "2026-12-10",
-   "asof": "2026-12-09"
+   "asof": "2026-12-10"
   },
   "germany|mario gotze|CF|EpicBigTime|": {
    "asof": "2026-07-02",
