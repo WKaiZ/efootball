@@ -235,15 +235,6 @@
    "status": "confirmed",
    "t": "2026-12-09"
   },
-  "algeria|ahmed kendouci|CMF|Standard|67": {
-   "id": "146413",
-   "type": "Standard",
-   "ovr": 67,
-   "max": 67,
-   "rating": "67.84",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
   "algeria|ahmed touba|CB|Standard|73": {
    "id": "114589",
    "type": "Standard",
@@ -335,15 +326,6 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "94.37"
-  },
-  "algeria|fares ghedjemis|RWF|Standard|67": {
-   "id": "167653",
-   "type": "Standard",
-   "ovr": 67,
-   "max": 67,
-   "rating": "67.69",
-   "status": "confirmed",
-   "t": "2026-12-09"
   },
   "algeria|haris belkebla|CMF|Standard|73": {
    "id": "104093",
@@ -488,15 +470,6 @@
    "ovr": 71,
    "max": 71,
    "rating": "71.45",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
-  "algeria|mehdi merghem|RMF|Standard|68": {
-   "id": "115845",
-   "type": "Standard",
-   "ovr": 68,
-   "max": 68,
-   "rating": "68.83",
    "status": "confirmed",
    "t": "2026-12-09"
   },
@@ -5394,7 +5367,8 @@
    "max": 95,
    "status": "confirmed",
    "t": "2026-12-09",
-   "rating": "95.45"
+   "rating": "95.45",
+   "asof": "2026-12-09"
   },
   "brazil|savio|RWF|Highlight|95": {
    "asof": "2026-10-22",
@@ -20580,7 +20554,8 @@
    "max": 96,
    "status": "confirmed",
    "t": "2026-12-09",
-   "rating": "94.37"
+   "rating": "94.37",
+   "asof": "2026-07-11"
   },
   "japan|keito nakamura|LMF|Showtime|": {
    "asof": "2026-07-02",
