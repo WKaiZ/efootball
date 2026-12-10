@@ -92,3 +92,17 @@ def efhub_entry(card):
 
 def cached_data_only(card):
     return efhub.data_only(efhub.load_cache().get(str(int(card["id"]))))
+
+
+def outfield_gk_familiarity(conn):
+    for entry in efhub.load_cache().values():
+        prof, semi = entry.get("prof"), entry.get("semi")
+        if not isinstance(prof, list) or not isinstance(semi, list):
+            continue
+        main = prof[0] if prof else entry.get("pesdb_pos")
+        if main != "GK" and ("GK" in prof or "GK" in semi):
+            return True
+    row = conn.execute(
+        "SELECT 1 FROM game_data WHERE position != 'GK' AND (',' || proficient_positions || ',' LIKE '%,GK,%' "
+        "OR ',' || semiproficient_positions || ',' LIKE '%,GK,%') LIMIT 1").fetchone()
+    return row is not None

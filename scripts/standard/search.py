@@ -3,6 +3,7 @@ import math
 import os
 import sqlite3
 from datetime import date
+from functools import cached_property
 
 import cardfetch
 import efhub
@@ -20,7 +21,8 @@ from jersey_fetch import lineup
 from jersey_fetch.names import normalize_name
 from jersey_fetch.players_file import country_display_name
 from standard.cards import (
-    cached_data_only, current_iter, data_only_text, efhub_entry, main_position, positions_change, split_csv
+    cached_data_only, current_iter, data_only_text, efhub_entry, main_position, outfield_gk_familiarity,
+    positions_change, split_csv
 )
 from standard.data import load_aliases, load_card_cache, load_pending, save_pending
 from standard.matching import known_club, pick_new_name, tm_club
@@ -140,6 +142,8 @@ class Search:
         self.ratings = {}
         self.planned = []
         self.planned_ids = set()
+        self.changes = 0
+        self.rounds = 0
         self.queue = []
         self.seen = set()
         self.incomplete = []
@@ -463,6 +467,7 @@ class Search:
         self.file_ids.add(str(card["id"]))
         self.row_card[n] = str(card["id"])
         self.relinked.append(a)
+        self.changes += 1
         before = self.sim
         self.sim = self.simulate()
         places = placements(self.sim, pid, card["pos"])
@@ -571,6 +576,7 @@ class Search:
             "db_name": tm_name if renamed else None,
         })
         self.planned_ids.add(card["id"])
+        self.changes += 1
         for w in compare.worse_slots(before, self.sim):
             self.enqueue(make_target(w, before, f"knock-on of {card['name']} #{card['id']}"))
         return places
@@ -624,12 +630,13 @@ class Search:
         if t["section"] == "wildcard":
             return [("main", positions)]
         kinds = TIERS if t["section"] == "substitutes" else TIERS[:2]
-        # No outfield card in the current efHUB data has GK familiarity, so
-        # querying other main positions for GK proficiency can only return
-        # empty lists. Keep the direct GK search above, but skip these tiers.
-        if positions == ["GK"]:
+        if positions == ["GK"] and not self.outfield_gk_familiarity:
             kinds = ("main",)
         return [(k, positions) for k in kinds]
+
+    @cached_property
+    def outfield_gk_familiarity(self):
+        return outfield_gk_familiarity(self.conn)
 
     def tier_cards(self, kind, positions):
         if kind == "main":
@@ -921,34 +928,41 @@ class Search:
         if self.queue or self.verbose:
             self.out(f"  {'search':<10} {len(worse)} slot(s) worse than {self.country}.txt, {ups} upgrade target(s)"
                      + (f", {resumed} pending target(s) resumed" if pending else ""))
-        stopped = None
-        round_no = 1
-        while True:
-            planned_before = len(self.planned) + len(self.relinked)
-            while self.queue:
-                t = self.queue[0]
-                try:
-                    self.run_target(t)
-                except INTERRUPTS as exc:
-                    stopped = f"{type(exc).__module__}.{type(exc).__name__}: {exc}"
-                    break
-                self.queue.pop(0)
-            if stopped or len(self.planned) + len(self.relinked) == planned_before:
-                break
-            for w in compare.worse_slots(base, self.sim):
-                self.enqueue(make_target(w, base, f"round {round_no + 1}"))
-            for t in upgrade_targets(self.sim, [t for t in self.queue if not t.get("upgrade")]):
-                self.enqueue(t)
-            if not self.queue:
-                break
-            self.out(f"  {'search':<10} round {round_no + 1}: {len(self.queue)} slot(s) changed by earlier additions")
-            round_no += 1
+        stopped = self.settle(base)
         left = self.queue + [t for t in self.incomplete if t not in self.queue]
         self.update_pending(left, pending)
         if stopped:
             self.out(f"  {'search':<10} ! stopped: {stopped}; {len(left)} target(s) saved to standard_pending")
         return {"worse": worse, "planned": self.planned, "stopped": stopped, "pending": left,
                 "unresolved": self.unresolved, "relinked": self.relinked}
+
+    def settle(self, base):
+        self.rounds = 1
+        while True:
+            changes_before = self.changes
+            stopped = self.drain_queue()
+            if stopped or self.changes == changes_before:
+                return stopped
+            self.queue_round_targets(base, f"round {self.rounds + 1}")
+            if not self.queue:
+                return None
+            self.rounds += 1
+            self.out(f"  {'search':<10} round {self.rounds}: {len(self.queue)} slot(s) changed by earlier additions")
+
+    def drain_queue(self):
+        while self.queue:
+            try:
+                self.run_target(self.queue[0])
+            except INTERRUPTS as exc:
+                return f"{type(exc).__module__}.{type(exc).__name__}: {exc}"
+            self.queue.pop(0)
+        return None
+
+    def queue_round_targets(self, base, origin):
+        for w in compare.worse_slots(base, self.sim):
+            self.enqueue(make_target(w, base, origin))
+        for t in upgrade_targets(self.sim, [t for t in self.queue if not t.get("upgrade")]):
+            self.enqueue(t)
 
     def update_pending(self, left, previous):
         data = load_pending()

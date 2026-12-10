@@ -8,7 +8,7 @@ import unittest
 from gameplan.data import load_roles
 from gameplan.render import render_squads
 from gameplan.squads import draft_squads
-from tests.support import ROOT
+from tests import ROOT
 
 DB = ROOT / "pes.db"
 

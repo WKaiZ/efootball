@@ -1,13 +1,5 @@
-import os
 import sqlite3
-import sys
-import tempfile
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-for path in (ROOT, ROOT / "scripts"):
-    if str(path) not in sys.path:
-        sys.path.insert(0, str(path))
+import weakref
 
 from common.db import create_tables
 from gameplan.data import load_roles
@@ -21,6 +13,7 @@ class Roster:
     def __init__(self, country=COUNTRY):
         self.country = country
         self.conn = sqlite3.connect(":memory:")
+        weakref.finalize(self, self.conn.close)
         create_tables(self.conn)
         self.names = {}
 
@@ -56,7 +49,7 @@ class Roster:
         return render_squads(self.draft(group), group)
 
 
-def filler(roster, skip=(), start=60, number_base=60, rating=70.0):
+def filler(roster, skip=(), number_base=60, rating=70.0):
     slots = ["CF", "LWF", "RWF", "AMF", "CMF", "DMF", "LB", "RB", "GK"]
     n = 0
     for slot in slots:
@@ -69,27 +62,9 @@ def filler(roster, skip=(), start=60, number_base=60, rating=70.0):
     return roster
 
 
-def slot_map(section):
-    out = {}
-    for a in section:
-        if a is not None:
-            out.setdefault(a.slot, []).append(a)
-    return out
-
-
 def names_at(section, slot):
     return [a.player.name for a in section if a is not None and a.slot == slot]
 
 
 def vacant_slots(formation, section):
     return [slot for slot, a in zip(formation, section) if a is None]
-
-
-def temp_dir():
-    return tempfile.mkdtemp(prefix="efootball-test-")
-
-
-def write(path, text):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(text)
