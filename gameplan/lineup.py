@@ -42,7 +42,7 @@ def starter_stage_selectors(roles_by_pos):
 
 
 def fill_best_first(open_slots, candidates_for, place):
-    unfilled = set(sorted(open_slots))
+    unfilled = sorted(open_slots)
     while unfilled:
         best_player, best_idx, best_rating = None, None, -1e18
         for idx in unfilled:

@@ -165,6 +165,22 @@ class VacancyTest(unittest.TestCase):
         self.assertNotIn("Utility", [a.player.name for a in squad.substitutes if a])
 
 
+class TieBreakTest(unittest.TestCase):
+    def test_equally_rated_candidates_go_to_the_earlier_formation_slot(self):
+        roster = Roster()
+        numbers = {"CF": 9, "RWF": 7, "AMF": 10, "CMF": 8, "DMF": 6, "LB": 3, "CB": 4, "RB": 2, "GK": 1}
+        for slot, number in numbers.items():
+            roster.card(f"epic_{slot.lower()}", slot, 90.0, "Epic", numbers=[number], name=f"Epic {slot}")
+        roster.card("dual", "LWF", 80.0, numbers=[11], name="Dual Role")
+        roster.card("dual", "CB", 80.0, name="Dual Role")
+        roster.card("spare_cb", "CB", 70.0, numbers=[15], name="Spare Back")
+        roster.card("spare_lwf", "LWF", 70.0, numbers=[17], name="Spare Wing")
+        squad = first_squad(roster)
+        self.assertEqual(names_at(squad.starters, "LWF"), ["Dual Role"])
+        self.assertEqual(names_at(squad.starters, "CB"), ["Epic CB", "Spare Back"])
+        self.assertEqual(names_at(squad.substitutes, "LWF"), ["Spare Wing"])
+
+
 class MultiSquadTest(unittest.TestCase):
     def test_second_squad_excludes_used_cards_but_not_other_cards_of_the_player(self):
         roster = filler(Roster(), skip=("CF", "AMF"))

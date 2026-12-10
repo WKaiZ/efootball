@@ -303,7 +303,7 @@ These interfaces are kept stable: the players-file line format, the `<country>.t
 
 Notes:
 
-- Ties: when equally rated best candidates compete for two open slots, the slot that a Python set of the remaining slot indices yields first wins (`gameplan.lineup.fill_best_first`). That order is not always formation order (index 8 can come before 1); it is kept so that drafts stay identical to earlier output.
+- Ties: when equally rated best candidates compete for two open slots, the slot that comes first in the formation wins (`gameplan.lineup.fill_best_first`). Before December 2026 the order came from a Python set of slot indices (index 8 could come before 1); switching changed Austria's second and Japan's third squad.
 - `fetch_number.py` starts Chromium only when a player's Transfermarkt id has to be searched for. A fully cached nation takes 0.42 s instead of 0.55 s.
 - Without network requests, `fill_standard.py`'s time is almost all what-if drafts: one full draft of every squad per probed card (about 2.5 ms for a contender). Belgium probes about 5,600 cards; that took 19.9 s before the December 2026 speed-ups and takes 13.9 s now.
 - A Transfermarkt profile page is one curl request and, only if that fails, one browser load (which first opens the home page to accept cookies). Before December 2026 the curl request was repeated straight away before the browser load.
