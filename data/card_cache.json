@@ -9844,15 +9844,6 @@
    "status": "confirmed",
    "t": "2026-12-09"
   },
-  "cote-divoire|mohamed kone|DMF|Standard|63": {
-   "id": "182453",
-   "type": "Standard",
-   "ovr": 63,
-   "max": 63,
-   "rating": "63.52",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
   "cote-divoire|mohamed kone|GK|Standard|71": {
    "id": "147071",
    "type": "Standard",
@@ -10992,24 +10983,6 @@
    "t": "2026-12-09",
    "asof": "2026-12-03"
   },
-  "denmark|andreas cornelius|CF|Standard|72": {
-   "id": "47076",
-   "type": "Standard",
-   "ovr": 72,
-   "max": 72,
-   "rating": "72.61",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
-  "denmark|andreas hansen|GK|Standard|72": {
-   "id": "124644",
-   "type": "Standard",
-   "ovr": 72,
-   "max": 72,
-   "rating": "72.57",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
   "denmark|anton gaaei|RB|Standard|72": {
    "id": "146052",
    "type": "Standard",
@@ -11437,15 +11410,6 @@
    "t": "2026-12-09",
    "asof": "2026-12-03"
   },
-  "denmark|peter vindahl|GK|Standard|72": {
-   "id": "120429",
-   "type": "Standard",
-   "ovr": 72,
-   "max": 72,
-   "rating": "72.48",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
   "denmark|philip billing|CMF|Standard|75": {
    "id": "102947",
    "type": "Standard",
@@ -11508,15 +11472,6 @@
    "ovr": 74,
    "max": 86,
    "rating": "74.36",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
-  "denmark|thomas jørgensen|CMF|Standard|72": {
-   "id": "162713",
-   "type": "Standard",
-   "ovr": 72,
-   "max": 72,
-   "rating": "72.23",
    "status": "confirmed",
    "t": "2026-12-09"
   },
@@ -22933,15 +22888,6 @@
    "status": "confirmed",
    "t": "2026-12-09"
   },
-  "mali|ibrahima sissoko|DMF|Standard|72": {
-   "id": "109564",
-   "type": "Standard",
-   "ovr": 72,
-   "max": 72,
-   "rating": "72.07",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
   "mali|ismael diawara|GK|Standard|71": {
    "id": "84040210",
    "type": "Standard",
@@ -26401,15 +26347,6 @@
    "rating": "72.37",
    "status": "confirmed",
    "t": "2026-11-26"
-  },
-  "nigeria|kingsley sokari|CF|Standard|65": {
-   "id": "16885243",
-   "type": "Standard",
-   "ovr": 65,
-   "max": 65,
-   "rating": "65.74",
-   "status": "confirmed",
-   "t": "2026-12-09"
   },
   "nigeria|maduka okoye|GK|Standard|73": {
    "id": "138576",
@@ -30757,15 +30694,6 @@
    "ovr": 70,
    "max": 70,
    "rating": "70.38",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
-  "scotland|colby donovan|RB|Standard|66": {
-   "id": "172635",
-   "type": "Standard",
-   "ovr": 66,
-   "max": 66,
-   "rating": "66.86",
    "status": "confirmed",
    "t": "2026-12-09"
   },
@@ -35199,24 +35127,6 @@
    "type": "Highlight",
    "rating": "93.18"
   },
-  "sweden|melker ellborg|GK|Standard|69": {
-   "id": "182179",
-   "type": "Standard",
-   "ovr": 69,
-   "max": 69,
-   "rating": "69.94",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
-  "sweden|melker widell|CMF|Standard|69": {
-   "id": "148183",
-   "type": "Standard",
-   "ovr": 69,
-   "max": 69,
-   "rating": "69.66",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
   "sweden|niclas eliasson|RMF|Standard|73": {
    "id": "118302",
    "type": "Standard",
@@ -35316,15 +35226,6 @@
    "ovr": 70,
    "max": 70,
    "rating": "70.55",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
-  "sweden|victor edvardsen|SS|Standard|70": {
-   "id": "164271",
-   "type": "Standard",
-   "ovr": 70,
-   "max": 70,
-   "rating": "70.22",
    "status": "confirmed",
    "t": "2026-12-09"
   },
@@ -37136,15 +37037,6 @@
    "status": "confirmed",
    "t": "2026-12-09"
   },
-  "turkiye|kazımcan karatas|LB|Standard|69": {
-   "id": "136386",
-   "type": "Standard",
-   "ovr": 69,
-   "max": 69,
-   "rating": "69.17",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
   "turkiye|kenan yıldız|AMF|Highlight|96": {
    "asof": "2026-06-13",
    "id": "55069802398749",
@@ -37390,15 +37282,6 @@
    "ovr": 71,
    "max": 71,
    "rating": "71.27",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
-  "turkiye|yasin ozcan|LB|Standard|69": {
-   "id": "157398",
-   "type": "Standard",
-   "ovr": 69,
-   "max": 69,
-   "rating": "69.65",
    "status": "confirmed",
    "t": "2026-12-09"
   },
