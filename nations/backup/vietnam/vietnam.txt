@@ -14,12 +14,19 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER              POS  RATING  NO.
-  FW    Van Do Le           LMF   63.02  #4
-  MF    Van Khang Khuat     LMF   68.12  #11
-  DF    Van Hau Doan        LB    68.06  #5
+  CF    VACANT
+  LWF   Van Khang Khuat     LMF   68.12  #11
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Ngoc Tan Doan       CMF   65.69  #12
+  DMF   VACANT
+  LB    Van Hau Doan        LB    68.06  #5
+  CB    Van Nam Dao         CB    66.18  #4
+  CB    VACANT
+  RB    Tuan Tai Phan       LB    66.87  #24
   GK    Van Viet Nguyen     GK    64.48  #23
 
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
-  WILD  Tuan Tai Phan       LB    66.87  #24
-  WILD  Ngoc Tan Doan       CMF   65.69  #12
+  WILD  Viet Hung Trieu     LMF   65.20  #13
+  WILD  Van Do Le           LMF   63.02  #25

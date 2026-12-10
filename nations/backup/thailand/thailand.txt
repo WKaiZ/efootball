@@ -14,11 +14,18 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                   POS  RATING  NO.
-  FW    Supachai Chaided         SS    69.14  #9
-  MF    Supachok Sarachat        LMF   70.02  #7
-  DF    Kevin Deeromram          LB    71.27  #2
+  CF    Teerasil Dangda          CF    68.12  #11
+  LMF   Supachok Sarachat        LMF   70.02  #7
+  RWF   Supachai Chaided         SS    69.14  #9
+  AMF   Sivakorn Tiatrakul       AMF   68.39  #21
+  CMF   Picha Autra              CMF   68.38  #17
+  DMF   Kritsada Kaman           DMF   68.79  #26
+  LB    Kevin Deeromram          LB    71.27  #2
+  CB    Pansa Hemviboon          CB    67.45  #3
+  CB    Suphan Thongsong         CB    67.36  #14
+  RB    Ekkachai Samre           RB    65.43  #22
   GK    Patiwat Khammai          GK    68.19  #1
 
 Wildcard:
   SLOT  PLAYER                   POS  RATING  NO.
-  WILD  Theerathon Bunmathan     LB    69.84  #3
+  WILD  Sarach Yooyen            DMF   68.50  #6

@@ -1,24 +1,31 @@
 Starters:
-  SLOT  PLAYER            POS  RATING  NO.
-  CF    Patson Daka       CF    74.30  #20
-  LWF   Lameck Banda      LWF   74.07  #9
-  RWF   Fashion Sakala    RWF   73.74  #10
-  AMF   Wilson Chisala    AMF   66.01  #12
-  CMF   Kings Kangwa      CMF   69.69  #17
-  DMF   Benson Sakala     DMF   67.83  #6
-  LB    Lubambo Musonda   LB    68.52  #8
-  CB    Stoppila Sunzu    CB    71.32  #13
-  CB    Kabaso Chongo     CB    69.30  #14
-  RB    Mathews Banda     RB    63.97  #15
-  GK    Lawrence Mulenga  GK    66.54  #16
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Patson Daka           CF    74.30  #20
+  LWF   Lameck Banda          LWF   74.07  #9
+  RWF   Fashion Sakala        RWF   73.74  #10
+  AMF   Wilson Chisala        AMF   66.01  #12
+  CMF   Kings Kangwa          CMF   69.69  #17
+  DMF   Benson Sakala         DMF   67.83  #6
+  LB    Lubambo Musonda       LB    68.52  #8
+  CB    Stoppila Sunzu        CB    71.32  #13
+  CB    Kabaso Chongo         CB    69.30  #14
+  RB    Mathews Banda         RB    63.97  #15
+  GK    Lawrence Mulenga      GK    66.54  #16
 
 Substitutes:
-  SLOT  PLAYER            POS  RATING  NO.
-  FW    Jack Lahne        CF    68.12  #7
-  MF    Miguel Chaiwa     CMF   68.38  #5
-  DF    Dominic Chanda    CB    67.89  #21
-  GK    Willard Mwanza    GK    64.26  #1
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Jack Lahne            CF    68.12  #7
+  LWF   Chipyoka Songa        LWF   65.40  #11
+  RWF   Kennedy Musonda       CF    66.94  #19
+  AMF   VACANT
+  CMF   Miguel Chaiwa         CMF   68.38  #5
+  DMF   Joseph Liteta         DMF   66.07  #26
+  LB    David Hamansenya      LB    64.04  #22
+  CB    Dominic Chanda        CB    67.89  #21
+  CB    Frankie Musonda       CB    67.17  #4
+  RB    Gift Prosper Mphande  CB    66.82  #23
+  GK    Willard Mwanza        GK    64.26  #1
 
 Wildcard:
-  SLOT  PLAYER            POS  RATING  NO.
-  WILD  Frankie Musonda   CB    67.17  #4
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  VACANT

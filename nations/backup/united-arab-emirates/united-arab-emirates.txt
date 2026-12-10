@@ -14,11 +14,19 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                 POS  RATING  NO.
-  FW    Yahya Al-Ghassani      LWF   69.58  #20
-  MF    Nicolás Giménez        AMF   72.14  #14
-  DF    Ala Zhir               CB    68.67  #5
+  CF    Sultan Adil            CF    66.92  #23
+  LWF   Yahya Al-Ghassani      LWF   69.58  #20
+  RWF   Bruno                  SS    67.34  #21
+  AMF   VACANT
+  CMF   Abdulla Hamad          CMF   67.59  #14
+  DMF   Solomon Sosu           DMF   61.02  #24
+  LB    Rúben Amaral           LB    67.56  #2
+  CB    Ala Zhir               CB    68.67  #5
+  CB    Khalifa Al-Hammadi     CB    68.38  #12
+  RB    Mohamed Omar Al-Attas  CB    67.53  #13
   GK    Khalid Eisa            GK    69.04  #17
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
-  WILD  Gastón Álvarez Suarez  AMF   71.21  #12
+  WILD  Hamad Al-Meqbaali      GK    67.97  #22
+  WILD  Abdulrahman Saleh      LB    66.25  #25

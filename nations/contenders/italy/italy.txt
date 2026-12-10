@@ -52,9 +52,9 @@ Substitutes:
   SLOT  PLAYER                 POS  RATING  NO.
   CF    Christian Vieri        CF    98.01  #9
   LMF   Andrea Cambiaso        LMF   94.42  #15
-  RWF   Alessio Zerbin         RWF   72.74  #22
+  RWF   Alessio Zerbin         RWF   72.74  #14
   SS    Roberto Baggio         SS    99.61  #18
-  CMF   Niccolò Pisilli        CMF   92.12  #14
+  CMF   Fabio Miretti          CMF   92.86  #24
   DMF   Massimo Ambrosini      DMF   97.01  #8
   LB    Leonardo Spinazzola    LB    94.17  #7
   CB    Leonardo Bonucci       CB    97.17  #19
@@ -64,7 +64,7 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
-  WILD  Alex Meret             GK    95.11  #26
+  WILD  Nicolò Zaniolo         AMF   95.92  #22
 
 Third Squad
 
@@ -73,7 +73,7 @@ Starters:
   CF    Roberto Baggio         CF    96.94  #10
   LWF   Mattia Zaccagni        LWF   95.99  #20
   RWF   Domenico Berardi       RWF   93.34  #11
-  AMF   Nicolò Zaniolo         AMF   95.92  #18
+  AMF   Nicolò Barella         AMF   95.26  #18
   CMF   Tommaso Pobega         CMF   93.26  #4
   DMF   Sandro Tonali          DMF   96.44  #8
   LB    Riccardo Calafiori     LB    96.53  #5
@@ -85,17 +85,17 @@ Starters:
 Substitutes:
   SLOT  PLAYER                 POS  RATING  NO.
   CF    Gianluca Scamacca      CF    95.43  #9
-  LWF   Pio Esposito           CF    95.22  #15
+  LWF   Nicolò Cambiaghi       LWF   73.18  #21
   RWF   Samuele Inácio         SS    93.21  #19
   AMF   Lorenzo Pellegrini     AMF   93.99  #7
-  CMF   Fabio Miretti          CMF   73.92  #24
+  CMF   Niccolò Pisilli        CMF   92.12  #16
   DMF   Demetrio Albertini     DMF   96.16  #14
   LB    Federico Dimarco       LB    94.23  #13
   CB    Giorgio Scalvini       CB    94.78  #3
   CB    Gianluca Mancini       CB    94.01  #17
   RB    Raoul Bellanova        RB    94.20  #2
-  GK    Wladimiro Falcone      GK    93.97  #21
+  GK    Alex Meret             GK    95.11  #26
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
-  WILD  Bryan Cristante        DMF   94.34  #16
+  WILD  Pio Esposito           CF    95.22  #15

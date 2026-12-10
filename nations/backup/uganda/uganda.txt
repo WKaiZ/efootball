@@ -14,12 +14,20 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                 POS  RATING  NO.
-  FW    Rogers Mato            LWF   67.92  #7
-  MF    Kenneth Semakula       DMF   65.73  #4
-  DF    Rogers Torach          CB    67.83  #3
+  CF    Jude Ssemugabi         CF    67.61  #22
+  LWF   Rogers Mato            LWF   67.92  #7
+  RWF   Ivan Ahimbisibwe       CF    67.29  #28
+  AMF   Travis Mutyaba         AMF   64.94  #10
+  CMF   Khalid Aucho           DMF   65.49  #8
+  DMF   Kenneth Semakula       DMF   65.73  #4
+  LB    Isaac Muleme           LB    63.83  #20
+  CB    Rogers Torach          CB    67.83  #3
+  CB    Timothy Awany          CB    64.36  #2
+  RB    VACANT
   GK    Salim Magoola          GK    68.09  #19
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
-  WILD  Jude Ssemugabi         CF    67.61  #22
-  WILD  Ivan Ahimbisibwe       CF    67.29  #28
+  WILD  Steven Mukwala         CF    66.34  #11
+  WILD  James Bogere           CF    63.62  #17
+  WILD  Nafian Alionzi         GK    63.27  #1
