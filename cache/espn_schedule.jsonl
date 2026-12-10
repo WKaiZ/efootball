@@ -1,4 +1,4 @@
-{"k": "_full_refresh", "v": {"t": "2026-12-05T23:33:29+00:00"}}
+{"k": "_full_refresh", "v": {"retry": [], "t": "2026-12-05T23:33:29+00:00"}}
 {"k": "afghanistan", "v": {"last": {"date": "2026-06-10T16:00Z", "id": "401875463", "name": "Afghanistan at Pakistan"}, "next": [], "t": "2026-12-05T23:15:21+00:00", "team_id": "5780"}}
 {"k": "albania", "v": {"last": {"date": "2026-11-15T17:00Z", "id": "401861173", "name": "Albania at Belarus"}, "next": [], "t": "2026-12-05T23:15:21+00:00", "team_id": "585"}}
 {"k": "algeria", "v": {"last": {"date": "2026-11-17T16:00Z", "id": "401927136", "name": "Algeria at Togo"}, "next": [{"date": "2027-03-24T18:00Z", "id": "401927155", "name": "Algeria at Zambia"}, {"date": "2027-03-28T18:00Z", "id": "401927121", "name": "Burundi at Algeria"}], "t": "2026-12-05T23:15:21+00:00", "team_id": "624"}}
@@ -112,9 +112,9 @@
 {"k": "norway", "v": {"last": {"date": "2026-11-17T19:45Z", "id": "401861194", "name": "Norway at Denmark"}, "next": [{"date": "2027-03-27T17:00Z", "id": "401936091", "name": "England at Norway"}, {"date": "2027-03-30T18:45Z", "id": "401936090", "name": "Norway at England"}], "t": "2026-12-05T23:15:21+00:00", "team_id": "464"}}
 {"k": "oman", "v": {"last": {"date": "2026-10-03T18:30Z", "id": "401927873", "name": "Oman at United Arab Emirates"}, "next": [], "t": "2026-12-05T23:15:21+00:00", "team_id": "2841"}}
 {"k": "palestine", "v": {"last": {"date": "2026-11-17T13:00Z", "id": "401933635", "name": "Palestine at Lebanon"}, "next": [], "t": "2026-12-05T23:15:21+00:00", "team_id": "6167"}}
-{"k": "panama", "v": {"last": {"date": "2026-11-15T23:00Z", "id": "401929709", "name": "Curaçao at Panama"}, "next": [{"date": "2026-12-09T23:00Z", "id": "401936213", "name": "Panama at Peru"}, {"date": "2027-03-25T23:00Z", "id": "401935565", "name": "Panama at Canada"}], "t": "2026-12-05T23:15:21+00:00", "team_id": "2659"}}
+{"k": "panama", "v": {"last": {"date": "2026-12-09T23:00Z", "id": "401936213", "name": "Panama at Peru"}, "next": [{"date": "2027-03-25T23:00Z", "id": "401935565", "name": "Panama at Canada"}], "t": "2026-12-10T14:34:20+00:00", "team_id": "2659"}}
 {"k": "paraguay", "v": {"last": {"date": "2026-11-17T13:10Z", "id": "401916336", "name": "Paraguay at Japan"}, "next": [], "t": "2026-12-05T23:15:21+00:00", "team_id": "210"}}
-{"k": "peru", "v": {"last": {"date": "2026-11-14T01:00Z", "id": "401930878", "name": "Bolivia at Peru"}, "next": [{"date": "2026-12-09T23:00Z", "id": "401936213", "name": "Panama at Peru"}], "t": "2026-12-05T23:15:21+00:00", "team_id": "211"}}
+{"k": "peru", "v": {"last": {"date": "2026-12-09T23:00Z", "id": "401936213", "name": "Panama at Peru"}, "next": [], "t": "2026-12-10T14:34:20+00:00", "team_id": "211"}}
 {"k": "philippines", "v": {"last": {"date": "2026-08-08T13:00Z", "id": "401854558", "name": "Philippines at Malaysia"}, "next": [], "t": "2026-12-05T23:15:21+00:00", "team_id": "7347"}}
 {"k": "poland", "v": {"last": {"date": "2026-11-17T19:45Z", "id": "401861195", "name": "Sweden at Poland"}, "next": [], "t": "2026-12-05T23:15:21+00:00", "team_id": "471"}}
 {"k": "portugal", "v": {"last": {"date": "2026-11-17T19:45Z", "id": "401861189", "name": "Portugal at Wales"}, "next": [{"date": "2027-03-27T19:45Z", "id": "401936103", "name": "Portugal at Netherlands"}, {"date": "2027-03-30T18:45Z", "id": "401936100", "name": "Netherlands at Portugal"}], "t": "2026-12-05T23:15:21+00:00", "team_id": "482"}}
