@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from common.country_locator import resolve_country_dir
-from gameplan.constants import DB_PATH
+from common.paths import DB_PATH
 from gameplan.data import load_roles
 from gameplan.render import render_lines, squad_lines
 from gameplan.squads import draft_squads

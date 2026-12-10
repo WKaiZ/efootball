@@ -1,5 +1,3 @@
-from gameplan.constants import DB_PATH
-
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 DEBUG_HTML_DIR = "debug_html"
 

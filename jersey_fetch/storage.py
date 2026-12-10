@@ -2,7 +2,8 @@ import re
 import sqlite3
 
 from common.db import create_player_tables
-from jersey_fetch.constants import DB_PATH, MANUAL_ID_OVERRIDES
+from common.paths import DB_PATH
+from jersey_fetch.constants import MANUAL_ID_OVERRIDES
 from jersey_fetch.names import normalize_name, nation_country_names_for_filter, nation_label_variants, nation_labels_equivalent
 
 

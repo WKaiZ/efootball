@@ -9,12 +9,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from common.db import create_game_data_table
+from common.paths import DB_PATH
 from jersey_fetch.names import nation_labels_equivalent, normalize_name
 from jersey_fetch.players_file import country_display_name, resolve_players_file
 from jersey_fetch.storage import get_manual_override as jersey_override
 from jersey_fetch.text_utils import levenshtein
 
-DB_PATH = str(ROOT / "pes.db")
 VALID_POSITIONS = frozenset(
     {"GK", "CB", "LB", "RB", "LWB", "RWB", "DMF", "CMF", "AMF",
      "LMF", "RMF", "LWF", "RWF", "SS", "CF"}

@@ -15,8 +15,9 @@ if str(ROOT / "scripts") not in sys.path:
 
 import cachedb
 
+from common.paths import DB_PATH
 from jersey_fetch import espn
-from jersey_fetch.constants import DB_PATH, EXCLUDE_FROM_ESPN_RECENT
+from jersey_fetch.constants import EXCLUDE_FROM_ESPN_RECENT
 from jersey_fetch.espn import espn_seed_entry, fetch_latest_espn_roster, map_recent_players_with_unmatched
 from jersey_fetch.matching import (
     _espn_token_equiv,

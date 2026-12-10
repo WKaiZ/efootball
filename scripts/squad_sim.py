@@ -61,7 +61,7 @@ def check_country(conn, country):
 if __name__ == "__main__":
     import sqlite3
     from contextlib import closing
-    from gameplan.constants import DB_PATH
+    from common.paths import DB_PATH
 
     db = os.environ.get("SQUAD_SIM_DB", DB_PATH)
     with closing(sqlite3.connect(f"file:{db}?mode=ro", uri=True)) as connection:
