@@ -143,6 +143,18 @@ class VacancyTest(unittest.TestCase):
         self.assertEqual(names_at(squad.substitutes, "CB"), ["Cover Back"])
         self.assertEqual(vacant_slots(squad.formation, squad.starters), [])
 
+    def test_unused_player_fills_the_open_starter_cb_not_the_open_substitute_cb(self):
+        roster = filler(Roster())
+        roster.card("cb_top", "CB", 95.0, "Epic", numbers=[4], name="Top Back")
+        roster.card("cb_clash", "CB", 85.0, numbers=[4], name="Clashing Back")
+        roster.card("swing", "DMF", 68.0, prof=("CB",), numbers=[15], name="Swing Man")
+        squad = first_squad(roster)
+        self.assertEqual(sorted(names_at(squad.starters, "CB")), ["Swing Man", "Top Back"])
+        self.assertEqual(names_at(squad.substitutes, "CB"), [])
+        self.assertEqual(vacant_slots(squad.formation, squad.substitutes),
+                         ["CB", "CB"])
+        self.assertNotIn("Clashing Back", [a.player.name for a in squad.wildcards])
+
     def test_proficient_candidate_starts_instead_of_benching(self):
         roster = filler(Roster(), skip=("DMF",))
         roster.card("dmf_star", "DMF", 96.0, "Epic", numbers=[6], name="Holding Star")
