@@ -8,35 +8,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from common.db import create_game_data_table
+from common.paths import DB_PATH
 from jersey_fetch.names import nation_labels_equivalent, normalize_name
 from jersey_fetch.players_file import country_display_name, resolve_players_file
 from jersey_fetch.storage import get_manual_override as jersey_override
 from jersey_fetch.text_utils import levenshtein
 
-DB_PATH = str(ROOT / "pes.db")
 VALID_POSITIONS = frozenset(
     {"GK", "CB", "LB", "RB", "LWB", "RWB", "DMF", "CMF", "AMF",
      "LMF", "RMF", "LWF", "RWF", "SS", "CF"}
 )
-
-def create_game_data_table(conn):
-    cur = conn.cursor()
-    cur.execute(
-        """
-        CREATE TABLE IF NOT EXISTS game_data (
-            country TEXT NOT NULL,
-            player_id TEXT NOT NULL,
-            position TEXT NOT NULL,
-            rating REAL,
-            recent INTEGER,
-            card_type TEXT,
-            proficient_positions TEXT,
-            semiproficient_positions TEXT,
-            PRIMARY KEY (country, player_id, position)
-        )
-        """
-    )
-
 
 def init_db(conn):
     cur = conn.cursor()

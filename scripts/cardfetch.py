@@ -317,7 +317,7 @@ def _list_index():
     stamp = cachedb.pesdb_list_stamp()
     if _index and _index[0] == stamp:
         return _index[1]
-    seen, nation_lists = {}, []
+    seen, nation_lists = {}, {}
     for key, hit in list_entries().items():
         parts = key.split("|")
         if not isinstance(hit, dict) or len(parts) < 3:
@@ -336,7 +336,7 @@ def _list_index():
             ids.add(str(c["id"]))
             seen.setdefault(str(c["id"]), []).append((at, availability, nation, c))
         if availability == "standard" and nation and not hit.get("truncated"):
-            nation_lists.append((nation, pos, at, ids))
+            nation_lists.setdefault(nation, []).append((pos, at, ids))
     _index = (stamp, (seen, nation_lists))
     return _index[1]
 
@@ -351,8 +351,8 @@ def list_status(country, card_id):
         return "unavailable", card, "unavailable"
     nation = norm(country)
     if any(o[2] == nation for o in obs):
-        for n, pos, fetched, ids in nation_lists:
-            if n == nation and fetched > at and pos in (card["pos"], "*") \
+        for pos, fetched, ids in nation_lists.get(nation, ()):
+            if fetched > at and pos in (card["pos"], "*") \
                     and str(card_id) not in ids:
                 where = "all-positions" if pos == "*" else pos
                 return "missing", card, f"missing from the current {where} list"

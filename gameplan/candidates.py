@@ -1,8 +1,6 @@
 import math
 
 from gameplan.constants import SUB_WING_SLOTS, is_standard
-from gameplan.formation import FORMATION
-from gameplan.jerseys import jersey_prefs_for_player
 
 
 def report_candidates(observer, candidates, slot, stage):
@@ -14,12 +12,25 @@ def report_candidates(observer, candidates, slot, stage):
             observer(candidate, slot, stage)
 
 
-def _player_usable_for_slot_candidate(r, used_ids, subs):
-    if r.player_id not in used_ids:
+def best_rated(candidates):
+    return max(candidates, key=lambda r: r.rating)
+
+
+def all_roles_of(roles_by_pos):
+    return [role for roles in roles_by_pos.values() for role in roles]
+
+
+def find_player_index(players, player_id):
+    for i, p in enumerate(players):
+        if p is not None and p.player_id == player_id:
+            return i
+    return None
+
+
+def usable_or_on_bench(role, used_ids, subs):
+    if role.player_id not in used_ids:
         return True
-    if subs and any(sp and sp.player_id == r.player_id for sp in subs):
-        return True
-    return False
+    return bool(subs) and any(sp and sp.player_id == role.player_id for sp in subs)
 
 
 def player_max_rating(all_roles, player_id):
@@ -30,129 +41,83 @@ def player_max_rating(all_roles, player_id):
 def preferred_card_for_slot(all_roles, player_id, slot, fallback=None):
     main_cards = [r for r in all_roles if r.player_id == player_id and r.position == slot]
     if main_cards:
-        return max(main_cards, key=lambda r: r.rating)
+        return best_rated(main_cards)
     return fallback
 
-def next_candidate_for_slot(
-    slot, roles_by_pos, used_ids, excluded_ids, subs=None, candidate_observer=None
-):
+
+def next_candidate_for_slot(slot, roles_by_pos, used_ids, excluded_ids, subs=None, candidate_observer=None):
     candidates = [
-        r
-        for r in roles_by_pos.get(slot, [])
-        if r.player_id not in excluded_ids and _player_usable_for_slot_candidate(r, used_ids, subs)
+        r for r in roles_by_pos.get(slot, [])
+        if r.player_id not in excluded_ids and usable_or_on_bench(r, used_ids, subs)
     ]
     if not candidates:
         return None
-    selected = max(candidates, key=lambda r: r.rating)
+    selected = best_rated(candidates)
     report_candidates(candidate_observer, [selected], slot, "jersey_replacement")
     return selected
 
-def find_player_index(players, player_id):
-    for i, p in enumerate(players):
-        if p is None:
-            continue
-        if p.player_id == player_id:
-            return i
+
+SUB_WING_TIERS = (
+    ("direct", False, "wing_sub_nonstandard_direct"),
+    ("direct", True, "wing_sub_standard_direct"),
+    ("SS", False, "wing_sub_nonstandard_ss"),
+    ("SS", True, "wing_sub_standard_ss"),
+)
+
+
+def next_candidate_for_sub_wing(slot, roles_by_pos, used_ids, excluded_ids, subs=None, candidate_observer=None):
+    for source, want_standard, stage in SUB_WING_TIERS:
+        pool = roles_by_pos.get(slot if source == "direct" else "SS", [])
+        candidates = [
+            r for r in pool
+            if r.player_id not in excluded_ids
+            and usable_or_on_bench(r, used_ids, subs)
+            and is_standard(r) == want_standard
+        ]
+        report_candidates(candidate_observer, candidates, slot, stage)
+        if candidates:
+            return best_rated(candidates)
     return None
 
-def next_candidate_for_sub_wing(
-    slot,
-    roles_by_pos,
-    used_ids,
-    excluded_ids,
-    subs=None,
-    candidate_observer=None,
-):
 
-    nonstd_direct = [
-        r
-        for r in roles_by_pos.get(slot, [])
-        if r.player_id not in excluded_ids
-        and _player_usable_for_slot_candidate(r, used_ids, subs)
-        and not is_standard(r)
-    ]
-    report_candidates(candidate_observer, nonstd_direct, slot, "wing_sub_nonstandard_direct")
-    if nonstd_direct:
-        return max(nonstd_direct, key=lambda r: r.rating)
+def next_candidate_for_sub(slot, roles_by_pos, used_ids, excluded_ids, subs=None, candidate_observer=None):
+    if slot in SUB_WING_SLOTS:
+        return next_candidate_for_sub_wing(slot, roles_by_pos, used_ids, excluded_ids, subs, candidate_observer)
+    return next_candidate_for_slot(slot, roles_by_pos, used_ids, excluded_ids, subs, candidate_observer)
 
-    std_direct = [
-        r
-        for r in roles_by_pos.get(slot, [])
-        if r.player_id not in excluded_ids
-        and _player_usable_for_slot_candidate(r, used_ids, subs)
-        and is_standard(r)
-    ]
-    report_candidates(candidate_observer, std_direct, slot, "wing_sub_standard_direct")
-    if std_direct:
-        return max(std_direct, key=lambda r: r.rating)
 
-    nonstd_ss = [
-        r
-        for r in roles_by_pos.get("SS", [])
-        if r.player_id not in excluded_ids
-        and _player_usable_for_slot_candidate(r, used_ids, subs)
-        and not is_standard(r)
-    ]
-    report_candidates(candidate_observer, nonstd_ss, slot, "wing_sub_nonstandard_ss")
-    if nonstd_ss:
-        return max(nonstd_ss, key=lambda r: r.rating)
-
-    std_ss = [
-        r
-        for r in roles_by_pos.get("SS", [])
-        if r.player_id not in excluded_ids
-        and _player_usable_for_slot_candidate(r, used_ids, subs)
-        and is_standard(r)
-    ]
-    report_candidates(candidate_observer, std_ss, slot, "wing_sub_standard_ss")
-    if std_ss:
-        return max(std_ss, key=lambda r: r.rating)
-
-    return None
-
-def try_free_jersey_via_swap(conn, candidate, used_numbers, assignments, lineup_players, starter_ids=None):
+def try_free_jersey_via_swap(history, candidate, used_numbers, assignments, lineup_players, protected_ids=None):
     if not candidate.recent:
         return None, None
-    _, prefs = jersey_prefs_for_player(conn, candidate)
-    rev = {v: k for k, v in assignments.items()}
-    pid_to_player = {p.player_id: p for p in lineup_players if p is not None}
-    protected = set(starter_ids) if starter_ids else set()
-    for num in prefs:
-        if num not in used_numbers:
-            return num, None
-        holder_id = rev.get(num)
-        if holder_id is None:
+    _, prefs = history.preferences(candidate)
+    holder_of = {number: pid for pid, number in assignments.items()}
+    by_id = {p.player_id: p for p in lineup_players if p is not None}
+    protected = set(protected_ids) if protected_ids else set()
+    for number in prefs:
+        if number not in used_numbers:
+            return number, None
+        holder_id = holder_of.get(number)
+        if holder_id is None or holder_id in protected:
             continue
-        if holder_id in protected:
-            continue
-        holder = pid_to_player.get(holder_id)
+        holder = by_id.get(holder_id)
         if holder is None or holder.recent:
             continue
-        _, holder_prefs = jersey_prefs_for_player(conn, holder)
-        for alt in holder_prefs:
-            if alt == num or alt in used_numbers:
+        _, holder_prefs = history.preferences(holder)
+        for alternate in holder_prefs:
+            if alternate == number or alternate in used_numbers:
                 continue
-            return num, (holder_id, alt)
+            return number, (holder_id, alternate)
     return None, None
 
-def _pick_replacement_sub(slot, roles_by_pos, used_ids, excluded, candidate_observer=None):
-    if slot in SUB_WING_SLOTS:
-        return next_candidate_for_sub_wing(
-            slot, roles_by_pos, used_ids, excluded, candidate_observer=candidate_observer
-        )
-    return next_candidate_for_slot(
-        slot, roles_by_pos, used_ids, excluded, candidate_observer=candidate_observer
-    )
 
-def refill_empty_subs(subs, used_ids, sub_excluded, roles_by_pos, candidate_observer=None):
+def refill_empty_subs(formation, subs, used_ids, sub_excluded, roles_by_pos, candidate_observer=None):
     for j, sp in enumerate(subs):
         if sp is not None:
             continue
         excluded = sub_excluded.setdefault(j, set())
-        slot = FORMATION[j]
-        repl = _pick_replacement_sub(
-            slot, roles_by_pos, used_ids, excluded, candidate_observer=candidate_observer
+        replacement = next_candidate_for_sub(
+            formation[j], roles_by_pos, used_ids, excluded, candidate_observer=candidate_observer
         )
-        subs[j] = repl
-        if repl is not None:
-            used_ids.add(repl.player_id)
+        subs[j] = replacement
+        if replacement is not None:
+            used_ids.add(replacement.player_id)

@@ -22,7 +22,9 @@ Player selection
   - Stage C: if starter slots are still `VACANT`, Standard cards in their `MAIN position`.
   - Stage D: if starter slots are still `VACANT`, Standard cards via `proficient_positions`.
   - `semiproficient_positions` are not used for starters.
+  - Within a stage, the best-rated candidate across all open slots is placed first. When two open slots have equally rated best candidates, the slot that comes first in the formation wins (the same applies to initial substitutes).
 - Initial substitutes: same rating-driven “pick the best eligible player for any open sub slot” pattern as starters, but each slot only considers `MAIN position` matches; for sub `LWF`/`RWF`, candidates are considered in this priority order: non-Standard direct winger → Standard direct winger → non-Standard `SS` → Standard `SS`. `SS` is only considered once neither a non-Standard nor a Standard direct winger is available for that slot.
+- Every substitute slot takes part in the initial substitute pass, including a slot whose starter is `VACANT`. A vacant starter slot still has priority over its substitute slot: starters are chosen first, so a player who could start there (`MAIN` or `proficient_positions`) is already a starter, and the later vacancy fills try starter slots (which may pull from the bench) before substitute slots. An `SS` without proficiency for the wing cannot start there and may take the substitute wing slot.
 - If substitute slots are still `VACANT` after lineup + jersey processing, fill them in this order:
   - `MAIN` non-Standard
   - `MAIN` Standard
