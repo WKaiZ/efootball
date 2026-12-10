@@ -89,7 +89,7 @@ def choose_initial_subs(formation, roles_by_pos, starters, candidate_observer=No
         subs[idx] = player
         used_ids.add(player.player_id)
 
-    fill_best_first([i for i, p in enumerate(starters) if p is not None], candidates_for, place)
+    fill_best_first(range(len(formation)), candidates_for, place)
     return subs
 
 

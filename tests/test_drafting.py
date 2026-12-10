@@ -57,6 +57,14 @@ class SubstituteTest(unittest.TestCase):
         squad = first_squad(roster)
         self.assertEqual(names_at(squad.substitutes, "LWF"), ["Shadow Highlight"])
 
+    def test_ss_fills_wing_sub_slot_when_the_wing_starter_slot_is_vacant(self):
+        roster = with_centre_backs(filler(Roster(), skip=("LWF",)))
+        roster.card("ss_hl", "SS", 93.0, "Highlight", numbers=[14], name="Shadow Star")
+        squad = first_squad(roster)
+        self.assertEqual(vacant_slots(squad.formation, squad.starters), ["LWF"])
+        self.assertEqual(names_at(squad.substitutes, "LWF"), ["Shadow Star"])
+        self.assertEqual([a.player.name for a in squad.wildcards], [])
+
     def test_ss_with_wing_proficiency_starts_rather_than_benching(self):
         roster = with_centre_backs(filler(Roster(), skip=("LWF",)))
         roster.card("ss_hl", "SS", 93.0, "Highlight", prof=("LWF",), numbers=[14], name="Shadow Star")
