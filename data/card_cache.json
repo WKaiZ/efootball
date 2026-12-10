@@ -1106,7 +1106,7 @@
    "ovr": 94,
    "max": 94,
    "rating": "94.29",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-12-10",
    "asof": "2026-12-10"
   },
@@ -4631,7 +4631,7 @@
    "ovr": 85,
    "max": 100,
    "rating": "98.01",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-12-10",
    "asof": "2026-12-09"
   },
@@ -5379,7 +5379,7 @@
    "ovr": 91,
    "max": 91,
    "rating": "93.99",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-12-10",
    "asof": "2026-12-09"
   },
@@ -15119,14 +15119,14 @@
    "rating": "99.90"
   },
   "france|franck ribery|LWF|EpicBigTime|": {
-   "id": "88036360594345",
+   "id": "88046292706217",
    "type": "Epic",
-   "ovr": 87,
-   "max": 101,
-   "rating": "101.38",
-   "status": "likely",
+   "ovr": 88,
+   "max": 103,
+   "status": "confirmed",
    "t": "2026-12-10",
-   "asof": "2026-12-09"
+   "rating": "101.38",
+   "asof": "2026-12-10"
   },
   "france|guillaume restes|GK|Standard|75": {
    "id": "147464",
@@ -16763,7 +16763,7 @@
    "ovr": 86,
    "max": 101,
    "rating": "99.43",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-12-10",
    "asof": "2026-12-09"
   },
@@ -16837,14 +16837,13 @@
    "rating": "97.41"
   },
   "germany|nico schlotterbeck|CB|Highlight|95": {
-   "id": "105891076647837",
-   "type": "Highlight",
-   "ovr": 83,
-   "max": 96,
-   "rating": "95.67",
-   "status": "likely",
+   "id": "52906212600733",
+   "type": "Trending",
+   "ovr": 95,
+   "max": 97,
+   "status": "confirmed",
    "t": "2026-12-10",
-   "asof": "2026-12-09"
+   "rating": "95.67"
   },
   "germany|nnamdi collins|CB|Highlight|93": {
    "asof": "2026-03-18",
@@ -20744,7 +20743,7 @@
    "ovr": 92,
    "max": 94,
    "rating": "92.86",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-12-10",
    "asof": "2026-12-10"
   },
@@ -25831,7 +25830,7 @@
    "ovr": 80,
    "max": 93,
    "rating": "93.18",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-12-10",
    "asof": "2026-12-09"
   },
@@ -36255,14 +36254,13 @@
    "rating": "94.17"
   },
   "spain|bryan zaragoza|LWF|Highlight|93": {
-   "id": "105763838251148",
+   "id": "105901545640076",
    "type": "Highlight",
-   "ovr": 81,
-   "max": 94,
-   "rating": "93.24",
-   "status": "likely",
+   "ovr": 79,
+   "max": 93,
+   "status": "confirmed",
    "t": "2026-12-10",
-   "asof": "2026-12-09"
+   "rating": "93.24"
   },
   "spain|carles puyol|CB|EpicBigTime|": {
    "id": "88036360719801",
@@ -39428,6 +39426,15 @@
    "status": "confirmed",
    "t": "2026-12-03"
   },
+  "tunisia|ismael gharbi|AMF|Standard|70": {
+   "id": "84030170",
+   "type": "Standard",
+   "ovr": 70,
+   "max": 70,
+   "rating": "70.39",
+   "status": "confirmed",
+   "t": "2026-12-10"
+  },
   "tunisia|issam jebali|CF|Standard|70": {
    "id": "16898007",
    "type": "Standard",
@@ -42004,14 +42011,13 @@
    "t": "2026-11-26"
   },
   "usa|chris richards|CB|Highlight|94": {
-   "id": "105859669692115",
+   "id": "105901545623251",
    "type": "Highlight",
-   "ovr": 82,
-   "max": 95,
-   "rating": "94.20",
-   "status": "likely",
+   "ovr": 81,
+   "max": 94,
+   "status": "confirmed",
    "t": "2026-12-10",
-   "asof": "2026-12-09"
+   "rating": "94.20"
   },
   "usa|christian pulisic|AMF|Highlight|96": {
    "asof": "2026-04-12",
