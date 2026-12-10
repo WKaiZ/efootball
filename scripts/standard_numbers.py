@@ -618,7 +618,7 @@ def _fetch_club_sync(pid):
             from playwright.async_api import async_playwright
             async with async_playwright() as p:
                 try:
-                    return await jf_tm.fetch_transfermarkt_html(p, url)
+                    return await jf_tm.fetch_transfermarkt_html_browser(p, url)
                 except Exception:
                     return None
         html = asyncio.run(browse())

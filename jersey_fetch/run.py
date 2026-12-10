@@ -430,8 +430,7 @@ async def main():
         fetched_player_ids = set()
         scraped_count = 0
         resolved_row_ids = dict(preset_row_ids)
-        browser = await launch_chromium(p)
-        page = await browser.new_page()
+        browser = page = None
         ambiguous_names = {
             name for name, count in Counter(normalize_name(row["name"]) for row in player_rows).items() if count > 1
         }
@@ -452,6 +451,9 @@ async def main():
                 pid_str = shared_player_id_for_name(game_data_map, player_rows, norm_name)
             if not pid_str:
                 position_hint = position_search_phrase(player_position) or player_search_hints.get(norm_name)
+                if page is None:
+                    browser = await launch_chromium(p)
+                    page = await browser.new_page()
                 try:
                     pid_str = await get_transfermarkt_id(
                         name,
@@ -516,7 +518,8 @@ async def main():
             if not used_cache:
                 scraped_count += 1
                 await asyncio.sleep(5)
-        await browser.close()
+        if browser is not None:
+            await browser.close()
         print(f"  {'fetch':<10} {len(fetched_player_ids)} players · {scraped_count} scraped")
         if name_changes:
             new_lines, changed = rewrite_players_txt(raw_lines, name_changes=name_changes)

@@ -114,11 +114,7 @@ def try_transfermarkt_html_curl(url: str, *, require_grid=False):
         return None
 
 
-def try_transfermarkt_rueckennummern_curl(url: str):
-    return try_transfermarkt_html_curl(url, require_grid=True)
-
-
-async def _transfermarkt_html_playwright(playwright, url: str):
+async def fetch_transfermarkt_html_browser(playwright, url: str):
     interactive = os.environ.get("TRANSFERMARKT_INTERACTIVE", "").lower() in {"1", "true", "yes"}
     browser = None
     if interactive:
@@ -188,11 +184,11 @@ async def _transfermarkt_html_playwright(playwright, url: str):
 
 async def fetch_transfermarkt_html(playwright, url: str, *, require_grid=False):
     if os.environ.get("TRANSFERMARKT_INTERACTIVE", "").lower() in {"1", "true", "yes"}:
-        return await _transfermarkt_html_playwright(playwright, url)
+        return await fetch_transfermarkt_html_browser(playwright, url)
     curl_html = await asyncio.to_thread(try_transfermarkt_html_curl, url, require_grid=require_grid)
     if curl_html:
         return curl_html
-    return await _transfermarkt_html_playwright(playwright, url)
+    return await fetch_transfermarkt_html_browser(playwright, url)
 
 
 async def fetch_transfermarkt_rueckennummern_html(playwright, url: str):
