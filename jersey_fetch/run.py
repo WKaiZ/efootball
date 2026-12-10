@@ -242,10 +242,10 @@ def _standard_modules():
         sys.path.insert(0, scripts_dir)
     import cardfetch
     import efhub
-    import fill_standard
     import sort_players
     import standard_numbers
-    return cardfetch, efhub, fill_standard, sort_players, standard_numbers
+    from standard import cards, data, espn, matching
+    return cardfetch, efhub, sort_players, standard_numbers, cards, data, espn, matching
 
 
 def _espn_label(info):
@@ -257,16 +257,16 @@ async def add_espn_standard_players(
     conn, country_name, country_label, players_file, raw_lines, unmatched, latest_match,
     player_rows, recent_flags, recent_numbers, preset_row_ids, scrape_ids, write=True,
 ):
-    cardfetch, efhub, fill_standard, sort_players, standard_numbers = _standard_modules()
-    cardfetch.PROGRESS = fill_standard.show_fetch
-    efhub.PROGRESS = fill_standard.show_fetch
+    cardfetch, efhub, sort_players, standard_numbers, cards, data, espn, matching = _standard_modules()
+    cardfetch.PROGRESS = cards.show_fetch
+    efhub.PROGRESS = cards.show_fetch
     print(f"  {'espn':<10} {len(unmatched)} ESPN squad player(s) match no row; looking for Standard cards")
     existing_names = [row["name"] for row in player_rows]
     plans = []
     try:
         nation_cards = cardfetch.standard_cards(country_name)[0]
         for espn_player in unmatched:
-            info = fill_standard.espn_lookup(country_name, espn_player, existing_names, nation_cards)
+            info = espn.espn_lookup(country_name, espn_player, existing_names, nation_cards)
             plans.append(info)
             if info["outcome"] != "add":
                 print(f"  {'espn':<10} - {_espn_label(info)}: skipped, {info['outcome']}: {info['reason']}")
@@ -297,10 +297,10 @@ async def add_espn_standard_players(
                     print(f"  {'espn':<10} - {head}; skipped, {how}")
                     continue
                 row_name = card["name"]
-                taken = [n for n in [fill_standard.name_owner(country_name, row_name, card["pos"])]
+                taken = [n for n in [matching.name_owner(country_name, row_name, card["pos"])]
                          if n and str(n) != str(pid)]
                 if taken or any(normalize_name(n) == normalize_name(row_name) for n in existing_names):
-                    new, notes = fill_standard.pick_new_name(
+                    new, notes = matching.pick_new_name(
                         country_name, pid, card, card["pos"], [row_name])
                     if not new:
                         print(f"  {'espn':<10} ! {head}; unresolved, name '{row_name}' maps to another player "
@@ -310,7 +310,7 @@ async def add_espn_standard_players(
                           f"(Transfermarkt {pid})")
                     row_name = new
                     if write:
-                        fill_standard.set_player_name(pid, new)
+                        data.set_player_name(pid, new)
                 tm_rows = standard_numbers.tm_numbers(conn, pid, country_label)
                 item = {"name": row_name, "tm_name": row_name, "card_name": card["name"], "pos": card["pos"],
                         "rating": info["rating"], "prof": info["prof"], "semi": info["semi"],
@@ -320,7 +320,7 @@ async def add_espn_standard_players(
                 numbers_note = (f"Transfermarkt numbers in pes.db {tm_rows}" if tm_rows
                                 else "no Transfermarkt rows in pes.db; loop scrapes")
                 print(f"  {'espn':<10} + {head}; Transfermarkt {pid} via {how}; {numbers_note}")
-                print(f"  {'espn':<10}   row: {fill_standard.espn_row(item)}")
+                print(f"  {'espn':<10}   row: {espn.espn_row(item)}")
                 if not tm_rows:
                     scrape_ids.add(str(pid))
         finally:
@@ -336,7 +336,7 @@ async def add_espn_standard_players(
         if item.get("jersey") is not None and latest_match:
             recent_numbers[key] = espn_seed_entry(latest_match, item["jersey"])
     with open(players_file, "w", encoding="utf-8") as f:
-        for ln in raw_lines + [fill_standard.espn_row(item) for item in added]:
+        for ln in raw_lines + [espn.espn_row(item) for item in added]:
             f.write(ln + "\n")
     sort_players.sort_file(players_file)
     with open(players_file, "r", encoding="utf-8") as f:
@@ -346,9 +346,9 @@ async def add_espn_standard_players(
 
 
 def seed_espn_card_caches(country_name, added, name_changes):
-    _cardfetch, _efhub, fill_standard, _sort_players, _standard_numbers = _standard_modules()
+    espn = _standard_modules()[6]
     items = [{**item, "tm_name": name_changes.get(normalize_name(item["name"]), item["name"])} for item in added]
-    fill_standard.seed_espn_caches(country_name, items)
+    espn.seed_espn_caches(country_name, items)
 
 
 async def main():
