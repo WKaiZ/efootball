@@ -45,6 +45,7 @@ MANUAL_ID_OVERRIDES = {
         "moises villarroel": {"player_id": "431863", "preserve_name": True},
     },
     "brazil": {
+        "alex": {"player_id": "18537", "preserve_name": True},
         "lucas perri": {"player_id": "352041", "preserve_name": True},
         "savio": {"player_id": "743591", "preserve_name": True},
         "junior": {"player_id": "117623", "preserve_name": True},
@@ -55,6 +56,7 @@ MANUAL_ID_OVERRIDES = {
         "vitinho": {"player_id": "468249", "preserve_name": True},
         "pepe": {"player_id": "520662", "preserve_name": True},
         "pedro": {"player_id": "432895", "preserve_name": True},
+        "murilo": {"player_id": "458710", "preserve_name": True},
         "allan": {"player_id": "126422", "preserve_name": True},
         "leo pereira": {"player_id": "288431", "preserve_name": True},
         "igor thiago": {"player_id": "739443", "preserve_name": True},

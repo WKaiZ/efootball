@@ -14,11 +14,18 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER             POS  RATING  NO.
-  FW    Stanislav Ivanov   RWF   70.06  #21
-  MF    Georgi Kostadinov  DMF   72.52  #14
-  DF    Kristian Dimitrov  CB    69.83  #3
+  CF    Georgi Rusev       RWF   69.12  #10
+  LWF   Marin Petkov       LB    69.50  #16
+  RWF   Stanislav Ivanov   RWF   70.06  #21
+  AMF   Filip Krastev      AMF   71.00  #14
+  CMF   VACANT
+  DMF   Andrian Kraev      DMF   69.45  #8
+  LB    Anton Nedyalkov    LB    69.82  #22
+  CB    Kristian Dimitrov  CB    69.83  #3
+  CB    Stefan Velkov      CB    69.80  #13
+  RB    VACANT
   GK    Ivan Dyulgerov     GK    70.30  #1
 
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
-  WILD  Filip Krastev      AMF   71.00  #20
+  WILD  Plamen Iliev       GK    69.72  #23

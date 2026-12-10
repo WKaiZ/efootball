@@ -14,11 +14,18 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                 POS  RATING  NO.
-  FW    Zuriko Davitashvili    LWF   73.22  #9
-  MF    Irakli Yegoian         AMF   69.34  #18
-  DF    Guram Giorbelidze      LB    69.20  #21
+  CF    Giorgi Guliashvili     CF    70.34  #9
+  LWF   Zuriko Davitashvili    LWF   73.22  #11
+  RWF   Giorgi Tsitaishvili    LWF   72.16  #19
+  AMF   Irakli Yegoian         AMF   69.34  #18
+  CMF   Gabriel Sigua          AMF   68.32  #13
+  DMF   VACANT
+  LB    Guram Giorbelidze      LB    69.20  #21
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
   GK    Luka Gugeshashvili     GK    70.67  #23
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
-  WILD  Giorgi Tsitaishvili    LWF   72.16  #19
+  WILD  Giorgi Kvernadze       LWF   71.68  #17

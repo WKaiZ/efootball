@@ -14,11 +14,18 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER               POS  RATING  NO.
-  FW    Bertrand Traoré      RWF   72.36  #10
-  MF    Georgi Minoungou     RMF   70.12  #19
-  DF    Nasser Djiga         CB    72.97  #5
+  CF    Mohamed Konaté       CF    71.46  #13
+  LWF   Georgi Minoungou     LWF   70.94  #19
+  RWF   Bertrand Traoré      RWF   72.36  #10
+  AMF   Mohamed Zougrana     DMF   68.39  #28
+  CMF   Rachid Kouda         CMF   69.26  #20
+  DMF   Gustavo Sangaré      DMF   69.05  #17
+  LB    Mohamed Ouédraogo    LB    69.51  #3
+  CB    Nasser Djiga         CB    72.97  #5
+  CB    Issoufou Dayo        CB    72.56  #14
+  RB    Steeve Yago          RB    70.24  #25
   GK    Hillel Konaté        GK    70.50  #23
 
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
-  WILD  Issoufou Dayo        CB    72.56  #14
+  WILD  Kilian Nikièma       GK    70.50  #1

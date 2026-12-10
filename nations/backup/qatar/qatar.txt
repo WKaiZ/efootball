@@ -14,11 +14,19 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER             POS  RATING  NO.
-  FW    Yusuf Abdurisag    CF    69.68  #9
-  MF    Ali Asad           AMF   71.13  #13
-  DF    Youssef Ayman      CB    70.39  #15
+  CF    Yusuf Abdurisag    CF    69.68  #9
+  LWF   Ahmed Al-Ganehi    CF    68.59  #17
+  RWF   Khalid Ali Sabah   RMF   67.88  #12
+  AMF   Mohamed Manai      AMF   68.37  #26
+  CMF   Mustafa Mashaal    AMF   67.39  #24
+  DMF   VACANT
+  LB    Mohammed Waad      LB    68.76  #4
+  CB    Youssef Ayman      CB    70.39  #6
+  CB    Dame Traoré        CB    70.26  #15
+  RB    Musab Khoder       RB    69.52  #13
   GK    Mahmoud Abunada    GK    70.19  #1
 
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
-  WILD  Dame Traoré        CB    70.26  #19
+  WILD  Khalifa N'Diaye    GK    69.10  #21
+  WILD  Abdullah Yousef    RB    68.66  #23

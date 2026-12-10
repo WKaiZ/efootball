@@ -14,11 +14,20 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                   POS  RATING  NO.
-  FW    Orri Óskarsson           CF    73.32  #9
-  MF    Bjarki Bjarkason         LMF   68.86  #17
-  DF    Victor Pálsson           RB    69.55  #4
+  CF    Orri Óskarsson           CF    73.32  #9
+  LWF   Bjarki Bjarkason         LMF   68.86  #17
+  RWF   Nökkvi Thórisson         CF    67.32  #23
+  AMF   Ísak Snær Thorvaldsson   CF    67.71  #5
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    Victor Pálsson           RB    69.55  #4
   GK    Hákon Valdimarsson       GK    71.94  #12
 
 Wildcard:
   SLOT  PLAYER                   POS  RATING  NO.
   WILD  Rúnar Alex Rúnarsson     GK    71.36  #13
+  WILD  Andri Gudjohnsen         CF    71.12  #22
+  WILD  Brynjólfur Willumsson    CF    68.45  #8

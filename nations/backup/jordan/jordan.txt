@@ -14,11 +14,19 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER               POS  RATING  NO.
-  FW    Aref Al-Haj          LWF   70.02  #10
-  MF    Mahmoud Shawkat      CMF   68.45  #3
-  DF    Saleem Obaid         CB    70.32  #17
+  CF    Reziq Bani Hani      CF    65.48  #24
+  LWF   Aref Al-Haj          LWF   70.02  #10
+  RWF   Anas Al-Awadat       RWF   65.57  #25
+  AMF   Ahmed Israiwah       AMF   66.10  #9
+  CMF   Mahmoud Shawkat      CMF   68.45  #3
+  DMF   Fadel Haikal         DMF   64.19  #15
+  LB    VACANT
+  CB    Saleem Obaid         CB    70.32  #17
+  CB    Yousef Abu Al-Jazar  CB    69.36  #6
+  RB    Anas Badawi          RB    67.30  #14
   GK    Noor Bane Ataya      GK    67.46  #12
 
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
-  WILD  Yousef Abu Al-Jazar  CB    69.36  #6
+  WILD  Abdallah Nasib       CB    68.95  #19
+  WILD  Saed Al-Rousan       CB    65.69  #2

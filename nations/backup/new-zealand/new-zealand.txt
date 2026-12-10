@@ -14,11 +14,18 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER             POS  RATING  NO.
-  FW    Kosta Barbarouses  CF    70.68  #17
-  MF    Callum McCowatt    AMF   71.86  #20
-  DF    Ben Old            LB    71.08  #19
+  CF    Kosta Barbarouses  CF    70.68  #17
+  LWF   Luke Brooke-Smith  LWF   65.65  #24
+  RWF   Moses Dyer         CF    69.77  #22
+  AMF   Callum McCowatt    AMF   71.86  #20
+  CMF   Alex Rufer         DMF   71.40  #14
+  DMF   Marko Stamenić     DMF   71.68  #8
+  LB    Ben Old            LB    71.08  #19
+  CB    Tyler Bindon       CB    70.28  #4
+  CB    Nando Pijnaker     CB    68.77  #15
+  RB    Dalton Wilkins     LB    66.56  #3
   GK    Alex Paulsen       GK    71.07  #12
 
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
-  WILD  Marko Stamenić     DMF   71.68  #8
+  WILD  Lachlan Bayliss    AMF   70.12  #25

@@ -14,11 +14,19 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER           POS  RATING  NO.
-  FW    Romell Quioto    CF    71.59  #12
-  MF    David Ruíz       CMF   71.19  #11
-  DF    Luis Vega        CB    68.14  #4
+  CF    Romell Quioto    CF    71.59  #12
+  LWF   José Pinto       LWF   68.68  #17
+  RWF   Edwin Rodríguez  RWF   68.87  #16
+  AMF   Jorge Álvarez    CMF   67.41  #23
+  CMF   David Ruíz       CMF   71.19  #11
+  DMF   Deybi Flores     DMF   70.50  #20
+  LB    Franklin Flores  LB    67.68  #13
+  CB    Luis Vega        CB    68.14  #4
+  CB    Julián Martínez  CB    67.31  #19
+  RB    VACANT
   GK    Luis López       GK    68.16  #22
 
 Wildcard:
   SLOT  PLAYER           POS  RATING  NO.
-  WILD  Deybi Flores     DMF   70.50  #20
+  WILD  Yustin Arboleda  CF    69.15  #21
+  WILD  Dereck Moncada   RWF   67.82  #18

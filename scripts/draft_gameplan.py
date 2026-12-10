@@ -10,71 +10,9 @@ sys.path.insert(0, str(ROOT))
 from common.country_locator import resolve_country_dir
 from gameplan.builder import build_gameplan
 from gameplan.constants import DB_PATH
-from gameplan.models import Assignment
-from gameplan.jerseys import jersey_cache, jersey_prefs_for_player
-from gameplan.candidates import report_candidates
+from gameplan.jerseys import jersey_cache
 from gameplan.data import load_roles
 from gameplan.formation_selection import choose_formation_plan
-
-
-BENCH_GROUPS = (
-    ("FW", frozenset({"LWF", "RWF", "CF", "SS"})),
-    ("MF", frozenset({"AMF", "CMF", "DMF", "LMF", "RMF"})),
-    ("DF", frozenset({"LB", "CB", "RB"})),
-    ("GK", frozenset({"GK"})),
-)
-
-
-def compact_backup(conn, roles_by_pos, starter_asg, candidate_observer=None):
-    starters = [a for a in starter_asg if a is not None]
-    used_ids = {a.player.player_id for a in starters}
-    used_numbers = {a.jersey for a in starters}
-    cards = sorted(
-        (r for roles in roles_by_pos.values() for r in roles),
-        key=lambda r: r.rating, reverse=True,
-    )
-
-    def pick(slot_for, tiers):
-        for eligible in tiers:
-            for r in cards:
-                if r.player_id in used_ids:
-                    continue
-                matched = eligible(r)
-                if not matched:
-                    continue
-                slot = matched if isinstance(matched, str) else "WILD"
-                report_candidates(candidate_observer, [r], slot, "backup_selection")
-                most_recent, prefs = jersey_prefs_for_player(conn, r)
-                num = most_recent if r.recent and most_recent not in used_numbers else None
-                if num is None:
-                    num = next((n for n in prefs if n not in used_numbers), None)
-                if num is None:
-                    continue
-                used_ids.add(r.player_id)
-                used_numbers.add(num)
-                return Assignment(slot=slot_for(r, matched), player=r, jersey=num)
-        return None
-
-    def tier(group, attr):
-        def eligible(r):
-            if attr is None:
-                return r.position if r.position in group else None
-            return next((p for p in getattr(r, attr) or [] if p in group), None)
-        return eligible
-
-    bench = [None] * len(BENCH_GROUPS)
-    for attr in (None, "proficient_positions", "semiproficient_positions"):
-        for i, (label, group) in enumerate(BENCH_GROUPS):
-            if bench[i] is None:
-                bench[i] = pick(lambda r, m, label=label: label, [tier(group, attr)])
-    vacant = sum(1 for a in starter_asg + bench if a is None)
-    wildcards = []
-    for _ in range(1 + vacant):
-        wildcard = pick(lambda r, m: "WILD", [lambda r: True])
-        if wildcard is None:
-            break
-        wildcards.append(wildcard)
-    return bench, wildcards
 
 
 def order_cb_pairs_by_rating(pairs):
@@ -97,7 +35,7 @@ def _vacant(slot):
     return (slot, None, None, None, None)
 
 
-def format_squad(starter_asg, sub_asg, wildcard_asgs, slots, *, starters_only=False, omit_vacant_starters=False, max_starters=None, compact_bench=False):
+def format_squad(starter_asg, sub_asg, wildcard_asgs, slots, *, starters_only=False, omit_vacant_starters=False, max_starters=None):
     lines = []
     lines.append("Starters:")
     starter_pairs = list(zip(slots, starter_asg))
@@ -116,21 +54,8 @@ def format_squad(starter_asg, sub_asg, wildcard_asgs, slots, *, starters_only=Fa
     if starters_only:
         return lines
 
-    if compact_bench:
-        lines.append("")
-        lines.append("Substitutes:")
-        for label, group in BENCH_GROUPS:
-            a = sub_asg[BENCH_GROUPS.index((label, group))]
-            if a is None:
-                lines.append(_vacant(label))
-                continue
-            lines.append(_row(a))
-        sub_asg = []
-        slots = []
-
-    if not compact_bench:
-        lines.append("")
-        lines.append("Substitutes:")
+    lines.append("")
+    lines.append("Substitutes:")
     sub_pairs = order_cb_pairs_by_rating(list(zip(slots, sub_asg)))
     for slot, a in sub_pairs:
         if a is None:
@@ -205,8 +130,6 @@ def _draft_squads(conn, roles_by_pos, group, candidate_observer):
             squads.append((slots, st, sb, wc))
         return squads
 
-    if group == "backup":
-        sub_asg, wildcard_asgs = compact_backup(conn, roles_by_pos, starter_asg, candidate_observer)
     return [(primary_formation, starter_asg, sub_asg, wildcard_asgs)]
 
 
@@ -223,7 +146,6 @@ def squad_lines(squads, group):
     return format_squad(
         st, sb, wc, slots,
         starters_only=group == "reserve",
-        compact_bench=group == "backup",
     )
 
 

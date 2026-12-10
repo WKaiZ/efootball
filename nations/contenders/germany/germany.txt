@@ -2,15 +2,15 @@ First Squad
 
 Starters:
   SLOT  PLAYER                  POS  RATING  NO.
-  CF    Karl-Heinz Rummenigge   CF    99.39  #11
+  CF    Karl-Heinz Rummenigge   CF    99.39  #8
   LMF   Jamal Musiala           LMF   97.68  #14
   RWF   Karim Adeyemi           RWF   98.52  #19
-  AMF   Uli Hoeneß              AMF   98.18  #8
+  AMF   Mario Götze             AMF   99.43  #11
   CMF   Lothar Matthäus         CMF   99.60  #10
   DMF   Bastian Schweinsteiger  DMF   98.08  #7
   LB    David Raum              LB    94.18  #22
   CB    Franz Beckenbauer       CB    99.41  #5
-  CB    Nico Schlotterbeck      CB    96.57  #15
+  CB    Jonathan Tah            CB    96.56  #4
   RB    Philipp Lahm            RB   100.12  #16
   GK    Manuel Neuer            GK   100.29  #1
 
@@ -23,8 +23,8 @@ Substitutes:
   CMF   Assan Ouédraogo         CMF   94.02  #25
   DMF   Felix Nmecha            DMF   97.61  #23
   LB    Maximilian Mittelstädt  LB    93.26  #18
-  CB    Jonathan Tah            CB    96.56  #4
   CB    Antonio Rüdiger         CB    95.72  #2
+  CB    Nico Schlotterbeck      CB    95.67  #15
   RB    Joshua Kimmich          RB    95.99  #6
   GK    Oliver Kahn             GK    95.91  #12
 
@@ -38,8 +38,8 @@ Starters:
   SLOT  PLAYER                  POS  RATING  NO.
   CF    Miroslav Klose          CF    97.85  #11
   LWF   Serge Gnabry            LWF   95.13  #20
-  RWF   Leroy Sané              RWF   94.89  #19
-  AMF   Jamal Musiala           AMF   97.02  #14
+  RWF   Jamal Musiala           RWF   96.48  #14
+  AMF   Uli Hoeneß              AMF   98.18  #16
   CMF   Felix Nmecha            CMF   96.78  #8
   DMF   Lothar Matthäus         DMF   96.95  #10
   LB    David Raum              LMF   93.96  #22
@@ -50,11 +50,11 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
-  CF    Jonathan Burkardt       CF    95.09  #7
-  LWF   Karim Adeyemi           LWF   95.00  #16
+  CF    Mario Götze             CF    97.60  #19
+  LWF   Karim Adeyemi           LWF   95.00  #24
   RWF   Florian Wirtz           SS    95.90  #17
   AMF   Thomas Müller           AMF   95.36  #13
-  CMF   İlkay Gündoğan          CMF   75.00  #21
+  CMF   Nadiem Amiri            CMF   93.48  #7
   DMF   Franz Beckenbauer       DMF   96.90  #5
   LB    VACANT
   CB    Robert Andrich          CB    94.99  #23
@@ -64,17 +64,17 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
+  WILD  Kai Havertz             AMF   95.17  #21
   WILD  Deniz Undav             CF    94.96  #26
-  WILD  Kevin Schade            LWF   94.09  #9
 
 Third Squad
 
 Starters:
   SLOT  PLAYER                  POS  RATING  NO.
-  CF    Mario Götze             CF    97.60  #11
-  LWF   Serge Gnabry            AMF   94.13  #20
-  RWF   Jamal Musiala           RWF   96.48  #10
-  AMF   Kai Havertz             AMF   95.17  #7
+  CF    Nick Woltemade          CF    97.41  #11
+  LWF   Kevin Schade            LWF   94.09  #9
+  RWF   Leroy Sané              RWF   94.89  #19
+  AMF   Jamal Musiala           AMF   97.02  #10
   CMF   Pascal Groß             CMF   93.89  #13
   DMF   Angelo Stiller          DMF   95.29  #16
   LB    Nathaniel Brown         LB    75.75  #18
@@ -85,11 +85,11 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
-  CF    Maximilian Beier        CF    93.72  #14
-  LWF   Timo Werner             LWF   75.06  #9
+  CF    Jonathan Burkardt       CF    95.09  #7
+  LWF   Marco Reus              AMF   78.19  #21
   RWF   Thomas Müller           SS    76.97  #25
-  AMF   Deniz Undav             AMF   92.41  #26
-  CMF   Leon Goretzka           CMF   78.14  #19
+  AMF   Serge Gnabry            AMF   94.13  #20
+  CMF   Leon Goretzka           CMF   78.14  #14
   DMF   Robert Andrich          DMF   95.11  #8
   LB    VACANT
   CB    Anton Stach             DMF   93.14  #4
@@ -101,4 +101,4 @@ Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
   WILD  Florian Wirtz           LMF   96.96  #24
   WILD  Aleksandar Pavlovic     DMF   94.00  #5
-  WILD  Alexander Nübel         GK    78.63  #21
+  WILD  Deniz Undav             AMF   92.41  #26

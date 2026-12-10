@@ -14,11 +14,19 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
-  FW    Darwin Lom              CF    68.07  #14
-  MF    Óscar Santis            RMF   67.70  #18
-  DF    Allen Yanes             RB    65.99  #15
+  CF    Darwin Lom              CF    68.07  #14
+  LWF   Arquímides Ordóñez      CF    66.93  #19
+  RWF   Erick Lemus             RWF   64.13  #6
+  AMF   Matt Evans              AMF   64.90  #8
+  CMF   Óscar Castellanos       CMF   64.53  #17
+  DMF   José Rosales            DMF   63.28  #5
+  LB    Kevin Ramírez           LB    62.93  #25
+  CB    José Ardón              CB    65.59  #2
+  CB    VACANT
+  RB    Allen Yanes             RB    65.99  #15
   GK    Luis Morán              GK    66.26  #21
 
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
-  WILD  Arquímides Ordóñez      CF    66.93  #19
+  WILD  Óscar Santis            RMF   67.70  #18
+  WILD  Kenderson Navarro       GK    64.17  #12

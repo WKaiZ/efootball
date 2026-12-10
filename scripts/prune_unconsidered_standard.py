@@ -52,12 +52,8 @@ def _considered_cards(conn, roles_by_pos, group):
     considered = set()
 
     def collect(role, _slot, stage):
-        if group in {"backup", "reserve"}:
-            starter_stage = stage.startswith(
-                ("starter_", "starter_replacement_", "starter_vacancy_")
-            )
-            backup_stage = group == "backup" and stage == "backup_selection"
-            if not starter_stage and not backup_stage:
+        if group == "reserve":
+            if not stage.startswith(("starter_", "starter_replacement_", "starter_vacancy_")):
                 return
         if is_standard(role):
             considered.add((str(role.player_id), role.position))

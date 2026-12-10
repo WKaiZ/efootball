@@ -14,9 +14,16 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER            POS  RATING  NO.
-  FW    Hassan Aladin     CF    63.50  #8
-  MF    VACANT
-  DF    VACANT
+  CF    Hassan Aladin     CF    63.50  #8
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
   GK    VACANT
 
 Wildcard:

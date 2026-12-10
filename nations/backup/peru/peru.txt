@@ -14,11 +14,19 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER            POS  RATING  NO.
-  FW    Paolo Guerrero    CF    71.69  #9
-  MF    Andy Polo         RMF   73.18  #7
-  DF    Miguel Araujo     CB    71.56  #15
+  CF    Paolo Guerrero    CF    71.69  #9
+  LWF   Bassco Soyer      LWF   65.11  #24
+  RWF   Andy Polo         RMF   73.18  #7
+  AMF   VACANT
+  CMF   Sergio Peña       CMF   71.65  #10
+  DMF   Wilder Cartagena  DMF   71.75  #16
+  LB    VACANT
+  CB    Miguel Araujo     CB    71.56  #15
+  CB    Erick Noriega     CB    70.35  #3
+  RB    Oliver Sonne      RB    69.85  #19
   GK    Diego Enríquez    GK    71.10  #21
 
 Wildcard:
   SLOT  PLAYER            POS  RATING  NO.
-  WILD  Wilder Cartagena  DMF   71.75  #16
+  WILD  Carlos Cáceda     GK    71.08  #12
+  WILD  Renzo Garcés      CB    70.32  #25

@@ -1,24 +1,32 @@
 Starters:
-  SLOT  PLAYER              POS  RATING  NO.
-  CF    Steve Mounié        CF    73.38  #9
-  LWF   Adam Akimey         LWF   65.77  #28
-  RWF   Yamirou Ouorou      RWF   65.76  #13
-  AMF   Junior Olaitan      AMF   71.71  #18
-  CMF   Mattéo Ahlinvi      CMF   68.22  #7
-  DMF   Sessi D'Almeida     DMF   69.90  #15
-  LB    David Kiki          LB    67.88  #12
-  CB    Olivier Verdon      CB    71.40  #6
-  CB    Mohamed Tijani      CB    69.23  #2
-  RB    Tamimou Ouorou      RB    66.33  #3
-  GK    Marcel Dandjinou    GK    67.81  #1
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Steve Mounié             CF    73.38  #9
+  LWF   Adam Akimey              LWF   65.77  #28
+  RWF   Yamirou Ouorou           RWF   65.76  #13
+  AMF   Junior Olaitan           AMF   71.71  #18
+  CMF   Mattéo Ahlinvi           CMF   68.22  #7
+  DMF   Sessi D'Almeida          DMF   69.90  #15
+  LB    David Kiki               LB    67.88  #12
+  CB    Olivier Verdon           CB    71.40  #6
+  CB    Mohamed Tijani           CB    69.23  #2
+  RB    Tamimou Ouorou           RB    66.33  #3
+  GK    Marcel Dandjinou         GK    67.81  #1
 
 Substitutes:
-  SLOT  PLAYER              POS  RATING  NO.
-  FW    Aiyegun Tosin       CF    71.83  #10
-  MF    Jodel Dossou        RMF   70.58  #20
-  DF    Yohan Roche         CB    66.68  #5
-  GK    Saturnin Allagbé    GK    67.71  #16
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Aiyegun Tosin            CF    71.83  #10
+  LWF   Romaric Amoussou         LWF   65.71  #21
+  RWF   Rodolfo Aloko            RWF   65.39  #17
+  AMF   Jodel Dossou             RMF   70.58  #20
+  CMF   Dokou Dodo               CMF   66.82  #19
+  DMF   Imourane Hassane         DMF   67.43  #8
+  LB    VACANT
+  CB    Yohan Roche              CB    66.68  #5
+  CB    Charlemagne Azongnitode  CB    64.55  #26
+  RB    Abdoul Rachid Moumini    RB    65.84  #11
+  GK    Saturnin Allagbé         GK    67.71  #16
 
 Wildcard:
-  SLOT  PLAYER              POS  RATING  NO.
-  WILD  Andréas Hountondji  CF    69.82  #17
+  SLOT  PLAYER                   POS  RATING  NO.
+  WILD  Gislain Ahoudo           DMF   65.75  #27
+  WILD  Serge Obassa             GK    64.75  #23

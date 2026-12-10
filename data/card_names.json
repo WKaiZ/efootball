@@ -11,7 +11,8 @@
   "Dennis Eckert Ayensa": "Dennis Dargahi"
  },
  "bahrain": {
-  "Mohamed Al-Hardan": "Mohamed Alhardan"
+  "Mohamed Al-Hardan": "Mohamed Alhardan",
+  "Ahmad Khaled Rabeea": "Ahmad Khaled Ali"
  },
  "palestine": {
   "Hassan Aladin": "Alaaeddin Hasan"
@@ -33,5 +34,18 @@
  },
  "paraguay": {
   "Ángel Romero": "Alejandro Romero"
+ },
+ "oman": {
+  "Abdul Aziz Al-Shamousi": "Abdul Aziz Khalfan",
+  "Mohammed Faraj": "Mohammed Al Rawahi"
+ },
+ "qatar": {
+  "Hazem Ahmed": "Hazem Shehata",
+  "Khalifa N'Diaye": "Khalifa Ababacar",
+  "Abdullah Yousef": "Abdalla Yousif"
+ },
+ "republic-of-ireland": {
+  "Andy Moran": "Andrew Moran",
+  "Tom Cannon": "Thomas Cannon"
  }
 }

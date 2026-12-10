@@ -14,11 +14,18 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER             POS  RATING  NO.
-  FW    Idan Toklomati     CF    73.31  #19
-  MF    Anan Khalaili      RMF   73.20  #17
-  DF    Eli Dasa           RB    71.18  #2
+  CF    Idan Toklomati     CF    73.31  #19
+  LWF   Dolev Haziza       LMF   72.07  #7
+  RWF   Dan Biton          RWF   71.44  #17
+  AMF   Gabi Kanichowsky   AMF   72.46  #14
+  CMF   Omri Gandelman     CMF   69.35  #6
+  DMF   Neta Lavi          DMF   71.39  #15
+  LB    Shon Goldberg      CB    70.51  #13
+  CB    Idan Nachmias      CB    71.08  #5
+  CB    Stav Lemkin        CB    70.80  #12
+  RB    Eli Dasa           RB    71.18  #2
   GK    Omri Glazer        GK    71.00  #18
 
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
-  WILD  Gabi Kanichowsky   AMF   72.46  #14
+  WILD  VACANT

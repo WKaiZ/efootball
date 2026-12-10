@@ -14,11 +14,19 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER             POS  RATING  NO.
-  FW    Stevan Jovetić     SS    73.50  #10
-  MF    Vukan Savicevic    CMF   69.81  #14
-  DF    Slobodan Rubežić   CB    71.77  #6
+  CF    Stefan Mugosa      CF    72.72  #19
+  LWF   Viktor Djukanovic  LWF   69.33  #7
+  RWF   Stevan Jovetić     SS    73.50  #10
+  AMF   Marko Bakic        CMF   69.32  #18
+  CMF   Vukan Savicevic    CMF   69.81  #14
+  DMF   Milos Brnovic      CMF   67.35  #20
+  LB    Risto Radunovic    LB    70.37  #3
+  CB    Slobodan Rubežić   CB    71.77  #6
+  CB    Bodin Tomasevic    CB    66.56  #2
+  RB    VACANT
   GK    Danijel Petkovic   GK    71.00  #1
 
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
-  WILD  Stefan Mugosa      CF    72.72  #19
+  WILD  Balsa Popovic      GK    69.62  #13
+  WILD  Edvin Kuc          CMF   66.65  #11

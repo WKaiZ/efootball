@@ -14,11 +14,19 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER             POS  RATING  NO.
-  FW    Warren Madrigal    CF    70.96  #17
-  MF    Carlos Mora        RMF   70.89  #22
-  DF    Jeyland Mitchell   CB    71.80  #3
+  CF    Warren Madrigal    CF    70.96  #17
+  LWF   Ariel Lassiter     LWF   70.36  #11
+  RWF   Carlos Mora        RMF   70.89  #22
+  AMF   VACANT
+  CMF   Aarón Murillo      CMF   65.40  #16
+  DMF   Alejandro Bran     DMF   68.24  #6
+  LB    Alexis Gamboa      CB    69.06  #13
+  CB    Jeyland Mitchell   CB    71.80  #3
+  CB    Kendall Waston     CB    71.13  #24
+  RB    Kenay Myrie        RB    66.48  #19
   GK    Patrick Sequeira   GK    71.55  #23
 
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
-  WILD  Kendall Waston     CB    71.13  #19
+  WILD  Kenneth Vargas     CF    68.60  #7
+  WILD  Kevin Chamorro     GK    68.32  #18

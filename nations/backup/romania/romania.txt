@@ -1,24 +1,31 @@
 Starters:
-  SLOT  PLAYER            POS  RATING  NO.
-  CF    Louis Munteanu    CF    73.22  #9
-  LWF   Florinel Coman    LWF   72.82  #7
-  RWF   Dennis Man        RWF   75.21  #20
-  AMF   Nicolae Stanciu   AMF   74.43  #10
-  CMF   Alexandru Maxim   AMF   74.20  #19
-  DMF   Răzvan Marin      DMF   73.91  #18
-  LB    Nicușor Bancu     LB    72.70  #11
-  CB    Radu Drăgușin     CB    74.26  #3
-  CB    Andrei Burcă      CB    71.85  #15
-  RB    Andrei Rațiu      RB    76.33  #2
-  GK    Ionuț Radu        GK    92.89  #1
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    Louis Munteanu     CF    73.22  #9
+  LWF   Florinel Coman     LWF   72.82  #7
+  RWF   Dennis Man         RWF   75.21  #20
+  AMF   Nicolae Stanciu    AMF   74.43  #10
+  CMF   Alexandru Maxim    AMF   74.20  #19
+  DMF   Răzvan Marin       DMF   73.91  #18
+  LB    Nicușor Bancu      LB    72.70  #11
+  CB    Radu Drăgușin      CB    74.26  #3
+  CB    Andrei Burcă       CB    71.85  #15
+  RB    Andrei Rațiu       RB    76.33  #2
+  GK    Ionuț Radu         GK    92.89  #1
 
 Substitutes:
-  SLOT  PLAYER            POS  RATING  NO.
-  FW    Denis Drăguș      CF    72.30  #17
-  MF    Ianis Hagi        AMF   73.32  #14
-  DF    Cristian Manea    RB    72.85  #4
-  GK    Ștefan Târnovanu  GK    71.63  #12
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    Denis Drăguș       CF    72.30  #17
+  LWF   Florin Tănase      LWF   70.24  #23
+  RWF   Olimpiu Moruțan    RWF   71.59  #21
+  AMF   Ianis Hagi         AMF   73.32  #8
+  CMF   Marius Marin       DMF   72.92  #6
+  DMF   Daniel Boloca      DMF   73.22  #14
+  LB    Alexandru Chipciu  LB    71.40  #13
+  CB    Virgil Ghiță       CB    70.77  #5
+  CB    Matei Ilie         CB    69.59  #22
+  RB    Cristian Manea     RB    72.85  #4
+  GK    Ștefan Târnovanu   GK    71.63  #12
 
 Wildcard:
-  SLOT  PLAYER            POS  RATING  NO.
-  WILD  Marius Marin      DMF   72.92  #6
+  SLOT  PLAYER             POS  RATING  NO.
+  WILD  Horațiu Moldovan   GK    71.50  #16

@@ -14,13 +14,18 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER               POS  RATING  NO.
-  FW    Luka Menalo          LWF   71.05  #10
-  MF    Miroslav Stevanovic  LMF   72.84  #13
-  DF    Tarik Muharemović    CB    72.97  #4
+  CF    Samed Bazdar         CF    69.28  #9
+  LWF   Luka Menalo          LWF   71.05  #10
+  RWF   Enver Kulasin        RWF   68.13  #24
+  AMF   Ermin Mahmić         AMF   70.55  #26
+  CMF   Miroslav Stevanovic  LMF   72.84  #13
+  DMF   Vladan Danilović     DMF   70.24  #3
+  LB    VACANT
+  CB    Tarik Muharemović    CB    72.97  #4
+  CB    Nihad Mujakic        CB    71.00  #2
+  RB    Nail Omerovic        LWF   68.89  #14
   GK    VACANT
 
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
-  WILD  Adrian Barisic       CB    71.74  #3
-  WILD  Nihad Mujakic        CB    71.00  #2
-  WILD  Ermin Mahmić         AMF   70.55  #26
+  WILD  Dal Varesanovic      AMF   68.39  #21

@@ -1,4 +1,5 @@
 {"k": "afghanistan", "v": {"id": "3576", "name": "Afghanistan", "t": "2026-12-04"}}
+{"k": "albania", "v": {"id": "3561", "name": "Albania", "t": "2026-12-09"}}
 {"k": "algeria", "v": {"id": "3614", "name": "Algeria", "t": "2026-12-09"}}
 {"k": "angola", "v": {"id": "3585", "name": "Angola", "t": "2026-12-03"}}
 {"k": "argentina", "v": {"id": "3437", "name": "Argentina", "t": "2026-12-04"}}
@@ -10,6 +11,7 @@
 {"k": "belarus", "v": {"id": "3450", "name": "Belarus", "t": "2026-12-03"}}
 {"k": "belgium", "v": {"id": "3382", "name": "Belgium", "t": "2026-12-04"}}
 {"k": "benin", "v": {"id": "3955", "name": "Benin", "t": "2026-12-03"}}
+{"k": "bolivia", "v": {"id": "5233", "name": "Bolivia", "t": "2026-12-09"}}
 {"k": "bosnia-and-herzegovina", "v": {"id": "3446", "name": "Bosnia-Herzegovina", "t": "2026-12-03"}}
 {"k": "botswana", "v": {"id": "15229", "name": "Botswana", "t": "2026-12-04"}}
 {"k": "brazil", "v": {"id": "3439", "name": "Brazil", "t": "2026-12-08"}}
@@ -46,10 +48,13 @@
 {"k": "germany", "v": {"id": "3262", "name": "Germany", "t": "2026-12-04"}}
 {"k": "ghana", "v": {"id": "3441", "name": "Ghana", "t": "2026-12-03"}}
 {"k": "greece", "v": {"id": "3378", "name": "Greece", "t": "2026-12-03"}}
+{"k": "guatemala", "v": {"id": "13342", "name": "Guatemala", "t": "2026-12-09"}}
 {"k": "guinea", "v": {"id": "3856", "name": "Guinea", "t": "2026-12-03"}}
 {"k": "guinea-bissau", "v": {"id": "3701", "name": "Guinea-Bissau", "t": "2026-12-04"}}
 {"k": "haiti", "v": {"id": "14161", "name": "Haiti", "t": "2026-12-03"}}
+{"k": "honduras", "v": {"id": "3590", "name": "Honduras", "t": "2026-12-09"}}
 {"k": "hungary", "v": {"id": "3468", "name": "Hungary", "t": "2026-12-03"}}
+{"k": "iceland", "v": {"id": "3574", "name": "Iceland", "t": "2026-12-09"}}
 {"k": "india", "v": {"id": "13957", "name": "India", "t": "2026-12-04"}}
 {"k": "indonesia", "v": {"id": "13958", "name": "Indonesia", "t": "2026-12-04"}}
 {"k": "ir-iran", "v": {"id": "3582", "name": "Iran", "t": "2026-12-03"}}
@@ -78,6 +83,7 @@
 {"k": "myanmar", "v": {"id": "16423", "name": "Myanmar", "t": "2026-12-04"}}
 {"k": "namibia", "v": {"id": "3573", "name": "Namibia", "t": "2026-12-04"}}
 {"k": "netherlands", "v": {"id": "3379", "name": "Netherlands", "t": "2026-12-04"}}
+{"k": "new-zealand", "v": {"id": "9171", "name": "New Zealand", "t": "2026-12-09"}}
 {"k": "nigeria", "v": {"id": "3444", "name": "Nigeria", "t": "2026-12-03"}}
 {"k": "north-macedonia", "v": {"id": "5148", "name": "North Macedonia", "t": "2026-12-04"}}
 {"k": "northern-ireland", "v": {"id": "5674", "name": "Northern Ireland", "t": "2026-12-04"}}

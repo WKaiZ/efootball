@@ -11,7 +11,7 @@ from common.country_locator import resolve_country_dir
 from gameplan.constants import SUB_WING_SLOTS, is_standard
 from gameplan.data import load_roles
 from gameplan.models import Assignment, PlayerRole
-from scripts.draft_gameplan import BENCH_GROUPS, SQUAD_NAMES, draft_squads, squad_lines, render_lines
+from scripts.draft_gameplan import SQUAD_NAMES, draft_squads, squad_lines, render_lines
 from scripts.fetch_game_data import parse_line, resolve_players_file
 
 
@@ -48,16 +48,12 @@ def simulate(conn, country, roles_by_pos=None, group=None):
     if roles_by_pos is None:
         roles_by_pos = load_roles(conn, country_name)
     raw = draft_squads(conn, roles_by_pos, group)
-    compact = group == "backup" and len(raw) == 1
     reserve = group == "reserve" and len(raw) == 1
     squads = []
     for i, (slots, st, sb, wc) in enumerate(raw):
         starters = [{"slot": s, "occupant": _occupant(a)} for s, a in zip(slots, st)]
         if reserve:
             subs, wildcards = None, None
-        elif compact:
-            subs = [{"slot": label, "occupant": _occupant(a)} for (label, _g), a in zip(BENCH_GROUPS, sb)]
-            wildcards = [_occupant(a) for a in wc]
         else:
             subs = [{"slot": s, "occupant": _occupant(a)} for s, a in zip(slots, sb)]
             wildcards = [_occupant(a) for a in wc]
@@ -67,7 +63,6 @@ def simulate(conn, country, roles_by_pos=None, group=None):
             "starters": starters,
             "substitutes": subs,
             "wildcards": wildcards,
-            "compact_bench": compact,
         })
     return {"country": country_name, "group": group, "squads": squads}
 
@@ -89,7 +84,7 @@ def render(sim):
     for sq in sim["squads"]:
         st = [_assignment(s["slot"], s["occupant"]) for s in sq["starters"]]
         sb = [_assignment(s["slot"], s["occupant"]) for s in (sq["substitutes"] or [])]
-        if not sq["compact_bench"] and sq["substitutes"] is None:
+        if sq["substitutes"] is None:
             sb = [None] * len(st)
         wc = [_assignment("WILD", o) for o in (sq["wildcards"] or [])]
         raw.append((sq["formation"], st, sb, wc))
@@ -106,7 +101,6 @@ _ROW_RES = (
 )
 _VACANT_RE = re.compile(r"^\s*\[?(?P<slot>[A-Z]{2,4})\]?\s+VACANT\s*$")
 _SQUAD_HEADER_RE = re.compile(r"^\s*(first|second|third)\s+squad\s*$", re.I)
-_BENCH_LABELS = [label for label, _group in BENCH_GROUPS]
 
 
 def _norm(s):
@@ -161,7 +155,7 @@ def parse_squad_file(text, players_rows, country=None, group=None, strict=True):
 
     def new_squad(name):
         sq = {"name": name, "formation": [], "starters": [], "substitutes": [],
-              "wildcards": [], "compact_bench": False, "_seen": set()}
+              "wildcards": [], "_seen": set()}
         squads.append(sq)
         return sq
 
@@ -222,22 +216,16 @@ def parse_squad_file(text, players_rows, country=None, group=None, strict=True):
             sq["substitutes"] = None
         if "wildcards" not in seen:
             sq["wildcards"] = None
-        if sq["substitutes"] is not None:
-            sq["compact_bench"] = (
-                [s["slot"] for s in sq["substitutes"]] == _BENCH_LABELS
-            )
 
     if group is None:
         if len(squads) > 2:
             group = "contenders"
         elif len(squads) == 2:
             group = "challengers"
-        elif squads and squads[0]["compact_bench"]:
-            group = "backup"
         elif squads and squads[0]["substitutes"] is None:
             group = "reserve"
         else:
-            group = "challengers"
+            group = "backup"
     return {"country": country, "group": group, "squads": squads}
 
 
@@ -288,17 +276,6 @@ def sub_rank(occ, label):
         return 2 + std
     if semi:
         return 4 + std
-    return _LOWEST
-
-
-def bench_rank(occ, label):
-    group = dict(BENCH_GROUPS)[label]
-    if occ["position"] in group:
-        return 0
-    if any(p in group for p in occ["proficient_positions"]):
-        return 1
-    if any(p in group for p in occ["semiproficient_positions"]):
-        return 2
     return _LOWEST
 
 
@@ -362,8 +339,7 @@ def worse_slots(before, after):
         name = bsq["name"]
         results += _compare_section(name, "starters", bsq["starters"], asq["starters"], starter_rank)
         if bsq["substitutes"] is not None and asq["substitutes"] is not None:
-            rank_fn = bench_rank if asq["compact_bench"] else sub_rank
-            results += _compare_section(name, "substitutes", bsq["substitutes"], asq["substitutes"], rank_fn)
+            results += _compare_section(name, "substitutes", bsq["substitutes"], asq["substitutes"], sub_rank)
         if bsq["wildcards"] is not None and asq["wildcards"] is not None:
             entitled = 1 + _vacancies(asq)
             for i, b in enumerate(bsq["wildcards"][:entitled]):

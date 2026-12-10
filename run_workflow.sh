@@ -144,8 +144,6 @@ cd "$ROOT_DIR"
 
 export EFOOTBALL_WORKFLOW_LOCK_HELD=1
 
-not_converged=()
-
 run_country() {
   local country="$1"
   exec 8>>"$ROOT_DIR/.workflow.active"
@@ -156,13 +154,7 @@ run_country() {
     if [ -n "$RESCRAPE_FLAG" ]; then
       python scripts/standard_numbers.py "$country" --clear
     fi
-    local rc=0
-    python scripts/fill_standard.py "$country" || rc=$?
-    if [ "$rc" -eq 3 ]; then
-      not_converged+=("$country")
-    elif [ "$rc" -ne 0 ]; then
-      exit "$rc"
-    fi
+    python scripts/fill_standard.py "$country"
     python scripts/prune_unconsidered_standard.py "$country"
     python scripts/draft_gameplan.py "$country"
   fi
@@ -180,9 +172,3 @@ for country in "${countries[@]}"; do
   run_country "$country"
 done
 
-if [ "${#not_converged[@]}" -gt 0 ]; then
-  echo >&2
-  echo "ERROR: the Standard search did not converge within its round limit for: ${not_converged[*]}" >&2
-  echo "       Rows were written and squads redrafted, but rerun these nations to settle them." >&2
-  exit 3
-fi

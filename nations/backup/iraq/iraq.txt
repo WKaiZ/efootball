@@ -14,11 +14,18 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER           POS  RATING  NO.
-  FW    Mohanad Ali      CF    70.91  #10
-  MF    Zidane Iqbal     CMF   68.77  #14
-  DF    Ahmed Yahya      LB    67.47  #15
+  CF    Mohammed Jawad   CF    70.58  #9
+  LWF   Marko Farji      LWF   65.83  #7
+  RWF   Ahmed Farhan     LWF   65.10  #17
+  AMF   Bassam Shakir    AMF   64.42  #14
+  CMF   Zidane Iqbal     CMF   68.77  #10
+  DMF   VACANT
+  LB    Ahmed Yahya      LB    67.47  #15
+  CB    Ruslan Hanoon    CB    65.88  #23
+  CB    Adam Rasheed     CB    64.83  #24
+  RB    VACANT
   GK    Mohammed Salih   GK    66.30  #1
 
 Wildcard:
   SLOT  PLAYER           POS  RATING  NO.
-  WILD  Mohammed Jawad   CF    70.58  #9
+  WILD  Hasan Ahmed      GK    63.52  #20

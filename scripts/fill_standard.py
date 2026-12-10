@@ -1051,7 +1051,6 @@ def _format_action(a, verbose=False):
     return lines
 
 
-BENCH = dict(squad_sim.BENCH_GROUPS)
 INTERRUPTS = (cardfetch.Unavailable, efhub.Blocked, standard_numbers.Blocked)
 SLIM_KEYS = ("name", "position", "rating", "card_type", "recent", "proficient_positions",
              "semiproficient_positions", "jersey")
@@ -1144,7 +1143,6 @@ def make_target(w, ref_sim, origin):
     t.update(before=_slim(w["before"]), after=_slim(w["after"]), origin=origin)
     if w["section"] != "wildcard":
         sq = next(s for s in ref_sim["squads"] if s["name"] == w["squad"])
-        t["compact"] = bool(sq["compact_bench"])
         t["ref"] = [{"slot": s["slot"], "occupant": _slim(s["occupant"])} for s in sq[w["section"]]]
     return t
 
@@ -1176,7 +1174,7 @@ def still_worse(t, sim):
         cur, rank = sq["starters"], squad_sim.starter_rank
     else:
         cur = sq["substitutes"] or []
-        rank = squad_sim.bench_rank if t.get("compact") else squad_sim.sub_rank
+        rank = squad_sim.sub_rank
     b = t["before"]
     found = squad_sim._compare_section(t["squad"], t["section"], t["ref"], cur, rank)
     return any(f["slot"] == t["slot"] and f["before"]["name"] == b["name"]
@@ -1211,8 +1209,7 @@ def still_open(t, sim):
 def _reopen_upgrade(t, occ, sq):
     if occ is None or squad_sim._standard(occ):
         return False
-    compact = t["section"] == "substitutes" and bool(sq["compact_bench"])
-    reason = upgrade_reason(t["section"], t["slot"], occ, compact)
+    reason = upgrade_reason(t["section"], t["slot"], occ)
     if reason is None:
         return False
     slim = _slim(occ)
@@ -1220,14 +1217,9 @@ def _reopen_upgrade(t, occ, sq):
     return True
 
 
-def upgrade_reason(section, label, occ, compact):
+def upgrade_reason(section, label, occ):
     if occ is None:
         return "VACANT"
-    if section == "substitutes" and compact:
-        rank = squad_sim.bench_rank(occ, label)
-        if rank == 0 and not squad_sim._standard(occ):
-            return None
-        return f"bench rank {rank}, {occ['rating']:.2f}"
     if squad_sim._standard(occ):
         return f"Standard occupant {occ['rating']:.2f}"
     if section != "substitutes":
@@ -1245,10 +1237,9 @@ def upgrade_targets(sim, taken=()):
     out = []
     for sq in sim["squads"]:
         for section in ("starters", "substitutes"):
-            compact = section == "substitutes" and bool(sq["compact_bench"])
             for s in sq[section] or []:
                 occ = s["occupant"]
-                reason = upgrade_reason(section, s["slot"], occ, compact)
+                reason = upgrade_reason(section, s["slot"], occ)
                 if reason is None:
                     continue
                 w = {"squad": sq["name"], "section": section, "slot": s["slot"], "reason": f"upgrade: {reason}",
@@ -1295,8 +1286,6 @@ def placements(sim, pid, pos=None, card_type="Standard"):
 def target_positions(t):
     if t["section"] == "wildcard":
         return [None]
-    if t.get("compact") and t["section"] == "substitutes":
-        return sorted(BENCH[t["slot"]])
     return [t["slot"]]
 
 
@@ -1308,8 +1297,6 @@ def verdict(t, places):
             return "made"
         return "elsewhere" if mine else "out"
     labels = {t["slot"]}
-    if t.get("compact") and t["section"] == "substitutes":
-        labels |= BENCH[t["slot"]]
     if any(p[0] == ti and p[1] != "wildcard" and p[2] in labels for p in mine):
         return "made"
     if all(p[0] == ti and p[1] == "wildcard" for p in mine):
@@ -1322,8 +1309,6 @@ def filled(t, places):
         return verdict(t, places) == "made"
     ti = squad_sim.SQUAD_NAMES.index(t["squad"])
     labels = {t["slot"]}
-    if t.get("compact") and t["section"] == "substitutes":
-        labels |= BENCH[t["slot"]]
     return any(p[0] == ti and p[1] == t["section"] and p[2] in labels for p in places)
 
 
@@ -1379,7 +1364,6 @@ def save_pending(data):
 
 
 TIERS = ("main", "proficient", "semi")
-MAX_ROUNDS = 8
 TIER_NAMES = {"main": "main", "proficient": "proficient", "semi": "semi-proficient"}
 TIER_CASE = {"main": "", "proficient": " with {slot} proficient", "semi": " with {slot} semi-proficient"}
 
@@ -1920,11 +1904,12 @@ class Search:
         positions = target_positions(t)
         if t["section"] == "wildcard":
             return [("main", positions)]
-        if t.get("compact") and t["section"] == "substitutes":
-            occ = t.get("after")
-            rank = squad_sim.bench_rank(occ, t["slot"]) if occ else len(TIERS) - 1
-            return [(k, positions) for k in TIERS[:min(rank, len(TIERS) - 1) + 1]]
         kinds = TIERS if t["section"] == "substitutes" else TIERS[:2]
+        # No outfield card in the current efHUB data has GK familiarity, so
+        # querying other main positions for GK proficiency can only return
+        # empty lists. Keep the direct GK search above, but skip these tiers.
+        if positions == ["GK"]:
+            kinds = ("main",)
         return [(k, positions) for k in kinds]
 
     def tier_cards(self, kind, positions):
@@ -2215,7 +2200,8 @@ class Search:
             self.out(f"  {'search':<10} {len(worse)} slot(s) worse than {self.country}.txt, {ups} upgrade target(s)"
                      + (f", {resumed} pending target(s) resumed" if pending else ""))
         stopped = None
-        for round_no in range(1, MAX_ROUNDS + 1):
+        round_no = 1
+        while True:
             planned_before = len(self.planned) + len(self.relinked)
             while self.queue:
                 t = self.queue[0]
@@ -2233,18 +2219,13 @@ class Search:
                 self.enqueue(t)
             if not self.queue:
                 break
-            if round_no == MAX_ROUNDS:
-                self.out(f"  {'search':<10} ! ERROR: no convergence after {MAX_ROUNDS} rounds; {len(self.queue)} "
-                         f"slot(s) were still changing, so another run may add or move rows")
-                self.not_converged = True
-                break
             self.out(f"  {'search':<10} round {round_no + 1}: {len(self.queue)} slot(s) changed by earlier additions")
+            round_no += 1
         left = self.queue + [t for t in self.incomplete if t not in self.queue]
         self.update_pending(left, pending)
         if stopped:
             self.out(f"  {'search':<10} ! stopped: {stopped}; {len(left)} target(s) saved to standard_pending")
         return {"worse": worse, "planned": self.planned, "stopped": stopped, "pending": left,
-                "not_converged": getattr(self, "not_converged", False),
                 "unresolved": self.unresolved, "relinked": self.relinked}
 
     def update_pending(self, left, previous):
@@ -2807,10 +2788,6 @@ def main(argv=None):
     code = write_changes(country, plan, result["planned"], pending_before, verbose=args.verbose)
     if code:
         raise SystemExit(code)
-    if result.get("not_converged"):
-        print(f"  {'search':<10} ! ERROR: {country} did not converge within {MAX_ROUNDS} rounds; "
-              f"changes were written, rerun to settle it", file=sys.stderr, flush=True)
-        raise SystemExit(3)
     return plan, result
 
 

@@ -1,24 +1,31 @@
 Starters:
-  SLOT  PLAYER           POS  RATING  NO.
-  CF    Jan Koller       CF    97.42  #9
-  LMF   Pavel Nedved     LMF   99.94  #4
-  RWF   Vaclav Cerny     RWF   75.17  #17
-  AMF   Tomas Rosicky    AMF   97.98  #10
-  CMF   Vladimír Darida  CMF   73.05  #8
-  DMF   Tomáš Souček     DMF   76.28  #22
-  LB    David Jurásek    LB    72.38  #14
-  CB    Ladislav Krejci  CB    76.09  #7
-  CB    Tomas Holes      CB    75.36  #3
-  RB    Vladimír Coufal  RB    92.96  #5
-  GK    Petr Cech        GK    99.70  #1
+  SLOT  PLAYER            POS  RATING  NO.
+  CF    Jan Koller        CF    97.42  #9
+  LMF   Pavel Nedved      LMF   99.94  #4
+  RWF   Vaclav Cerny      RWF   75.17  #17
+  AMF   Tomas Rosicky     AMF   97.98  #10
+  CMF   Vladimír Darida   CMF   73.05  #8
+  DMF   Tomáš Souček      DMF   76.28  #22
+  LB    David Jurásek     LB    72.38  #14
+  CB    Ladislav Krejci   CB    76.09  #7
+  CB    Tomas Holes       CB    75.36  #3
+  RB    Vladimír Coufal   RB    92.96  #5
+  GK    Petr Cech         GK    99.70  #1
 
 Substitutes:
-  SLOT  PLAYER           POS  RATING  NO.
-  FW    Patrik Schick    CF    94.47  #19
-  MF    Pavel Sulc       AMF   94.39  #15
-  DF    David Zima       CB    72.52  #6
-  GK    Matej Kovar      GK    75.66  #16
+  SLOT  PLAYER            POS  RATING  NO.
+  CF    Patrik Schick     CF    94.47  #19
+  LMF   Lukas Provod      AMF   75.92  #12
+  RWF   Jan Kuchta        CF    73.15  #11
+  AMF   Pavel Sulc        AMF   94.39  #15
+  CMF   Alex Král         CMF   72.88  #21
+  DMF   Michal Sadílek    DMF   71.55  #18
+  LB    Jaroslav Zeleny   LB    72.16  #20
+  CB    David Zima        CB    72.52  #6
+  CB    Stepan Chaloupek  CB    70.82  #2
+  RB    David Doudera     RMF   72.41  #13
+  GK    Matej Kovar       GK    75.66  #16
 
 Wildcard:
-  SLOT  PLAYER           POS  RATING  NO.
-  WILD  Lukas Provod     AMF   75.92  #12
+  SLOT  PLAYER            POS  RATING  NO.
+  WILD  Lukáš Horníček    GK    74.81  #23

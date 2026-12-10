@@ -14,9 +14,16 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER           POS  RATING  NO.
-  FW    Pablo Sabbag     CF    72.25  #9
-  MF    VACANT
-  DF    Belal Halbouni   CB    70.95  #12
+  CF    Pablo Sabbag     CF    72.25  #9
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Belal Halbouni   CB    70.95  #12
+  CB    VACANT
+  RB    VACANT
   GK    VACANT
 
 Wildcard:

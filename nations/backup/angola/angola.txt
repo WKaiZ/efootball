@@ -14,11 +14,18 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER           POS  RATING  NO.
-  FW    Randy Nteka      CF    73.29  #25
-  MF    Beni Mukendi     CMF   71.71  #15
-  DF    Gaspar           CB    74.10  #6
+  CF    Randy Nteka      CF    73.29  #25
+  LWF   Milson           LWF   69.28  #11
+  RWF   Manuel Benson    RWF   72.24  #14
+  AMF   Gelson Dala      CF    71.38  #10
+  CMF   Beni Mukendi     CMF   71.71  #15
+  DMF   Mário Balbúrdia  CMF   68.05  #8
+  LB    Tó Carneiro      LB    70.70  #13
+  CB    Gaspar           CB    74.10  #6
+  CB    Buatu            CB    72.46  #3
+  RB    Rui Modesto      RMF   65.27  #27
   GK    Signori Antonio  GK    70.04  #12
 
 Wildcard:
   SLOT  PLAYER           POS  RATING  NO.
-  WILD  Buatu            CB    72.46  #3
+  WILD  Mabululu         CF    71.57  #19

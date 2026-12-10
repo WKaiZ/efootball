@@ -14,11 +14,20 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER              POS  RATING  NO.
-  FW    Enzo Monteiro       CF    69.25  #9
-  MF    Carlos Melgar       AMF   70.10  #20
-  DF    Luis Haquín         CB    69.90  #4
+  CF    Enzo Monteiro       CF    69.25  #9
+  LWF   VACANT
+  RWF   Lucas Chávez        SS    67.97  #18
+  AMF   Carlos Melgar       AMF   70.10  #20
+  CMF   Gabriel Villamíl    CMF   69.23  #15
+  DMF   Óscar López         DMF   64.56  #19
+  LB    VACANT
+  CB    Luis Haquín         CB    69.90  #4
+  CB    Leonardo Zabala     CB    67.52  #22
+  RB    Yomar Rocha         RB    67.29  #25
   GK    Guillermo Viscarra  GK    72.26  #23
 
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
   WILD  Rodrigo Banegas     GK    69.85  #12
+  WILD  Robson Matheus      CMF   68.46  #14
+  WILD  Diego Arroyo        CB    66.17  #2

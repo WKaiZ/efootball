@@ -1,24 +1,31 @@
 Starters:
-  SLOT  PLAYER            POS  RATING  NO.
-  CF    Stanley Ratifo    CF    69.46  #13
-  LWF   Geny Catamo       RMF   74.58  #20
-  RWF   Clésio Baúque     RWF   69.40  #10
-  AMF   Domingues         AMF   68.51  #7
-  CMF   Alfonso Amade     DMF   69.70  #16
-  DMF   Guima             DMF   71.02  #21
-  LB    Reinildo Mandava  LB    94.30  #15
-  CB    Edmilson Dove     CB    71.00  #8
-  CB    Nene              CB    70.44  #3
-  RB    Diogo Calila      RB    67.73  #23
-  GK    Ernan Siluane     GK    69.81  #1
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    Stanley Ratifo     CF    69.46  #13
+  LWF   Geny Catamo        RMF   74.58  #20
+  RWF   Clésio Baúque      RWF   69.40  #10
+  AMF   Domingues          AMF   68.51  #7
+  CMF   Alfonso Amade      DMF   69.70  #16
+  DMF   Guima              DMF   71.02  #21
+  LB    Reinildo Mandava   LB    94.30  #15
+  CB    Edmilson Dove      CB    71.00  #8
+  CB    Nene               CB    70.44  #3
+  RB    Diogo Calila       RB    67.73  #23
+  GK    Ernan Siluane      GK    69.81  #1
 
 Substitutes:
-  SLOT  PLAYER            POS  RATING  NO.
-  FW    Gildo Vilanculos  RWF   69.33  #18
-  MF    Witi              LMF   71.21  #19
-  DF    Bruno Langa       LB    72.21  #5
-  GK    Ivane Urrubal     GK    67.82  #22
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    Faisal Bangal      CF    67.86  #9
+  LWF   Witi               LMF   71.21  #19
+  RWF   Gildo Vilanculos   RWF   69.33  #18
+  AMF   João Bonde         AMF   67.48  #11
+  CMF   Shaquille          DMF   67.61  #28
+  DMF   Manuel Kambala     DMF   69.50  #6
+  LB    Bruno Langa        LB    72.21  #5
+  CB    Mexer              CB    69.73  #17
+  CB    Fernando Chamboco  CB    68.68  #4
+  RB    Infren Matola      RB    67.43  #2
+  GK    Ivane Urrubal      GK    67.82  #22
 
 Wildcard:
-  SLOT  PLAYER            POS  RATING  NO.
-  WILD  Mexer             CB    69.73  #17
+  SLOT  PLAYER             POS  RATING  NO.
+  WILD  Kimiss Zavala      GK    65.65  #12

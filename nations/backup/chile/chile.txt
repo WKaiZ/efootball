@@ -14,11 +14,18 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER              POS  RATING  NO.
-  FW    Fernando Zampedri   CF    73.39  #22
-  MF    Charles Aránguiz    CMF   74.14  #20
-  DF    Benjamín Kuscevic   CB    73.29  #4
+  CF    Fernando Zampedri   CF    73.39  #22
+  LWF   Jean Meneses        LWF   73.25  #16
+  RWF   Joaquín Montecinos  RWF   72.24  #8
+  AMF   Carlos Palacios     AMF   73.14  #9
+  CMF   Charles Aránguiz    CMF   74.14  #20
+  DMF   Vicente Pizarro     DMF   73.64  #6
+  LB    Diego Ulloa         LB    69.82  #26
+  CB    Benjamín Kuscevic   CB    73.29  #19
+  CB    Igor Lichnovsky     CB    72.50  #4
+  RB    Óscar Opazo         RB    70.78  #18
   GK    Lawrence Vigouroux  GK    73.58  #12
 
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
-  WILD  Felipe Loyola       CMF   73.83  #8
+  WILD  Felipe Loyola       CMF   73.83  #14

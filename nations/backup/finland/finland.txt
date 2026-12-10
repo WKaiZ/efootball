@@ -14,9 +14,16 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER           POS  RATING  NO.
-  FW    Marcus Forss     CF    71.18  #19
-  MF    Robin Lod        AMF   72.72  #11
-  DF    Arttu Hoskonen   CB    69.81  #3
+  CF    Marcus Forss     CF    71.18  #19
+  LWF   Topi Keskinen    LWF   69.95  #16
+  RWF   Juho Talvitie    RWF   68.59  #25
+  AMF   Robin Lod        AMF   72.72  #11
+  CMF   Niklas Pyyhtiä   CMF   68.66  #22
+  DMF   Glen Kamara      DMF   71.37  #6
+  LB    Tuomas Ollila    LB    69.42  #13
+  CB    Arttu Hoskonen   CB    69.81  #3
+  CB    Miro Tenho       CB    69.48  #5
+  RB    Casper Terho     RWF   68.48  #26
   GK    Jesse Joronen    GK    73.49  #12
 
 Wildcard:

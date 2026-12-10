@@ -14,9 +14,16 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER             POS  RATING  NO.
-  FW    Evan Ferguson      CF    74.10  #9
-  MF    Josh Cullen        DMF   74.65  #6
-  DF    Jake O'Brien       CB    73.88  #12
+  CF    Evan Ferguson      CF    74.10  #9
+  LWF   Mikey Johnston     LWF   73.43  #19
+  RWF   Adam Idah          CF    71.74  #10
+  AMF   Jack Moylan        AMF   69.33  #17
+  CMF   Jayson Molumby     CMF   72.13  #6
+  DMF   Josh Cullen        DMF   74.65  #14
+  LB    Will Ferry         LB    72.27  #13
+  CB    Jake O'Brien       CB    73.88  #12
+  CB    Liam Scales        CB    73.33  #3
+  RB    Festy Ebosele      RB    71.64  #15
   GK    Mark Travers       GK    73.88  #23
 
 Wildcard:

@@ -14,11 +14,18 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                POS  RATING  NO.
-  FW    Mohamed Marhoon       LWF   68.19  #8
-  MF    Hazza Ali             LB    65.66  #19
-  DF    Ahmed Bughammar       CB    66.26  #17
+  CF    Hasan Al-Karrani      LB    62.86  #25
+  LWF   Mohamed Marhoon       LWF   68.19  #8
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    Hazza Ali             LB    65.66  #19
+  CB    Ahmed Bughammar       CB    66.26  #17
+  CB    Ahmad Khaled Rabeea   CB    61.85  #15
+  RB    Mohamed Al-Banna      RB    64.87  #5
   GK    Ashraf Waheed         GK    62.31  #21
 
 Wildcard:
   SLOT  PLAYER                POS  RATING  NO.
-  WILD  Mohamed Al-Banna      RB    64.87  #5
+  WILD  Abdulla Al-Khulasi    LB    64.31  #23

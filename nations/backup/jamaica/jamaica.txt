@@ -14,14 +14,18 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER              POS  RATING  NO.
-  FW    Tyreece Campbell    LWF   70.57  #11
-  MF    Joel Latibeaudiere  CB    70.76  #15
-  DF    Kyle Duncan         RB    71.57  #16
+  CF    Rumarn Burrell      CF    69.61  #21
+  LWF   Tyreece Campbell    LWF   70.57  #11
+  RWF   Trivante Stewart    CF    68.30  #14
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Joel Latibeaudiere  CB    70.76  #15
+  CB    Richard King        CB    69.57  #6
+  RB    Kyle Duncan         RB    71.57  #16
   GK    VACANT
 
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
-  WILD  Jon Bell            CB    71.57  #21
-  WILD  Rumarn Burrell      CF    69.61  #10
-  WILD  Richard King        CB    69.57  #6
-  WILD  Trivante Stewart    CF    68.30  #14
+  WILD  VACANT

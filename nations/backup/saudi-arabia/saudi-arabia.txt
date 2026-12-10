@@ -14,11 +14,19 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER               POS  RATING  NO.
-  FW    Saleh Al-Shehri      CF    71.30  #11
-  MF    Abdulrahman Ghareeb  LMF   70.18  #18
-  DF    Saud Abdulhamid      RB    73.85  #12
+  CF    Saleh Al-Shehri      CF    71.30  #11
+  LWF   Saleh Abu Al-Shamat  LWF   68.68  #16
+  RWF   Sultan Mandash       RWF   69.39  #20
+  AMF   VACANT
+  CMF   Hamed Al-Ghamdi      CMF   69.66  #19
+  DMF   Mukhtar Ali          DMF   70.01  #18
+  LB    Moteb Al-Harbi       LB    69.43  #24
+  CB    Rayan Hamed          CB    70.38  #17
+  CB    Waleed Al-Ahmad      CB    70.14  #14
+  RB    Saud Abdulhamid      RB    73.85  #12
   GK    Mohammed Al-Owais    GK    70.17  #21
 
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
   WILD  Nawaf Boushal        RB    70.98  #26
+  WILD  Muteb Al-Mufarrij    CB    69.93  #3

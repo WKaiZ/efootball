@@ -14,11 +14,18 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER            POS  RATING  NO.
-  FW    Armando Broja     CF    74.38  #22
-  MF    Nedim Bajrami     AMF   72.09  #8
-  DF    Marash Kumbulla   CB    71.44  #15
+  CF    Armando Broja     CF    74.38  #17
+  LWF   Cristian Shpendi  CF    70.29  #25
+  RWF   Luis Hasa         AMF   70.09  #5
+  AMF   Nedim Bajrami     AMF   72.09  #8
+  CMF   Serxho Ujka       CMF   64.87  #21
+  DMF   Amir Abrashi      DMF   68.19  #22
+  LB    VACANT
+  CB    Marash Kumbulla   CB    71.44  #15
+  CB    Bujar Pllana      CB    69.66  #26
+  RB    VACANT
   GK    Simon Simoni      GK    65.59  #1
 
 Wildcard:
   SLOT  PLAYER            POS  RATING  NO.
-  WILD  Cristian Shpendi  CF    70.29  #25
+  WILD  VACANT

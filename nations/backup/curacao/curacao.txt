@@ -14,11 +14,18 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER               POS  RATING  NO.
-  FW    Nigel Thomas         LWF   67.66  #11
-  MF    Tyrique Mercera      RB    65.43  #24
-  DF    Shurandy Sambo       RB    69.75  #2
+  CF    Jerolldino Bergraaf  CF    65.12  #9
+  LWF   Nigel Thomas         LWF   67.66  #11
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Tyrique Mercera      RB    65.43  #24
+  CB    VACANT
+  RB    Shurandy Sambo       RB    69.75  #2
   GK    VACANT
 
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
-  WILD  Jerolldino Bergraaf  CF    65.12  #9
+  WILD  VACANT

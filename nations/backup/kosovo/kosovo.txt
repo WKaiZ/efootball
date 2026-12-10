@@ -1,24 +1,31 @@
 Starters:
-  SLOT  PLAYER               POS  RATING  NO.
-  CF    Vedat Muriqi         CF    77.62  #18
-  LWF   Ermal Krasniqi       RWF   69.33  #17
-  RWF   Milot Rashica        RWF   73.16  #7
-  AMF   Edon Zhegrova        AMF   93.10  #10
-  CMF   Valon Berisha        CMF   71.18  #14
-  DMF   Betim Fazliji        DMF   67.44  #8
-  LB    Donat Rrudhani       LMF   69.16  #21
-  CB    Amir Rrahmani        CB    93.05  #13
-  CB    Kreshnik Hajrizi     CB    71.41  #3
-  RB    Mërgim Vojvoda       RB    74.38  #15
-  GK    Arijanet Murić       GK    92.28  #1
+  SLOT  PLAYER            POS  RATING  NO.
+  CF    Vedat Muriqi      CF    77.62  #18
+  LWF   Ermal Krasniqi    RWF   69.33  #17
+  RWF   Milot Rashica     RWF   73.16  #7
+  AMF   Edon Zhegrova     AMF   93.10  #10
+  CMF   Valon Berisha     CMF   71.18  #14
+  DMF   Betim Fazliji     DMF   67.44  #8
+  LB    Donat Rrudhani    LMF   69.16  #21
+  CB    Amir Rrahmani     CB    93.05  #13
+  CB    Kreshnik Hajrizi  CB    71.41  #3
+  RB    Mërgim Vojvoda    RB    74.38  #15
+  GK    Arijanet Murić    GK    92.28  #1
 
 Substitutes:
-  SLOT  PLAYER               POS  RATING  NO.
-  FW    Albion Rrahmani      CF    68.69  #9
-  MF    Benjamin Kololli     LMF   67.18  #20
-  DF    Florent Hadergjonaj  RB    73.00  #2
-  GK    Amir Saipi           GK    72.13  #16
+  SLOT  PLAYER            POS  RATING  NO.
+  CF    Albion Rrahmani   CF    68.69  #9
+  LWF   Benjamin Kololli  LMF   67.18  #20
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   Arbenit Xhemajli  CB    69.01  #4
+  LB    VACANT
+  CB    Fidan Aliti       CB    71.40  #5
+  CB    Lindrit Kamberi   CB    71.30  #2
+  RB    VACANT
+  GK    Amir Saipi        GK    72.13  #16
 
 Wildcard:
-  SLOT  PLAYER               POS  RATING  NO.
-  WILD  Fidan Aliti          CB    71.40  #5
+  SLOT  PLAYER            POS  RATING  NO.
+  WILD  Amar Gerxhaliu    CB    67.87  #19

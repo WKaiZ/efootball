@@ -14,12 +14,18 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER              POS  RATING  NO.
-  FW    Fabrício Garcia     RWF   69.26  #17
-  MF    Telmo Arcanjo       RMF   71.91  #18
-  DF    Wagner Pina         RB    73.14  #2
+  CF    Julio Tavarès       CF    67.69  #19
+  LWF   Telmo Arcanjo       RMF   71.91  #18
+  RWF   Fabrício Garcia     RWF   69.26  #17
+  AMF   VACANT
+  CMF   Ayoni Santos        CMF   67.97  #7
+  DMF   VACANT
+  LB    Sidny Lopes Cabral  RB    72.28  #13
+  CB    David Moreira       CB    68.64  #2
+  CB    VACANT
+  RB    Wagner Pina         RB    73.14  #24
   GK    CJ dos Santos       GK    72.14  #23
 
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
-  WILD  Sidny Lopes Cabral  RB    72.28  #13
-  WILD  Ayoni Santos        CMF   67.97  #7
+  WILD  VACANT

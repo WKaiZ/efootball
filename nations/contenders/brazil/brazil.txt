@@ -17,20 +17,20 @@ Starters:
 Substitutes:
   SLOT  PLAYER              POS  RATING  NO.
   CF    Romário             CF    98.28  #19
-  LWF   Vinicius Junior     LWF   99.34  #18
+  LWF   Vinicius Junior     LWF   99.34  #20
   RMF   Lucas Moura         RMF   95.07  #22
-  AMF   Rivaldo             AMF   97.67  #20
-  CMF   Andrey Santos       CMF   94.21  #21
+  AMF   Alex                AMF   98.01  #15
+  CMF   Joelinton           CMF   94.78  #18
   DMF   Casemiro            DMF   97.38  #5
   LB    Marcelo             LB    97.92  #12
   CB    Thiago Silva        CB    95.80  #14
-  CB    Bremer              CB    94.92  #15
+  CB    Bremer              CB    94.92  #25
   RB    Maicon              RB    98.30  #13
   GK    Alisson             GK    95.99  #23
 
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
-  WILD  Bebeto              CF    97.56  #16
+  WILD  João Pedro          CF    98.24  #21
 
 Second Squad
 
@@ -50,7 +50,7 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER              POS  RATING  NO.
-  CF    João Pedro          CF    98.24  #9
+  CF    Alexandre Pato      CF    97.70  #21
   LWF   Raphinha            LWF   96.69  #19
   RMF   Estêvão             RMF   95.01  #20
   AMF   Ronaldinho          AMF   98.60  #7
@@ -64,17 +64,17 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
-  WILD  Alexandre Pato      CF    97.70  #21
+  WILD  Zé Roberto          LMF   97.10  #9
 
 Third Squad
 
 Starters:
   SLOT  PLAYER              POS  RATING  NO.
-  SS    Pelé                SS   101.49  #10
+  CF    Bebeto              CF    97.56  #7
   LWF   Denilson            LWF   95.65  #17
-  RWF   Savinho             RWF   95.45  #20
-  AMF   Raphinha            AMF   97.23  #11
-  CMF   Joelinton           CMF   94.78  #18
+  RWF   Raphinha            RWF   96.99  #11
+  AMF   Rivaldo             AMF   97.67  #10
+  CMF   Andrey Santos       CMF   94.21  #21
   DMF   Danilo Santos       DMF   94.01  #5
   LB    Ayrton Lucas        LB    93.98  #16
   CB    Fabrício Bruno      CB    94.56  #3
@@ -84,11 +84,11 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER              POS  RATING  NO.
-  SS    Matheus Cunha       SS    96.99  #9
-  LWF   Gabriel Martinelli  LWF   77.27  #7
-  RWF   Luiz Henrique       RWF   95.39  #21
-  AMF   Lucas Paquetá       AMF   94.98  #8
-  CMF   Douglas Luiz        CMF   94.12  #25
+  CF    Igor Thiago         CF    95.90  #25
+  LWF   Gabriel Martinelli  LWF   77.27  #26
+  RWF   Savinho             RWF   95.45  #20
+  AMF   Matheus Cunha       AMF   96.23  #9
+  CMF   Douglas Luiz        CMF   94.12  #18
   DMF   Otávio              DMF   74.01  #12
   LB    Alex Telles         LB    93.43  #6
   CB    Léo Ortiz           CB    93.99  #14
@@ -98,4 +98,4 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
-  WILD  Pedro               CF    95.37  #19
+  WILD  Luiz Henrique       RWF   95.39  #19

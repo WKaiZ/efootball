@@ -125,7 +125,7 @@ def choose_initial_lineup(roles_by_pos, candidate_observer=None):
 
     used_for_subs = {p.player_id for p in starters if p is not None}
     subs = [None] * slot_count
-    unfilled = set(range(slot_count))
+    unfilled = {i for i, starter in enumerate(starters) if starter is not None}
     while unfilled:
         best_player = None
         best_slot_idx = None

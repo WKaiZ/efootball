@@ -14,9 +14,16 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
-  FW    Fafà Picault            LWF   71.73  #14
-  MF    Lovend's Delinois       RWF   68.16  #16
-  DF    VACANT
+  CF    VACANT
+  LWF   Fafà Picault            LWF   71.73  #14
+  RWF   Lovend's Delinois       RWF   68.16  #16
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
   GK    Grant Leveille          GK    61.31  #23
 
 Wildcard:
