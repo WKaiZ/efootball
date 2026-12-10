@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 from gameplan.constants import DB_PATH, is_standard
 from gameplan.data import load_roles
 from scripts import fetch_game_data
-from scripts.draft_gameplan import draft_squads
+from gameplan.squads import draft_squads
 from scripts.fetch_game_data import load_player_id_map, parse_line, resolve_players_file, resolve_row_id
 
 

@@ -1,0 +1,116 @@
+import unittest
+
+from gameplan.compare import worse_slots
+from gameplan.snapshot import parse_squad_text, render_snapshot, snapshot_from_squads
+from tests.support import Roster
+
+EXPECTED_BACKUP = """Starters:
+  SLOT  PLAYER         POS  RATING  NO.
+  CF    Nine           CF    96.10  #9
+  LWF   Left Wing      LWF   74.00  #11
+  RWF   Right Wing     RWF   73.50  #7
+  AMF   Playmaker      AMF   80.25  #10
+  CMF   Box Mid        CMF   72.00  #8
+  DMF   Anchor         DMF   71.00  #6
+  LB    Left Back      LB    70.00  #3
+  CB    Stopper        CB    75.00  #4
+  CB    Sweeper        CB    74.00  #5
+  RB    Right Back     RB    70.50  #2
+  GK    Keeper         GK    72.00  #1
+
+Substitutes:
+  SLOT  PLAYER         POS  RATING  NO.
+  CF    Second Nine    CF    70.00  #19
+  LWF   Shadow         SS    69.00  #17
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Third Back     CB    69.00  #15
+  CB    VACANT
+  RB    VACANT
+  GK    Second Keeper  GK    65.00  #12
+
+Wildcard:
+  SLOT  PLAYER         POS  RATING  NO.
+  WILD  VACANT
+"""
+
+EXPECTED_RESERVE = """Starters:
+  SLOT  PLAYER      POS  RATING  NO.
+  CF    Nine        CF    96.10  #9
+  LWF   Left Wing   LWF   74.00  #11
+  RWF   Right Wing  RWF   73.50  #7
+  AMF   Playmaker   AMF   80.25  #10
+  CMF   Box Mid     CMF   72.00  #8
+  DMF   Anchor      DMF   71.00  #6
+  LB    Left Back   LB    70.00  #3
+  CB    Stopper     CB    75.00  #4
+  CB    Sweeper     CB    74.00  #5
+  RB    Right Back  RB    70.50  #2
+  GK    Keeper      GK    72.00  #1
+"""
+
+
+def fixture_roster():
+    roster = Roster()
+    roster.card("p9", "CF", 96.10, "Epic", numbers=[9], name="Nine")
+    roster.card("p11", "LWF", 74.0, numbers=[11], name="Left Wing")
+    roster.card("p7", "RWF", 73.5, numbers=[7], name="Right Wing")
+    roster.card("p10", "AMF", 80.25, numbers=[10], name="Playmaker")
+    roster.card("p8", "CMF", 72.0, numbers=[8], name="Box Mid")
+    roster.card("p6", "DMF", 71.0, numbers=[6], name="Anchor")
+    roster.card("p3", "LB", 70.0, numbers=[3], name="Left Back")
+    roster.card("p5", "CB", 74.0, numbers=[5], name="Sweeper")
+    roster.card("p4", "CB", 75.0, numbers=[4], name="Stopper")
+    roster.card("p2", "RB", 70.5, numbers=[2], name="Right Back")
+    roster.card("p1", "GK", 72.0, numbers=[1], name="Keeper")
+    roster.card("p19", "CF", 70.0, numbers=[19], name="Second Nine")
+    roster.card("p17", "SS", 69.0, numbers=[17], name="Shadow")
+    roster.card("p15", "CB", 69.0, numbers=[15], name="Third Back")
+    roster.card("p12", "GK", 65.0, numbers=[12], name="Second Keeper")
+    return roster
+
+
+def players_rows(roster):
+    rows = []
+    for pid, pos, rating, recent, card_type, prof, semi in roster.conn.execute(
+            "SELECT player_id, position, rating, recent, card_type, proficient_positions, "
+            "semiproficient_positions FROM game_data"):
+        rows.append({"name": roster.names[pid], "position": pos, "rating": rating, "recent": bool(recent),
+                     "card_type": card_type, "proficient_positions": prof, "semiproficient_positions": semi})
+    return rows
+
+
+class RenderFixtureTest(unittest.TestCase):
+    def test_backup_squad_matches_expected_fixture(self):
+        self.assertEqual(fixture_roster().render("backup"), EXPECTED_BACKUP)
+
+    def test_reserve_squad_lists_starters_only(self):
+        self.assertEqual(fixture_roster().render("reserve"), EXPECTED_RESERVE)
+
+    def test_unchanged_roster_redrafts_to_the_same_text_and_no_worse_slots(self):
+        roster = fixture_roster()
+        before = parse_squad_text(EXPECTED_BACKUP, players_rows(roster), country="testland", group="backup")
+        after = snapshot_from_squads("testland", "backup", roster.draft("backup"))
+        self.assertEqual(worse_slots(before, after), [])
+        self.assertEqual(render_snapshot(after), EXPECTED_BACKUP)
+
+    def test_parsed_file_renders_back_identically(self):
+        roster = fixture_roster()
+        for group, text in (("backup", EXPECTED_BACKUP), ("reserve", EXPECTED_RESERVE)):
+            parsed = parse_squad_text(text, players_rows(roster), country="testland", group=group)
+            self.assertEqual(render_snapshot(parsed), text)
+
+    def test_removed_player_shows_up_as_worse_slot(self):
+        roster = fixture_roster()
+        before = parse_squad_text(EXPECTED_BACKUP, players_rows(roster), country="testland", group="backup")
+        roster.conn.execute("DELETE FROM game_data WHERE player_id = 'p4'")
+        after = snapshot_from_squads("testland", "backup", roster.draft("backup"))
+        worse = [(w["section"], w["slot"], w["before"]["name"], w["reason"]) for w in worse_slots(before, after)]
+        self.assertIn(("starters", "CB", "Sweeper", "same rank 2, rating 74.00 -> 69.00"), worse)
+
+
+if __name__ == "__main__":
+    unittest.main()

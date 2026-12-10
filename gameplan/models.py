@@ -1,27 +1,28 @@
+from dataclasses import dataclass, field
+from typing import NamedTuple
+
+
+@dataclass(eq=False)
 class PlayerRole:
-    def __init__(
-        self,
-        player_id,
-        name,
-        position,
-        rating,
-        recent,
-        card_type,
-        proficient_positions,
-        semiproficient_positions,
-    ):
-        self.player_id = player_id
-        self.name = name
-        self.position = position
-        self.rating = rating
-        self.recent = recent
-        self.card_type = card_type
-        self.proficient_positions = proficient_positions
-        self.semiproficient_positions = semiproficient_positions
+    player_id: str
+    name: str
+    position: str
+    rating: float
+    recent: bool
+    card_type: str
+    proficient_positions: set = field(default_factory=set)
+    semiproficient_positions: set = field(default_factory=set)
 
 
+@dataclass(eq=False)
 class Assignment:
-    def __init__(self, slot, player, jersey):
-        self.slot = slot
-        self.player = player
-        self.jersey = jersey
+    slot: str
+    player: PlayerRole
+    jersey: int
+
+
+class DraftedSquad(NamedTuple):
+    formation: list
+    starters: list
+    substitutes: list
+    wildcards: list

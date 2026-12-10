@@ -1,313 +1,180 @@
-from contextlib import contextmanager
-
-from gameplan.constants import SUB_WING_SLOTS, is_standard
-from gameplan.formation import FORMATION
-
-_CACHE = {}
-_DEPTH = [0]
+from gameplan.constants import SUB_WING_SLOTS, card_priority, is_standard
 
 
-@contextmanager
-def jersey_cache():
-    _DEPTH[0] += 1
-    try:
-        yield
-    finally:
-        _DEPTH[0] -= 1
-        if not _DEPTH[0]:
-            _CACHE.clear()
+class JerseyHistory:
+    def __init__(self, conn):
+        self.conn = conn
+        self._numbers = {}
+        self._most_worn = {}
+        self._newest_first = {}
+
+    def numbers(self, player_id):
+        if player_id not in self._numbers:
+            rows = self.conn.execute(
+                "SELECT number FROM jersey WHERE player_id = ? ORDER BY idx ASC", (player_id,)
+            ).fetchall()
+            self._numbers[player_id] = [int(row[0]) for row in rows]
+        return self._numbers[player_id]
+
+    def most_recent(self, player_id):
+        numbers = self.numbers(player_id)
+        return numbers[0] if numbers else None
+
+    def most_worn(self, player_id):
+        if player_id not in self._most_worn:
+            self._most_worn[player_id] = _by_wear_count(self.numbers(player_id))
+        return list(self._most_worn[player_id])
+
+    def newest_first(self, player_id):
+        if player_id not in self._newest_first:
+            self._newest_first[player_id] = list(dict.fromkeys(self.numbers(player_id)))
+        return list(self._newest_first[player_id])
+
+    def preferences(self, role):
+        if role.card_type.lower() == "epic":
+            prefs = self.most_worn(role.player_id)
+        else:
+            prefs = self.newest_first(role.player_id)
+        return self.most_recent(role.player_id), prefs
+
+    def preference_order(self, role):
+        most_recent, prefs = self.preferences(role)
+        ordered = []
+        if role.recent and most_recent is not None:
+            ordered.append(most_recent)
+        for number in prefs:
+            if number not in ordered:
+                ordered.append(number)
+        return ordered
 
 
-def _cached(kind, conn, player_id, compute):
-    if not _DEPTH[0]:
-        return compute()
-    key = (kind, id(conn), player_id)
-    if key not in _CACHE:
-        _CACHE[key] = compute()
-    return _CACHE[key]
-
-
-def _jersey_numbers(conn, player_id):
-    return _cached("numbers", conn, player_id, lambda: [int(r[0]) for r in conn.execute(
-        "SELECT number FROM jersey WHERE player_id = ? ORDER BY idx ASC", (player_id,)).fetchall()])
-
-
-def _pref_list(nums):
+def _by_wear_count(numbers):
     counts = {}
-    first_idx = {}
-    for idx, n in enumerate(nums):
-        counts[n] = counts.get(n, 0) + 1
-        if n not in first_idx:
-            first_idx[n] = idx
-    return [n for n, _ in sorted(counts.items(), key=lambda kv: (-kv[1], first_idx[kv[0]], kv[0]))]
+    first_seen = {}
+    for idx, number in enumerate(numbers):
+        counts[number] = counts.get(number, 0) + 1
+        first_seen.setdefault(number, idx)
+    return [n for n, _ in sorted(counts.items(), key=lambda kv: (-kv[1], first_seen[kv[0]], kv[0]))]
 
 
-def load_jersey_stats(conn, player_id):
-    most_recent, overall_prefs = _cached(
-        "stats", conn, player_id, lambda: _jersey_stats(_jersey_numbers(conn, player_id))
-    )
-    return most_recent, list(overall_prefs)
+def recent_reserved_numbers(history, players):
+    reserved = set()
+    for p in players:
+        if p is not None and p.recent:
+            most_recent = history.most_recent(p.player_id)
+            if most_recent is not None:
+                reserved.add(most_recent)
+    return reserved
 
 
-def _jersey_stats(all_nums):
-    if not all_nums:
-        return None, []
-    most_recent = all_nums[0]
-    overall_prefs = _pref_list(all_nums)
-    return most_recent, overall_prefs
-
-
-def _ordered_unique_jersey_sequence(conn, player_id):
-    return list(_cached("unique", conn, player_id,
-                        lambda: list(dict.fromkeys(_jersey_numbers(conn, player_id)))))
-
-
-def card_priority(card_type):
-    ct = card_type.lower()
-    if ct in ("epic", "bigtime"):
-        return 0
-    if ct == "showtime":
-        return 1
-    if ct == "highlight":
-        return 2
-    return 3
-
-
-def jersey_prefs_for_player(conn, p):
-    most_recent, overall_prefs = load_jersey_stats(conn, p.player_id)
-    ct = p.card_type.lower()
-    if ct == "epic":
-        prefs = overall_prefs
-    else:
-        prefs = _ordered_unique_jersey_sequence(conn, p.player_id)
-    return most_recent, prefs
-
-
-def _blocked_by_other_first_choice(players, prefs_map, assignments, p, pref_idx, num):
-    if pref_idx == 0:
-        return False
-    p_tier = card_priority(p.card_type)
-    for other in players:
-        if other.player_id == p.player_id or other.player_id in assignments:
-            continue
-        if card_priority(other.card_type) != p_tier:
-            continue
-        other_prefs = prefs_map.get(other.player_id, [])
-        if other_prefs and other_prefs[0] == num:
-            return True
-    return False
-
-
-def try_assign_jersey_for_player(conn, p, used_numbers, assignments):
-    if p is None:
-        return None
-    if p.player_id in assignments:
-        return assignments[p.player_id]
-    most_recent, prefs = jersey_prefs_for_player(conn, p)
-    if p.recent and most_recent is not None and most_recent not in used_numbers:
-        assignments[p.player_id] = most_recent
-        used_numbers.add(most_recent)
-        return most_recent
-    for num in prefs:
-        if num not in used_numbers:
-            assignments[p.player_id] = num
-            used_numbers.add(num)
-            return num
-    return None
-
-
-def try_assign_jersey_for_player_blocked(conn, p, used_numbers, assignments, blocked_numbers):
-    if p is None:
-        return None
-    if p.player_id in assignments:
-        num = assignments[p.player_id]
-        return None if num in blocked_numbers else num
-    most_recent, prefs = jersey_prefs_for_player(conn, p)
-    if p.recent and most_recent is not None and most_recent not in used_numbers and most_recent not in blocked_numbers:
-        assignments[p.player_id] = most_recent
-        used_numbers.add(most_recent)
-        return most_recent
-    for num in prefs:
-        if num in used_numbers or num in blocked_numbers:
-            continue
-        assignments[p.player_id] = num
-        used_numbers.add(num)
-        return num
-    return None
-
-
-def choose_jersey_for_player(conn, p, used_numbers, assignments, blocked_numbers, fallback_reserved=None):
+def choose_jersey_for_player(history, p, used_numbers, assignments, blocked_numbers, fallback_reserved=None):
     if p is None:
         return None
     blocked = blocked_numbers if blocked_numbers is not None else set()
     if p.player_id in assignments:
-        num = assignments[p.player_id]
-        return None if num in blocked else num
-    most_recent, prefs = jersey_prefs_for_player(conn, p)
+        number = assignments[p.player_id]
+        return None if number in blocked else number
+    most_recent, prefs = history.preferences(p)
     if p.recent and most_recent is not None and most_recent not in used_numbers and most_recent not in blocked:
         return most_recent
-    for pref_idx, num in enumerate(prefs):
-        if num in used_numbers or num in blocked:
+    for pref_idx, number in enumerate(prefs):
+        if number in used_numbers or number in blocked:
             continue
-        if pref_idx > 0 and not p.recent and fallback_reserved and num in fallback_reserved:
+        if pref_idx > 0 and not p.recent and fallback_reserved and number in fallback_reserved:
             continue
-        return num
+        return number
     return None
 
 
-def _assign_substitute_group(
-    conn,
-    players,
-    used_numbers,
-    assignments,
-):
-    if not players:
-        return
-    assign_group_jerseys(
-        conn,
-        players,
-        used_numbers,
-        assignments,
-        allow_recent_lock=True,
-        recent_lock_global=True,
-    )
+def _blocked_by_other_first_choice(players, prefs_map, assignments, p, pref_idx, number):
+    if pref_idx == 0:
+        return False
+    tier = card_priority(p.card_type)
+    for other in players:
+        if other.player_id == p.player_id or other.player_id in assignments:
+            continue
+        if card_priority(other.card_type) != tier:
+            continue
+        other_prefs = prefs_map.get(other.player_id, [])
+        if other_prefs and other_prefs[0] == number:
+            return True
+    return False
 
 
-def assign_group_jerseys(
-    conn,
-    players,
-    used_numbers,
-    assignments,
-    allow_recent_lock,
-    recent_lock_global=False,
-):
+def assign_group_jerseys(history, players, used_numbers, assignments):
     most_recent_map = {}
     prefs_map = {}
-
     for p in players:
         if p.player_id not in most_recent_map:
-            mr, prefs = jersey_prefs_for_player(conn, p)
-            most_recent_map[p.player_id] = mr
-            prefs_map[p.player_id] = prefs
+            most_recent_map[p.player_id], prefs_map[p.player_id] = history.preferences(p)
 
-    if allow_recent_lock and recent_lock_global:
-        for p in sorted(players, key=lambda r: -r.rating):
-            if p.player_id in assignments:
-                continue
-            if not p.recent:
-                continue
-            mr = most_recent_map.get(p.player_id)
-            if mr is not None and mr not in used_numbers:
-                assignments[p.player_id] = mr
-                used_numbers.add(mr)
-
-    buckets = {0: [], 1: [], 2: [], 3: []}
-    for p in players:
-        if p.player_id in assignments:
+    for p in sorted(players, key=lambda r: -r.rating):
+        if p.player_id in assignments or not p.recent:
             continue
-        buckets[card_priority(p.card_type)].append(p)
+        most_recent = most_recent_map.get(p.player_id)
+        if most_recent is not None and most_recent not in used_numbers:
+            assignments[p.player_id] = most_recent
+            used_numbers.add(most_recent)
 
-    for prio in range(4):
-        prio_players = sorted(buckets[prio], key=lambda r: -r.rating)
-        if allow_recent_lock and not recent_lock_global:
-            for p in prio_players:
-                if p.player_id in assignments:
-                    continue
-                if not p.recent:
-                    continue
-                mr = most_recent_map.get(p.player_id)
-                if mr is not None and mr not in used_numbers:
-                    assignments[p.player_id] = mr
-                    used_numbers.add(mr)
-        for p in prio_players:
+    tiers = {0: [], 1: [], 2: [], 3: []}
+    for p in players:
+        if p.player_id not in assignments:
+            tiers[card_priority(p.card_type)].append(p)
+
+    for tier in range(4):
+        for p in sorted(tiers[tier], key=lambda r: -r.rating):
             if p.player_id in assignments:
                 continue
-            prefs = prefs_map.get(p.player_id, [])
-            for pref_idx, num in enumerate(prefs):
-                if num in used_numbers:
+            for pref_idx, number in enumerate(prefs_map.get(p.player_id, [])):
+                if number in used_numbers:
                     continue
-                if _blocked_by_other_first_choice(
-                    players, prefs_map, assignments, p, pref_idx, num
-                ):
+                if _blocked_by_other_first_choice(players, prefs_map, assignments, p, pref_idx, number):
                     continue
-                assignments[p.player_id] = num
-                used_numbers.add(num)
+                assignments[p.player_id] = number
+                used_numbers.add(number)
                 break
 
 
-def assign_jerseys(conn, starters, subs):
-    starter_main_nonstd = []
-    starter_main_std = []
-    starter_prof_nonstd = []
-    starter_prof_std = []
-    for slot, p in zip(FORMATION, starters):
+def jersey_groups(formation, starters, subs):
+    starter_main_nonstd, starter_prof_nonstd = [], []
+    starter_main_std, starter_prof_std = [], []
+    for slot, p in zip(formation, starters):
         if p is None:
             continue
         if p.position == slot:
-            if is_standard(p):
-                starter_main_std.append(p)
-            else:
-                starter_main_nonstd.append(p)
+            (starter_main_std if is_standard(p) else starter_main_nonstd).append(p)
         else:
-            if is_standard(p):
-                starter_prof_std.append(p)
-            else:
-                starter_prof_nonstd.append(p)
+            (starter_prof_std if is_standard(p) else starter_prof_nonstd).append(p)
 
-    sub_ss_main_nonstd = []
-    sub_ss_prof_nonstd = []
-    sub_nonstd_normal = []
-    sub_std = []
-    for slot, p in zip(FORMATION, subs):
+    sub_nonstd, sub_ss_main_nonstd, sub_std, sub_ss_prof_nonstd = [], [], [], []
+    for slot, p in zip(formation, subs):
         if p is None:
             continue
         if is_standard(p):
             sub_std.append(p)
+        elif slot in SUB_WING_SLOTS and p.position == "SS":
+            sub_ss_main_nonstd.append(p)
+        elif slot in SUB_WING_SLOTS and p.position != slot and "SS" in (p.proficient_positions or []):
+            sub_ss_prof_nonstd.append(p)
         else:
-            if slot in SUB_WING_SLOTS and p.position == "SS":
-                sub_ss_main_nonstd.append(p)
-            elif slot in SUB_WING_SLOTS and p.position != slot and "SS" in (p.proficient_positions or []):
-                sub_ss_prof_nonstd.append(p)
-            else:
-                sub_nonstd_normal.append(p)
+            sub_nonstd.append(p)
 
+    return [
+        starter_main_nonstd,
+        starter_prof_nonstd,
+        starter_main_std,
+        starter_prof_std,
+        sub_nonstd,
+        sub_ss_main_nonstd,
+        sub_std,
+        sub_ss_prof_nonstd,
+    ]
+
+
+def assign_jerseys(history, formation, starters, subs):
     used_numbers = set()
     assignments = {}
-
-    assign_group_jerseys(
-        conn,
-        starter_main_nonstd,
-        used_numbers,
-        assignments,
-        allow_recent_lock=True,
-        recent_lock_global=True,
-    )
-    assign_group_jerseys(
-        conn,
-        starter_prof_nonstd,
-        used_numbers,
-        assignments,
-        allow_recent_lock=True,
-        recent_lock_global=True,
-    )
-    assign_group_jerseys(
-        conn,
-        starter_main_std,
-        used_numbers,
-        assignments,
-        allow_recent_lock=True,
-        recent_lock_global=True,
-    )
-    assign_group_jerseys(
-        conn,
-        starter_prof_std,
-        used_numbers,
-        assignments,
-        allow_recent_lock=True,
-        recent_lock_global=True,
-    )
-    _assign_substitute_group(conn, sub_nonstd_normal, used_numbers, assignments)
-    _assign_substitute_group(conn, sub_ss_main_nonstd, used_numbers, assignments)
-    _assign_substitute_group(conn, sub_std, used_numbers, assignments)
-    _assign_substitute_group(conn, sub_ss_prof_nonstd, used_numbers, assignments)
+    for group in jersey_groups(formation, starters, subs):
+        if group:
+            assign_group_jerseys(history, group, used_numbers, assignments)
     return assignments, used_numbers

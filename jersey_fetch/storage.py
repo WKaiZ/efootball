@@ -1,33 +1,14 @@
 import re
 import sqlite3
 
+from common.db import create_player_tables
 from jersey_fetch.constants import DB_PATH, MANUAL_ID_OVERRIDES
 from jersey_fetch.names import normalize_name, nation_country_names_for_filter, nation_label_variants, nation_labels_equivalent
 
 
 def init_db():
     conn = sqlite3.connect(DB_PATH, timeout=600)
-    cur = conn.cursor()
-    cur.execute(
-        """
-        CREATE TABLE IF NOT EXISTS players (
-            player_id TEXT PRIMARY KEY,
-            name TEXT NOT NULL
-        )
-        """
-    )
-    cur.execute(
-        """
-        CREATE TABLE IF NOT EXISTS jersey (
-            player_id TEXT NOT NULL,
-            idx INTEGER NOT NULL,
-            season TEXT,
-            country TEXT,
-            number INTEGER,
-            PRIMARY KEY (player_id, idx)
-        )
-        """
-    )
+    create_player_tables(conn)
     conn.commit()
     return conn
 

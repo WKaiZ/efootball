@@ -27,7 +27,9 @@ import squad_sim
 import standard_numbers
 from efootball_build import card_key, norm as _norm
 from fetch_game_data import load_player_id_map, parse_line, replace_country_game_data, resolve_players_file, resolve_row_id
+from gameplan import compare
 from gameplan.constants import DB_PATH
+from gameplan.snapshot import parse_squad_text
 from jersey_fetch import lineup
 from jersey_fetch.names import normalize_name
 from jersey_fetch.players_file import country_display_name, local_position_role
@@ -1157,7 +1159,7 @@ def special_wildcard(t, sim):
     cur = (_squad(sim, t["squad"]) or {}).get("wildcards") or []
     i = int(t["slot"][4:]) - 1
     occ = cur[i] if i < len(cur) else None
-    return occ if occ is not None and not squad_sim._standard(occ) else None
+    return occ if occ is not None and not compare.is_standard_occupant(occ) else None
 
 
 def still_worse(t, sim):
@@ -1167,16 +1169,16 @@ def still_worse(t, sim):
     if t["section"] == "wildcard":
         i = int(t["slot"][4:]) - 1
         cur = sq["wildcards"] or []
-        if i >= 1 + squad_sim._vacancies(sq):
+        if i >= 1 + compare.vacancies(sq):
             return False
         return i >= len(cur) or cur[i]["rating"] < t["before"]["rating"]
     if t["section"] == "starters":
-        cur, rank = sq["starters"], squad_sim.starter_rank
+        cur, rank = sq["starters"], compare.starter_rank
     else:
         cur = sq["substitutes"] or []
-        rank = squad_sim.sub_rank
+        rank = compare.sub_rank
     b = t["before"]
-    found = squad_sim._compare_section(t["squad"], t["section"], t["ref"], cur, rank)
+    found = compare.compare_section(t["squad"], t["section"], t["ref"], cur, rank)
     return any(f["slot"] == t["slot"] and f["before"]["name"] == b["name"]
                and f["before"]["position"] == b["position"] for f in found)
 
@@ -1197,7 +1199,7 @@ def still_open(t, sim):
     if t["section"] == "wildcard":
         i = int(t["slot"][4:]) - 1
         cur = sq["wildcards"] or []
-        if i >= 1 + squad_sim._vacancies(sq):
+        if i >= 1 + compare.vacancies(sq):
             return False
         return _same(cur[i] if i < len(cur) else None, b)
     slots = [s for s in sq[t["section"]] or [] if s["slot"] == t["slot"]]
@@ -1207,7 +1209,7 @@ def still_open(t, sim):
 
 
 def _reopen_upgrade(t, occ, sq):
-    if occ is None or squad_sim._standard(occ):
+    if occ is None or compare.is_standard_occupant(occ):
         return False
     reason = upgrade_reason(t["section"], t["slot"], occ)
     if reason is None:
@@ -1220,14 +1222,14 @@ def _reopen_upgrade(t, occ, sq):
 def upgrade_reason(section, label, occ):
     if occ is None:
         return "VACANT"
-    if squad_sim._standard(occ):
+    if compare.is_standard_occupant(occ):
         return f"Standard occupant {occ['rating']:.2f}"
     if section != "substitutes":
         return None
-    rank = squad_sim.sub_rank(occ, label)
+    rank = compare.sub_rank(occ, label)
     if rank == 0:
         return None
-    if label in squad_sim.SUB_WING_SLOTS and occ["position"] == "SS":
+    if label in compare.SUB_WING_SLOTS and occ["position"] == "SS":
         return "SS on a wing"
     return f"non-Standard sub rank {rank}"
 
@@ -1247,9 +1249,9 @@ def upgrade_targets(sim, taken=()):
                 out.append(w)
         if sq["wildcards"] is not None:
             cur = sq["wildcards"]
-            for i in range(1 + squad_sim._vacancies(sq)):
+            for i in range(1 + compare.vacancies(sq)):
                 occ = cur[i] if i < len(cur) else None
-                if occ is not None and not squad_sim._standard(occ):
+                if occ is not None and not compare.is_standard_occupant(occ):
                     continue
                 reason = "VACANT" if occ is None else f"wildcard by rating {occ['rating']:.2f}"
                 out.append({"squad": sq["name"], "section": "wildcard", "slot": f"WILD{i + 1}",
@@ -1290,7 +1292,7 @@ def target_positions(t):
 
 
 def verdict(t, places):
-    ti = squad_sim.SQUAD_NAMES.index(t["squad"])
+    ti = compare.SQUAD_NAMES.index(t["squad"])
     mine = [p for p in places if p[0] <= ti]
     if t["section"] == "wildcard":
         if any(p[0] == ti and p[1] == "wildcard" for p in mine):
@@ -1307,7 +1309,7 @@ def verdict(t, places):
 def filled(t, places):
     if t["section"] == "wildcard":
         return verdict(t, places) == "made"
-    ti = squad_sim.SQUAD_NAMES.index(t["squad"])
+    ti = compare.SQUAD_NAMES.index(t["squad"])
     labels = {t["slot"]}
     return any(p[0] == ti and p[1] == t["section"] and p[2] in labels for p in places)
 
@@ -1349,7 +1351,7 @@ def _no_numbers(nums):
 
 def describe_target(t):
     head = f"{t['squad']} {t['section']} {t['slot']}"
-    brief = squad_sim._brief
+    brief = compare.brief
     if t.get("upgrade"):
         return f"{head}: {brief(t['before'])} [{t['reason']}] ({t['origin']})"
     return f"{head}: {brief(t['before'])} -> {brief(t['after'])} [{t['reason']}] ({t['origin']})"
@@ -1490,7 +1492,7 @@ class Search:
         with open(os.path.join(folder, f"{self.country}.txt"), encoding="utf-8") as fh:
             text = fh.read()
         rows = squad_sim.load_players_rows(self.country)
-        base = squad_sim.parse_squad_file(text, rows, country=self.country, group=self.group, strict=False)
+        base = parse_squad_text(text, rows, country=self.country, group=self.group, strict=False)
         cache = load_card_cache()
         for sq in base["squads"]:
             occs = [s["occupant"] for s in sq["starters"] + (sq["substitutes"] or [])] + (sq["wildcards"] or [])
@@ -1713,7 +1715,7 @@ class Search:
             finally:
                 c.execute("ROLLBACK TO relink_probe")
                 c.execute("RELEASE relink_probe")
-            hurt = squad_sim.worse_slots(self.sim, trial)
+            hurt = compare.worse_slots(self.sim, trial)
             if hurt:
                 self.log(card, "-", "skipped", f"keeping {r['name']}'s {r['position']} "
                          f"{float(r['rating']):.2f} card: relinking would make "
@@ -1748,7 +1750,7 @@ class Search:
         self.sim = self.simulate()
         places = placements(self.sim, pid, card["pos"])
         self.say(f"{relink_text(a)}; lands {_where(self.sim, places)}")
-        for w in squad_sim.worse_slots(before, self.sim):
+        for w in compare.worse_slots(before, self.sim):
             self.enqueue(make_target(w, before, f"knock-on of relinking {r['name']} #{card['id']}"))
         return "made" if verdict(t, places) == "made" else "relinked"
 
@@ -1852,7 +1854,7 @@ class Search:
             "db_name": tm_name if renamed else None,
         })
         self.planned_ids.add(card["id"])
-        for w in squad_sim.worse_slots(before, self.sim):
+        for w in compare.worse_slots(before, self.sim):
             self.enqueue(make_target(w, before, f"knock-on of {card['name']} #{card['id']}"))
         return places
 
@@ -2188,7 +2190,7 @@ class Search:
             t["origin"] = f"pending since {pending.get('t', '?')}"
             self.enqueue(t)
         base = self.baseline()
-        worse = squad_sim.worse_slots(base, self.sim)
+        worse = compare.worse_slots(base, self.sim)
         resumed = len(self.queue)
         for w in worse:
             self.enqueue(make_target(w, base, "baseline"))
@@ -2213,7 +2215,7 @@ class Search:
                 self.queue.pop(0)
             if stopped or len(self.planned) + len(self.relinked) == planned_before:
                 break
-            for w in squad_sim.worse_slots(base, self.sim):
+            for w in compare.worse_slots(base, self.sim):
                 self.enqueue(make_target(w, base, f"round {round_no + 1}"))
             for t in upgrade_targets(self.sim, [t for t in self.queue if not t.get("upgrade")]):
                 self.enqueue(t)
