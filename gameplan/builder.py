@@ -183,10 +183,10 @@ class GameplanBuilder:
 
     def vacancy_candidates(self, slot, stage, want_standard, allow_from_subs):
         pool = self.all_roles if allow_from_subs else self.unselected_after_jerseys
+        bench_ids = {sp.player_id for sp in self.subs if sp is not None}
         eligible = []
         for r in pool:
-            on_bench = find_player_index(self.subs, r.player_id) is not None
-            if r.player_id in self.used_ids and (not allow_from_subs or not on_bench):
+            if r.player_id in self.used_ids and (not allow_from_subs or r.player_id not in bench_ids):
                 continue
             if is_standard(r) != want_standard:
                 continue
