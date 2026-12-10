@@ -13,7 +13,7 @@ class JerseyHistory:
             rows = self.conn.execute(
                 "SELECT number FROM jersey WHERE player_id = ? ORDER BY idx ASC", (player_id,)
             ).fetchall()
-            self._numbers[player_id] = [int(row[0]) for row in rows]
+            self._numbers[player_id] = tuple(int(row[0]) for row in rows)
         return self._numbers[player_id]
 
     def most_recent(self, player_id):
@@ -22,13 +22,13 @@ class JerseyHistory:
 
     def most_worn(self, player_id):
         if player_id not in self._most_worn:
-            self._most_worn[player_id] = _by_wear_count(self.numbers(player_id))
-        return list(self._most_worn[player_id])
+            self._most_worn[player_id] = tuple(_by_wear_count(self.numbers(player_id)))
+        return self._most_worn[player_id]
 
     def newest_first(self, player_id):
         if player_id not in self._newest_first:
-            self._newest_first[player_id] = list(dict.fromkeys(self.numbers(player_id)))
-        return list(self._newest_first[player_id])
+            self._newest_first[player_id] = tuple(dict.fromkeys(self.numbers(player_id)))
+        return self._newest_first[player_id]
 
     def preferences(self, role):
         if role.card_type.lower() == "epic":
