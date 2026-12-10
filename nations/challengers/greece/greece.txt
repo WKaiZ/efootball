@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                    POS  RATING  NO.
   CF    Vangelis Pavlidis         CF    94.81  #14
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                    POS  RATING  NO.
   WILD  Georgios Giakoumakis      CF    74.34  #8
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Anastasios Douvikas       CF    94.00  #9
+  LWF   Georgios Masouras         LWF   74.03  #7
+  RWF   VACANT
+  AMF   Petros Mantalos           AMF   72.17  #20
+  CMF   Ilias Koutsoupias         CMF   69.88  #6
+  DMF   Manolis Siopis            DMF   71.41  #23
+  LB    VACANT
+  CB    Dimitrios Goutas          CB    72.71  #18
+  CB    Andreas Ntoi              CB    69.49  #3
+  RB    VACANT
+  GK    Chrīstos Mandas           GK    73.54  #13
+
+Substitutes:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Fotis Ioannidis           CF    72.54  #8
+  LWF   Giannis Konstantelias     LWF   72.52  #17
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    Andreas Gianniotis        GK    71.92  #12
+
+Wildcard:
+  SLOT  PLAYER                    POS  RATING  NO.
+  WILD  VACANT

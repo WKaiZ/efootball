@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                    POS  RATING  NO.
   CF    Mehdi Taremi              CF    76.16  #9
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                    POS  RATING  NO.
   WILD  Danial Esmaeilifar        RB    69.75  #23
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Shahriar Moghanlou        CF    69.71  #20
+  LWF   Alireza Koushki           LWF   68.31  #2
+  RWF   VACANT
+  AMF   Amirhossein Mahmoudi      AMF   61.85  #25
+  CMF   Mehran Ahmadi             CMF   68.46  #17
+  DMF   Mohammad Ghorbani         DMF   67.97  #16
+  LB    Mohammad Naderi           LB    67.59  #3
+  CB    Saman Fallah              CB    69.20  #4
+  CB    Ehsan Hosseini            CB    67.69  #26
+  RB    Mojtaba Najjarian         RB    68.31  #15
+  GK    Habib Farabbasi           GK    68.10  #22
+
+Substitutes:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Saeed Saharkhizan         CF    69.65  #7
+  LWF   Amirhossein Hosseinzadeh  CF    69.50  #18
+  RWF   Mohammadreza Azadi        CF    67.87  #19
+  AMF   VACANT
+  CMF   VACANT
+  DMF   Ahmadreza Zendehrouh      DMF   65.80  #13
+  LB    VACANT
+  CB    Farshad Faraji            CB    67.53  #14
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                    POS  RATING  NO.
+  WILD  VACANT

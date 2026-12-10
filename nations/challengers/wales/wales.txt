@@ -1,32 +1,69 @@
+First Squad
+
 Starters:
-  SLOT  PLAYER            POS  RATING  NO.
-  CF    Kieffer Moore     CF    72.92  #13
-  LWF   Nathan Broadhead  LWF   71.83  #23
-  RWF   Gareth Bale       RWF  100.80  #11
-  AMF   Rubin Colwill     AMF   70.55  #17
-  CMF   Josh Sheehan      CMF   70.52  #22
-  DMF   Ethan Ampadu      DMF   74.04  #5
-  LB    Neco Williams     LB    94.05  #3
-  CB    Joe Rodon         CB    93.30  #6
-  CB    Chris Mepham      CB    72.50  #2
-  RB    Connor Roberts    RB    72.96  #14
-  GK    Karl Darlow       GK    73.23  #1
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Kieffer Moore           CF    72.92  #13
+  LWF   Nathan Broadhead        LWF   71.83  #23
+  RWF   Gareth Bale             RWF  100.80  #11
+  AMF   Rubin Colwill           AMF   70.55  #17
+  CMF   Josh Sheehan            CMF   70.52  #22
+  DMF   Ethan Ampadu            DMF   74.04  #5
+  LB    Neco Williams           LB    94.05  #3
+  CB    Joe Rodon               CB    93.30  #6
+  CB    Chris Mepham            CB    72.50  #2
+  RB    Connor Roberts          RB    72.96  #14
+  GK    Karl Darlow             GK    73.23  #1
 
 Substitutes:
-  SLOT  PLAYER            POS  RATING  NO.
-  CF    Lewis Koumas      LWF   69.32  #20
-  LWF   Rabbi Matondo     LWF   71.49  #9
-  RWF   David Brooks      RWF   75.39  #7
-  AMF   Harry Wilson      RMF   78.17  #8
-  CMF   Dylan Levitt      CMF   69.92  #10
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Lewis Koumas            LWF   69.32  #20
+  LWF   Rabbi Matondo           LWF   71.49  #9
+  RWF   David Brooks            RWF   75.39  #7
+  AMF   Harry Wilson            RMF   78.17  #8
+  CMF   Dylan Levitt            CMF   69.92  #10
   DMF   VACANT
-  LB    Ben Davies        LB    73.25  #4
-  CB    Ben Cabango       CB    72.13  #16
-  CB    Tom Lockyer       CB    71.11  #18
-  RB    Ronan Kpakio      RB    68.04  #15
-  GK    Danny Ward        GK    71.66  #12
+  LB    Ben Davies              LB    73.25  #4
+  CB    Ben Cabango             CB    72.13  #16
+  CB    Tom Lockyer             CB    71.11  #18
+  RB    Ronan Kpakio            RB    68.04  #15
+  GK    Danny Ward              GK    71.66  #12
 
 Wildcard:
-  SLOT  PLAYER            POS  RATING  NO.
-  WILD  Sorba Thomas      RMF   72.52  #19
-  WILD  Tom King          GK    70.34  #21
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  Sorba Thomas            RMF   72.52  #19
+  WILD  Tom King                GK    70.34  #21
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Brennan Johnson         SS    75.22  #9
+  LWF   Isaak Davies            LWF   67.41  #24
+  RWF   Daniel James            RWF   73.95  #20
+  AMF   Cameron Congreve        RWF   69.96  #23
+  CMF   Jordan James            CMF   71.56  #17
+  DMF   VACANT
+  LB    Gareth Bale             LB    97.18  #11
+  CB    Regan Poole             CB    69.26  #18
+  CB    Dylan Lawlor            CB    68.50  #4
+  RB    VACANT
+  GK    Adam Davies             GK    69.70  #21
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    VACANT
+  LWF   Cian Ashford            RWF   67.21  #7
+  RWF   Ryan Hedges             RWF   70.31  #19
+  AMF   VACANT
+  CMF   Joel Colwill            CMF   67.34  #8
+  DMF   VACANT
+  LB    Jay Dasilva             LB    72.08  #3
+  CB    Rhys Norrington-Davies  LB    70.25  #16
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  Declan John             LB    69.47  #13
+  WILD  Jayden Lienou           LB    63.12  #27

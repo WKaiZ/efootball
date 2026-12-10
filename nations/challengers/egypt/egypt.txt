@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER              POS  RATING  NO.
   CF    Mostafa Mohamed     CF    73.47  #11
@@ -29,3 +31,40 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
   WILD  Mohanad Lasheen     DMF   73.22  #17
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Omar Marmoush       CF    79.97  #22
+  LWF   Trezeguet           LWF   75.12  #7
+  RWF   Mohamed Salah       RWF   96.59  #10
+  AMF   VACANT
+  CMF   Nabil Dunga         DMF   71.53  #18
+  DMF   Sam Morsy           DMF   72.21  #6
+  LB    Karim Hafez         LB    70.56  #15
+  CB    Mohamed Ismail      CB    70.64  #28
+  CB    Omar Fayed          CB    67.47  #2
+  RB    Ahmed Eid           RB    69.68  #3
+  GK    Mohamed Alaa        GK    71.48  #26
+
+Substitutes:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Hamza Abdelkarim    CF    69.48  #9
+  LWF   Mostafa Ziko        LWF   72.11  #11
+  RWF   Haissem Hassan      RWF   72.79  #12
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    Ahmed El Shenawy    GK    71.11  #1
+
+Wildcard:
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  Mohamed Sobhi       GK    70.34  #16
+  WILD  Gabaski             GK    70.33  #23
+  WILD  Salah Mohsen        CF    69.26  #19
+  WILD  El Mahdi Soliman    GK    68.99  #21

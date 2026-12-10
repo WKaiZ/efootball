@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                  POS  RATING  NO.
   CF    Cecilio Waterman        CF    71.32  #18
@@ -30,3 +32,37 @@ Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
   WILD  Tomás Rodríguez         CF    70.03  #24
   WILD  José Fajardo            CF    69.64  #17
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Mijahir Jiménez         CF    67.05  #21
+  LWF   Rafael Mosquera         LWF   67.33  #10
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   Aníbal Godoy            DMF   72.82  #20
+  LB    Éric Davis              LB    67.33  #15
+  CB    Roderick Miller         CB    68.41  #25
+  CB    Edgardo Fariña          CB    68.04  #5
+  RB    VACANT
+  GK    César Samudio           GK    67.22  #12
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Josué Vergara           CF    65.18  #18
+  LWF   Janpol Morales          LWF   65.43  #13
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    JD Gunn                 GK    65.79  #1
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  VACANT

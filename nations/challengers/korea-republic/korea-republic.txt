@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER           POS  RATING  NO.
   CF    Heung-min Son    CF    96.92  #7
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER           POS  RATING  NO.
   WILD  Hee-chan Hwang   CF    75.67  #11
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER           POS  RATING  NO.
+  CF    Hyeon-gyu Oh     CF    74.36  #18
+  LWF   Heung-min Son    LWF   78.04  #7
+  RWF   Min-hyeok Yang   RWF   69.77  #13
+  AMF   Hyun-seok Hong   AMF   72.29  #16
+  CMF   Chang-min Lee    CMF   70.74  #12
+  DMF   Du-jae Won       DMF   69.94  #8
+  LB    Jin-su Kim       LB    70.24  #33
+  CB    Gi-hyuk Lee      CB    71.46  #3
+  CB    Ju-sung Kim      CB    71.38  #4
+  RB    Tae-hyeon Kim    RB    69.85  #22
+  GK    Sung-yun Gu      GK    72.18  #23
+
+Substitutes:
+  SLOT  PLAYER           POS  RATING  NO.
+  CF    Gue-sung Cho     CF    72.42  #9
+  LWF   Jun-ho Bae       LWF   70.80  #17
+  RWF   Won-sang Um      RWF   69.74  #11
+  AMF   Seung-woo Lee    AMF   69.49  #10
+  CMF   Bong-soo Kim     CMF   70.46  #24
+  DMF   Jin-seob Park    DMF   69.92  #5
+  LB    Hyun-taek Cho    LB    70.16  #26
+  CB    Yu-min Cho       CB    71.30  #14
+  CB    Jun-soo Byeon    CB    70.74  #20
+  RB    Jun Choi         RB    69.51  #15
+  GK    Jin-hyeon Kim    GK    71.44  #21
+
+Wildcard:
+  SLOT  PLAYER           POS  RATING  NO.
+  WILD  Geon-hui Kim     CB    70.52  #25

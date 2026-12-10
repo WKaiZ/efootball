@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER               POS  RATING  NO.
   CF    John Yeboah          SS    93.07  #10
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
   WILD  Jordy Caicedo        CF    74.04  #9
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Leonardo Campana     CF    73.61  #8
+  LWF   Bruno Caicedo        LWF   68.98  #19
+  RWF   Jeremy Sarmiento     RWF   71.27  #16
+  AMF   Kevin Rodríguez      CF    71.31  #11
+  CMF   Patrickson Delgado   CMF   72.33  #21
+  DMF   Joao Ortiz           DMF   70.61  #18
+  LB    Pervis Estupiñán     LMF   94.18  #7
+  CB    Piero Hincapié       CB    95.55  #3
+  CB    Félix Torres         CB    72.52  #2
+  RB    Moisés Caicedo       RB    95.25  #23
+  GK    Gonzalo Valle        GK    73.40  #22
+
+Substitutes:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Enner Valencia       CF    72.53  #13
+  LWF   Yaimar Medina        LB    71.03  #26
+  RWF   Jeremy Arévalo       RWF   69.75  #24
+  AMF   VACANT
+  CMF   VACANT
+  DMF   Óscar Zambrano       DMF   70.24  #4
+  LB    Jhoanner Chávez      LB    71.58  #14
+  CB    Léo Realpe           CB    69.90  #20
+  CB    VACANT
+  RB    VACANT
+  GK    Moisés Ramírez       GK    71.43  #12
+
+Wildcard:
+  SLOT  PLAYER               POS  RATING  NO.
+  WILD  Allen Obando         CF    68.55  #25

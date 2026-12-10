@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER              POS  RATING  NO.
   CF    Ferenc Puskás       CF    97.11  #14
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
   WILD  Balázs Tóth         GK    70.50  #5
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Donát Bárány        CF    66.52  #9
+  LWF   Zsolt Nagy          LMF   69.15  #18
+  RWF   Dániel Lukács       SS    70.85  #16
+  AMF   VACANT
+  CMF   Dominik Szoboszlai  CMF   95.65  #10
+  DMF   Rajmund Tóth        DMF   69.98  #21
+  LB    Ákos Markgráf       LB    67.80  #5
+  CB    Márton Dárdai       CB    69.45  #15
+  CB    Gábor Szalai        CB    68.57  #3
+  RB    Loïc Nego           RB    72.15  #7
+  GK    Áron Yaakobishvili  GK    70.24  #12
+
+Substitutes:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Tamás Nikitscher    CMF   68.99  #8
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    Attila Osváth       RB    69.72  #2
+  GK    Péter Szappanos     GK    69.09  #22
+
+Wildcard:
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  VACANT

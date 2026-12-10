@@ -1,31 +1,67 @@
+First Squad
+
 Starters:
-  SLOT  PLAYER               POS  RATING  NO.
-  CF    Zlatan Ibrahimović   CF   100.30  #10
-  LWF   Williot Swedberg     LWF   94.20  #11
-  RWF   Dejan Kulusevski     RWF   96.43  #21
-  AMF   Mattias Svanberg     CMF   93.18  #19
-  CMF   Lucas Bergvall       CMF   93.99  #7
-  DMF   Jesper Karlström     DMF   93.15  #16
-  LB    Daniel Svensson      LB    94.43  #8
-  CB    Isak Hien            CB    93.44  #4
-  CB    Victor Lindelöf      CB    91.56  #3
-  RB    Felix Beijmo         RB    73.22  #6
-  GK    Viktor Johansson     GK    74.42  #12
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Zlatan Ibrahimović        CF   100.30  #10
+  LWF   Williot Swedberg          LWF   94.20  #11
+  RWF   Dejan Kulusevski          RWF   96.43  #21
+  AMF   Mattias Svanberg          CMF   93.18  #19
+  CMF   Lucas Bergvall            CMF   93.99  #7
+  DMF   Jesper Karlström          DMF   93.15  #16
+  LB    Daniel Svensson           LB    94.43  #8
+  CB    Isak Hien                 CB    93.44  #4
+  CB    Victor Lindelöf           CB    91.56  #3
+  RB    Felix Beijmo              RB    73.22  #6
+  GK    Viktor Johansson          GK    74.42  #12
 
 Substitutes:
-  SLOT  PLAYER               POS  RATING  NO.
-  CF    Alexander Isak       CF    96.84  #9
-  LWF   Jesper Karlsson      LWF   72.67  #14
-  RWF   Anthony Elanga       RWF   93.93  #13
-  AMF   Samuel Gustafson     DMF   71.45  #17
-  CMF   Yasin Ayari          CMF   93.83  #18
-  DMF   Jens Cajuste         DMF   74.18  #20
-  LB    Gabriel Gudmundsson  LB    74.56  #5
-  CB    Gustaf Lagerbielke   CB    74.90  #2
-  CB    Robin Jansson        CB    73.65  #22
-  RB    Genesis Antwi        RB    69.43  #15
-  GK    Noel Törnqvist       GK    73.61  #23
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Alexander Isak            CF    96.84  #9
+  LWF   Jesper Karlsson           LWF   72.67  #14
+  RWF   Anthony Elanga            RWF   93.93  #13
+  AMF   Samuel Gustafson          DMF   71.45  #17
+  CMF   Yasin Ayari               CMF   93.83  #18
+  DMF   Jens Cajuste              DMF   74.18  #20
+  LB    Gabriel Gudmundsson       LB    74.56  #5
+  CB    Gustaf Lagerbielke        CB    74.90  #2
+  CB    Robin Jansson             CB    73.65  #22
+  RB    Genesis Antwi             RB    69.43  #15
+  GK    Noel Törnqvist            GK    73.61  #23
 
 Wildcard:
-  SLOT  PLAYER               POS  RATING  NO.
-  WILD  Niclas Eliasson      RMF   73.11  #24
+  SLOT  PLAYER                    POS  RATING  NO.
+  WILD  Niclas Eliasson           RMF   73.11  #24
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Viktor Gyökeres           CF    94.54  #17
+  LWF   Anthony Elanga            RMF   93.14  #11
+  RWF   Roony Bardghji            RWF   91.44  #14
+  AMF   Dejan Kulusevski          AMF   96.17  #21
+  CMF   Sebastian Nanasi          LMF   93.10  #19
+  DMF   Hugo Larsson              CMF   76.63  #20
+  LB    Ludwig Augustinsson       LB    72.15  #5
+  CB    Carl Starfelt             CB    75.03  #15
+  CB    Hjalmar Ekdal             CB    72.42  #2
+  RB    Emil Holm                 RB    72.88  #6
+  GK    Jacob Widell Zetterström  GK    72.75  #1
+
+Substitutes:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Gustaf Nilsson            CF    72.11  #9
+  LWF   Kristoffer Peterson       LWF   69.65  #24
+  RWF   Taha Ali                  RWF   70.55  #26
+  AMF   Benjamin Nygren           AMF   75.97  #10
+  CMF   Anton Salétros            CMF   73.17  #16
+  DMF   Besfort Zeneli            CMF   71.67  #22
+  LB    Samuel Dahl               LB    71.50  #18
+  CB    Eric Smith                CB    72.39  #4
+  CB    Jesper Tolinsson          CB    69.42  #25
+  RB    Alexander Bernhardsson    RMF   72.88  #13
+  GK    Kristoffer Nordfeldt      GK    72.01  #23
+
+Wildcard:
+  SLOT  PLAYER                    POS  RATING  NO.
+  WILD  Elliot Stroud             LMF   71.69  #7

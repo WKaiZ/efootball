@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                POS  RATING  NO.
   CF    Benjamin Šeško        CF    97.70  #11
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                POS  RATING  NO.
   WILD  Timi Max Elsnik       CMF   71.23  #10
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Zan Vipotnik          CF    74.46  #18
+  LWF   Jan Mlakar            CF    69.33  #17
+  RWF   VACANT
+  AMF   Tamar Svetlin         CMF   70.35  #14
+  CMF   Dejan Petrovic        CMF   71.17  #4
+  DMF   VACANT
+  LB    Žan Kolmanič          LB    70.56  #20
+  CB    Kenan Bajric          CB    70.18  #2
+  CB    Relja Obrić           CB    69.59  #3
+  RB    Mitja Ilenic          RB    71.13  #7
+  GK    Martin Turk           GK    68.70  #12
+
+Substitutes:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Zan Celar             CF    72.40  #11
+  LWF   Blaz Kramer           CF    70.98  #9
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    Srdjan Kuzmic         LB    69.24  #5
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  VACANT

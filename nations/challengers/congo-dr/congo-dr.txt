@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                  POS  RATING  NO.
   CF    Yoane Wissa             CF    94.87  #20
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
   WILD  Ngal'ayel Mukau         DMF   72.80  #6
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Samuel Essende          CF    74.38  #9
+  LWF   Junior Kadile           LWF   69.16  #18
+  RWF   Théo Bongonda           RWF   75.15  #10
+  AMF   Grady Diangana          LMF   71.41  #7
+  CMF   Samuel Moutoussamy      CMF   72.15  #8
+  DMF   Boaz Ngalamulume        DMF   64.78  #11
+  LB    Vital Nsimba            LB    67.85  #3
+  CB    Rocky Bushiri           CB    71.74  #15
+  CB    Dylan Batubinsika       CB    71.51  #5
+  RB    Axel Tuanzebe           RB    73.44  #4
+  GK    Timothy Fayulu          GK    71.35  #1
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Fiston Mayele           CF    72.52  #19
+  LWF   Chadrac Akolo           CF    72.42  #17
+  RWF   Jackson Muleka          CF    72.37  #23
+  AMF   Nathanaël Mbuku         RMF   71.05  #20
+  CMF   Aaron Tshibola          CMF   68.94  #6
+  DMF   VACANT
+  LB    VACANT
+  CB    Arsène Zola             CB    67.13  #12
+  CB    VACANT
+  RB    Kévin Pedro             RB    68.44  #2
+  GK    Dimitry Bertaud         GK    71.13  #16
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  Oscar Kabwit            RMF   67.22  #14

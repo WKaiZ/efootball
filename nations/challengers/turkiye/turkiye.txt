@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Enes Ünal            CF    73.99  #9
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
   WILD  Berkan Kutlu         AMF   91.95  #18
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Bertuğ Yıldırım      CF    72.35  #9
+  LWF   Barış Alper Yılmaz   LWF   76.13  #21
+  RWF   Arda Güler           LMF   96.00  #8
+  AMF   Kenan Yıldız         AMF   96.97  #11
+  CMF   Hakan Çalhanoğlu     CMF   97.17  #10
+  DMF   İsmail Yüksek        DMF   75.02  #16
+  LB    Rıdvan Yılmaz        LB    72.89  #25
+  CB    Ahmetcan Kaplan      CB    72.54  #14
+  CB    Emirhan Topçu        CB    72.39  #4
+  RB    Mert Müldür          RB    73.21  #18
+  GK    Mert Günok           GK    73.64  #1
+
+Substitutes:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Deniz Gül            CF    71.48  #13
+  LWF   Oğuz Aydın           LWF   72.80  #19
+  RWF   İrfan Can Kahveci    RWF   74.26  #17
+  AMF   Abdülkadir Ömür      AMF   71.47  #20
+  CMF   Ozan Tufan           CMF   73.04  #6
+  DMF   Okay Yokuşlu         DMF   72.27  #5
+  LB    Mustafa Eskihellaç   LB    72.05  #22
+  CB    Samet Akaydin        CB    70.89  #3
+  CB    Yusuf Akçiçek        CB    70.42  #2
+  RB    Nazım Sangaré        RB    70.50  #7
+  GK    Muhammed Şengezer    GK    73.40  #12
+
+Wildcard:
+  SLOT  PLAYER               POS  RATING  NO.
+  WILD  Okan Kocuk           GK    71.68  #23

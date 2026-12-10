@@ -1,9 +1,11 @@
+First Squad
+
 Starters:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Ramón Sosa           CF    92.99  #7
-  LWF   Mauricio             AMF   74.48  #11
+  LWF   Enso González        LWF   69.56  #17
   RWF   Miguel Almirón       RWF   76.21  #10
-  AMF   Kaku                 AMF   74.76  #17
+  AMF   Ángel Romero         AMF   74.76  #11
   CMF   Diego Gómez          CMF   93.21  #8
   DMF   Andrés Cubas         DMF   74.47  #14
   LB    Santiago Arzamendia  LB    75.23  #23
@@ -17,9 +19,9 @@ Substitutes:
   CF    Gabriel Ávalos       CF    74.53  #21
   LWF   Julio Enciso         SS    74.45  #19
   RWF   Gustavo Caballero    RWF   69.22  #24
-  AMF   Óscar Romero         AMF   72.30  #20
+  AMF   Kaku                 AMF   74.76  #18
   CMF   José Florentín       CMF   75.17  #16
-  DMF   Braian Ojeda         CMF   74.34  #25
+  DMF   Braian Ojeda         CMF   74.34  #20
   LB    Alexandro Maidana    LB    69.66  #26
   CB    José Canale          CB    74.40  #13
   CB    Júnior Alonso        CB    74.10  #6
@@ -28,4 +30,38 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
-  WILD  Álex Arce            CF    74.30  #18
+  WILD  Isidro Pitta         CF    74.25  #25
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Álex Arce            CF    74.30  #18
+  LWF   Ramón Sosa           LMF   74.44  #19
+  RWF   Ángel Romero         RWF   72.90  #7
+  AMF   Mauricio             AMF   74.48  #11
+  CMF   Mathías Villasanti   CMF   74.11  #20
+  DMF   Ramón Martínez       CMF   68.64  #14
+  LB    Agustín Sández       LB    73.40  #13
+  CB    Fabián Balbuena      CB    72.87  #5
+  CB    Saúl Salcedo         CB    72.77  #3
+  RB    VACANT
+  GK    Juan Espínola        GK    73.56  #1
+
+Substitutes:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Ronaldo Martínez     CF    74.29  #21
+  LWF   Antonio Sanabria     CF    73.40  #9
+  RWF   Jorge Recalde        CF    71.25  #17
+  AMF   Óscar Romero         AMF   72.30  #6
+  CMF   Damián Bobadilla     CMF   73.21  #16
+  DMF   Matías Galarza       CMF   72.31  #8
+  LB    VACANT
+  CB    Danilo Ortiz         CB    69.44  #23
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER               POS  RATING  NO.
+  WILD  Hugo Martínez        CMF   68.73  #15

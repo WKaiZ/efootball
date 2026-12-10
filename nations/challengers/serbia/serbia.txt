@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                   POS  RATING  NO.
   CF    Dušan Vlahović           CF    95.81  #23
@@ -16,7 +18,7 @@ Substitutes:
   SLOT  PLAYER                   POS  RATING  NO.
   CF    Dejan Joveljić           CF    75.81  #9
   LWF   Mihajlo Cvetković        CF    69.64  #18
-  RWF   VACANT
+  RWF   Nikola Štulić            CF    69.76  #8
   AMF   Lazar Samardžić          AMF   76.99  #19
   CMF   Saša Lukić               CMF   75.13  #22
   DMF   Nemanja Matić            DMF   74.30  #21
@@ -29,5 +31,39 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                   POS  RATING  NO.
   WILD  Nemanja Maksimovic       CMF   75.01  #6
-  WILD  Nemanja Gudelj           DMF   73.61  #8
   WILD  Ivan Ilić                CMF   72.09  #13
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Mihailo Ivanović         CF    71.72  #19
+  LWF   VACANT
+  RWF   VACANT
+  AMF   Dusan Tadic              AMF   76.02  #10
+  CMF   Stefan Džodić            CMF   65.80  #17
+  DMF   Nemanja Gudelj           DMF   73.61  #6
+  LB    VACANT
+  CB    Ranko Veselinović        CB    74.36  #4
+  CB    Marko Ivezic             CB    70.99  #2
+  RB    VACANT
+  GK    Mile Svilar              GK    95.04  #23
+
+Substitutes:
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Petar Ratkov             CF    70.63  #9
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Nikola Petković          DMF   70.46  #14
+  DMF   Vanja Dragojevic         DMF   72.12  #5
+  LB    VACANT
+  CB    Jovan Djokic             DMF   71.31  #16
+  CB    Veljko Milosavljević     CB    70.76  #15
+  RB    VACANT
+  GK    Predrag Rajković         GK    75.59  #1
+
+Wildcard:
+  SLOT  PLAYER                   POS  RATING  NO.
+  WILD  Marko Dmitrović          GK    73.60  #12
+  WILD  Aleksandar Jovanović     GK    69.88  #21

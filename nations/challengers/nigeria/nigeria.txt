@@ -1,32 +1,69 @@
+First Squad
+
 Starters:
-  SLOT  PLAYER               POS  RATING  NO.
-  CF    Nwankwo Kanu         CF    97.42  #4
-  LWF   Alex Iwobi           LWF   94.03  #17
-  RWF   Tijani Babangida     RWF   96.81  #13
-  AMF   Jay-Jay Okocha       AMF   97.04  #10
-  CMF   Frank Onyeka         CMF   93.22  #8
-  DMF   Raphael Onyedika     DMF   94.24  #20
-  LB    Bruno Onyemaechi     LB    71.44  #3
-  CB    Calvin Bassey        CB    94.26  #21
-  CB    Emmanuel Fernandez   CB    73.73  #6
-  RB    Bright Osayi-Samuel  RB    93.16  #12
-  GK    Maduka Okoye         GK    73.41  #1
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Nwankwo Kanu          CF    97.42  #4
+  LWF   Alex Iwobi            LWF   94.03  #17
+  RWF   Tijani Babangida      RWF   96.81  #13
+  AMF   Jay-Jay Okocha        AMF   97.04  #10
+  CMF   Frank Onyeka          CMF   93.22  #8
+  DMF   Raphael Onyedika      DMF   94.24  #20
+  LB    Bruno Onyemaechi      LB    71.44  #3
+  CB    Calvin Bassey         CB    94.26  #21
+  CB    Emmanuel Fernandez    CB    73.73  #6
+  RB    Bright Osayi-Samuel   RB    93.16  #12
+  GK    Maduka Okoye          GK    73.41  #1
 
 Substitutes:
-  SLOT  PLAYER               POS  RATING  NO.
-  CF    Victor Osimhen       CF    97.10  #9
-  LWF   Moses Simon          LWF   75.14  #15
-  RWF   Samuel Chukwueze     RWF   94.32  #11
-  AMF   Christantus Uche     AMF   71.28  #7
-  CMF   Fisayo Dele-Bashiru  CMF   93.09  #14
-  DMF   Augustine Oladapo    DMF   67.36  #18
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Victor Osimhen        CF    97.10  #9
+  LWF   Moses Simon           LWF   75.14  #15
+  RWF   Samuel Chukwueze      RWF   94.32  #11
+  AMF   Christantus Uche      AMF   71.28  #7
+  CMF   Fisayo Dele-Bashiru   CMF   93.09  #14
+  DMF   Augustine Oladapo     DMF   67.36  #18
   LB    VACANT
-  CB    Igoh Ogbu            CB    73.58  #5
-  CB    Kevin Akpoguma       CB    72.37  #22
-  RB    Ola Aina             RB    78.03  #2
-  GK    Stanley Nwabali      GK    71.36  #23
+  CB    Igoh Ogbu             CB    73.58  #5
+  CB    Kevin Akpoguma        CB    72.37  #22
+  RB    Ola Aina              RB    78.03  #2
+  GK    Stanley Nwabali       GK    71.36  #23
 
 Wildcard:
-  SLOT  PLAYER               POS  RATING  NO.
-  WILD  Paul Onuachu         CF    96.37  #19
-  WILD  Umar Sadiq           CF    75.50  #24
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  Paul Onuachu          CF    96.37  #19
+  WILD  Umar Sadiq            CF    75.50  #24
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Ademola Lookman       CF    95.37  #7
+  LWF   Chidera Ejuke         LWF   75.04  #9
+  RWF   Nathan Tella          RMF   73.71  #19
+  AMF   Usman Mohammed        AMF   66.78  #14
+  CMF   Alex Iwobi            CMF   93.65  #17
+  DMF   Wilfred Ndidi         DMF   75.19  #4
+  LB    Zaidu Sanusi          LB    71.34  #3
+  CB    Chibuike Nwaiwu       CB    74.46  #13
+  CB    Chidozie Awaziem      CB    72.38  #20
+  RB    Ryan Alebiosu         RB    70.49  #27
+  GK    Arthur Okonkwo        GK    70.51  #16
+
+Substitutes:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Victor Boniface       CF    78.39  #22
+  LWF   Abraham Marcus        LWF   71.42  #21
+  RWF   Salim Fago Lawal      CF    69.86  #25
+  AMF   Ibrahim Olawoyin      CMF   71.91  #18
+  CMF   Alhassan Yusuf        CMF   73.69  #12
+  DMF   Peter Etebo           CMF   68.53  #8
+  LB    VACANT
+  CB    Semi Ajayi            CB    70.74  #6
+  CB    James Okwuosa         CB    68.04  #15
+  RB    Benjamin Fredrick     CB    67.40  #5
+  GK    Francis Uzoho         GK    70.09  #1
+
+Wildcard:
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  Tolu Arokodare        CF    74.13  #10
+  WILD  Ebenezer Akinsanmiro  CMF   68.76  #26

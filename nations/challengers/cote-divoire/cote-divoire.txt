@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                POS  RATING  NO.
   CF    Didier Drogba         CF    98.73  #11
@@ -29,3 +31,39 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                POS  RATING  NO.
   WILD  Sébastien Haller      CF    92.22  #22
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Elye Wahi             CF    75.27  #12
+  LWF   Jonathan Bamba        LWF   74.63  #9
+  RWF   Amad Diallo           RWF   93.08  #15
+  AMF   Lazare Amani          AMF   70.65  #27
+  CMF   Christ Inao Oulaï     CMF   74.23  #4
+  DMF   Mory Gbane            DMF   70.41  #24
+  LB    Christopher Operi     LB    73.12  #13
+  CB    Ousmane Diomande      CB    77.13  #2
+  CB    Wilfried Singo        CB    76.41  #5
+  RB    Luck Zogbé            RB    69.57  #17
+  GK    Mohamed Koné          GK    71.59  #16
+
+Substitutes:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Oumar Diakité         CF    72.45  #14
+  LWF   Martial Godo          LWF   74.62  #11
+  RWF   Evann Guessand        RWF   75.41  #25
+  AMF   Jérémie Boga          LWF   74.14  #7
+  CMF   Mohamed Diomandé      CMF   74.04  #19
+  DMF   Jean Michaël Seri     CMF   73.80  #8
+  LB    Kassoum Ouattara      LB    71.70  #22
+  CB    Willy Boly            CB    73.79  #6
+  CB    Clément Akpa          CB    73.34  #3
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  Abakar Sylla          CB    72.17  #18
+  WILD  Maxwel Cornet         LMF   72.05  #10
+  WILD  Eric Bailly           CB    71.38  #21

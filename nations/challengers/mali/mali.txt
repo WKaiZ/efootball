@@ -1,31 +1,67 @@
+First Squad
+
 Starters:
-  SLOT  PLAYER             POS  RATING  NO.
-  CF    Lassine Sinayoko   CF    75.40  #17
-  LWF   Gaoussou Diarra    LWF   70.53  #21
-  RWF   Dorgeles Nene      RWF   74.32  #7
-  AMF   Kamory Doumbia     AMF   73.22  #10
-  CMF   Mamadou Sangaré    CMF   76.72  #8
-  DMF   Lassana Coulibaly  DMF   93.00  #11
-  LB    Daouda Guindo      LB    70.90  #15
-  CB    Modibo Sagnan      CB    92.39  #13
-  CB    Sikou Niakaté      CB    73.38  #6
-  RB    Hamari Traoré      RB    94.15  #2
-  GK    Ismael Diawara     GK    71.51  #1
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Lassine Sinayoko     CF    75.40  #17
+  LWF   Gaoussou Diarra      LWF   70.53  #21
+  RWF   Dorgeles Nene        RWF   74.32  #7
+  AMF   Kamory Doumbia       AMF   73.22  #10
+  CMF   Mamadou Sangaré      CMF   76.72  #8
+  DMF   Lassana Coulibaly    DMF   93.00  #11
+  LB    Daouda Guindo        LB    70.90  #15
+  CB    Modibo Sagnan        CB    92.39  #13
+  CB    Sikou Niakaté        CB    73.38  #6
+  RB    Hamari Traoré        RB    94.15  #2
+  GK    Ismael Diawara       GK    71.51  #1
 
 Substitutes:
-  SLOT  PLAYER             POS  RATING  NO.
-  CF    El Bilal Touré     CF    74.31  #9
-  LWF   Moussa Yeo         LWF   68.60  #20
-  RWF   Fousseni Diabaté   RWF   70.32  #19
-  AMF   Martial Tia        AMF   68.28  #12
-  CMF   Amadou Haidara     CMF   75.65  #4
-  DMF   Mohamed Camara     DMF   75.78  #14
-  LB    Amadou Dante       LB    69.56  #3
-  CB    Ousmane Camara     CB    73.16  #25
-  CB    Mamadou Fofana     CB    72.55  #23
-  RB    Woyo Coulibaly     RB    71.56  #26
-  GK    Djigui Diarra      GK    71.51  #16
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    El Bilal Touré       CF    74.31  #9
+  LWF   Moussa Yeo           LWF   68.60  #20
+  RWF   Fousseni Diabaté     RWF   70.32  #19
+  AMF   Martial Tia          AMF   68.28  #12
+  CMF   Amadou Haidara       CMF   75.65  #4
+  DMF   Mohamed Camara       DMF   75.78  #14
+  LB    Amadou Dante         LB    69.56  #3
+  CB    Ousmane Camara       CB    73.16  #25
+  CB    Mamadou Fofana       CB    72.55  #23
+  RB    Woyo Coulibaly       RB    71.56  #26
+  GK    Djigui Diarra        GK    71.51  #16
 
 Wildcard:
-  SLOT  PLAYER             POS  RATING  NO.
-  WILD  Cheick Doucouré    DMF   75.45  #18
+  SLOT  PLAYER               POS  RATING  NO.
+  WILD  Cheick Doucouré      DMF   75.45  #18
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Sékou Koïta          CF    73.37  #20
+  LWF   Adama Traoré         RWF   71.11  #14
+  RWF   Lassine Sinayoko     RWF   71.66  #17
+  AMF   VACANT
+  CMF   Ibrahima Sissoko     CMF   72.74  #6
+  DMF   Yves Bissouma        DMF   77.31  #10
+  LB    Ousmane Diallo       LB    66.23  #3
+  CB    Check Keita          CB    71.70  #5
+  CB    Abdoulaye Diaby      CB    68.94  #18
+  RB    Salim Diakité        RB    71.26  #21
+  GK    Mamadou Samassa      GK    71.35  #22
+
+Substitutes:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Ibrahima Koné        CF    71.51  #9
+  LWF   Mamadou Camara       CF    68.29  #2
+  RWF   Mamadou Doumbia      CF    68.65  #8
+  AMF   Ismaila Coulibaly    CMF   70.85  #13
+  CMF   Lassana Coulibaly    CMF   71.20  #11
+  DMF   Aliou Dieng          DMF   74.23  #23
+  LB    VACANT
+  CB    Cheick Oumar Konaté  RB    69.35  #24
+  CB    Nathan Gassama       CB    65.62  #4
+  RB    Fodé Doucouré        RB    69.94  #19
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER               POS  RATING  NO.
+  WILD  Moussa Diakité       DMF   70.21  #12

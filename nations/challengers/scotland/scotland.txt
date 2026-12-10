@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER              POS  RATING  NO.
   CF    Ché Adams           CF    93.32  #10
@@ -29,3 +31,39 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
   WILD  Callum McGregor     DMF   75.74  #22
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Oli McBurnie        CF    73.82  #9
+  LWF   Findlay Curtis      LWF   70.72  #16
+  RWF   Kieron Bowie        CF    72.51  #20
+  AMF   Scott McTominay     CMF   93.89  #4
+  CMF   John McGinn         CMF   93.94  #7
+  DMF   Kenny McLean        DMF   71.96  #23
+  LB    Josh Doig           LB    72.50  #6
+  CB    Dominic Hyam        CB    72.10  #5
+  CB    Craig Halkett       CB    71.38  #15
+  RB    Nathan Patterson    RB    72.15  #22
+  GK    Liam Kelly          GK    70.85  #12
+
+Substitutes:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Tommy Conway        CF    72.18  #11
+  LWF   VACANT
+  RWF   Josh Mulligan       CMF   70.00  #19
+  AMF   Stuart Armstrong    CMF   72.02  #10
+  CMF   Tom Cairney         CMF   73.81  #8
+  DMF   VACANT
+  LB    James Penrice       LB    71.88  #14
+  CB    David Bates         CB    69.97  #13
+  CB    Luke Graham         CB    68.75  #18
+  RB    Chris Cadden        RB    70.38  #17
+  GK    Scott Bain          GK    70.85  #21
+
+Wildcard:
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  Craig Gordon        GK    70.62  #1
+  WILD  Stephen O'Donnell   RB    70.08  #2
+  WILD  Craig Forsyth       LB    69.40  #3

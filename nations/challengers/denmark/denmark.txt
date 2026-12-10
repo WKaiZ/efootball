@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                    POS  RATING  NO.
   CF    Rasmus Højlund            CF    95.99  #9
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                    POS  RATING  NO.
   WILD  Mika Biereth              CF    92.94  #12
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Kasper Dolberg            CF    75.10  #12
+  LWF   Mikkel Damsgaard          LWF   93.39  #14
+  RWF   Gustav Isaksen            RMF   93.04  #8
+  AMF   Noah Nartey               AMF   72.18  #19
+  CMF   Christian Eriksen         CMF   75.51  #10
+  DMF   Thomas Delaney            DMF   74.36  #13
+  LB    Patrick Dorgu             LMF   93.41  #17
+  CB    Jannik Vestergaard        CB    74.72  #3
+  CB    Mads Bech Sørensen        CB    73.59  #2
+  RB    Mads Roerslev             RB    72.94  #5
+  GK    Kasper Schmeichel         GK    75.19  #1
+
+Substitutes:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Yussuf Poulsen            CF    74.36  #20
+  LWF   Martin Braithwaite        CF    74.29  #9
+  RWF   Rasmus Falk               CMF   72.23  #11
+  AMF   Lucas Andersen            AMF   70.83  #23
+  CMF   Philip Billing            CMF   75.18  #18
+  DMF   Jens Jønsson              DMF   72.01  #7
+  LB    Victor Bak                LB    72.26  #15
+  CB    Lucas Høgsberg            CB    73.52  #4
+  CB    Victor Nelsson            CB    73.43  #6
+  RB    Peter Ankersen            RB    70.35  #21
+  GK    Mads Hermansen            GK    73.67  #16
+
+Wildcard:
+  SLOT  PLAYER                    POS  RATING  NO.
+  WILD  Mads Bidstrup             CMF   73.00  #24

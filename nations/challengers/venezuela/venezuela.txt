@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER              POS  RATING  NO.
   CF    Salomón Rondón      CF    74.52  #23
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
   WILD  Daniel Pereira      CMF   74.18  #26
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Josef Martínez      CF    74.23  #17
+  LWF   Gleiker Mendoza     LWF   68.12  #11
+  RWF   VACANT
+  AMF   Wikelman Carmona    AMF   71.77  #18
+  CMF   Telasco Segovia     CMF   73.43  #16
+  DMF   Jesús Bueno         DMF   69.31  #5
+  LB    VACANT
+  CB    Carlos Vivas        CB    70.71  #3
+  CB    Teo Quintero        CB    69.39  #25
+  RB    Ronald Hernández    RB    70.46  #20
+  GK    Alain Baroja        GK    70.83  #12
+
+Substitutes:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Kevin Kelsy         CF    73.39  #19
+  LWF   Alejandro Marqués   CF    69.83  #9
+  RWF   Jan Hurtado         CF    69.56  #15
+  AMF   VACANT
+  CMF   Leonardo Flores     CMF   71.20  #6
+  DMF   VACANT
+  LB    VACANT
+  CB    Josua Mejías        CB    69.31  #4
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  Jesús Ramírez       CF    71.66  #13

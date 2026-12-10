@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                POS  RATING  NO.
   CF    Lyle Foster           CF    73.00  #9
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                POS  RATING  NO.
   WILD  Iqraam Rayners        CF    69.98  #15
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Evidence Makgopa      CF    69.60  #17
+  LWF   Shandre Campbell      LWF   68.89  #24
+  RWF   Mohau Nkota           RWF   69.28  #11
+  AMF   Sipho Mbule           AMF   68.27  #12
+  CMF   Luke Le Roux          CMF   69.24  #8
+  DMF   VACANT
+  LB    Bradley Cross         LB    67.52  #26
+  CB    Siyabonga Ngezana     CB    71.54  #21
+  CB    Nkosinathi Sibisi     CB    68.62  #19
+  RB    Thabang Matuludi      RB    66.78  #2
+  GK    Ricardo Goss          GK    68.76  #22
+
+Substitutes:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    VACANT
+  LWF   Thapelo Maseko        LWF   67.19  #9
+  RWF   Devin Titus           RWF   69.26  #18
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    Gift Links            LMF   73.16  #7
+  CB    Thabo Moloisane       CB    62.53  #3
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  VACANT
