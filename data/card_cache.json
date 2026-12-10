@@ -16843,7 +16843,8 @@
    "max": 97,
    "status": "confirmed",
    "t": "2026-12-10",
-   "rating": "95.67"
+   "rating": "95.67",
+   "asof": "2026-12-09"
   },
   "germany|nnamdi collins|CB|Highlight|93": {
    "asof": "2026-03-18",
@@ -36260,7 +36261,8 @@
    "max": 93,
    "status": "confirmed",
    "t": "2026-12-10",
-   "rating": "93.24"
+   "rating": "93.24",
+   "asof": "2026-12-09"
   },
   "spain|carles puyol|CB|EpicBigTime|": {
    "id": "88036360719801",
@@ -36491,15 +36493,15 @@
    "type": "Highlight",
    "rating": "95.38"
   },
-  "spain|gavi|CMF|Highlight|94": {
-   "id": "105873628348195",
-   "type": "Highlight",
-   "ovr": 94,
-   "max": 94,
-   "rating": "94.98",
-   "status": "confirmed",
+  "spain|gavi|CMF|Showtime|": {
+   "id": "106805099380515",
+   "type": "Showtime",
+   "ovr": 84,
+   "max": 86,
+   "rating": "96.43",
+   "status": "likely",
    "t": "2026-12-10",
-   "asof": "2026-12-09"
+   "asof": "2026-12-10"
   },
   "spain|gerard moreno|CF|Highlight|95": {
    "asof": "2026-05-03",
@@ -39444,15 +39446,6 @@
    "t": "2026-11-24",
    "rating": "70.67"
   },
-  "tunisia|jeremy dudziak|AMF|Standard|69": {
-   "id": "16937291",
-   "type": "Standard",
-   "ovr": 69,
-   "max": 69,
-   "rating": "69.71",
-   "status": "confirmed",
-   "t": "2026-12-10"
-  },
   "tunisia|khalil ayari|RWF|Standard|69": {
    "id": "178704",
    "type": "Standard",
@@ -42017,7 +42010,8 @@
    "max": 94,
    "status": "confirmed",
    "t": "2026-12-10",
-   "rating": "94.20"
+   "rating": "94.20",
+   "asof": "2026-12-09"
   },
   "usa|christian pulisic|AMF|Highlight|96": {
    "asof": "2026-04-12",
