@@ -1685,13 +1685,12 @@
    "rating": "94.06"
   },
   "argentina|paulo dybala|AMF|Highlight|95": {
-   "asof": "2026-08-06",
-   "id": "52879100524619",
-   "max": 95,
-   "ovr": 95,
-   "status": "confirmed",
-   "t": "2026-11-23",
+   "id": "52897085700171",
    "type": "Trending",
+   "ovr": 94,
+   "max": 96,
+   "status": "confirmed",
+   "t": "2026-12-11",
    "rating": "95.00"
   },
   "argentina|paulo dybala|CF|Highlight|94": {
@@ -1700,7 +1699,7 @@
    "max": 94,
    "ovr": 94,
    "status": "confirmed",
-   "t": "2026-11-23",
+   "t": "2026-12-11",
    "type": "Trending",
    "rating": "94.07"
   },
@@ -1713,7 +1712,7 @@
    "max": 94,
    "ovr": 82,
    "status": "confirmed",
-   "t": "2026-11-23",
+   "t": "2026-12-11",
    "type": "Highlight",
    "rating": "94.37"
   },
@@ -10943,19 +10942,18 @@
    "max": 95,
    "ovr": 93,
    "status": "confirmed",
-   "t": "2026-11-23",
+   "t": "2026-12-11",
    "type": "Trending",
    "rating": "93.99"
   },
   "croatia|ivan perisic|LMF|Highlight|94": {
-   "id": "105859401160231",
+   "id": "105901545526823",
    "type": "Highlight",
    "ovr": 81,
-   "max": 95,
-   "rating": "94.10",
+   "max": 94,
    "status": "confirmed",
-   "t": "2026-12-10",
-   "asof": "2026-12-09"
+   "t": "2026-12-11",
+   "rating": "94.10"
   },
   "croatia|ivan perisic|RMF|Highlight|93": {
    "asof": "2026-03-22",
@@ -10963,7 +10961,7 @@
    "max": 93,
    "ovr": 93,
    "status": "confirmed",
-   "t": "2026-11-23",
+   "t": "2026-12-11",
    "type": "Trending",
    "rating": "93.99"
   },
@@ -10973,7 +10971,7 @@
    "ovr": null,
    "max": null,
    "status": "confirmed",
-   "t": "2026-11-23",
+   "t": "2026-12-11",
    "asof": "2026-03-22",
    "rating": "93.94"
   },
@@ -15517,13 +15515,12 @@
    "rating": "93.98"
   },
   "france|olivier giroud|CF|Highlight|94": {
-   "asof": "2026-03-18",
-   "id": "105803029714659",
-   "max": 94,
-   "ovr": 82,
+   "id": "52888227321571",
+   "type": "Trending",
+   "ovr": 93,
+   "max": 93,
    "status": "confirmed",
-   "t": "2026-11-23",
-   "type": "Highlight",
+   "t": "2026-12-11",
    "rating": "94.00"
   },
   "france|ousmane dembele|CF|EpicBigTime|": {
@@ -36508,8 +36505,8 @@
    "ovr": 84,
    "max": 86,
    "rating": "96.43",
-   "status": "likely",
-   "t": "2026-12-10",
+   "status": "confirmed",
+   "t": "2026-12-11",
    "asof": "2026-12-10"
   },
   "spain|gerard moreno|CF|Highlight|95": {
@@ -41287,7 +41284,7 @@
    "max": 100,
    "ovr": 86,
    "status": "confirmed",
-   "t": "2026-11-23",
+   "t": "2026-12-11",
    "type": "Showtime",
    "rating": "98.93"
   },
@@ -41297,18 +41294,17 @@
    "max": 95,
    "ovr": 95,
    "status": "confirmed",
-   "t": "2026-11-23",
+   "t": "2026-12-11",
    "type": "Trending",
    "rating": "95.52"
   },
   "uruguay|federico valverde|RMF|Highlight|96": {
-   "asof": "2026-07-30",
-   "id": "52869705350391",
-   "max": 96,
-   "ovr": 95,
-   "status": "confirmed",
-   "t": "2026-12-09",
+   "id": "52898964815095",
    "type": "Trending",
+   "ovr": 95,
+   "max": 95,
+   "status": "confirmed",
+   "t": "2026-12-11",
    "rating": "96.02"
   },
   "uruguay|federico vinas|CF|Standard|74": {
