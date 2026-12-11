@@ -1691,7 +1691,8 @@
    "max": 96,
    "status": "confirmed",
    "t": "2026-12-11",
-   "rating": "95.00"
+   "rating": "95.00",
+   "asof": "2026-08-06"
   },
   "argentina|paulo dybala|CF|Highlight|94": {
    "asof": "2026-03-20",
@@ -10953,7 +10954,8 @@
    "max": 94,
    "status": "confirmed",
    "t": "2026-12-11",
-   "rating": "94.10"
+   "rating": "94.10",
+   "asof": "2026-12-09"
   },
   "croatia|ivan perisic|RMF|Highlight|93": {
    "asof": "2026-03-22",
@@ -15521,7 +15523,8 @@
    "max": 93,
    "status": "confirmed",
    "t": "2026-12-11",
-   "rating": "94.00"
+   "rating": "94.00",
+   "asof": "2026-03-18"
   },
   "france|ousmane dembele|CF|EpicBigTime|": {
    "asof": "2026-03-18",
@@ -41305,7 +41308,8 @@
    "max": 95,
    "status": "confirmed",
    "t": "2026-12-11",
-   "rating": "96.02"
+   "rating": "96.02",
+   "asof": "2026-07-30"
   },
   "uruguay|federico vinas|CF|Standard|74": {
    "id": "145758",
