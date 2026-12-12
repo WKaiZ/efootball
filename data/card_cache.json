@@ -40136,14 +40136,15 @@
    "status": "confirmed",
    "t": "2026-12-09"
   },
-  "turkiye|ugurcan cakır|GK|Standard|77": {
-   "id": "121088",
-   "type": "Standard",
-   "ovr": 77,
-   "max": 90,
-   "rating": "77.63",
-   "status": "confirmed",
-   "t": "2026-12-02"
+  "turkiye|ugurcan cakır|GK|Highlight|93": {
+   "id": "53988544338176",
+   "type": "Trending",
+   "ovr": 93,
+   "max": 93,
+   "rating": "93.97",
+   "status": "likely",
+   "t": "2026-12-12",
+   "asof": "2026-12-11"
   },
   "turkiye|umut nayir|CF|Standard|71": {
    "id": "123590",
