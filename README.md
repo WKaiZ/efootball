@@ -26,6 +26,7 @@ python3 -m http.server -d docs 8000         # preview the site at http://localho
 
 - Each nation has a folder under `nations/<group>/<country>/`. `<country>_players.txt` is the player pool, kept by hand. `<country>.txt` is the drafted squad, which the scripts generate.
 - Groups follow the FIFA men's ranking: `contenders` (1–20), `challengers` (21–50), `backup` (51–100), `reserve` (101+).
+- The FIFA ranking workflow schedules its next run from the next update date on the official men's ranking page. After a new snapshot appears, it updates `nations/ranking.json`, moves nations whose group changed, runs `./run_workflow.sh <nation>` for each affected nation, and schedules the next announced date. If FIFA misses its date, it retries weekly.
 - Local runs and the hourly matchday job both update squads and jersey numbers. Pull before a local run, then commit its results to `main`.
 - On every push to `main`, GitHub Actions (`.github/workflows/site.yml`) runs `scripts/efootball_build.py`. It rebuilds the JSON in `docs/`, fetches player photos and card art, and commits them back, and GitHub Pages serves `docs/`.
 - Every hour, `.github/workflows/matchday.yml` keeps each nation's latest and upcoming ESPN matches in `cache/espn_schedule.jsonl` (a full refresh once a week) and runs `./run_workflow.sh --refetch` for each nation whose match ended at least 3 hours ago, records its next match, commits, and rebuilds the site. Local runs fetch a nation's latest squad from ESPN only after a newer match has been played. Pull before running the workflow locally, since the job commits `pes.db`.
@@ -35,7 +36,6 @@ python3 -m http.server -d docs 8000         # preview the site at http://localho
 
 - [ ] Add special cards (Epic, BigTime, Showtime, Highlight) to `<country>_players.txt` by hand. The workflow only adds, updates and removes Standard rows.
 - [ ] Check the special-card art picks still marked `"status": "likely"` in `data/card_cache.json` (9 as of 2026-12-03). Change each correct one to `"confirmed"`.
-- [ ] When FIFA publishes a new men's ranking, update `nations/ranking.json` (the current snapshot is from 2026-10-07). Then move any nation whose group changed into the matching `nations/<group>/` folder. No script does either step.
 - [ ] When a lookup can't match a player, add the name to `data/card_names.json` (players-file name → pesdb.net name). For a wrong Transfermarkt id, add an override to `data/overrides.json`. Review auto-learned entries in `data/club_aliases.json`.
 - [ ] If Transfermarkt shows a bot check, rerun with `TRANSFERMARKT_INTERACTIVE=1` and pass the check in the browser window that opens.
 - [ ] Optional: the `JINA_API_KEY` repo secret is not set (add it under GitHub → Settings → Secrets and variables → Actions; get a key from https://jina.ai). CI already reaches Transfermarkt through a Cloudflare WARP proxy. The key only turns on the r.jina.ai fallback.

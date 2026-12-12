@@ -1,0 +1,102 @@
+name: Update FIFA nation ranking
+
+on:
+  schedule:
+    - cron: "0 12 31 3 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fifa-ranking-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    outputs:
+      updated: ${{ steps.ranking.outputs.updated }}
+      schedule_changed: ${{ steps.ranking.outputs.schedule_changed }}
+      ranking_date: ${{ steps.ranking.outputs.ranking_date }}
+      scheduled_at: ${{ steps.ranking.outputs.scheduled_at }}
+      nations: ${{ steps.ranking.outputs.nations }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check FIFA's latest published ranking
+        id: ranking
+        run: python3 scripts/update_ranking.py
+
+      - name: Set up the project environment
+        if: steps.ranking.outputs.updated == 'true' && steps.ranking.outputs.nations != ''
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: pes
+          python-version: "3.12"
+          auto-activate-base: false
+
+      - name: Install requirements
+        if: steps.ranking.outputs.updated == 'true' && steps.ranking.outputs.nations != ''
+        shell: bash -el {0}
+        run: |
+          pip install -q -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Route Transfermarkt requests around the runner IP block
+        if: steps.ranking.outputs.updated == 'true' && steps.ranking.outputs.nations != ''
+        uses: ./.github/actions/warp-proxy
+
+      - name: Run the project workflow for nations whose group changed
+        if: steps.ranking.outputs.updated == 'true' && steps.ranking.outputs.nations != ''
+        shell: bash -el {0}
+        env:
+          NATIONS: ${{ steps.ranking.outputs.nations }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: |
+          set -euo pipefail
+          read -ra nations <<< "$NATIONS"
+          git add nations
+          failed=""
+          for nation in "${nations[@]}"; do
+            git add nations pes.db cache data
+            checkpoint=$(git write-tree)
+            echo "::group::$nation"
+            start=$(date +%s)
+            if ./run_workflow.sh "$nation"; then
+              git add nations pes.db cache data
+              echo "- $nation: completed in $(( $(date +%s) - start ))s" >> "$GITHUB_STEP_SUMMARY"
+            else
+              git restore --source="$checkpoint" --staged --worktree -- nations pes.db cache data
+              failed="${failed:+$failed }$nation"
+              echo "- $nation: run_workflow.sh failed" >> "$GITHUB_STEP_SUMMARY"
+            fi
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then
+            echo "::error::run_workflow.sh failed for: $failed"
+            exit 1
+          fi
+
+      - name: Stage ranking, schedule, and nation updates
+        if: steps.ranking.outputs.updated == 'true' || steps.ranking.outputs.schedule_changed == 'true'
+        run: git add nations pes.db cache data .github/workflows/ranking.yml
+
+      - name: Save ranking and next scheduled check
+        if: steps.ranking.outputs.updated == 'true' || steps.ranking.outputs.schedule_changed == 'true'
+        uses: ./.github/actions/commit-push
+        with:
+          message: "chore: schedule FIFA ranking check (${{ steps.ranking.outputs.scheduled_at }})"
+
+      - name: Summarize unchanged ranking
+        if: steps.ranking.outputs.updated != 'true'
+        env:
+          SCHEDULED_AT: ${{ steps.ranking.outputs.scheduled_at }}
+        run: echo "No new FIFA ranking was published. Next check: $SCHEDULED_AT." >> "$GITHUB_STEP_SUMMARY"

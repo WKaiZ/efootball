@@ -13697,13 +13697,12 @@
    "rating": "100.55"
   },
   "england|harry maguire|CB|Highlight|94": {
-   "id": "105804908833553",
-   "type": "Pinned",
-   "ovr": null,
-   "max": null,
+   "id": "52890374875921",
+   "type": "Trending",
+   "ovr": 93,
+   "max": 95,
    "status": "confirmed",
-   "t": "2026-11-23",
-   "asof": "2026-05-07",
+   "t": "2026-12-12",
    "rating": "94.00"
   },
   "england|harvey barnes|LMF|Highlight|93": {
@@ -14052,13 +14051,12 @@
    "rating": "95.41"
   },
   "england|mason mount|AMF|Highlight|94": {
-   "asof": "2026-08-20",
-   "id": "105802224487760",
-   "max": 94,
-   "ovr": 81,
-   "status": "confirmed",
-   "t": "2026-11-23",
+   "id": "105866917432656",
    "type": "Highlight",
+   "ovr": 93,
+   "max": 93,
+   "status": "confirmed",
+   "t": "2026-12-12",
    "rating": "94.00"
   },
   "england|michael keane|CB|Highlight|93": {
@@ -15442,7 +15440,7 @@
    "max": 100,
    "ovr": 87,
    "status": "confirmed",
-   "t": "2026-11-23",
+   "t": "2026-12-12",
    "type": "Showtime",
    "rating": "98.26"
   },
@@ -15452,18 +15450,17 @@
    "max": 99,
    "ovr": 84,
    "status": "confirmed",
-   "t": "2026-11-23",
+   "t": "2026-12-12",
    "type": "Showtime",
    "rating": "98.71"
   },
   "france|michael olise|RWF|Highlight|97": {
-   "asof": "2026-10-01",
-   "id": "105849469139289",
-   "max": 97,
-   "ovr": 84,
+   "id": "52903528233305",
+   "type": "Trending",
+   "ovr": 96,
+   "max": 98,
    "status": "confirmed",
-   "t": "2026-11-23",
-   "type": "Highlight",
+   "t": "2026-12-12",
    "rating": "97.00"
   },
   "france|michel platini|AMF|EpicBigTime|": {

@@ -1,6 +1,6 @@
 {
   "source": "https://inside.fifa.com/fifa-rankings/world-ranking/men",
-  "ranking_date": "2026-10-07",
+  "ranking_date": "2026-11-25",
   "countries": [
     {
       "rank": 1,
@@ -58,14 +58,14 @@
     },
     {
       "rank": 10,
-      "id": "mexico",
-      "name": "Mexico",
+      "id": "colombia",
+      "name": "Colombia",
       "group": "contenders"
     },
     {
       "rank": 11,
-      "id": "colombia",
-      "name": "Colombia",
+      "id": "germany",
+      "name": "Germany",
       "group": "contenders"
     },
     {
@@ -76,20 +76,20 @@
     },
     {
       "rank": 13,
-      "id": "germany",
-      "name": "Germany",
+      "id": "mexico",
+      "name": "Mexico",
       "group": "contenders"
     },
     {
       "rank": 14,
-      "id": "croatia",
-      "name": "Croatia",
+      "id": "italy",
+      "name": "Italy",
       "group": "contenders"
     },
     {
       "rank": 15,
-      "id": "italy",
-      "name": "Italy",
+      "id": "croatia",
+      "name": "Croatia",
       "group": "contenders"
     },
     {
@@ -148,56 +148,56 @@
     },
     {
       "rank": 25,
-      "id": "egypt",
-      "name": "Egypt",
-      "group": "challengers"
-    },
-    {
-      "rank": 26,
-      "id": "australia",
-      "name": "Australia",
-      "group": "challengers"
-    },
-    {
-      "rank": 27,
       "id": "canada",
       "name": "Canada",
       "group": "challengers"
     },
     {
-      "rank": 28,
-      "id": "algeria",
-      "name": "Algeria",
+      "rank": 26,
+      "id": "egypt",
+      "name": "Egypt",
       "group": "challengers"
     },
     {
-      "rank": 29,
+      "rank": 27,
+      "id": "australia",
+      "name": "Australia",
+      "group": "challengers"
+    },
+    {
+      "rank": 28,
       "id": "cote-divoire",
       "name": "Côte d'Ivoire",
       "group": "challengers"
     },
     {
-      "rank": 30,
+      "rank": 29,
       "id": "nigeria",
       "name": "Nigeria",
       "group": "challengers"
     },
     {
-      "rank": 31,
-      "id": "turkiye",
-      "name": "Türkiye",
-      "group": "challengers"
-    },
-    {
-      "rank": 32,
+      "rank": 30,
       "id": "korea-republic",
       "name": "Korea Republic",
       "group": "challengers"
     },
     {
-      "rank": 33,
+      "rank": 31,
       "id": "paraguay",
       "name": "Paraguay",
+      "group": "challengers"
+    },
+    {
+      "rank": 32,
+      "id": "algeria",
+      "name": "Algeria",
+      "group": "challengers"
+    },
+    {
+      "rank": 33,
+      "id": "turkiye",
+      "name": "Türkiye",
       "group": "challengers"
     },
     {
@@ -220,32 +220,32 @@
     },
     {
       "rank": 37,
-      "id": "poland",
-      "name": "Poland",
-      "group": "challengers"
-    },
-    {
-      "rank": 38,
       "id": "hungary",
       "name": "Hungary",
       "group": "challengers"
     },
     {
-      "rank": 39,
-      "id": "wales",
-      "name": "Wales",
+      "rank": 38,
+      "id": "poland",
+      "name": "Poland",
       "group": "challengers"
     },
     {
-      "rank": 40,
+      "rank": 39,
       "id": "congo-dr",
       "name": "Congo DR",
       "group": "challengers"
     },
     {
-      "rank": 41,
+      "rank": 40,
       "id": "greece",
       "name": "Greece",
+      "group": "challengers"
+    },
+    {
+      "rank": 41,
+      "id": "wales",
+      "name": "Wales",
       "group": "challengers"
     },
     {
@@ -256,32 +256,32 @@
     },
     {
       "rank": 43,
+      "id": "mali",
+      "name": "Mali",
+      "group": "challengers"
+    },
+    {
+      "rank": 44,
       "id": "scotland",
       "name": "Scotland",
       "group": "challengers"
     },
     {
-      "rank": 44,
-      "id": "serbia",
-      "name": "Serbia",
-      "group": "challengers"
-    },
-    {
       "rank": 45,
-      "id": "slovakia",
-      "name": "Slovakia",
-      "group": "challengers"
-    },
-    {
-      "rank": 46,
       "id": "panama",
       "name": "Panama",
       "group": "challengers"
     },
     {
+      "rank": 46,
+      "id": "serbia",
+      "name": "Serbia",
+      "group": "challengers"
+    },
+    {
       "rank": 47,
-      "id": "mali",
-      "name": "Mali",
+      "id": "slovakia",
+      "name": "Slovakia",
       "group": "challengers"
     },
     {
@@ -292,44 +292,44 @@
     },
     {
       "rank": 49,
+      "id": "slovenia",
+      "name": "Slovenia",
+      "group": "challengers"
+    },
+    {
+      "rank": 50,
       "id": "venezuela",
       "name": "Venezuela",
       "group": "challengers"
     },
     {
-      "rank": 50,
+      "rank": 51,
       "id": "chile",
       "name": "Chile",
-      "group": "challengers"
-    },
-    {
-      "rank": 51,
-      "id": "czechia",
-      "name": "Czechia",
       "group": "backup"
     },
     {
       "rank": 52,
-      "id": "slovenia",
-      "name": "Slovenia",
-      "group": "backup"
-    },
-    {
-      "rank": 53,
       "id": "peru",
       "name": "Peru",
       "group": "backup"
     },
     {
+      "rank": 53,
+      "id": "czechia",
+      "name": "Czechia",
+      "group": "backup"
+    },
+    {
       "rank": 54,
-      "id": "costa-rica",
-      "name": "Costa Rica",
+      "id": "saudi-arabia",
+      "name": "Saudi Arabia",
       "group": "backup"
     },
     {
       "rank": 55,
-      "id": "saudi-arabia",
-      "name": "Saudi Arabia",
+      "id": "costa-rica",
+      "name": "Costa Rica",
       "group": "backup"
     },
     {
@@ -352,80 +352,80 @@
     },
     {
       "rank": 59,
-      "id": "uzbekistan",
-      "name": "Uzbekistan",
-      "group": "backup"
-    },
-    {
-      "rank": 60,
-      "id": "qatar",
-      "name": "Qatar",
-      "group": "backup"
-    },
-    {
-      "rank": 61,
-      "id": "tunisia",
-      "name": "Tunisia",
-      "group": "backup"
-    },
-    {
-      "rank": 62,
       "id": "burkina-faso",
       "name": "Burkina Faso",
       "group": "backup"
     },
     {
-      "rank": 63,
+      "rank": 60,
+      "id": "uzbekistan",
+      "name": "Uzbekistan",
+      "group": "backup"
+    },
+    {
+      "rank": 61,
+      "id": "qatar",
+      "name": "Qatar",
+      "group": "backup"
+    },
+    {
+      "rank": 62,
       "id": "iraq",
       "name": "Iraq",
       "group": "backup"
     },
     {
-      "rank": 64,
+      "rank": 63,
       "id": "northern-ireland",
       "name": "Northern Ireland",
       "group": "backup"
     },
     {
-      "rank": 65,
-      "id": "united-arab-emirates",
-      "name": "United Arab Emirates",
+      "rank": 64,
+      "id": "tunisia",
+      "name": "Tunisia",
       "group": "backup"
     },
     {
-      "rank": 66,
+      "rank": 65,
       "id": "albania",
       "name": "Albania",
       "group": "backup"
     },
     {
+      "rank": 66,
+      "id": "united-arab-emirates",
+      "name": "United Arab Emirates",
+      "group": "backup"
+    },
+    {
       "rank": 67,
-      "id": "honduras",
-      "name": "Honduras",
-      "group": "backup"
-    },
-    {
-      "rank": 68,
-      "id": "cabo-verde",
-      "name": "Cabo Verde",
-      "group": "backup"
-    },
-    {
-      "rank": 69,
       "id": "jamaica",
       "name": "Jamaica",
       "group": "backup"
     },
     {
-      "rank": 70,
+      "rank": 68,
+      "id": "honduras",
+      "name": "Honduras",
+      "group": "backup"
+    },
+    {
+      "rank": 69,
       "id": "ghana",
       "name": "Ghana",
       "group": "backup"
     },
     {
+      "rank": 70,
+      "id": "iceland",
+      "name": "Iceland",
+      "group": "backup"
+    },
+    {
       "rank": 71,
-      "id": "north-macedonia",
-      "name": "North Macedonia",
+      "id": "cabo-verde",
+      "name": "Cabo Verde",
       "group": "backup"
     },
     {
@@ -436,8 +436,8 @@
     },
     {
       "rank": 73,
-      "id": "iceland",
-      "name": "Iceland",
+      "id": "north-macedonia",
+      "name": "North Macedonia",
       "group": "backup"
     },
     {
@@ -454,44 +454,44 @@
     },
     {
       "rank": 76,
-      "id": "kosovo",
-      "name": "Kosovo",
-      "group": "backup"
-    },
-    {
-      "rank": 77,
       "id": "israel",
       "name": "Israel",
       "group": "backup"
     },
     {
-      "rank": 78,
-      "id": "bolivia",
-      "name": "Bolivia",
-      "group": "backup"
-    },
-    {
-      "rank": 79,
+      "rank": 77,
       "id": "montenegro",
       "name": "Montenegro",
       "group": "backup"
     },
     {
+      "rank": 78,
+      "id": "kosovo",
+      "name": "Kosovo",
+      "group": "backup"
+    },
+    {
+      "rank": 79,
+      "id": "bolivia",
+      "name": "Bolivia",
+      "group": "backup"
+    },
+    {
       "rank": 80,
+      "id": "guinea",
+      "name": "Guinea",
+      "group": "backup"
+    },
+    {
+      "rank": 81,
       "id": "curacao",
       "name": "Curaçao",
       "group": "backup"
     },
     {
-      "rank": 81,
+      "rank": 82,
       "id": "oman",
       "name": "Oman",
-      "group": "backup"
-    },
-    {
-      "rank": 82,
-      "id": "guinea",
-      "name": "Guinea",
       "group": "backup"
     },
     {
@@ -502,44 +502,44 @@
     },
     {
       "rank": 84,
-      "id": "haiti",
-      "name": "Haiti",
-      "group": "backup"
-    },
-    {
-      "rank": 85,
-      "id": "gabon",
-      "name": "Gabon",
-      "group": "backup"
-    },
-    {
-      "rank": 86,
-      "id": "syria",
-      "name": "Syria",
-      "group": "backup"
-    },
-    {
-      "rank": 87,
-      "id": "uganda",
-      "name": "Uganda",
-      "group": "backup"
-    },
-    {
-      "rank": 88,
       "id": "new-zealand",
       "name": "New Zealand",
       "group": "backup"
     },
     {
-      "rank": 89,
+      "rank": 85,
       "id": "benin",
       "name": "Benin",
       "group": "backup"
     },
     {
+      "rank": 86,
+      "id": "haiti",
+      "name": "Haiti",
+      "group": "backup"
+    },
+    {
+      "rank": 87,
+      "id": "gabon",
+      "name": "Gabon",
+      "group": "backup"
+    },
+    {
+      "rank": 88,
+      "id": "syria",
+      "name": "Syria",
+      "group": "backup"
+    },
+    {
+      "rank": 89,
+      "id": "uganda",
+      "name": "Uganda",
+      "group": "backup"
+    },
+    {
       "rank": 90,
-      "id": "bulgaria",
-      "name": "Bulgaria",
+      "id": "thailand",
+      "name": "Thailand",
       "group": "backup"
     },
     {
@@ -556,8 +556,8 @@
     },
     {
       "rank": 93,
-      "id": "thailand",
-      "name": "Thailand",
+      "id": "bulgaria",
+      "name": "Bulgaria",
       "group": "backup"
     },
     {
@@ -568,20 +568,20 @@
     },
     {
       "rank": 95,
-      "id": "guatemala",
-      "name": "Guatemala",
-      "group": "backup"
-    },
-    {
-      "rank": 96,
       "id": "china-pr",
       "name": "China PR",
       "group": "backup"
     },
     {
-      "rank": 97,
+      "rank": 96,
       "id": "bahrain",
       "name": "Bahrain",
+      "group": "backup"
+    },
+    {
+      "rank": 97,
+      "id": "guatemala",
+      "name": "Guatemala",
       "group": "backup"
     },
     {
@@ -604,92 +604,92 @@
     },
     {
       "rank": 101,
-      "id": "luxembourg",
-      "name": "Luxembourg",
-      "group": "reserve"
-    },
-    {
-      "rank": 102,
       "id": "el-salvador",
       "name": "El Salvador",
       "group": "reserve"
     },
     {
-      "rank": 103,
-      "id": "equatorial-guinea",
-      "name": "Equatorial Guinea",
-      "group": "reserve"
-    },
-    {
-      "rank": 104,
+      "rank": 102,
       "id": "kyrgyz-republic",
       "name": "Kyrgyz Republic",
       "group": "reserve"
     },
     {
-      "rank": 105,
+      "rank": 103,
+      "id": "luxembourg",
+      "name": "Luxembourg",
+      "group": "reserve"
+    },
+    {
+      "rank": 104,
       "id": "trinidad-and-tobago",
       "name": "Trinidad And Tobago",
       "group": "reserve"
     },
     {
-      "rank": 106,
-      "id": "madagascar",
-      "name": "Madagascar",
-      "group": "reserve"
-    },
-    {
-      "rank": 107,
+      "rank": 105,
       "id": "comoros",
       "name": "Comoros",
       "group": "reserve"
     },
     {
-      "rank": 108,
-      "id": "armenia",
-      "name": "Armenia",
-      "group": "reserve"
-    },
-    {
-      "rank": 109,
-      "id": "gambia",
-      "name": "The Gambia",
-      "group": "reserve"
-    },
-    {
-      "rank": 110,
-      "id": "mauritania",
-      "name": "Mauritania",
-      "group": "reserve"
-    },
-    {
-      "rank": 111,
-      "id": "niger",
-      "name": "Niger",
-      "group": "reserve"
-    },
-    {
-      "rank": 112,
-      "id": "lebanon",
-      "name": "Lebanon",
-      "group": "reserve"
-    },
-    {
-      "rank": 113,
+      "rank": 106,
       "id": "libya",
       "name": "Libya",
       "group": "reserve"
     },
     {
+      "rank": 107,
+      "id": "gambia",
+      "name": "The Gambia",
+      "group": "reserve"
+    },
+    {
+      "rank": 108,
+      "id": "equatorial-guinea",
+      "name": "Equatorial Guinea",
+      "group": "reserve"
+    },
+    {
+      "rank": 109,
+      "id": "madagascar",
+      "name": "Madagascar",
+      "group": "reserve"
+    },
+    {
+      "rank": 110,
+      "id": "armenia",
+      "name": "Armenia",
+      "group": "reserve"
+    },
+    {
+      "rank": 111,
+      "id": "lebanon",
+      "name": "Lebanon",
+      "group": "reserve"
+    },
+    {
+      "rank": 112,
+      "id": "tanzania",
+      "name": "Tanzania",
+      "group": "reserve"
+    },
+    {
+      "rank": 113,
+      "id": "togo",
+      "name": "Togo",
+      "group": "reserve"
+    },
+    {
       "rank": 114,
-      "id": "kenya",
-      "name": "Kenya",
+      "id": "niger",
+      "name": "Niger",
       "group": "reserve"
     },
     {
       "rank": 115,
-      "id": "tanzania",
-      "name": "Tanzania",
+      "id": "kenya",
+      "name": "Kenya",
       "group": "reserve"
     },
     {
@@ -700,26 +700,26 @@
     },
     {
       "rank": 117,
+      "id": "estonia",
+      "name": "Estonia",
+      "group": "reserve"
+    },
+    {
+      "rank": 118,
+      "id": "mauritania",
+      "name": "Mauritania",
+      "group": "reserve"
+    },
+    {
+      "rank": 119,
       "id": "kazakhstan",
       "name": "Kazakhstan",
       "group": "reserve"
     },
     {
-      "rank": 118,
-      "id": "sudan",
-      "name": "Sudan",
-      "group": "reserve"
-    },
-    {
-      "rank": 119,
-      "id": "rwanda",
-      "name": "Rwanda",
-      "group": "reserve"
-    },
-    {
       "rank": 120,
-      "id": "togo",
-      "name": "Togo",
+      "id": "guinea-bissau",
+      "name": "Guinea Bissau",
       "group": "reserve"
     },
     {
@@ -730,38 +730,38 @@
     },
     {
       "rank": 122,
-      "id": "estonia",
-      "name": "Estonia",
+      "id": "sudan",
+      "name": "Sudan",
       "group": "reserve"
     },
     {
       "rank": 123,
-      "id": "namibia",
-      "name": "Namibia",
-      "group": "reserve"
-    },
-    {
-      "rank": 124,
-      "id": "guinea-bissau",
-      "name": "Guinea Bissau",
-      "group": "reserve"
-    },
-    {
-      "rank": 125,
-      "id": "cyprus",
-      "name": "Cyprus",
-      "group": "reserve"
-    },
-    {
-      "rank": 126,
       "id": "faroe-islands",
       "name": "Faroe Islands",
       "group": "reserve"
     },
     {
-      "rank": 127,
+      "rank": 124,
       "id": "azerbaijan",
       "name": "Azerbaijan",
+      "group": "reserve"
+    },
+    {
+      "rank": 125,
+      "id": "rwanda",
+      "name": "Rwanda",
+      "group": "reserve"
+    },
+    {
+      "rank": 126,
+      "id": "zimbabwe",
+      "name": "Zimbabwe",
+      "group": "reserve"
+    },
+    {
+      "rank": 127,
+      "id": "cyprus",
+      "name": "Cyprus",
       "group": "reserve"
     },
     {
@@ -772,26 +772,26 @@
     },
     {
       "rank": 129,
-      "id": "zimbabwe",
-      "name": "Zimbabwe",
+      "id": "namibia",
+      "name": "Namibia",
       "group": "reserve"
     },
     {
       "rank": 130,
-      "id": "sierra-leone",
-      "name": "Sierra Leone",
-      "group": "reserve"
-    },
-    {
-      "rank": 131,
       "id": "malawi",
       "name": "Malawi",
       "group": "reserve"
     },
     {
+      "rank": 131,
+      "id": "sierra-leone",
+      "name": "Sierra Leone",
+      "group": "reserve"
+    },
+    {
       "rank": 132,
-      "id": "congo",
-      "name": "Congo",
+      "id": "nicaragua",
+      "name": "Nicaragua",
       "group": "reserve"
     },
     {
@@ -808,86 +808,86 @@
     },
     {
       "rank": 135,
-      "id": "dominican-republic",
-      "name": "Dominican Republic",
-      "group": "reserve"
-    },
-    {
-      "rank": 136,
       "id": "philippines",
       "name": "Philippines",
       "group": "reserve"
     },
     {
+      "rank": 136,
+      "id": "dominican-republic",
+      "name": "Dominican Republic",
+      "group": "reserve"
+    },
+    {
       "rank": 137,
-      "id": "nicaragua",
-      "name": "Nicaragua",
+      "id": "congo",
+      "name": "Congo",
       "group": "reserve"
     },
     {
       "rank": 138,
-      "id": "india",
-      "name": "India",
-      "group": "reserve"
-    },
-    {
-      "rank": 139,
-      "id": "turkmenistan",
-      "name": "Turkmenistan",
-      "group": "reserve"
-    },
-    {
-      "rank": 140,
       "id": "burundi",
       "name": "Burundi",
       "group": "reserve"
     },
     {
-      "rank": 141,
+      "rank": 139,
       "id": "botswana",
       "name": "Botswana",
       "group": "reserve"
     },
     {
-      "rank": 142,
+      "rank": 140,
       "id": "guyana",
       "name": "Guyana",
       "group": "reserve"
     },
     {
+      "rank": 141,
+      "id": "india",
+      "name": "India",
+      "group": "reserve"
+    },
+    {
+      "rank": 142,
+      "id": "turkmenistan",
+      "name": "Turkmenistan",
+      "group": "reserve"
+    },
+    {
       "rank": 143,
-      "id": "latvia",
-      "name": "Latvia",
-      "group": "reserve"
-    },
-    {
-      "rank": 144,
-      "id": "yemen",
-      "name": "Yemen",
-      "group": "reserve"
-    },
-    {
-      "rank": 145,
-      "id": "central-african-republic",
-      "name": "Central African Republic",
-      "group": "reserve"
-    },
-    {
-      "rank": 146,
       "id": "liberia",
       "name": "Liberia",
       "group": "reserve"
     },
     {
-      "rank": 147,
+      "rank": 144,
       "id": "ethiopia",
       "name": "Ethiopia",
       "group": "reserve"
     },
     {
-      "rank": 148,
+      "rank": 145,
+      "id": "latvia",
+      "name": "Latvia",
+      "group": "reserve"
+    },
+    {
+      "rank": 146,
       "id": "lithuania",
       "name": "Lithuania",
+      "group": "reserve"
+    },
+    {
+      "rank": 147,
+      "id": "lesotho",
+      "name": "Lesotho",
+      "group": "reserve"
+    },
+    {
+      "rank": 148,
+      "id": "yemen",
+      "name": "Yemen",
       "group": "reserve"
     },
     {
@@ -898,32 +898,32 @@
     },
     {
       "rank": 150,
-      "id": "lesotho",
-      "name": "Lesotho",
+      "id": "central-african-republic",
+      "name": "Central African Republic",
       "group": "reserve"
     },
     {
       "rank": 151,
-      "id": "st-kitts-and-nevis",
-      "name": "St. Kitts and Nevis",
-      "group": "reserve"
-    },
-    {
-      "rank": 152,
       "id": "solomon-islands",
       "name": "Solomon Islands",
       "group": "reserve"
     },
     {
-      "rank": 153,
+      "rank": 152,
       "id": "hong-kong",
       "name": "Hong Kong",
       "group": "reserve"
     },
     {
-      "rank": 154,
+      "rank": 153,
       "id": "fiji",
       "name": "Fiji",
+      "group": "reserve"
+    },
+    {
+      "rank": 154,
+      "id": "st-kitts-and-nevis",
+      "name": "St. Kitts and Nevis",
       "group": "reserve"
     },
     {
@@ -940,14 +940,14 @@
     },
     {
       "rank": 157,
-      "id": "tahiti",
-      "name": "Tahiti",
+      "id": "moldova",
+      "name": "Moldova",
       "group": "reserve"
     },
     {
       "rank": 158,
-      "id": "moldova",
-      "name": "Moldova",
+      "id": "tahiti",
+      "name": "Tahiti",
       "group": "reserve"
     },
     {
@@ -958,44 +958,44 @@
     },
     {
       "rank": 160,
-      "id": "malta",
-      "name": "Malta",
-      "group": "reserve"
-    },
-    {
-      "rank": 161,
       "id": "vanuatu",
       "name": "Vanuatu",
       "group": "reserve"
     },
     {
-      "rank": 162,
-      "id": "antigua-and-barbuda",
-      "name": "Antigua And Barbuda",
+      "rank": 161,
+      "id": "malta",
+      "name": "Malta",
       "group": "reserve"
     },
     {
-      "rank": 163,
+      "rank": 162,
       "id": "cuba",
       "name": "Cuba",
       "group": "reserve"
     },
     {
-      "rank": 164,
-      "id": "eswatini",
-      "name": "Eswatini",
-      "group": "reserve"
-    },
-    {
-      "rank": 165,
+      "rank": 163,
       "id": "st-lucia",
       "name": "St. Lucia",
       "group": "reserve"
     },
     {
-      "rank": 166,
+      "rank": 164,
+      "id": "antigua-and-barbuda",
+      "name": "Antigua And Barbuda",
+      "group": "reserve"
+    },
+    {
+      "rank": 165,
       "id": "st-vincent-and-grenadines",
       "name": "St. Vincent / Grenadines",
+      "group": "reserve"
+    },
+    {
+      "rank": 166,
+      "id": "eswatini",
+      "name": "Eswatini",
       "group": "reserve"
     },
     {
@@ -1006,14 +1006,14 @@
     },
     {
       "rank": 168,
-      "id": "afghanistan",
-      "name": "Afghanistan",
+      "id": "grenada",
+      "name": "Grenada",
       "group": "reserve"
     },
     {
       "rank": 169,
-      "id": "grenada",
-      "name": "Grenada",
+      "id": "afghanistan",
+      "name": "Afghanistan",
       "group": "reserve"
     },
     {
@@ -1030,14 +1030,14 @@
     },
     {
       "rank": 172,
-      "id": "montserrat",
-      "name": "Montserrat",
+      "id": "maldives",
+      "name": "Maldives",
       "group": "reserve"
     },
     {
       "rank": 173,
-      "id": "maldives",
-      "name": "Maldives",
+      "id": "andorra",
+      "name": "Andorra",
       "group": "reserve"
     },
     {
@@ -1048,20 +1048,20 @@
     },
     {
       "rank": 175,
-      "id": "andorra",
-      "name": "Andorra",
+      "id": "montserrat",
+      "name": "Montserrat",
       "group": "reserve"
     },
     {
       "rank": 176,
-      "id": "chinese-taipei",
-      "name": "Chinese Taipei",
+      "id": "cambodia",
+      "name": "Cambodia",
       "group": "reserve"
     },
     {
       "rank": 177,
-      "id": "cambodia",
-      "name": "Cambodia",
+      "id": "chinese-taipei",
+      "name": "Chinese Taipei",
       "group": "reserve"
     },
     {
@@ -1078,14 +1078,14 @@
     },
     {
       "rank": 180,
-      "id": "belize",
-      "name": "Belize",
+      "id": "chad",
+      "name": "Chad",
       "group": "reserve"
     },
     {
       "rank": 181,
-      "id": "chad",
-      "name": "Chad",
+      "id": "belize",
+      "name": "Belize",
       "group": "reserve"
     },
     {
@@ -1096,38 +1096,38 @@
     },
     {
       "rank": 183,
-      "id": "eritrea",
-      "name": "Eritrea",
-      "group": "reserve"
-    },
-    {
-      "rank": 184,
-      "id": "sri-lanka",
-      "name": "Sri Lanka",
-      "group": "reserve"
-    },
-    {
-      "rank": 185,
       "id": "aruba",
       "name": "Aruba",
       "group": "reserve"
     },
     {
-      "rank": 186,
+      "rank": 184,
       "id": "dominica",
       "name": "Dominica",
       "group": "reserve"
     },
     {
+      "rank": 185,
+      "id": "sri-lanka",
+      "name": "Sri Lanka",
+      "group": "reserve"
+    },
+    {
+      "rank": 186,
+      "id": "eritrea",
+      "name": "Eritrea",
+      "group": "reserve"
+    },
+    {
       "rank": 187,
-      "id": "cook-islands",
-      "name": "Cook Islands",
+      "id": "laos",
+      "name": "Laos",
       "group": "reserve"
     },
     {
       "rank": 188,
-      "id": "laos",
-      "name": "Laos",
+      "id": "cook-islands",
+      "name": "Cook Islands",
       "group": "reserve"
     },
     {
@@ -1186,26 +1186,26 @@
     },
     {
       "rank": 198,
-      "id": "cayman-islands",
-      "name": "Cayman Islands",
-      "group": "reserve"
-    },
-    {
-      "rank": 199,
       "id": "tonga",
       "name": "Tonga",
       "group": "reserve"
     },
     {
-      "rank": 200,
+      "rank": 199,
       "id": "somalia",
       "name": "Somalia",
       "group": "reserve"
     },
     {
-      "rank": 201,
+      "rank": 200,
       "id": "gibraltar",
       "name": "Gibraltar",
+      "group": "reserve"
+    },
+    {
+      "rank": 201,
+      "id": "cayman-islands",
+      "name": "Cayman Islands",
       "group": "reserve"
     },
     {
