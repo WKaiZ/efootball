@@ -16902,18 +16902,17 @@
    "max": 96,
    "ovr": 94,
    "status": "confirmed",
-   "t": "2026-11-23",
+   "t": "2026-12-12",
    "type": "Trending",
    "rating": "94.99"
   },
   "germany|robert andrich|DMF|Highlight|95": {
-   "asof": "2026-03-18",
-   "id": "105785849949086",
-   "max": 95,
-   "ovr": 82,
-   "status": "confirmed",
-   "t": "2026-11-23",
+   "id": "105847321668510",
    "type": "Highlight",
+   "ovr": 82,
+   "max": 95,
+   "status": "confirmed",
+   "t": "2026-12-12",
    "rating": "95.11"
   },
   "germany|robin koch|CB|Highlight|93": {
@@ -40142,7 +40141,7 @@
    "ovr": 93,
    "max": 93,
    "rating": "93.97",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-12-12",
    "asof": "2026-12-11"
   },
