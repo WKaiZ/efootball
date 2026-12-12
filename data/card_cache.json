@@ -13703,7 +13703,8 @@
    "max": 95,
    "status": "confirmed",
    "t": "2026-12-12",
-   "rating": "94.00"
+   "rating": "94.00",
+   "asof": "2026-05-07"
   },
   "england|harvey barnes|LMF|Highlight|93": {
    "id": "52891717058727",
@@ -14057,7 +14058,8 @@
    "max": 93,
    "status": "confirmed",
    "t": "2026-12-12",
-   "rating": "94.00"
+   "rating": "94.00",
+   "asof": "2026-08-20"
   },
   "england|michael keane|CB|Highlight|93": {
    "asof": "2026-03-19",
@@ -15461,7 +15463,8 @@
    "max": 98,
    "status": "confirmed",
    "t": "2026-12-12",
-   "rating": "97.00"
+   "rating": "97.00",
+   "asof": "2026-10-01"
   },
   "france|michel platini|AMF|EpicBigTime|": {
    "asof": "2026-03-18",
