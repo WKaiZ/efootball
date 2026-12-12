@@ -46,7 +46,7 @@ run_workflow.sh              local workflow wrapper
 .github/workflows/           site.yml (build on push to main), matchday.yml (hourly: ESPN schedule, refetch nations whose match ended), tm-probe.yml (diagnostic)
 ```
 
-Groups follow the FIFA men's ranking: `contenders` (1-20), `challengers` (21-50), `backup` (51-100), `reserve` (101+). Slugs follow FIFA labels (`cabo-verde`, `korea-republic`); scripts take a bare slug such as `france`.
+Groups follow the FIFA men's ranking: `contender` (1-20), `challenger` (21-50), `backup` (51-100), `reserve` (101+). Slugs follow FIFA labels (`cabo-verde`, `korea-republic`); scripts take a bare slug such as `france`.
 
 ## File formats
 
@@ -65,7 +65,7 @@ Pelé, CF, 99.81, False, Epic, [CF, SS], [AMF]
 
 ### `<country>.txt`
 
-Drafted by `scripts/draft_gameplan.py`. Contenders get a First, Second and Third Squad (later squads exclude cards already used); challengers get a First and Second Squad; backup nations get one full First Squad (starters, substitutes and wildcards); reserve nations list starters only.
+Drafted by `scripts/draft_gameplan.py`. Contenders get a First, Second and Third Squad (later squads exclude cards already used); challenger get a First and Second Squad; backup nations get one full First Squad (starters, substitutes and wildcards); reserve nations list starters only.
 
 ```
 Starters:
@@ -254,7 +254,7 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 - `scripts/cardfetch.py`: card lookup and matching against pesdb.net.
 - `scripts/cachedb.py`: the JSON-lines cache store under `cache/`; `python scripts/cachedb.py --migrate` moves the cache tables of an older `pes.db` into it.
 - `scripts/gamever.py`: the current game data version from pesdb's Updates page; pesdb lists and efHUB ratings fetched under an older version are refetched. An entry without a version tag is dated by its fetch day, and a fetch on an update's release day counts as the version before it (pesdb publishes the new data during that day), so it is refetched.
-- `common/runlock.py`: the workflow lock (`.workflow.lock`). `run_workflow.sh` holds it for each nation's six steps, and each script takes it when run alone, so two workflow runs (for example `backup` and `contenders` in two terminals) take turns per nation instead of overwriting each other's `pes.db` rows and caches; the waiting run prints which run holds the lock.
+- `common/runlock.py`: the workflow lock (`.workflow.lock`). `run_workflow.sh` holds it for each nation's six steps, and each script takes it when run alone, so two workflow runs (for example `backup` and `contender` in two terminals) take turns per nation instead of overwriting each other's `pes.db` rows and caches; the waiting run prints which run holds the lock.
 - `scripts/identity.py`: matches cards to Transfermarkt players from national squad pages and efHUB fingerprints.
 - `scripts/tmfetch.py`, `scripts/imgcache.py`: Transfermarkt photo fetching and cache.
 - `scripts/sort_players.py`, `scripts/prune_db.py`, `scripts/merge_json_conflict.py`: maintenance (sort player files, drop orphaned DB rows, merge JSON conflicts).

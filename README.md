@@ -25,7 +25,7 @@ python3 -m http.server -d docs 8000         # preview the site at http://localho
 ## How it fits together
 
 - Each nation has a folder under `nations/<group>/<country>/`. `<country>_players.txt` is the player pool, kept by hand. `<country>.txt` is the drafted squad, which the scripts generate.
-- Groups follow the FIFA men's ranking: `contenders` (1–20), `challengers` (21–50), `backup` (51–100), `reserve` (101+).
+- Groups follow the FIFA men's ranking: `contender` (1–20), `challenger` (21–50), `backup` (51–100), `reserve` (101+).
 - The FIFA ranking workflow schedules its next run from the next update date on the official men's ranking page. After a new snapshot appears, it updates `nations/ranking.json`, moves nations whose group changed, runs `./run_workflow.sh <nation>` for each affected nation, and schedules the next announced date. If FIFA misses its date, it retries weekly.
 - Local runs and the hourly matchday job both update squads and jersey numbers. Pull before a local run, then commit its results to `main`.
 - On every push to `main`, GitHub Actions (`.github/workflows/site.yml`) runs `scripts/efootball_build.py`. It rebuilds the JSON in `docs/`, fetches player photos and card art, and commits them back, and GitHub Pages serves `docs/`.

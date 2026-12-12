@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Sync nation groups from FIFA's latest official men's ranking."""
-
 import json
 import os
 import re
@@ -22,7 +20,6 @@ USER_AGENT = (
     "(KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36"
 )
 
-# FIFA's English labels for these teams differ from the labels used in this repo.
 TEAM_NAME_ALIASES = {
     "United States": "USA",
     "Iran": "IR Iran",
@@ -105,8 +102,6 @@ def latest_schedule():
 
 
 def next_check_time(next_update):
-    # Run at FIFA's announced time. If the release is late, retry weekly instead
-    # of falling back to daily polling.
     target = next_update
     now = datetime.now(timezone.utc)
     while target <= now:
@@ -147,9 +142,9 @@ def read_snapshot(schedule_id):
 
 def group_for_rank(rank):
     if rank <= 20:
-        return "contenders"
+        return "contender"
     if rank <= 50:
-        return "challengers"
+        return "challenger"
     if rank <= 100:
         return "backup"
     return "reserve"
@@ -261,7 +256,6 @@ def main():
     changed_nations = []
     moves = []
 
-    # Validate all paths before moving any folder, so a bad checkout cannot be half-moved.
     for item in updated_rows:
         old = old_by_id[item["id"]]
         current_path = nation_directory(item["id"])

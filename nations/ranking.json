@@ -6,301 +6,301 @@
       "rank": 1,
       "id": "spain",
       "name": "Spain",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 2,
       "id": "argentina",
       "name": "Argentina",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 3,
       "id": "france",
       "name": "France",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 4,
       "id": "england",
       "name": "England",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 5,
       "id": "portugal",
       "name": "Portugal",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 6,
       "id": "brazil",
       "name": "Brazil",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 7,
       "id": "morocco",
       "name": "Morocco",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 8,
       "id": "belgium",
       "name": "Belgium",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 9,
       "id": "netherlands",
       "name": "Netherlands",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 10,
       "id": "colombia",
       "name": "Colombia",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 11,
       "id": "germany",
       "name": "Germany",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 12,
       "id": "switzerland",
       "name": "Switzerland",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 13,
       "id": "mexico",
       "name": "Mexico",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 14,
       "id": "italy",
       "name": "Italy",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 15,
       "id": "croatia",
       "name": "Croatia",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 16,
       "id": "usa",
       "name": "USA",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 17,
       "id": "japan",
       "name": "Japan",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 18,
       "id": "senegal",
       "name": "Senegal",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 19,
       "id": "norway",
       "name": "Norway",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 20,
       "id": "uruguay",
       "name": "Uruguay",
-      "group": "contenders"
+      "group": "contender"
     },
     {
       "rank": 21,
       "id": "denmark",
       "name": "Denmark",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 22,
       "id": "austria",
       "name": "Austria",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 23,
       "id": "ir-iran",
       "name": "IR Iran",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 24,
       "id": "ecuador",
       "name": "Ecuador",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 25,
       "id": "canada",
       "name": "Canada",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 26,
       "id": "egypt",
       "name": "Egypt",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 27,
       "id": "australia",
       "name": "Australia",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 28,
       "id": "cote-divoire",
       "name": "Côte d'Ivoire",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 29,
       "id": "nigeria",
       "name": "Nigeria",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 30,
       "id": "korea-republic",
       "name": "Korea Republic",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 31,
       "id": "paraguay",
       "name": "Paraguay",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 32,
       "id": "algeria",
       "name": "Algeria",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 33,
       "id": "turkiye",
       "name": "Türkiye",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 34,
       "id": "sweden",
       "name": "Sweden",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 35,
       "id": "russia",
       "name": "Russia",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 36,
       "id": "ukraine",
       "name": "Ukraine",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 37,
       "id": "hungary",
       "name": "Hungary",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 38,
       "id": "poland",
       "name": "Poland",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 39,
       "id": "congo-dr",
       "name": "Congo DR",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 40,
       "id": "greece",
       "name": "Greece",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 41,
       "id": "wales",
       "name": "Wales",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 42,
       "id": "cameroon",
       "name": "Cameroon",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 43,
       "id": "mali",
       "name": "Mali",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 44,
       "id": "scotland",
       "name": "Scotland",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 45,
       "id": "panama",
       "name": "Panama",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 46,
       "id": "serbia",
       "name": "Serbia",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 47,
       "id": "slovakia",
       "name": "Slovakia",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 48,
       "id": "south-africa",
       "name": "South Africa",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 49,
       "id": "slovenia",
       "name": "Slovenia",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 50,
       "id": "venezuela",
       "name": "Venezuela",
-      "group": "challengers"
+      "group": "challenger"
     },
     {
       "rank": 51,

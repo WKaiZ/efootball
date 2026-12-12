@@ -19,7 +19,7 @@ usage() {
   echo "  ./run_workflow.sh --refetch --game-index 2 morocco"
   echo "  ./run_workflow.sh belgium france germany"
   echo "  ./run_workflow.sh backup"
-  echo "  ./run_workflow.sh --lineup-only challengers"
+  echo "  ./run_workflow.sh --lineup-only challenger"
 }
 
 REFETCH_FLAG=""
@@ -55,8 +55,8 @@ while [ $i -lt ${#args[@]} ]; do
   else
     selection_given=1
     case "$arg" in
-      contender|contenders) groups+=("contenders") ;;
-      challenger|challengers) groups+=("challengers") ;;
+      contender|contenders) groups+=("contender") ;;
+      challenger|challengers) groups+=("challenger") ;;
       backup) groups+=("backup") ;;
       reserve) groups+=("reserve") ;;
       *) countries+=("$arg") ;;

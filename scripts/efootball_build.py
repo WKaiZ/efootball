@@ -23,7 +23,7 @@ import tmfetch
 
 REPO_URL = "https://github.com/WKaiZ/efootball"
 NATIONS_DIR = "nations"
-GROUPS = [("contenders", "contender"), ("challengers", "challenger"),
+GROUPS = [("contender", "contender"), ("challenger", "challenger"),
           ("backup", "backup"), ("reserve", "reserve")]
 
 FOTMOB_SUGGEST = "https://apigw.fotmob.com/searchapi/suggest"

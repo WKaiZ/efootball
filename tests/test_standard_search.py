@@ -81,7 +81,7 @@ def is_first_starter(t, slot):
 
 
 class SearchCase(unittest.TestCase):
-    group = "challengers"
+    group = "challenger"
 
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="efootball-search-")

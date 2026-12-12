@@ -682,13 +682,13 @@
 
   function card(p, c, showCountry) {
     const medal = p.tenureRank ? `<span class="ef-medal">${MEDAL[p.tenureRank]}</span>` : "";
-    const tip = `${p.name} · ${p.pos} · ${p.card_type || "Standard"} · rating ${p.rating.toFixed(0)}${p.since ? ` · in squad since ${p.since}` : p.note ? ` · ${p.note}` : ""}`;
+    const tip = `${p.name} · ${p.pos} · ${p.card_type || "Standard"} · rating ${Math.floor(p.rating)}${p.since ? ` · in squad since ${p.since}` : p.note ? ` · ${p.note}` : ""}`;
     const cls = `ef-card ${ctClass(p.card_type)}${p.tenureRank ? " ef-ranked" : ""}`;
     const inner = `
       <div class="ef-photo">
         ${photoHTML(p)}
         ${p.number != null ? `<span class="ef-num">#${p.number}</span>` : ""}
-        <span class="ef-rating">${p.rating.toFixed(0)}</span>
+        <span class="ef-rating">${Math.floor(p.rating)}</span>
       </div>
       <div class="ef-name">${esc(p.name)}</div>
       ${showCountry ? `<div class="ef-country">${c.flag||""} ${esc(c.name)}</div>` : ""}
@@ -835,9 +835,9 @@
       if (p.vacant) return `<div class="xi-node vacant" style="left:${x}%;top:${y}%" title="${esc(c.name)} · ${esc(p.pos)} · vacant"><div class="xi-photo"><span class="ef-initials">?</span></div><div class="xi-name">Vacant</div><div class="xi-meta">${esc(p.pos)}</div></div>`;
       const inner = `<div class="xi-photo ${ctClass(p.card_type)}">${photoHTML(p)}</div>
         <div class="xi-name">${esc(p.name)}</div>
-        <div class="xi-meta">${esc(p.pos)} · <b>${p.rating.toFixed(0)}</b></div>`;
+        <div class="xi-meta">${esc(p.pos)} · <b>${Math.floor(p.rating)}</b></div>`;
       const style = `left:${x}%;top:${y}%`;
-      const tip = esc(`${p.name} · ${c.name} · ${p.pos} · rating ${p.rating.toFixed(0)}`);
+      const tip = esc(`${p.name} · ${c.name} · ${p.pos} · rating ${Math.floor(p.rating)}`);
       return `<a class="xi-node" data-pos="${esc(p.pos)}" data-card="${esc(p.card_type || "Standard")}" data-rating="${p.rating}" style="${style}" href="${esc(playerHref(c, p))}" title="${tip}">${inner}</a>`;
     }).join("");
     return `<div class="pitch-scroll"><div class="pitch"><div class="pm half"></div><div class="pm circle"></div>
@@ -875,7 +875,7 @@
         <span class="feed-date">${esc(joinedOf(p).slice(5))}</span>
         <span class="feed-who"><b>${esc(p.name)}</b><span>${c.flag||""} ${esc(c.name)} · ${squadLabel(p)}</span></span>
         <span class="ef-pos" data-line="${lineOf(p.pos)}">${esc(p.pos)}</span>
-        <span class="num">${p.rating.toFixed(0)}</span>
+        <span class="num">${Math.floor(p.rating)}</span>
       </a>`));
   }
 
@@ -885,7 +885,7 @@
         <span class="feed-date">${esc(d.dropped.slice(5))}</span>
         <span class="feed-who"><b>${esc(d.name)}</b><span>${showNation ? `${c.flag||""} ${esc(c.name)} · ` : ""}${squadLabel(d)} · lasted ${d.days}d</span></span>
         <span class="ef-pos" data-line="${lineOf(d.pos)}">${esc(d.pos)}</span>
-        <span class="num">${d.rating.toFixed(0)}</span>
+        <span class="num">${Math.floor(d.rating)}</span>
       </a>`;
 
   function dropFeedHTML(countries) {
@@ -1165,7 +1165,7 @@
                 <span class="feed-date">×${p.callups}</span>
                 <span class="feed-who"><b>${esc(p.name)}</b><span>${c.flag||""} ${esc(c.name)} · ${squadLabel(p)}</span></span>
                 <span class="ef-pos" data-line="${lineOf(p.pos)}">${esc(p.pos)}</span>
-                <span class="num">${p.rating.toFixed(0)}</span>
+                <span class="num">${Math.floor(p.rating)}</span>
               </a>`).join("") || `<div class="feed-more">Nobody has been called up twice yet.</div>`)}
       </div>`;
     document.getElementById("position-tabs").addEventListener("click", e => {
@@ -1338,7 +1338,7 @@
           <span class="ps-thumb">${photoHTML(e.p)}</span>
           <span><div class="ps-name">${highlight(e.p.name, pos)}</div>
                 <div class="ps-meta">${e.c.flag||""} ${esc(e.c.name)} · ${esc(card ? card[0] : e.p.pos)} · ${STATUS_TEXT[e.status]}</div></span>
-          <span class="num">${(card ? card[1] : e.p.rating).toFixed(0)}</span>
+          <span class="num">${Math.floor(card ? card[1] : e.p.rating)}</span>
         </a>`).join("") + more : `<div class="ps-empty">no players match “${esc(input.value.trim())}”.</div>`;
       out.hidden = false; box.setAttribute("aria-expanded", "true");
       paint();
@@ -1798,7 +1798,7 @@
         <span class="rank-n">${typeof shown === "number" ? String(shown).padStart(2, "0") : shown}</span>
         <span class="rank-nation"><span>${e.c.flag||""}</span><span class="nm">${esc(e.p.name)}</span></span>
         <span class="bar"><i style="width:${w(r).toFixed(1)}%"></i></span>
-        <span class="num">${r.toFixed(0)}</span>
+        <span class="num">${Math.floor(r)}</span>
       </a>`;
     }).join("");
     const ladderTabs = cards.length > 1 ? `<div class="card-tabs" role="tablist">${cards.map(x =>
@@ -1870,7 +1870,7 @@
               <h2 class="pl-name">${esc(p.name)}</h2>
               <div class="pl-sub"><a href="#${esc(c.id)}">${c.flag||""} ${esc(c.name)}</a>${tierLabel(c)}</div>
             </div>
-            <div class="pl-rating"><span>${listing ? "rating" : cur.drop ? "last rating" : "card rating"}</span><b>${cur.rating.toFixed(0)}</b></div>
+            <div class="pl-rating"><span>${listing ? "rating" : cur.drop ? "last rating" : "card rating"}</span><b>${Math.floor(cur.rating)}</b></div>
           </div>
           <div class="pl-badges">
             <span class="ef-pos" data-line="${lineOf(pos)}">${esc(pos)}</span>

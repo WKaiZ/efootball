@@ -97,7 +97,7 @@ def prune_country(country_arg, dry_run=False):
             for roles in roles_by_pos.values()
             for role in roles
             if is_standard(role)
-            and not (group == "contenders" and role.recent)
+            and not (group == "contender" and role.recent)
             and (str(role.player_id), role.position) in file_cards
         ]
 
@@ -113,7 +113,7 @@ def prune_country(country_arg, dry_run=False):
             source_rows = file_cards.get(key, [])
             if not source_rows:
                 continue
-            if group == "contenders" and any(row["recent"] for row in source_rows):
+            if group == "contender" and any(row["recent"] for row in source_rows):
                 continue
 
             probe_roles = load_roles(conn, country)

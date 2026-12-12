@@ -186,9 +186,9 @@ def parse_squad_text(text, players_rows, country=None, group=None, strict=True):
 
     if group is None:
         if len(squads) > 2:
-            group = "contenders"
+            group = "contender"
         elif len(squads) == 2:
-            group = "challengers"
+            group = "challenger"
         elif squads and squads[0]["substitutes"] is None:
             group = "reserve"
         else:
