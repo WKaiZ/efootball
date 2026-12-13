@@ -1987,15 +1987,6 @@
    "type": "Highlight",
    "rating": "94.37"
   },
-  "argentina|ramiro funes mori|CB|Standard|71": {
-   "id": "43006",
-   "type": "Standard",
-   "ovr": 71,
-   "max": 71,
-   "rating": "71.45",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
   "argentina|rodrigo battaglia|DMF|Standard|74": {
    "id": "60687",
    "type": "Standard",
@@ -5355,15 +5346,6 @@
    "type": "Showtime",
    "rating": "95.25"
   },
-  "brazil|danilo santos|CMF|Standard|76": {
-   "id": "140200",
-   "type": "Standard",
-   "ovr": 76,
-   "max": 76,
-   "rating": "76.27",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
   "brazil|danilo santos|DMF|Highlight|94": {
    "asof": "2026-09-17",
    "id": "105868259632040",
@@ -6017,15 +5999,6 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "95.54"
-  },
-  "brazil|otavio|DMF|Standard|74": {
-   "id": "101455",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 74,
-   "rating": "74.01",
-   "status": "confirmed",
-   "t": "2026-12-08"
   },
   "brazil|pablo maia|DMF|Highlight|93": {
    "asof": "2026-10-30",
@@ -8979,15 +8952,6 @@
    "status": "confirmed",
    "t": "2026-12-09"
   },
-  "chile|cristian cuevas|LMF|Standard|70": {
-   "id": "59333",
-   "type": "Standard",
-   "ovr": 70,
-   "max": 70,
-   "rating": "70.24",
-   "status": "confirmed",
-   "t": "2026-12-12"
-  },
   "chile|daniel gonzalez|CB|Standard|71": {
    "id": "134139",
    "type": "Standard",
@@ -9950,15 +9914,6 @@
    "ovr": 73,
    "max": 73,
    "rating": "73.43",
-   "status": "confirmed",
-   "t": "2026-12-02"
-  },
-  "colombia|andres mosquera|CB|Standard|71": {
-   "id": "41619",
-   "type": "Standard",
-   "ovr": 71,
-   "max": 71,
-   "rating": "71.49",
    "status": "confirmed",
    "t": "2026-12-02"
   },
@@ -35161,15 +35116,6 @@
    "t": "2026-11-23",
    "rating": "74.47"
   },
-  "paraguay|angel romero|AMF|Standard|74": {
-   "id": "105138",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 74,
-   "rating": "74.76",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
   "paraguay|angel romero|RWF|Standard|72": {
    "id": "48009",
    "type": "Standard",
@@ -44897,15 +44843,6 @@
    "status": "confirmed",
    "t": "2026-12-03"
   },
-  "thailand|anan yodsangwal|LMF|Standard|66": {
-   "id": "155552",
-   "type": "Standard",
-   "ovr": 66,
-   "max": 66,
-   "rating": "66.41",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
   "thailand|anon amornlerdsak|AMF|Standard|67": {
    "id": "108198",
    "type": "Standard",
@@ -45133,15 +45070,6 @@
    "status": "confirmed",
    "t": "2026-11-26"
   },
-  "thailand|marco ballini|CB|Standard|66": {
-   "id": "125104",
-   "type": "Standard",
-   "ovr": 66,
-   "max": 66,
-   "rating": "66.51",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
   "thailand|narubadin weerawatnodom|RB|Standard|68": {
    "id": "57100",
    "type": "Standard",
@@ -45188,15 +45116,6 @@
    "status": "confirmed",
    "t": "2026-12-04"
   },
-  "thailand|pathompon charoenrattanapirom|RMF|Standard|65": {
-   "id": "125526",
-   "type": "Standard",
-   "ovr": 65,
-   "max": 65,
-   "rating": "65.95",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
   "thailand|patiwat khammai|GK|Standard|68": {
    "id": "125550",
    "type": "Standard",
@@ -45212,15 +45131,6 @@
    "ovr": 66,
    "max": 66,
    "rating": "66.15",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
-  "thailand|pawee tanthatemee|CB|Standard|66": {
-   "id": "16902301",
-   "type": "Standard",
-   "ovr": 66,
-   "max": 66,
-   "rating": "66.62",
    "status": "confirmed",
    "t": "2026-12-13"
   },
@@ -45350,15 +45260,6 @@
    "status": "confirmed",
    "t": "2026-12-04"
   },
-  "thailand|siroch chatthong|LWF|Standard|64": {
-   "id": "116271",
-   "type": "Standard",
-   "ovr": 64,
-   "max": 64,
-   "rating": "64.57",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
   "thailand|sivakorn tiatrakul|AMF|Standard|68": {
    "id": "112152",
    "type": "Standard",
@@ -45412,15 +45313,6 @@
    "rating": "67.38",
    "status": "confirmed",
    "t": "2026-12-04"
-  },
-  "thailand|surachat sareepim|RMF|Standard|63": {
-   "id": "16902672",
-   "type": "Standard",
-   "ovr": 63,
-   "max": 63,
-   "rating": "63.88",
-   "status": "confirmed",
-   "t": "2026-12-13"
   },
   "thailand|suriya singmui|LB|Standard|65": {
    "id": "125527",
@@ -46449,15 +46341,6 @@
    "status": "confirmed",
    "t": "2026-12-13"
   },
-  "turkiye|ilhan fakılı|LWF|Standard|69": {
-   "id": "169460",
-   "type": "Standard",
-   "ovr": 69,
-   "max": 69,
-   "rating": "69.35",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
   "turkiye|irfan can kahveci|RWF|Standard|74": {
    "id": "121006",
    "type": "Standard",
@@ -46768,15 +46651,6 @@
    "rating": "71.08",
    "status": "confirmed",
    "t": "2026-12-09"
-  },
-  "turkiye|taylan antalyalı|DMF|Standard|69": {
-   "id": "124824",
-   "type": "Standard",
-   "ovr": 69,
-   "max": 69,
-   "rating": "69.75",
-   "status": "confirmed",
-   "t": "2026-12-13"
   },
   "turkiye|tayyip talha sanuc|CB|Standard|69": {
    "id": "121102",
