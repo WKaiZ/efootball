@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER             POS  RATING  NO.
   CF    Alonso Martínez    CF    74.47  #12
@@ -30,3 +32,37 @@ Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
   WILD  Kenneth Vargas     CF    68.60  #7
   WILD  Kevin Chamorro     GK    68.32  #18
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    Manfred Ugalde     CF    72.65  #9
+  LWF   Andy Rojas         LWF   67.15  #7
+  RWF   Josimar Alcócer    RWF   67.90  #10
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Julio Cascante     CB    70.74  #6
+  CB    VACANT
+  RB    VACANT
+  GK    Alexandre Lezcano  GK    67.79  #18
+
+Substitutes:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER             POS  RATING  NO.
+  WILD  VACANT

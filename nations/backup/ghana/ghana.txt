@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                  POS  RATING  NO.
   CF    Iñaki Williams          CF    95.32  #19
@@ -29,3 +31,41 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
   WILD  Emmanuel Gyasi          LWF   73.29  #25
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Mohammed Kudus          RMF   95.03  #20
+  LWF   Iñaki Williams          RWF   94.93  #19
+  RWF   Antoine Semenyo         RWF   95.82  #11
+  AMF   VACANT
+  CMF   Caleb Yirenkyi          CMF   71.64  #3
+  DMF   Salis Abdul Samed       DMF   71.38  #21
+  LB    VACANT
+  CB    Derrick Luckassen       CB    72.31  #23
+  CB    Jonas Adjetey           CB    72.14  #4
+  RB    Lawrence Agyekum        CMF   67.36  #15
+  GK    Joseph Anang            GK    68.28  #12
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Jordan Ayew             CF    71.32  #9
+  LWF   Joseph Paintsil         LWF   76.12  #13
+  RWF   Abdul Fatawu            RWF   72.24  #7
+  AMF   Kamaldeen Sulemana      LWF   72.54  #22
+  CMF   Ronald Donkor           CMF   71.22  #5
+  DMF   Ibrahim Sulemana        DMF   71.00  #8
+  LB    VACANT
+  CB    Nicholas Opoku          CB    69.82  #18
+  CB    Nathaniel Adjei         CB    69.52  #26
+  RB    Kingsley Schindler      RWF   68.14  #14
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  Ibrahim Osman           RWF   71.74  #16
+  WILD  Mohammed Fuseini        CF    70.64  #17
+  WILD  Prince Adu              CF    70.53  #25
+  WILD  Rockson Yeboah          CB    69.39  #2
+  WILD  Stephan Ambrosius       CB    68.45  #24

@@ -16,8 +16,19 @@ class PruneConsideredCardsTest(unittest.TestCase):
             with self.subTest(group=group):
                 self.assertLessEqual({"starter", "bench", "wildcard"}, self.considered(group))
 
-    def test_reserve_keeps_the_same_cards_as_backup(self):
-        self.assertEqual(self.considered("reserve"), self.considered("backup"))
+    def test_each_extra_squad_keeps_more_cards(self):
+        kept = {}
+        for group in ("reserve", "backup", "challenger", "contender"):
+            roster = Roster()
+            number = 0
+            for slot in ("CF", "LWF", "RWF", "AMF", "CMF", "DMF", "LB", "CB", "CB", "RB", "GK"):
+                for rating in (80.0, 75.0, 70.0, 65.0, 60.0, 55.0, 50.0):
+                    number += 1
+                    roster.card(f"p{number}", slot, rating, numbers=[number])
+            kept[group] = {pid for pid, _position in _considered_cards(roster.conn, roster.roles(), group)}
+        self.assertLess(kept["reserve"], kept["backup"])
+        self.assertLess(kept["backup"], kept["challenger"])
+        self.assertLess(kept["challenger"], kept["contender"])
 
 
 if __name__ == "__main__":

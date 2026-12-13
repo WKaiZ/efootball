@@ -47,6 +47,9 @@ MANUAL_ID_OVERRIDES = {
         "roberto fernandez": {"player_id": "598101", "preserve_name": True},
         "moises villarroel": {"player_id": "431863", "preserve_name": True},
     },
+    "cameroon": {
+        "germain miller": {"player_id": "1323788", "preserve_name": True},
+    },
     "brazil": {
         "alex": {"player_id": "18537", "preserve_name": True},
         "lucas perri": {"player_id": "352041", "preserve_name": True},
@@ -80,7 +83,9 @@ MANUAL_ID_OVERRIDES = {
         "paulinho": {"player_id": "428791", "preserve_name": True},
         "alex sandro": {"player_id": "79960", "preserve_name": True},
         "rafael": {"player_id": "68097", "preserve_name": True},
-        "otavio": {"player_id": "997947", "preserve_name": True},
+        "otavio": {
+            "GK": {"player_id": "997947", "preserve_name": True},
+        },
         "danilo santos": {"player_id": "808509", "preserve_name": True},
         "serginho": {"player_id": "5819", "preserve_name": True},
     },
@@ -133,7 +138,9 @@ MANUAL_ID_OVERRIDES = {
         "cristhian gutierrez": {"player_id": "385104", "preserve_name": True},
     },
     "cote-divoire": {
-        "mohamed kone": {"player_id": "911985", "preserve_name": True},
+        "mohamed kone": {
+            "GK": {"player_id": "911985", "preserve_name": True},
+        },
         "junior diaz": {"player_id": "1009596", "preserve_name": True},
     },
     "ecuador": {
@@ -163,9 +170,13 @@ MANUAL_ID_OVERRIDES = {
         "richard rios": {"player_id": "735573", "preserve_name": True},
         "luis suarez": {"player_id": "424784", "preserve_name": True},
         "yeimar gomez andrade": {"player_id": "343359", "preserve_name": True},
-        "juan mosquera": {"player_id": "659826", "preserve_name": True},
+        "juan mosquera": {
+            "RB": {"player_id": "659826", "preserve_name": True},
+        },
         "carlos cuesta": {"player_id": "474589", "preserve_name": True},
-        "andres mosquera": {"player_id": "100379", "preserve_name": True},
+        "andres mosquera": {
+            "GK": {"player_id": "100379", "preserve_name": True},
+        },
         "sebastian gomez": {"player_id": "570522", "preserve_name": True},
     },
     "senegal": {
@@ -262,6 +273,10 @@ MANUAL_ID_OVERRIDES = {
         "sayed ahmed jaafar": {"player_id": "63346", "preserve_name": True},
     },
     "korea-republic": {
+        "sim sang-min": {"player_id": "261407", "preserve_name": True},
+        "seo myung-guan": {"player_id": "1087486", "preserve_name": True},
+        "lee gyu-seong": {"player_id": "389181", "preserve_name": True},
+        "noh gyeong-ho": {"player_id": "842229", "preserve_name": True},
         "bong-soo kim": {"player_id": "782763", "preserve_name": True},
         "tae-hwan kim": {"player_id": "156009", "preserve_name": True},
         "tae-hyeon kim": {
@@ -296,6 +311,7 @@ MANUAL_ID_OVERRIDES = {
         "joao pedro": {"player_id": "632164", "preserve_name": True},
     },
     "paraguay": {
+        "alejandro romero": {"player_id": "355817", "preserve_name": True},
         "diego gomez": {"player_id": "996897", "preserve_name": True},
         "juan caceres": {"player_id": "756494", "preserve_name": True},
         "fernando martinez": {"DMF": {"player_id": "415845", "preserve_name": True}},
@@ -391,12 +407,14 @@ PLAYER_NAME_ALIASES = {
         ("Rasmus Nissen Kristensen", "Rasmus Kristensen"),
     ],
     "egypt": [
+        ("El Mahdi Soliman", "Mahdy Soliman"),
         ("Oufa Shobeir", "Mostafa Shoubir", "Mostafa Shobeir"),
     ],
     "france": [
         ("Junior Kroupi", "Eli Junior Kroupi", "Elie Junior Kroupi"),
     ],
     "greece": [
+        ("Anastasios Douvikas", "Tasos Douvikas"),
         ("Konstantinos Tsimikas", "Kostas Tsimikas"),
     ],
     "japan": [
@@ -408,6 +426,9 @@ PLAYER_NAME_ALIASES = {
     ],
     "uruguay": [
         ("Juan Rodríguez Vega", "Juan Rodríguez"),
+    ],
+    "thailand": [
+        ("Kampol Pathomakkakul", "Kampol Pathom-Attakul"),
     ],
     "vietnam": [
         ("Kyle Colonna", "Lương Chí Khải", "Luong Chi Khai"),
@@ -448,6 +469,7 @@ PLAYER_NAME_ALIASES = {
     ],
     "uzbekistan": [
         ("Odildzhon Khamrobekov", "Odiljon Xamrobekov"),
+        ("Dilshod Murtozoev", "Dilshod Murtazayev"),
     ],
     "gabon": [
         ("Michel Mboula", "Urie-Michel Mboula"),
@@ -486,9 +508,18 @@ PLAYER_NAME_ALIASES = {
     "qatar": [
         ("Homam Al-Amin", "Homam Ahmed", "Homam Elamin", "Homam Elamin Mohamed Ahmed"),
     ],
+    "cote-divoire": [
+        ("Patrick Zabi", "Zabi Gueu"),
+    ],
+    "ukraine": [
+        ("Gennadiy Synchuk", "Hennadii Synchuk"),
+    ],
 }
 
 ESPN_EVENT_PLAYER_NAME_OVERRIDES = {
+    "401927177": {
+        "sulemana": "ibrahim sulemana",
+    },
     "401927178": {
         "domingos": "domingos andrade",
     },

@@ -89,7 +89,7 @@ Substitutes:
   RWF   Luiz Henrique       RWF   95.39  #21
   AMF   Alex                AMF   96.90  #7
   CMF   Douglas Luiz        CMF   94.12  #8
-  DMF   Otávio              DMF   74.01  #12
+  DMF   Gerson              CMF   76.67  #19
   LB    Carlos Augusto      LB    93.88  #25
   CB    Léo Ortiz           CB    93.99  #14
   CB    David Luiz          CB    74.69  #4
@@ -99,3 +99,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
   WILD  Roberto Carlos      LMF   98.13  #6
+
+Fourth Squad
+
+Starters:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Raphinha            CF    97.26  #7
+  LMF   Neymar              LMF   99.62  #10
+  RWF   Estêvão             RWF   94.39  #11
+  AMF   Matheus Cunha       AMF   96.23  #9
+  CMF   Andreas Pereira     CMF   93.34  #24
+  DMF   Allan               DMF   93.02  #5
+  LB    Alex Telles         LB    93.43  #6
+  CB    Murilo              CB    93.99  #3
+  CB    Lucas Beraldo       CB    93.98  #15
+  RB    Vanderson           RB    94.01  #13
+  GK    Fábio               GK    93.98  #21
+
+Substitutes:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Igor Thiago         CF    95.90  #25
+  LMF   Vinicius Junior     LMF   97.46  #20
+  RWF   Rayan               RWF   94.04  #26
+  AMF   Lucas Paquetá       AMF   94.98  #8
+  CMF   João Gomes          CMF   77.74  #18
+  DMF   Fabinho             DMF   77.35  #17
+  LB    Mauro Júnior        LB    77.37  #16
+  CB    Diego Carlos        CB    76.42  #14
+  CB    Lucas Veríssimo     CB    75.98  #22
+  RB    Emerson Royal       RB    75.94  #2
+  GK    Ederson Moraes      GK    78.44  #23
+
+Wildcard:
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  Pedro               CF    95.37  #19

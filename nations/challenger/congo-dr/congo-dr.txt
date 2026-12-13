@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
   WILD  Oscar Kabwit            RMF   67.22  #14
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Yannick Bolasie         CF    72.07  #11
+  LWF   VACANT
+  RWF   VACANT
+  AMF   Mario Stroeykens        AMF   71.26  #10
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    Jeremy Ngakia           RB    70.40  #9
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Joel Beya               CF    66.63  #19
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  VACANT

@@ -16,6 +16,7 @@ from fetch_game_data import (
     load_player_id_map, parse_line, replace_country_game_data, resolve_players_file, resolve_row_id
 )
 from gameplan import compare
+from gameplan.constants import SUB_WING_SLOTS
 from gameplan.snapshot import parse_squad_text
 from jersey_fetch import lineup
 from jersey_fetch.names import normalize_name
@@ -285,7 +286,8 @@ class Search:
         else:
             cards = cardfetch.ranked_cards(self.country, None if everywhere else want,
                                            label="all positions" if everywhere else "/".join(want))
-        return current_iter(self.country, cards, want)
+        known = cardfetch.known_cards(self.country, want)
+        return current_iter(self.country, heapq.merge(cards, known, key=lambda c: -c["ovr"]), want)
 
     def efhub_entry(self, card):
         cid = (str(card["id"]), card.get("pos"), card["ovr"])
@@ -632,7 +634,10 @@ class Search:
         kinds = TIERS if t["section"] == "substitutes" else TIERS[:2]
         if positions == ["GK"] and not self.outfield_gk_familiarity:
             kinds = ("main",)
-        return [(k, positions) for k in kinds]
+        out = [(k, positions) for k in kinds]
+        if t["section"] == "substitutes" and t["slot"] in SUB_WING_SLOTS:
+            out.insert(1, ("main", ["SS"]))
+        return out
 
     @cached_property
     def outfield_gk_familiarity(self):

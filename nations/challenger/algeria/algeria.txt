@@ -58,7 +58,7 @@ Substitutes:
   DMF   Yacine Titraoui        CMF   73.01  #24
   LB    VACANT
   CB    Ramiz Zerrouki         CMF   71.34  #6
-  CB    VACANT
+  CB    Mohamed Amine Tougai   CB    65.77  #4
   RB    Kevin Van Den Kerkhof  RB    71.42  #23
   GK    Oussama Benbout        GK    65.67  #16
 
@@ -66,4 +66,37 @@ Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
   WILD  Ilan Kebbal            AMF   71.63  #21
   WILD  Ibrahim Maza           CF    71.51  #30
-  WILD  Mounsef Bakrar         CF    70.79  #22
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Mounsef Bakrar         CF    70.79  #22
+  LWF   Billal Brahimi         LWF   71.11  #15
+  RWF   Rafik Guitane          RWF   71.26  #17
+  AMF   Mehdi Léris            RMF   71.45  #12
+  CMF   Adil Bourabaa          CMF   69.62  #26
+  DMF   VACANT
+  LB    Mehdi Dorval           LMF   72.09  #3
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    Melvin Mastil          GK    63.93  #1
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Redouane Berkane       CF    70.25  #18
+  LWF   VACANT
+  RWF   Farès Ghedjemis        RWF   67.69  #25
+  AMF   Mehdi Merghem          RMF   68.83  #21
+  CMF   Ahmed Kendouci         CMF   67.84  #14
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  VACANT

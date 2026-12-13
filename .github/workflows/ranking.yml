@@ -2,7 +2,7 @@ name: Update FIFA nation ranking
 
 on:
   schedule:
-    - cron: "0 12 31 3 *"
+    - cron: "0 13 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,9 +18,8 @@ jobs:
     timeout-minutes: 360
     outputs:
       updated: ${{ steps.ranking.outputs.updated }}
-      schedule_changed: ${{ steps.ranking.outputs.schedule_changed }}
       ranking_date: ${{ steps.ranking.outputs.ranking_date }}
-      scheduled_at: ${{ steps.ranking.outputs.scheduled_at }}
+      next_update: ${{ steps.ranking.outputs.next_update }}
       nations: ${{ steps.ranking.outputs.nations }}
     steps:
       - uses: actions/checkout@v4
@@ -85,18 +84,19 @@ jobs:
             exit 1
           fi
 
-      - name: Stage ranking, schedule, and nation updates
-        if: steps.ranking.outputs.updated == 'true' || steps.ranking.outputs.schedule_changed == 'true'
-        run: git add nations pes.db cache data .github/workflows/ranking.yml
+      - name: Stage ranking and nation updates
+        if: steps.ranking.outputs.updated == 'true'
+        run: git add nations pes.db cache data
 
-      - name: Save ranking and next scheduled check
-        if: steps.ranking.outputs.updated == 'true' || steps.ranking.outputs.schedule_changed == 'true'
+      - name: Save ranking and nation updates
+        if: steps.ranking.outputs.updated == 'true'
         uses: ./.github/actions/commit-push
         with:
-          message: "chore: schedule FIFA ranking check (${{ steps.ranking.outputs.scheduled_at }})"
+          message: "chore: update FIFA ranking (${{ steps.ranking.outputs.ranking_date }})"
 
       - name: Summarize unchanged ranking
         if: steps.ranking.outputs.updated != 'true'
         env:
-          SCHEDULED_AT: ${{ steps.ranking.outputs.scheduled_at }}
-        run: echo "No new FIFA ranking was published. Next check: $SCHEDULED_AT." >> "$GITHUB_STEP_SUMMARY"
+          NEXT_UPDATE: ${{ steps.ranking.outputs.next_update }}
+        run: |
+          echo "No new FIFA ranking was published. Next FIFA update: $NEXT_UPDATE." >> "$GITHUB_STEP_SUMMARY"

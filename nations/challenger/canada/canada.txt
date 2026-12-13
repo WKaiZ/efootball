@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                   POS  RATING  NO.
   WILD  Thomas Hasal             GK    70.07  #42
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Theo Bair                CF    69.62  #11
+  LWF   Kwasi Poku               CF    68.84  #26
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    Zorhan Bassong           LB    70.33  #14
+  CB    Alfie Jones              CB    71.12  #3
+  CB    Jamie Knight-Lebel       CB    67.41  #4
+  RB    VACANT
+  GK    Jonathan Sirois          GK    71.55  #18
+
+Substitutes:
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Stephen Afrifa           CF    67.88  #17
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    Richard Chukwu           LB    65.16  #15
+  CB    Stefan Cebara            CB    66.35  #19
+  CB    VACANT
+  RB    VACANT
+  GK    Tom McGill               GK    69.89  #16
+
+Wildcard:
+  SLOT  PLAYER                   POS  RATING  NO.
+  WILD  VACANT

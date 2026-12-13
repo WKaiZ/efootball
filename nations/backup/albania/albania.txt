@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER            POS  RATING  NO.
   CF    Myrto Uzuni       CF    74.49  #11
@@ -25,6 +27,40 @@ Substitutes:
   CB    Bujar Pllana      CB    69.66  #26
   RB    VACANT
   GK    Simon Simoni      GK    65.59  #1
+
+Wildcard:
+  SLOT  PLAYER            POS  RATING  NO.
+  WILD  VACANT
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER            POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   Jasir Asani       RWF   72.13  #9
+  AMF   Valon Ahmedi      AMF   64.94  #11
+  CMF   Medon Berisha     CMF   70.64  #16
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    Alain Taho        GK    63.87  #12
+
+Substitutes:
+  SLOT  PLAYER            POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
 
 Wildcard:
   SLOT  PLAYER            POS  RATING  NO.

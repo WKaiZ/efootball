@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER             POS  RATING  NO.
   CF    Louis Munteanu     CF    73.22  #9
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
   WILD  Horațiu Moldovan   GK    71.50  #16
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    Daniel Bîrligea    CF    70.92  #9
+  LWF   Ianis Stoica       LWF   70.27  #14
+  RWF   VACANT
+  AMF   Darius Olaru       AMF   70.34  #7
+  CMF   VACANT
+  DMF   Adrian Șut         DMF   71.14  #8
+  LB    Andrei Borza       LB    70.19  #15
+  CB    Adrian Rus         CB    70.52  #4
+  CB    Mihai Popescu      CB    70.10  #3
+  RB    Deian Sorescu      RB    71.47  #23
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    VACANT
+  LWF   Valentin Mihăilă   LWF   70.24  #13
+  RWF   Enes Sali          LWF   69.96  #16
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    Kevin Ciubotaru    LB    65.16  #11
+  CB    Lisav Eissat       CB    68.60  #5
+  CB    VACANT
+  RB    Andrei Coubiș      RB    68.05  #24
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER             POS  RATING  NO.
+  WILD  Tony Strata        RB    65.87  #2

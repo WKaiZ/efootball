@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                POS  RATING  NO.
   WILD  VACANT
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    VACANT
+  LWF   Tshepang Moremi       LWF   68.66  #8
+  RWF   VACANT
+  AMF   Mduduzi Shabalala     AMF   60.63  #26
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Tylon Smith           CB    64.02  #2
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    VACANT
+  LWF   Oswin Appollis        LMF   70.01  #7
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  VACANT

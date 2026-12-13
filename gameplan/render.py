@@ -1,5 +1,7 @@
 import unicodedata
 
+from gameplan.squads import SQUAD_NAMES
+
 
 def order_cb_pairs_by_rating(pairs):
     cb_indices = [i for i, (slot, _assignment) in enumerate(pairs) if slot == "CB"]
@@ -30,13 +32,13 @@ def format_squad(starter_asg, sub_asg, wildcard_asgs, slots):
     return lines
 
 
-def squad_lines(squads, group, squad_names=("First", "Second", "Third")):
+def squad_lines(squads, group):
     if len(squads) > 1:
         lines = []
         for i, (slots, st, sb, wc) in enumerate(squads):
             if i:
                 lines.append("")
-            lines.extend([f"{squad_names[i]} Squad", ""])
+            lines.extend([f"{SQUAD_NAMES[i]} Squad", ""])
             lines.extend(format_squad(st, sb, wc, slots))
         return lines
     slots, st, sb, wc = squads[0]

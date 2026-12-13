@@ -187,16 +187,16 @@ class MultiSquadTest(unittest.TestCase):
         roster.card("star", "CF", 99.0, "Epic", numbers=[9], name="Star")
         roster.card("star", "AMF", 97.0, "Epic", name="Star")
         roster.card("cf2", "CF", 80.0, numbers=[19], name="Backup Nine")
-        first, second = roster.draft("challenger")
+        first, second = roster.draft("backup")
         self.assertEqual(names_at(first.starters, "CF"), ["Star"])
         self.assertEqual(names_at(second.starters, "AMF"), ["Star"])
         self.assertNotIn("Star", names_at(second.starters, "CF") + names_at(second.substitutes, "CF"))
 
     def test_squad_counts_per_group(self):
         roster = filler(Roster())
-        self.assertEqual(len(roster.draft("contender")), 3)
-        self.assertEqual(len(roster.draft("challenger")), 2)
-        self.assertEqual(len(roster.draft("backup")), 1)
+        self.assertEqual(len(roster.draft("contender")), 4)
+        self.assertEqual(len(roster.draft("challenger")), 3)
+        self.assertEqual(len(roster.draft("backup")), 2)
         self.assertEqual(len(roster.draft("reserve")), 1)
 
 

@@ -67,3 +67,37 @@ Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
   WILD  Jakub Slowik           GK    70.88  #12
   WILD  Oskar Pietuszewski     LWF   64.69  #21
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   Jakub Kaluzinski       DMF   68.46  #6
+  LB    VACANT
+  CB    Patryk Peda            CB    69.32  #5
+  CB    VACANT
+  RB    VACANT
+  GK    Kacper Tobiasz         GK    67.88  #22
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  VACANT

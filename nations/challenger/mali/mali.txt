@@ -37,7 +37,7 @@ Second Squad
 Starters:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Sékou Koïta          CF    73.37  #20
-  LWF   Adama Traoré         RWF   71.11  #14
+  LWF   Mamadou Camara       LWF   66.77  #9
   RWF   Lassine Sinayoko     RWF   71.66  #17
   AMF   VACANT
   CMF   Ibrahima Sissoko     CMF   72.74  #6
@@ -50,18 +50,55 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER               POS  RATING  NO.
-  CF    Ibrahima Koné        CF    71.51  #9
-  LWF   Mamadou Camara       CF    68.29  #2
-  RWF   Mamadou Doumbia      CF    68.65  #8
+  CF    Ibrahima Koné        CF    71.51  #95
+  LWF   Mamadou Doumbia      CF    68.65  #8
+  RWF   Adama Traoré         RWF   71.11  #7
   AMF   Ismaila Coulibaly    CMF   70.85  #13
   CMF   Lassana Coulibaly    CMF   71.20  #11
   DMF   Aliou Dieng          DMF   74.23  #23
   LB    VACANT
   CB    Cheick Oumar Konaté  RB    69.35  #24
-  CB    Nathan Gassama       CB    65.62  #4
+  CB    Nathan Gassama       CB    65.62  #14
   RB    Fodé Doucouré        RB    69.94  #19
   GK    VACANT
 
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
   WILD  Moussa Diakité       DMF   70.21  #12
+  WILD  Amady Camara         CF    67.71  #4
+  WILD  Gaoussou Diakité     CF    67.01  #27
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Mamadou Camara       CF    68.29  #9
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Adama Camara         CMF   72.62  #19
+  DMF   Diadié Samassékou    DMF   73.27  #8
+  LB    Massadio Haïdara     LB    71.24  #6
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    Lassine Diarra       GK    66.51  #22
+
+Substitutes:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Mahamadou Doucouré   CF    66.10  #20
+  LWF   VACANT
+  RWF   VACANT
+  AMF   Boubacar Traoré      DMF   71.36  #24
+  CMF   Rominigue Kouamé     CMF   70.41  #5
+  DMF   Ibrahima Sissoko     DMF   72.07  #11
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER               POS  RATING  NO.
+  WILD  Ousmane Diakité      DMF   70.09  #17
+  WILD  Mahamadou Doumbia    CMF   68.42  #18

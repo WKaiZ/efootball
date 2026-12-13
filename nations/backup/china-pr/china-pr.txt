@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER           POS  RATING  NO.
   CF    Yuning Zhang     CF    70.39  #7
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER           POS  RATING  NO.
   WILD  Liangming Lin    LMF   70.18  #11
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER           POS  RATING  NO.
+  CF    VACANT
+  LWF   Yongjing Cao     RMF   70.40  #19
+  RWF   Ruofan Liu       RWF   69.39  #26
+  AMF   Jiwen Kuai       AMF   67.43  #17
+  CMF   Haoyang Xu       CMF   69.65  #7
+  DMF   Haijian Wang     DMF   70.20  #13
+  LB    Yupeng He        RB    68.37  #18
+  CB    Shaocong Wu      CB    69.83  #23
+  CB    Linpeng Zhang    CB    69.44  #5
+  RB    Shenchao Wang    RB    69.68  #4
+  GK    Jiaqi Han        GK    70.33  #1
+
+Substitutes:
+  SLOT  PLAYER           POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   Xin Xu           DMF   68.53  #8
+  LB    VACANT
+  CB    Umidjan Yusup    CB    67.71  #25
+  CB    VACANT
+  RB    Huan Fu          RB    68.15  #14
+  GK    Zhen Ma          GK    69.84  #30
+
+Wildcard:
+  SLOT  PLAYER           POS  RATING  NO.
+  WILD  Zhen Wei         GK    67.86  #3

@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER           POS  RATING  NO.
   CF    Choco Lozano     CF    73.42  #9
@@ -23,10 +25,43 @@ Substitutes:
   LB    Franklin Flores  LB    67.68  #13
   CB    Luis Vega        CB    68.14  #4
   CB    Julián Martínez  CB    67.31  #19
-  RB    VACANT
+  RB    Luis Crisanto    RB    65.56  #26
   GK    Luis López       GK    68.16  #22
 
 Wildcard:
   SLOT  PLAYER           POS  RATING  NO.
   WILD  Yustin Arboleda  CF    69.15  #21
-  WILD  Dereck Moncada   RWF   67.82  #18
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER           POS  RATING  NO.
+  CF    Jorge Benguché   CF    68.93  #11
+  LWF   VACANT
+  RWF   Dereck Moncada   RWF   67.82  #18
+  AMF   VACANT
+  CMF   Carlos Pineda    CMF   66.97  #19
+  DMF   VACANT
+  LB    VACANT
+  CB    Getsel Montes    CB    66.85  #15
+  CB    VACANT
+  RB    VACANT
+  GK    Luis Ortiz       GK    66.33  #22
+
+Substitutes:
+  SLOT  PLAYER           POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   Alexy Vega       RWF   67.28  #14
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER           POS  RATING  NO.
+  WILD  VACANT

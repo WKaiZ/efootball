@@ -67,3 +67,37 @@ Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
   WILD  Declan John             LB    69.47  #13
   WILD  Jayden Lienou           LB    63.12  #27
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  VACANT

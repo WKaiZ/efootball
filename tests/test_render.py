@@ -4,7 +4,7 @@ from gameplan.compare import worse_slots
 from gameplan.snapshot import parse_squad_text, render_snapshot, snapshot_from_squads
 from tests.support import Roster
 
-EXPECTED_BACKUP = """Starters:
+EXPECTED_RESERVE = """Starters:
   SLOT  PLAYER         POS  RATING  NO.
   CF    Nine           CF    96.10  #9
   LWF   Left Wing      LWF   74.00  #11
@@ -37,7 +37,21 @@ Wildcard:
   WILD  VACANT
 """
 
-EXPECTED_RESERVE = EXPECTED_BACKUP
+VACANT_SQUAD = """Starters:
+  SLOT  PLAYER         POS  RATING  NO.
+{slots}
+
+Substitutes:
+  SLOT  PLAYER         POS  RATING  NO.
+{slots}
+
+Wildcard:
+  SLOT  PLAYER         POS  RATING  NO.
+  WILD  VACANT
+""".format(slots="\n".join(f"  {slot:<6}VACANT" for slot in (
+    "CF", "LWF", "RWF", "AMF", "CMF", "DMF", "LB", "CB", "CB", "RB", "GK")))
+
+EXPECTED_BACKUP = f"First Squad\n\n{EXPECTED_RESERVE}\nSecond Squad\n\n{VACANT_SQUAD}"
 
 
 def fixture_roster():
@@ -71,10 +85,10 @@ def players_rows(roster):
 
 
 class RenderFixtureTest(unittest.TestCase):
-    def test_backup_squad_matches_expected_fixture(self):
+    def test_backup_renders_two_squads(self):
         self.assertEqual(fixture_roster().render("backup"), EXPECTED_BACKUP)
 
-    def test_reserve_squad_renders_a_full_squad(self):
+    def test_reserve_renders_one_full_squad(self):
         self.assertEqual(fixture_roster().render("reserve"), EXPECTED_RESERVE)
 
     def test_unchanged_roster_redrafts_to_the_same_text_and_no_worse_slots(self):
@@ -89,6 +103,17 @@ class RenderFixtureTest(unittest.TestCase):
         for group, text in (("backup", EXPECTED_BACKUP), ("reserve", EXPECTED_RESERVE)):
             parsed = parse_squad_text(text, players_rows(roster), country="testland", group=group)
             self.assertEqual(render_snapshot(parsed), text)
+
+    def test_every_group_renders_and_parses_back_with_its_squad_names(self):
+        roster = fixture_roster()
+        names = ["First", "Second", "Third", "Fourth"]
+        for group, count in (("contender", 4), ("challenger", 3), ("backup", 2), ("reserve", 1)):
+            with self.subTest(group=group):
+                text = roster.render(group)
+                parsed = parse_squad_text(text, players_rows(roster), country="testland")
+                self.assertEqual([squad["name"] for squad in parsed["squads"]], names[:count])
+                self.assertEqual(parsed["group"], group)
+                self.assertEqual(render_snapshot(parsed), text)
 
     def test_removed_player_shows_up_as_worse_slot(self):
         roster = fixture_roster()

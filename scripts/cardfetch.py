@@ -359,6 +359,16 @@ def list_status(country, card_id):
     return "standard", card, None
 
 
+def known_cards(country, positions):
+    nation, latest = norm(country), {}
+    for cid, observations in _list_index()[0].items():
+        mine = [(at, card) for at, availability, owner, card in observations
+                if owner == nation and availability == "standard"]
+        if mine:
+            latest[cid] = max(mine, key=lambda o: o[0])[1]
+    return sorted((c for c in latest.values() if c["pos"] in positions), key=lambda c: -c["ovr"])
+
+
 def cached_search(name, pos, availability="standard", min_interval=None, refresh=False):
     if availability not in AVAILABILITY:
         raise ValueError(f"availability must be one of {AVAILABILITY}")

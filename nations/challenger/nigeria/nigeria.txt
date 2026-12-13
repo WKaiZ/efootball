@@ -67,3 +67,37 @@ Wildcard:
   SLOT  PLAYER                POS  RATING  NO.
   WILD  Tolu Arokodare        CF    74.13  #10
   WILD  Ebenezer Akinsanmiro  CMF   68.76  #26
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Ademola Lookman       SS    95.12  #7
+  LWF   Emmanuel Dennis       CF    72.26  #13
+  RWF   VACANT
+  AMF   Alex Iwobi            AMF   93.21  #17
+  CMF   Tochukwu Nnadi        CMF   67.16  #18
+  DMF   VACANT
+  LB    Isaac James           LB    65.77  #14
+  CB    Gabriel Osho          CB    70.33  #6
+  CB    VACANT
+  RB    VACANT
+  GK    Amas Obasogie         GK    65.47  #16
+
+Substitutes:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Taiwo Awoniyi         CF    75.88  #19
+  LWF   Cyriel Dessers        CF    73.42  #9
+  RWF   Akor Adams            CF    73.45  #22
+  AMF   VACANT
+  CMF   Kingsley Sokari       CF    65.74  #8
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  Umar Abubakar         CF    64.11  #11

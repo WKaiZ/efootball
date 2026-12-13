@@ -44,7 +44,7 @@ Starters:
   DMF   Sam Morsy           DMF   72.21  #6
   LB    Karim Hafez         LB    70.56  #15
   CB    Mohamed Ismail      CB    70.64  #28
-  CB    Omar Fayed          CB    67.47  #2
+  CB    Khaled Sobhi        CB    70.51  #2
   RB    Ahmed Eid           RB    69.68  #3
   GK    Mohamed Alaa        GK    71.48  #26
 
@@ -68,3 +68,37 @@ Wildcard:
   WILD  Gabaski             GK    70.33  #23
   WILD  Salah Mohsen        CF    69.26  #19
   WILD  El Mahdi Soliman    GK    68.99  #21
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   Mohamed Salah       AMF   95.46  #10
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Omar Fayed          CB    67.47  #2
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  VACANT

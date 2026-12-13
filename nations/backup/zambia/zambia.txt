@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                POS  RATING  NO.
   CF    Patson Daka           CF    74.30  #20
@@ -16,15 +18,49 @@ Substitutes:
   SLOT  PLAYER                POS  RATING  NO.
   CF    Jack Lahne            CF    68.12  #7
   LWF   Chipyoka Songa        LWF   65.40  #11
-  RWF   Kennedy Musonda       CF    66.94  #19
-  AMF   VACANT
+  RWF   Pascal Phiri          RWF   63.53  #23
+  AMF   David Simukonda       AMF   62.92  #28
   CMF   Miguel Chaiwa         CMF   68.38  #5
   DMF   Joseph Liteta         DMF   66.07  #26
-  LB    David Hamansenya      LB    64.04  #22
+  LB    Obino Chisala         LB    65.22  #3
   CB    Dominic Chanda        CB    67.89  #21
   CB    Frankie Musonda       CB    67.17  #4
-  RB    Gift Prosper Mphande  CB    66.82  #23
+  RB    Gift Prosper Mphande  CB    66.82  #24
   GK    Willard Mwanza        GK    64.26  #1
+
+Wildcard:
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  Kennedy Musonda       CF    66.94  #19
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Kingstone Mutandwa    CF    65.69  #7
+  LWF   Joseph Sabobo         LWF   62.95  #11
+  RWF   VACANT
+  AMF   Given Kalusa          AMF   62.61  #14
+  CMF   Owen Tembo            DMF   65.74  #25
+  DMF   Miguel Chaiwa         DMF   66.89  #5
+  LB    David Hamansenya      LB    64.04  #22
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    Francis Mwansa        GK    63.97  #1
+
+Substitutes:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Eliya Mandanji        CF    63.44  #27
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
 
 Wildcard:
   SLOT  PLAYER                POS  RATING  NO.

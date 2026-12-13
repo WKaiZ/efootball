@@ -65,3 +65,39 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
   WILD  Okan Kocuk           GK    71.68  #23
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Kenan Yıldız         LMF   94.30  #11
+  LWF   Aral Şimşir          LWF   74.26  #21
+  RWF   Arda Güler           RMF   96.00  #8
+  AMF   Emre Kılınç          LWF   72.15  #19
+  CMF   Berkan Kutlu         CMF   71.32  #18
+  DMF   Demir Ege Tıknaz     DMF   72.49  #25
+  LB    Yasin Özcan          LB    69.65  #14
+  CB    Kaan Ayhan           CB    71.87  #22
+  CB    Cenk Özkacar         CB    71.37  #4
+  RB    Ömer Ali Şahiner     RB    70.15  #6
+  GK    Altay Bayındır       GK    72.46  #1
+
+Substitutes:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Umut Nayir           CF    71.27  #9
+  LWF   Ahmed Kutucu         LWF   70.35  #16
+  RWF   Yusuf Sarı           RWF   72.77  #7
+  AMF   Halil Dervişoğlu     SS    69.24  #26
+  CMF   Salih Uçan           CMF   70.54  #20
+  DMF   Berat Özdemir        DMF   71.18  #5
+  LB    Kazımcan Karataş     LB    69.17  #13
+  CB    Ravil Tagir          CB    70.32  #17
+  CB    VACANT
+  RB    VACANT
+  GK    Ersin Destanoğlu     GK    72.00  #12
+
+Wildcard:
+  SLOT  PLAYER               POS  RATING  NO.
+  WILD  Umut Bozok           CF    70.33  #24
+  WILD  Gökhan Akkan         GK    70.32  #23
+  WILD  Güven Yalçın         CF    70.26  #15

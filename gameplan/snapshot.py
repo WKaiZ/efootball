@@ -3,7 +3,7 @@ import unicodedata
 
 from gameplan.models import Assignment, PlayerRole
 from gameplan.render import render_squads
-from gameplan.squads import SQUAD_NAMES
+from gameplan.squads import SQUAD_NAMES, SQUADS_PER_GROUP
 
 
 def occupant(assignment):
@@ -73,7 +73,7 @@ _ROW_RES = (
         r"(?P<rating>\d+(?:\.\d+)?)\s+#(?P<num>\d+)\s*$"),
 )
 _VACANT_RE = re.compile(r"^\s*\[?(?P<slot>[A-Z]{2,4})\]?\s+VACANT\s*$")
-_SQUAD_HEADER_RE = re.compile(r"^\s*(first|second|third)\s+squad\s*$", re.I)
+_SQUAD_HEADER_RE = re.compile(rf"^\s*({'|'.join(SQUAD_NAMES)})\s+squad\s*$", re.I)
 
 
 def fold_name(s):
@@ -181,12 +181,5 @@ def parse_squad_text(text, players_rows, country=None, group=None, strict=True):
             sq["wildcards"] = None
 
     if group is None:
-        if len(squads) > 2:
-            group = "contender"
-        elif len(squads) == 2:
-            group = "challenger"
-        elif squads and squads[0]["substitutes"] is None:
-            group = "reserve"
-        else:
-            group = "backup"
+        group = next((g for g, count in SQUADS_PER_GROUP.items() if count == len(squads)), "reserve")
     return {"country": country, "group": group, "squads": squads}

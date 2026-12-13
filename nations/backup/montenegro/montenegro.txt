@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER             POS  RATING  NO.
   CF    Nikola Krstović    CF    93.21  #9
@@ -17,9 +19,9 @@ Substitutes:
   CF    Stefan Mugosa      CF    72.72  #19
   LWF   Viktor Djukanovic  LWF   69.33  #7
   RWF   Stevan Jovetić     SS    73.50  #10
-  AMF   Marko Bakic        CMF   69.32  #18
+  AMF   Milan Vukotic      AMF   66.42  #11
   CMF   Vukan Savicevic    CMF   69.81  #14
-  DMF   Milos Brnovic      CMF   67.35  #20
+  DMF   Marko Bakic        CMF   69.32  #18
   LB    Risto Radunovic    LB    70.37  #3
   CB    Slobodan Rubežić   CB    71.77  #6
   CB    Bodin Tomasevic    CB    66.56  #2
@@ -28,5 +30,39 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
+  WILD  Milutin Osmajić    CF    71.48  #20
   WILD  Balsa Popovic      GK    69.62  #13
-  WILD  Edvin Kuc          CMF   66.65  #11
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    Andrej Kostić      CF    67.77  #8
+  LWF   Driton Camaj       LWF   69.25  #18
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Andrija Bulatovic  CMF   69.60  #21
+  DMF   Milos Brnovic      CMF   67.35  #4
+  LB    Andrija Vukcevic   LB    69.55  #2
+  CB    Marko Tuci         CB    70.09  #6
+  CB    VACANT
+  RB    Adam Marusic       RB    75.95  #23
+  GK    Igor Nikic         GK    68.93  #13
+
+Substitutes:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    VACANT
+  LWF   Marko Perovic      LWF   64.54  #16
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Edvin Kuc          CMF   66.65  #14
+  DMF   VACANT
+  LB    Marko Vesovic      RB    69.24  #7
+  CB    VACANT
+  CB    VACANT
+  RB    Milan Roganovic    RB    69.88  #22
+  GK    Nikola Ivezic      GK    67.72  #12
+
+Wildcard:
+  SLOT  PLAYER             POS  RATING  NO.
+  WILD  VACANT

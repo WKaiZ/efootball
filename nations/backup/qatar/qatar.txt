@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER             POS  RATING  NO.
   CF    Ahmed Alaaeldin    CF    69.71  #7
@@ -30,3 +32,37 @@ Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
   WILD  Khalifa N'Diaye    GK    69.10  #21
   WILD  Abdullah Yousef    RB    68.66  #23
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   Ali Asad           AMF   71.13  #8
+  CMF   VACANT
+  DMF   VACANT
+  LB    Hazem Ahmed        LB    68.08  #2
+  CB    VACANT
+  CB    VACANT
+  RB    Ayoub Al-Oui       RB    69.29  #13
+  GK    Saad Al-Sheeb      GK    67.67  #1
+
+Substitutes:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    Amro Surag         RMF   68.85  #11
+  GK    Saoud Al-Khater    GK    61.56  #21
+
+Wildcard:
+  SLOT  PLAYER             POS  RATING  NO.
+  WILD  VACANT

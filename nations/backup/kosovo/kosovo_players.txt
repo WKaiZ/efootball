@@ -4,6 +4,7 @@ Arijanet Murić, GK, 92.28, True, Highlight, [GK], []
 
 Vedat Muriqi, CF, 77.62, True, Standard, [CF], [SS]
 Albion Rrahmani, CF, 68.69, True, Standard, [CF], [SS]
+Edon Zhegrova, RWF, 76.18, False, Standard, [RWF, AMF, RMF], [LWF, SS]
 Milot Rashica, RWF, 73.16, True, Standard, [RWF, LWF, SS, LMF, RMF], [CF, AMF]
 Ermal Krasniqi, RWF, 69.33, False, Standard, [RWF, LWF, LMF, RMF], [RB]
 Bledian Krasniqi, AMF, 70.30, False, Standard, [AMF, CMF, DMF], [CF, SS, LMF]

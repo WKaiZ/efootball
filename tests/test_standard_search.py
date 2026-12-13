@@ -83,7 +83,7 @@ def is_first_starter(t, slot):
 
 
 class SearchCase(unittest.TestCase):
-    group = "challenger"
+    group = "backup"
 
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="efootball-search-")
@@ -350,6 +350,39 @@ class NationWithoutPlayersTest(SearchCase):
         self.assertIn("pesdb is down", result["stopped"])
         self.assertEqual({target_key(t) for t in result["pending"]}, {target_key(t) for t in search.enqueued})
         self.assertIn("testland", self.world.pending)
+
+
+class CardListTest(SearchCase):
+    def test_backup_wing_places_also_search_second_strikers(self):
+        search = self.start()
+        wing = {"squad": "Second", "section": "substitutes", "slot": "RWF"}
+        self.assertEqual(search.tiers(wing), [("main", ["RWF"]), ("main", ["SS"]), ("proficient", ["RWF"]),
+                                              ("semi", ["RWF"])])
+        self.assertEqual(search.tiers({**wing, "section": "starters"}), [("main", ["RWF"]), ("proficient", ["RWF"])])
+        self.assertEqual(search.tiers({**wing, "slot": "AMF"}), [("main", ["AMF"]), ("proficient", ["AMF"]),
+                                                                ("semi", ["AMF"])])
+
+    def test_a_card_dropped_between_list_pages_is_still_searched(self):
+        self.person("star", "Star Nine", [9])
+        self.person("lost", "Lost Nine", [19])
+        self.world.card(9010, "Star Nine", "CF", 70.0, "star", [9])
+        lost = self.world.card(9011, "Lost Nine", "CF", 80.0, "lost", [19])
+        self.world.lists["CF"].remove(lost)
+        with mock.patch.object(cardfetch, "known_cards", lambda country, positions: [lost] if "CF" in positions else []):
+            result = self.start().run()
+        self.assertEqual(sorted(p["tm_name"] for p in result["planned"]), ["Lost Nine", "Star Nine"])
+
+    def test_known_cards_come_from_every_current_list_of_the_nation(self):
+        def card(cid, pos, ovr):
+            return {"id": cid, "name": cid, "pos": pos, "ovr": ovr}
+
+        seen = {"1": [(1, "standard", "testland", card("1", "CF", 70)), (5, "standard", "testland", card("1", "SS", 71))],
+                "2": [(1, "standard", "testland", card("2", "CF", 75))],
+                "3": [(1, "unavailable", "testland", card("3", "CF", 90))],
+                "4": [(1, "standard", "elsewhere", card("4", "CF", 80))]}
+        with mock.patch.object(cardfetch, "_list_index", lambda: (seen, {})):
+            self.assertEqual([c["id"] for c in cardfetch.known_cards("testland", ["CF", "SS"])], ["2", "1"])
+            self.assertEqual([c["id"] for c in cardfetch.known_cards("testland", ["CF"])], ["2"])
 
 
 class GoalkeeperTiersTest(SearchCase):

@@ -324,7 +324,7 @@ def deaccent(s):
 def display_name(country):
     return DISPLAY.get(country, country.replace("-", " ").replace("_", " ").title())
 
-SQUAD_KEYS = ("first", "second", "third")
+SQUAD_KEYS = ("first", "second", "third", "fourth")
 SQUAD_HEADERS = {f"{k} squad": k for k in SQUAD_KEYS}
 
 def git(repo, *args):

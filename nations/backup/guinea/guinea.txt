@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                  POS  RATING  NO.
   CF    Serhou Guirassy         CF    95.97  #9
@@ -24,6 +26,40 @@ Substitutes:
   CB    Amadou Cissé            CB    64.46  #15
   CB    VACANT
   RB    Ibrahim Diakité         RB    68.43  #12
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  VACANT
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Mohamed Bayo            CF    73.31  #11
+  LWF   VACANT
+  RWF   Morgan Guilavogui       RWF   72.36  #7
+  AMF   VACANT
+  CMF   Cheick Condé            CMF   70.31  #6
+  DMF   Ousmane Diabate         DMF   67.30  #19
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Lass Kourouma           CMF   62.54  #12
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
   GK    VACANT
 
 Wildcard:

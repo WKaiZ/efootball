@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                 POS  RATING  NO.
   CF    Georges Mikautadze     CF    96.00  #22
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
   WILD  Giorgi Kvernadze       LWF   71.68  #17
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Giorgi Abuashvili      LWF   68.36  #16
+  LWF   Iuri Tabatadze         LWF   68.73  #22
+  RWF   Khvicha Kvaratskhelia  RWF   96.98  #7
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  VACANT

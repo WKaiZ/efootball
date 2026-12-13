@@ -3,8 +3,8 @@ from gameplan.formation import choose_formation
 from gameplan.jerseys import JerseyHistory
 from gameplan.models import DraftedSquad
 
-SQUADS_PER_GROUP = {"contender": 3, "challenger": 2, "backup": 1, "reserve": 1}
-SQUAD_NAMES = ["First", "Second", "Third"]
+SQUADS_PER_GROUP = {"contender": 4, "challenger": 3, "backup": 2, "reserve": 1}
+SQUAD_NAMES = ["First", "Second", "Third", "Fourth"]
 
 
 def squad_count(group):

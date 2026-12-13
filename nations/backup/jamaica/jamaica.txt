@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER              POS  RATING  NO.
   CF    Michail Antonio     CF    75.21  #9
@@ -24,6 +26,40 @@ Substitutes:
   CB    Joel Latibeaudiere  CB    70.76  #15
   CB    Richard King        CB    69.57  #6
   RB    Kyle Duncan         RB    71.57  #16
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  VACANT
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Bailey Cadamarteri  CF    69.22  #9
+  LWF   Ephron Mason-Clark  LWF   72.51  #4
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Jon Bell            CB    71.57  #19
+  CB    Mason Holgate       CB    71.04  #3
+  RB    Alvas Powell        RB    70.26  #5
+  GK    Jayden Hibbert      GK    68.78  #1
+
+Substitutes:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Ian Fray            CB    70.67  #21
+  CB    VACANT
+  RB    VACANT
   GK    VACANT
 
 Wildcard:

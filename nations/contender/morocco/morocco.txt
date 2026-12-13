@@ -99,3 +99,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
   WILD  Oussama Targhalline     CMF   73.46  #14
+
+Fourth Squad
+
+Starters:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Walid Cheddira          CF    72.30  #21
+  LWF   Brahim Díaz             RMF   94.98  #10
+  RWF   Nordin Amrabat          RWF   69.57  #8
+  AMF   Abdellah Ouazane        AMF   67.59  #20
+  CMF   Yassine Kechta          CMF   72.03  #27
+  DMF   Amir Richardson         CMF   71.86  #24
+  LB    Hamza El Moussaoui      LB    70.57  #19
+  CB    Jamal Harkass           CB    71.66  #16
+  CB    Soufiane Bouftini       CB    71.07  #4
+  RB    Ayoub El Amloud         RB    69.25  #14
+  GK    El Mehdi Al Harrar      GK    70.49  #1
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Tawfik Bentayeb         CF    72.20  #29
+  LWF   Ilias Chair             LWF   73.18  #13
+  RWF   Ayoub Oufkir            RWF   68.20  #9
+  AMF   Zakaria Labyad          SS    71.37  #18
+  CMF   Youssef Maleh           CMF   71.99  #7
+  DMF   Fayçal Fajr             CMF   71.10  #11
+  LB    Adam Aznou              LB    69.53  #26
+  CB    Badr Benoun             CB    69.76  #5
+  CB    Abdelhak Assal          CB    68.57  #15
+  RB    Ali Maamar              RB    68.66  #28
+  GK    Youssef El Motie        GK    69.85  #22
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  Amine Sbaï              LMF   71.44  #17

@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                   POS  RATING  NO.
   CF    Abdul Aziz Al-Muqbali    CF    68.73  #9
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                   POS  RATING  NO.
   WILD  Essam Al-Subhi           CF    67.39  #7
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Mohammed Al-Ghafri       CF    66.47  #9
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Omar Al-Fazari           CMF   66.12  #19
+  DMF   Ali Moosa                DMF   65.56  #13
+  LB    Saeed Al-Alawi           LB    62.22  #21
+  CB    Ghanim Al-Habashi        CB    66.39  #2
+  CB    Thani Al-Rushaidi        CB    65.69  #3
+  RB    Hassan Al-Ajmi           RB    64.89  #15
+  GK    Muatasim Al-Wahaibi      GK    65.02  #18
+
+Substitutes:
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Al-Faraj Al-Kiyumi       CF    62.18  #25
+  LWF   VACANT
+  RWF   Marwan Mubarak           CF    61.85  #20
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Majid Al-Saadi           CB    62.96  #5
+  CB    Mulham Al-Sinaidi        CB    60.03  #17
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                   POS  RATING  NO.
+  WILD  VACANT

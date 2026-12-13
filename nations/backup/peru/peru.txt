@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER            POS  RATING  NO.
   CF    Álex Valera       CF    71.89  #20
@@ -15,9 +17,9 @@ Starters:
 Substitutes:
   SLOT  PLAYER            POS  RATING  NO.
   CF    Paolo Guerrero    CF    71.69  #9
-  LWF   Bassco Soyer      LWF   65.11  #24
-  RWF   Andy Polo         RMF   73.18  #7
-  AMF   VACANT
+  LWF   Joao Grimaldo     LWF   70.11  #7
+  RWF   Andy Polo         RMF   73.18  #14
+  AMF   Bassco Soyer      LWF   65.11  #24
   CMF   Sergio Peña       CMF   71.65  #10
   DMF   Wilder Cartagena  DMF   71.75  #16
   LB    VACANT
@@ -30,3 +32,37 @@ Wildcard:
   SLOT  PLAYER            POS  RATING  NO.
   WILD  Carlos Cáceda     GK    71.08  #12
   WILD  Renzo Garcés      CB    70.32  #25
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER            POS  RATING  NO.
+  CF    Luis Ramos        CF    70.30  #16
+  LWF   Kenji Cabrera     LMF   70.92  #7
+  RWF   VACANT
+  AMF   Edison Flores     AMF   71.49  #20
+  CMF   Yoshimar Yotún    CMF   71.51  #19
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER            POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER            POS  RATING  NO.
+  WILD  VACANT

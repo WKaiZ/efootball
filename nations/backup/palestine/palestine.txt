@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER            POS  RATING  NO.
   CF    Wessam Abou Ali   CF    71.48  #19
@@ -15,6 +17,40 @@ Starters:
 Substitutes:
   SLOT  PLAYER            POS  RATING  NO.
   CF    Hassan Aladin     CF    63.50  #8
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER            POS  RATING  NO.
+  WILD  VACANT
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER            POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER            POS  RATING  NO.
+  CF    VACANT
   LWF   VACANT
   RWF   VACANT
   AMF   VACANT

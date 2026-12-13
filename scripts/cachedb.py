@@ -270,7 +270,7 @@ def standard_tm_delete(card_ids):
 
 
 TM_CLUB_KEYS = ("club", "t", "name", "full_name", "age", "height", "loan_from", "history_t", "profile", "history",
-                "born", "foot")
+                "born", "foot", "pos")
 
 
 def tm_club_get(tm_id):

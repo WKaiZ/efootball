@@ -100,3 +100,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
   WILD  Jari De Busser          GK    72.32  #13
+
+Fourth Squad
+
+Starters:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Lucas Stassin           CF    73.52  #19
+  LWF   Mike Tresor             LWF   72.82  #14
+  RWF   Samuel Mbangula         LWF   72.35  #15
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Jorne Spileers          CB    71.30  #22
+  CB    VACANT
+  RB    Killian Sardella        RB    72.57  #17
+  GK    Ortwin De Wolf          GK    71.66  #13
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    Gaëtan Coucke           GK    71.65  #12
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  VACANT

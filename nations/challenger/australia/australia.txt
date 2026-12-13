@@ -66,3 +66,37 @@ Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
   WILD  Tom Glover          GK    69.95  #18
   WILD  Ben Folami          LMF   69.85  #22
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    John Iredale        CF    69.36  #8
+  LWF   Nishan Velupillay   LWF   70.26  #23
+  RWF   Eli Adams           RMF   69.24  #20
+  AMF   Stefan Mauk         AMF   68.41  #7
+  CMF   Paul Okon-Engstler  DMF   69.73  #24
+  DMF   Ryan Teague         DMF   69.77  #17
+  LB    Jason Davidson      LB    68.87  #14
+  CB    Cameron Burgess     CB    71.09  #21
+  CB    Thomas Deng         CB    70.50  #2
+  RB    VACANT
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Tete Yengi          CF    68.83  #26
+  LWF   Thomas Waddingham   CF    67.79  #22
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   Denis Genreau       DMF   68.59  #13
+  LB    VACANT
+  CB    Jack Iredale        CB    70.17  #25
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  VACANT

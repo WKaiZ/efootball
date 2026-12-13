@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER             POS  RATING  NO.
   CF    Braiden Graham     CF    64.92  #13
@@ -25,6 +27,40 @@ Substitutes:
   CB    Ruairi McConville  CB    69.01  #15
   RB    Trai Hume          RB    93.05  #5
   GK    Dermot Mee         GK    67.68  #25
+
+Wildcard:
+  SLOT  PLAYER             POS  RATING  NO.
+  WILD  VACANT
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Brad Lyons         CMF   69.95  #16
+  DMF   Jordan Thompson    CMF   69.08  #15
+  LB    VACANT
+  CB    Michael Forbes     CB    67.21  #6
+  CB    Tom Atcheson       CB    62.43  #4
+  RB    Terry Devlin       RB    69.77  #2
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
 
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.

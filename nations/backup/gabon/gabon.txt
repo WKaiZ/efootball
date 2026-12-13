@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                      POS  RATING  NO.
   CF    Pierre-Emerick Aubameyang   CF    99.13  #9
@@ -14,7 +16,7 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                      POS  RATING  NO.
-  CF    Edlin Randy Essang-Matouti  CF    67.55  #26
+  CF    Malick Evouna               CF    69.81  #28
   LWF   Royce Openda                LWF   62.01  #7
   RWF   Shavy Babicka               RWF   70.58  #10
   AMF   Teddy Averlant              RMF   68.02  #27
@@ -23,9 +25,43 @@ Substitutes:
   LB    Johann Obiang               LB    67.40  #14
   CB    Michel Mboula               CB    70.24  #6
   CB    Jonathan Do Marcolino       CB    67.72  #24
-  RB    David Sambissa              RMF   71.24  #13
+  RB    Jérémy Oyono                RB    68.34  #21
   GK    François Bekale             GK    65.98  #16
 
 Wildcard:
   SLOT  PLAYER                      POS  RATING  NO.
-  WILD  Alex Moucketou-Moussounda   CB    67.62  #4
+  WILD  David Sambissa              RMF   71.24  #13
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                      POS  RATING  NO.
+  CF    Edlin Randy Essang-Matouti  CF    67.55  #15
+  LWF   Jim Allevinah               RMF   70.45  #11
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Serge-Junior Ngouali        DMF   67.23  #5
+  DMF   Clench Loufilou             DMF   68.03  #8
+  LB    VACANT
+  CB    Alex Moucketou-Moussounda   CB    67.62  #4
+  CB    Yannis M'Bemba              CB    67.39  #14
+  RB    VACANT
+  GK    Junior Noubi                GK    65.69  #16
+
+Substitutes:
+  SLOT  PLAYER                      POS  RATING  NO.
+  CF    Eric Bocoum                 CF    67.28  #25
+  LWF   Axel Méyé                   CF    66.65  #10
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Mick Omfia                  CB    66.66  #13
+  CB    VACANT
+  RB    VACANT
+  GK    Anse Ngoubi Demba           GK    65.47  #1
+
+Wildcard:
+  SLOT  PLAYER                      POS  RATING  NO.
+  WILD  VACANT

@@ -67,3 +67,37 @@ Wildcard:
   WILD  Abakar Sylla          CB    72.17  #18
   WILD  Maxwel Cornet         LMF   72.05  #10
   WILD  Eric Bailly           CB    71.38  #21
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Jean-Philippe Krasso  CF    74.16  #11
+  LWF   Yann Gboho            LWF   74.72  #5
+  RWF   Amad Diallo           RMF   95.12  #15
+  AMF   Parfait Guiagon       LMF   72.99  #25
+  CMF   Malick Yalcouyé       CMF   71.39  #13
+  DMF   Mohamed Koné          DMF   63.52  #16
+  LB    Christ Tapé           LB    68.57  #17
+  CB    Junior Diaz           CB    73.45  #2
+  CB    Sinaly Diomandé       CB    73.06  #4
+  RB    VACANT
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Rayan Fofana          CF    71.74  #7
+  LWF   Bazoumana Touré       LWF   72.21  #24
+  RWF   Patrick Ouotro        CF    65.92  #20
+  AMF   Yaya Fofana           CMF   68.63  #9
+  CMF   Patrick Zabi          CMF   68.70  #6
+  DMF   Mario Dorgeles        CMF   67.53  #3
+  LB    VACANT
+  CB    Serge Badjo           CB    65.88  #18
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  Yan Diomande          LWF   65.44  #10

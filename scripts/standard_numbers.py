@@ -6,6 +6,7 @@ import re
 import sys
 import time
 from datetime import date
+from functools import lru_cache
 from html import unescape
 from pathlib import Path
 
@@ -86,11 +87,15 @@ _TWIN_RE = re.compile(re.escape(TWIN_HOW) + r" #(\d+)")
 _TWIN_NAME_RE = re.compile(re.escape(TWIN_HOW) + r" #(\d+) '([^']*)'")
 
 
+def shares_name(a, b):
+    return bool(_name_words(a) & _name_words(b) or _sound_words(a) & _sound_words(b))
+
+
 def unrelated_names(card_id, name, twin_id, twin_name):
     cache = efhub.load_cache()
     if efhub.data_only(cache.get(str(card_id))) or efhub.data_only(cache.get(str(twin_id))):
         return False
-    return not (_name_words(name) & _name_words(twin_name) or _sound_words(name) & _sound_words(twin_name))
+    return not shares_name(name, twin_name)
 
 
 def stale_twin(card_id, entry):
@@ -239,10 +244,16 @@ def _restore(conn, pid, snap):
         )
 
 
+def profile_removed(html):
+    return bool(re.search(r"<title>\s*Most valuable players\b", html or ""))
+
+
 def parse_tm_club(html):
-    m = re.search(r'class="data-header__club"[^>]*>(.*?)</span>', html or "", re.S)
+    html = html or ""
+    m = re.search(r'class="data-header__club"[^>]*>(.*?)</span>', html, re.S)
     if not m:
-        return None
+        clubless = "data-header__headline-wrapper" in html and "data-header__club" not in html
+        return "" if clubless or profile_removed(html) else None
     a = re.search(r'<a[^>]*\btitle="([^"]+)"', m.group(1))
     text = unescape(a.group(1) if a else re.sub(r"<[^>]+>", " ", m.group(1))).strip()
     return re.sub(r"\s+", " ", text)
@@ -288,6 +299,9 @@ def parse_tm_profile(html):
         m = re.search(r"(\d)[,.](\d{2})", _text(tall.group(1)))
         if m:
             info["height"] = int(m.group(1)) * 100 + int(m.group(2))
+    role = re.search(r'class="data-header__label">\s*Position:\s*<span[^>]*>(.*?)</span>', html, re.S)
+    if role and _text(role.group(1)):
+        info["pos"] = _text(role.group(1))
     full = re.search(r"(?:Full name|Name in home country):\s*</span>\s*<span[^>]*>(.*?)</span>", html, re.S)
     if full and _text(full.group(1)):
         info["full_name"] = _text(full.group(1))
@@ -305,7 +319,7 @@ def _fresh(day):
         return False
 
 
-PROFILE_KEYS = ("loan_from", "name", "full_name", "age", "height")
+PROFILE_KEYS = ("loan_from", "name", "full_name", "age", "height", "pos")
 
 
 def _save_club(pid, club, info=None):
@@ -514,6 +528,22 @@ def _sign(a, b, tol):
     return "?" if None in (a, b) else "=" if abs(a - b) <= tol else "!="
 
 
+@lru_cache(maxsize=1)
+def saved_page_positions():
+    pages = [*cachedb.all_entries("tm_roster").values(), *cachedb.tm_squad_all().values()]
+    return {str(p["pid"]): p["pos"] for page in pages for p in page.get("players") or [] if p.get("pos")}
+
+
+def known_position(pid):
+    pid = str(pid)
+    return (ROSTER_FACTS.get(pid) or {}).get("pos") or SQUAD_POSITIONS.get(pid) \
+        or saved_page_positions().get(pid) or (club_entry(pid) or {}).get("pos")
+
+
+def keeper_clash(pos, tm_pos):
+    return bool(pos and tm_pos) and (pos == "GK") != (tm_pos.strip().lower() == "goalkeeper")
+
+
 def identity_facts(card, pid):
     age, height, prof = None, None, {}
     if str(pid).isdigit():
@@ -544,6 +574,10 @@ def _known(club):
 
 def judge(card, card_club_name, pid, tm, strong=True, record=True):
     age_ok, facts, height_gap = identity_facts(card, pid)
+    tm_pos = known_position(pid)
+    if keeper_clash(card.get("pos"), tm_pos):
+        return {"ok": False, "age": None, "club": None, "tie": None,
+                "ev": f"position conflict: the card is {card['pos']}, Transfermarkt {pid} is {tm_pos}; {facts}"}
     if age_ok is False:
         _c, club_ev = clubs.evidence(card_club_name, tm)
         return {"ok": False, "age": False, "club": None, "tie": None,
@@ -879,7 +913,21 @@ async def verify_club(session, card, pid, strong=True):
     return _verdict(await verify(session, card, pid, strong), pid)
 
 
-REJECT_MARKS = ("identity mismatch", "club mismatch", "age conflict", "several same-name")
+async def override_namesake(session, card, pid):
+    try:
+        tm = await tm_club(session.p, pid)
+        age_ok, facts, gap = await asyncio.to_thread(identity_facts, card, pid)
+        club_ok, club_ev = await asyncio.to_thread(club_compare, card_club(card) or "", pid, tm)
+    except ClubLookupFailed:
+        return None
+    if keeper_clash(card["pos"], known_position(pid)):
+        return f"position conflict: the card is {card['pos']}, Transfermarkt {pid} is {known_position(pid)}"
+    if club_ok is False and (age_ok is False or (gap or 0) > ROSTER_NAME_HEIGHT):
+        return f"identity mismatch ({pid}): manual override belongs to a namesake: {facts}; {club_ev}"
+    return None
+
+
+REJECT_MARKS = ("identity mismatch", "club mismatch", "age conflict", "position conflict", "several same-name")
 
 
 async def find_tm_id(session, country, card, names=None, extra_names=(), skip_names=(), rejected=None):
@@ -889,13 +937,16 @@ async def find_tm_id(session, country, card, names=None, extra_names=(), skip_na
         for v in [normalize_name(n), *sorted(player_name_alias_variants(country, n))]:
             if v and v not in names:
                 names.append(v)
-    pid, how = resolve_override(country, card, names)
-    if pid:
+    override, how = resolve_override(country, card, names)
+    namesake = await override_namesake(session, card, override) if override else None
+    if override and not namesake:
         STATS["override_hits"] += 1
-        return str(pid), how, None, []
+        return str(override), how, None, []
     if efhub.data_only(efhub.load_cache().get(str(card["id"]))):
         return None, None, "data-only card (no club, no GP price, level cap 1; not selectable in the game)", []
     rejected = dict(rejected or {})
+    if namesake:
+        rejected[str(override)] = namesake
     errors = []
     club = card_club(card) or ""
     tried = set(names) | {normalize_name(t) for t in quick_terms(names)}
@@ -923,7 +974,7 @@ async def find_tm_id(session, country, card, names=None, extra_names=(), skip_na
         rejected[pid] = ev
     roster = await national_roster(session, country)
     fp = card_fp(card, fetch=False)
-    hit = roster_by_name(names, roster, fp)
+    hit = roster_by_name(names, roster, fp, card["pos"])
     if hit and hit[0] not in rejected:
         ok, ev = await roster_name_check(session, country, card, hit[0], fp)
         if ok:
@@ -1004,6 +1055,15 @@ def _nation_rank(r, label):
     return 0 if any(nation_labels_equivalent(n, label) for n in r["nations"]) else 2
 
 
+def height_clash(card, pid):
+    try:
+        tm_height = (tm_profile_sync(pid) or {}).get("height")
+    except ClubLookupFailed:
+        return False
+    height = card_identity(card)[1]
+    return None not in (height, tm_height) and abs(height - tm_height) > identity.HEIGHT_TOLERANCE
+
+
 async def _pick_hit(card, club, fits, strict, rejected, names=None, label=None, club_only=False):
     names = list(names or [normalize_name(card["name"])])
     pool = sorted(fits, key=lambda r: _nation_rank(r, label))
@@ -1023,7 +1083,7 @@ async def _pick_hit(card, club, fits, strict, rejected, names=None, label=None, 
             rejected[r["pid"]] = f"identity mismatch: {r['name']}, {r['club']} ({r['pid']}): {j['ev']}"
         elif j["ok"] is False or strict:
             rejected[r["pid"]] = f"identity mismatch: {r['name']}, {r['club'] or 'unknown'} ({r['pid']}): {j['ev']}"
-    if not passed and len(age_off) == 1:
+    if not passed and len(age_off) == 1 and not await asyncio.to_thread(height_clash, card, age_off[0][0]["pid"]):
         passed = age_off
         rejected.pop(age_off[0][0]["pid"], None)
     with_club = [x for x in passed if x[1]["club"]]
@@ -1149,8 +1209,19 @@ def _home(r, label):
     return bool(label) and nation_labels_equivalent(r.get("country") or "", label)
 
 
+def longer_club_name(card_club, results):
+    words = set(clubs.fold(card_club).split())
+    if len(words) < 2 or clubs.made_up(card_club):
+        return None
+    names = {r["name"]: set(clubs.fold(r["name"]).split()) for r in results if not reserve_team(r["name"])}
+    hits = sorted((name for name in names if words < names[name]), key=lambda name: len(names[name]))
+    return hits[0] if hits and all(names[hits[0]] <= names[name] for name in hits) else None
+
+
 def pick_clubs(card_club, results, label=None):
     fits = [r for r in results if clubs.same_club(card_club, r["name"])]
+    if not fits and (longer := longer_club_name(card_club, results)):
+        fits = [r for r in results if clubs.same_club(longer, r["name"])]
     firsts = [r for r in fits if not reserve_team(r["name"])]
     exact = [r for r in firsts if clubs.fold(r["name"]) == clubs.fold(card_club)]
     if not firsts or clubs.made_up(card_club) and len(firsts) > 1 and not exact:
@@ -1180,8 +1251,11 @@ CLUB_WORDS = {"al", "el", "sc", "fc", "cf", "ac", "afc", "sfc", "scc", "fk", "sk
 
 
 def club_core_term(club):
-    words = [t for t in clubs.fold(club).split() if len(t) >= 4 and t not in CLUB_WORDS]
-    return max(words, key=len) if words else None
+    words = [t for t in clubs.fold(club).split() if t not in CLUB_WORDS]
+    long = [t for t in words if len(t) >= 4]
+    if long:
+        return max(long, key=len)
+    return f"al-{words[0]}" if len(words) == 1 and clubs.fold(club).startswith(f"al {words[0]}") else None
 
 
 async def find_club(session, card_club, errors, label=None):
@@ -1268,7 +1342,7 @@ SQUAD_HEIGHT_TOLERANCE = 3
 
 
 def _sound(word):
-    s = re.sub(r"[aeiouy]", "", word.replace("q", "k").replace("c", "k"))
+    s = re.sub(r"[aeiouy]", "", word.replace("gh", "g").replace("q", "k").replace("c", "k"))
     return re.sub(r"(.)\1+", r"\1", s)
 
 
@@ -1291,16 +1365,29 @@ def squad_fingerprint(card, fp, players):
     return fits if abs(fits[0]["height"] - fp["height"]) <= SQUAD_HEIGHT_TOLERANCE else []
 
 
-def squad_matches(names, card_age, players):
-    words = set().union(*(_name_words(n) for n in names)) if names else set()
+def _split_article(name):
+    return " ".join(f"al {t[2:]}" if t.startswith("al") and len(t) >= 6 else t for t in clubs.fold(name).split())
+
+
+def _telling_words(name):
+    return {t for t in _name_words(name) if _sound(t) not in SOUND_COMMON}
+
+
+def squad_matches(names, card_age, players, pos=None):
+    names = [*names, *(split for n in names if (split := _split_article(n)) != clubs.fold(n))]
+    words = set().union(*(_telling_words(n) for n in names)) if names else set()
     sounds = set().union(*(_sound_words(n) for n in names)) if names else set()
-    hits = [p for p in players
-            if (words & _name_words(p["name"]) or sounds & _sound_words(p["name"]))
-            and clubs.age_matches(card_age, p.get("age")) is not False]
-    strict = [p for p in hits if _name_fits(names, p["name"], True)]
-    if card_age is None:
-        return strict
-    return strict or hits
+    strict = [p for p in players if _name_fits(names, p["name"], True)]
+    aged = [p for p in strict if clubs.age_matches(card_age, p.get("age")) is not False]
+    if aged or card_age is None:
+        return aged
+    same_role = [p for p in strict if pos in (identity.tm_positions(p.get("pos")) or (set(), set()))[0]]
+    if same_role:
+        return same_role
+    shared = [(len(words & _name_words(p["name"])) + len(sounds & _sound_words(p["name"])), p) for p in players
+              if clubs.age_matches(card_age, p.get("age")) is not False]
+    best = max((score for score, _p in shared), default=0)
+    return [p for score, p in shared if best and score == best]
 
 
 def _squad_shown(p, team):
@@ -1325,7 +1412,9 @@ async def squad_search(session, card, club, names, label, rejected, errors):
             errors.append(f"Transfermarkt squad page {t['name']} [{t['id']}] failed")
             continue
         looked.append(f"{t['name']} [{t['id']}]")
-        hits = squad_matches(names, card_age, players)
+        SQUAD_POSITIONS.update({p["pid"]: p["pos"] for p in players if p.get("pos")})
+        players = [p for p in players if not keeper_clash(card["pos"], p.get("pos"))]
+        hits = squad_matches(names, card_age, players, card["pos"])
         built = not hits
         if built:
             hits = squad_fingerprint(card, fp, players)
@@ -1354,6 +1443,7 @@ async def squad_search(session, card, club, names, label, rejected, errors):
 
 
 ROSTER_FACTS = {}
+SQUAD_POSITIONS = {}
 _ROSTERS = {}
 _TMAPI_LAST = [0.0]
 
@@ -1512,7 +1602,8 @@ def known_cards(country, conn=None, roster=()):
     for cid, c in listed.items():
         if cid in out:
             continue
-        hits = [p for p in roster if identity.names_fit([c["name"]], p["name"])]
+        hits = [p for p in roster if identity.names_fit([c["name"]], p["name"])
+                and not keeper_clash(c["pos"], p.get("pos"))]
         if len(hits) == 1:
             p = hits[0]
             out[cid] = {"pid": p["pid"], "name": p["name"], "pos": c["pos"], "ovr": c["ovr"], "via": "squad page name",
@@ -1563,6 +1654,8 @@ def roster_fingerprint(card, fp, roster, known, rejected):
     pick, _cands, why = identity.by_fingerprint(roster, fp, card["pos"], fp["year"], exclude=set(rejected))
     if not pick:
         return None, why
+    if not shares_name(card["name"], pick["name"]):
+        return None, f"{identity.describe(pick)} fits the squad pages, but shares no part of the name"
     for cid, k in known.items():
         if str(k["pid"]) != pick["pid"] or cid == str(card["id"]):
             continue
@@ -1590,9 +1683,9 @@ def national_card_hit(names, roster, card):
     return p["pid"], f"{ROSTER_HOW} name -> {identity.describe(p)}; club not listed on efHUB, a national-team card: {why}"
 
 
-def roster_by_name(names, roster, fp):
+def roster_by_name(names, roster, fp, pos=None):
     age, year = (fp.get("age"), fp.get("year")) if fp else (None, None)
-    hits = identity.by_name(roster, names, age, year)
+    hits = [p for p in identity.by_name(roster, names, age, year) if not keeper_clash(pos, p.get("pos"))]
     if len(hits) > 1 and age is not None:
         hits = [p for p in hits if identity.birth_year(p.get("born")) == year - age]
     if len(hits) != 1:
@@ -1611,7 +1704,8 @@ async def roster_name_check(session, country, card, pid, fp=None):
         return False, f"identity mismatch ({pid}): {conflict}"
     j = await fingerprint_check(session, card, str(pid))
     verdict = _verdict(j, pid)
-    if verdict[0] is not True and j["age"] and p and fp:
+    single_name_elsewhere = p and len(p["name"].split()) == 1 and j["club"] is False
+    if verdict[0] is not True and j["age"] and p and fp and not single_name_elsewhere:
         height, tm_height = fp.get("height"), p.get("height")
         fits = identity.position_fits(p.get("pos"), fp, card["pos"])
         if (height is not None and tm_height is not None and abs(height - tm_height) <= ROSTER_NAME_HEIGHT

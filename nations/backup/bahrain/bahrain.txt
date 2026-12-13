@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                POS  RATING  NO.
   CF    Husain Abdulkarim     CF    65.36  #26
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                POS  RATING  NO.
   WILD  Abdulla Al-Khulasi    LB    64.31  #23
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Mohamed Al-Romaihi    CF    67.13  #13
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    Husain Jameel         RB    63.86  #4
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  VACANT

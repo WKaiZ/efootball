@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Gervane Kastaneer    CF    70.14  #19
@@ -24,6 +26,40 @@ Substitutes:
   CB    Tyrique Mercera      RB    65.43  #24
   CB    VACANT
   RB    Shurandy Sambo       RB    69.75  #2
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER               POS  RATING  NO.
+  WILD  VACANT
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   Sontje Hansen        RWF   70.94  #12
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
   GK    VACANT
 
 Wildcard:

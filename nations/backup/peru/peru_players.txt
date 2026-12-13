@@ -2,6 +2,7 @@
 Paolo Guerrero, CF, 71.69, False, Standard, [CF, SS], []
 Luis Ramos, CF, 70.30, False, Standard, [CF], [SS]
 Bryan Reyna, LWF, 71.35, False, Standard, [LWF, LMF, SS], [CF, AMF, RWF]
+Joao Grimaldo, LWF, 70.11, False, Standard, [LWF, SS, RWF, RMF], [CF, LMF, AMF]
 Bassco Soyer, LWF, 65.11, True, Standard, [LWF], [LMF, AMF]
 Kevin Quevedo, RWF, 71.01, False, Standard, [RWF, LMF], [LWF, CF, SS, AMF, RMF]
 Piero Quispe, AMF, 71.49, False, Standard, [AMF, CMF], [LMF, DMF, RMF, SS]

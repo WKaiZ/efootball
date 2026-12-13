@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER             POS  RATING  NO.
   CF    Aleksandar Kolev   CF    72.47  #9
@@ -23,9 +25,43 @@ Substitutes:
   LB    Anton Nedyalkov    LB    69.82  #22
   CB    Kristian Dimitrov  CB    69.83  #3
   CB    Stefan Velkov      CB    69.80  #13
-  RB    VACANT
+  RB    Ivan Turitsov      RB    67.14  #19
   GK    Ivan Dyulgerov     GK    70.30  #1
 
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
   WILD  Plamen Iliev       GK    69.72  #23
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    Martin Minchev     CF    69.40  #17
+  LWF   VACANT
+  RWF   Ilian Iliev        RWF   68.97  #22
+  AMF   VACANT
+  CMF   VACANT
+  DMF   Georgi Kostadinov  DMF   72.52  #7
+  LB    VACANT
+  CB    Zhivko Atanasov    CB    69.49  #3
+  CB    Hristiyan Petrov   CB    69.41  #15
+  RB    VACANT
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Alex Petkov        CB    67.99  #5
+  CB    Rosen Bozhinov     CB    65.75  #2
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER             POS  RATING  NO.
+  WILD  VACANT

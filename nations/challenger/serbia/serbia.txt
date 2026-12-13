@@ -67,3 +67,37 @@ Wildcard:
   SLOT  PLAYER                   POS  RATING  NO.
   WILD  Marko Dmitrović          GK    73.60  #12
   WILD  Aleksandar Jovanović     GK    69.88  #21
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Jovan Milosevic          CF    70.38  #9
+  LWF   VACANT
+  RWF   VACANT
+  AMF   Aleksandar Paločević     AMF   67.14  #10
+  CMF   VACANT
+  DMF   Mirko Topic              DMF   72.22  #17
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    Ognjen Mimović           RB    69.49  #4
+  GK    Vanja Milinković-Savić   GK    78.58  #23
+
+Substitutes:
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   Marko Jevtović           DMF   69.45  #6
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    Boris Radunović          GK    72.80  #12
+
+Wildcard:
+  SLOT  PLAYER                   POS  RATING  NO.
+  WILD  Marko Ilic               GK    71.62  #1

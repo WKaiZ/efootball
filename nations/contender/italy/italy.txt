@@ -99,3 +99,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
   WILD  Pio Esposito           CF    95.22  #15
+
+Fourth Squad
+
+Starters:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Mateo Retegui          CF    94.99  #9
+  LWF   Stephan El Shaarawy    LWF   93.27  #22
+  RWF   Riccardo Orsolini      RMF   95.01  #7
+  AMF   Daniel Maldini         AMF   93.33  #17
+  CMF   Bryan Cristante        DMF   94.34  #16
+  DMF   Manuel Locatelli       DMF   94.96  #10
+  LB    Destiny Udogie         LB    94.21  #6
+  CB    Riccardo Calafiori     CB    96.40  #5
+  CB    Diego Coppola          CB    93.96  #14
+  RB    Michael Kayode         RB    94.13  #2
+  GK    Wladimiro Falcone      GK    93.97  #21
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Lorenzo Lucca          CF    94.35  #15
+  LWF   Luca Koleosho          LWF   73.23  #11
+  RWF   Giacomo Raspadori      SS    94.07  #18
+  AMF   Simone Pafundi         AMF   70.70  #25
+  CMF   Jorginho               CMF   76.35  #8
+  DMF   Nicolò Rovella         DMF   94.24  #4
+  LB    Andrea Cambiaso        LB    93.50  #20
+  CB    Federico Gatti         CB    93.82  #19
+  CB    Giovanni Di Lorenzo    CB    93.39  #23
+  RB    Davide Zappacosta      RB    94.02  #3
+  GK    Ivan Provedel          GK    78.48  #12
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  Matteo Gabbia          CB    91.77  #13

@@ -66,3 +66,37 @@ Wildcard:
   SLOT  PLAYER                    POS  RATING  NO.
   WILD  Christian Kofane          CF    70.55  #26
   WILD  Stephane Keller           CB    70.18  #24
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Danny Namaso              CF    73.24  #14
+  LWF   Leonel Ateba              CF    70.20  #13
+  RWF   Nathan Ngoumou            RWF   71.64  #7
+  AMF   Bryan Mbeumo              AMF   95.01  #10
+  CMF   Pierre Kunde              CMF   70.30  #15
+  DMF   Martin Ndzie              DMF   69.40  #12
+  LB    VACANT
+  CB    Kévin Keben               CB    69.68  #4
+  CB    Samuel Kotto              CB    69.39  #17
+  RB    Jackson Tchatchoua        RMF   73.61  #2
+  GK    Blondy Nna Noukeu         GK    68.63  #1
+
+Substitutes:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Frank Magri               CF    72.73  #9
+  LWF   Bil Nsongo                CF    70.38  #20
+  RWF   Harouna Djibirin          RWF   64.68  #8
+  AMF   Angel Yondjo              CF    62.29  #21
+  CMF   Ryan Fosso                CMF   68.62  #19
+  DMF   Arnold Kamdem             DMF   67.40  #27
+  LB    VACANT
+  CB    Ngweni Ndasi              CB    67.25  #22
+  CB    VACANT
+  RB    VACANT
+  GK    Edouard Sombang           GK    63.59  #28
+
+Wildcard:
+  SLOT  PLAYER                    POS  RATING  NO.
+  WILD  Geovanni Vianney Ndjee    CF    62.69  #26

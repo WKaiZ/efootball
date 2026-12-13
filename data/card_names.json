@@ -1,10 +1,13 @@
 {
  "china-pr": {
   "Tyias Browning": "Jiang Guangtai",
-  "Nico Yennaris": "Li Ke"
+  "Nico Yennaris": "Li Ke",
+  "Xin Xu": "Yang Shiyuan"
  },
  "jordan": {
-  "Noor Bane Ataya": "Nour Bani Ateyah"
+  "Noor Bane Ataya": "Nour Bani Ateyah",
+  "Mahmoud Shawkat": "Mahmoud Al Kwamleh",
+  "Murad Al-Faluji": "Murad Araft"
  },
  "ir-iran": {
   "Mohammadhossein Eslami": "Mohd Hossein Eslami",
@@ -39,7 +42,8 @@
  },
  "oman": {
   "Abdul Aziz Al-Shamousi": "Abdul Aziz Khalfan",
-  "Mohammed Faraj": "Mohammed Al Rawahi"
+  "Mohammed Faraj": "Mohammed Al Rawahi",
+  "Marwan Mubarak": "Marwan Taaib"
  },
  "qatar": {
   "Hazem Ahmed": "Hazem Shehata",
@@ -75,5 +79,26 @@
  },
  "zimbabwe": {
   "Andy Rinomhota": "Andrew Rinomhota"
+ },
+ "bulgaria": {
+  "Alex Petkov": "Aleks Petkov"
+ },
+ "gabon": {
+  "Serge-Junior Ngouali": "S.Martinsson-Ngouali"
+ },
+ "mozambique": {
+  "Melque Alexandre": "Melque Garcia"
+ },
+ "tunisia": {
+  "Mohamed Belhadj Mahmoud": "Hadj Mahmoud"
+ },
+ "uzbekistan": {
+  "Bekhruz Uktamov": "Dilshod Abdullayev"
+ },
+ "korea-republic": {
+  "Ji-su Park": "Park Ji-Soo"
+ },
+ "argentina": {
+  "Gonzalo Martínez": "Pity Martínez"
  }
 }

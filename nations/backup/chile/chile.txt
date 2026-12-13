@@ -1,31 +1,67 @@
+First Squad
+
 Starters:
-  SLOT  PLAYER              POS  RATING  NO.
-  CF    Alexis Sánchez      CF    73.76  #10
-  LWF   Bruno Barticciotto  LWF   74.28  #25
-  RWF   Darío Osorio        RWF   73.26  #11
-  AMF   Diego Valdés        AMF   74.49  #15
-  CMF   Williams Alarcón    CMF   74.16  #21
-  DMF   Erick Pulgar        DMF   95.61  #13
-  LB    Gabriel Suazo       LB    93.22  #17
-  CB    Guillermo Maripán   CB    75.81  #3
-  CB    Paulo Díaz          CB    73.37  #5
-  RB    Fabián Hormazábal   RB    71.85  #2
-  GK    Gabriel Castellón   GK    74.08  #1
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Alexis Sánchez         CF    73.76  #10
+  LWF   Bruno Barticciotto     LWF   74.28  #25
+  RWF   Darío Osorio           RWF   73.26  #11
+  AMF   Diego Valdés           AMF   74.49  #15
+  CMF   Williams Alarcón       CMF   74.16  #21
+  DMF   Erick Pulgar           DMF   95.61  #13
+  LB    Gabriel Suazo          LB    93.22  #17
+  CB    Guillermo Maripán      CB    75.81  #3
+  CB    Paulo Díaz             CB    73.37  #5
+  RB    Fabián Hormazábal      RB    71.85  #2
+  GK    Gabriel Castellón      GK    74.08  #1
 
 Substitutes:
-  SLOT  PLAYER              POS  RATING  NO.
-  CF    Fernando Zampedri   CF    73.39  #22
-  LWF   Jean Meneses        LWF   73.25  #16
-  RWF   Joaquín Montecinos  RWF   72.24  #8
-  AMF   Carlos Palacios     AMF   73.14  #9
-  CMF   Charles Aránguiz    CMF   74.14  #20
-  DMF   Vicente Pizarro     DMF   73.64  #6
-  LB    Diego Ulloa         LB    69.82  #26
-  CB    Benjamín Kuscevic   CB    73.29  #19
-  CB    Igor Lichnovsky     CB    72.50  #4
-  RB    Óscar Opazo         RB    70.78  #18
-  GK    Lawrence Vigouroux  GK    73.58  #12
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Fernando Zampedri      CF    73.39  #22
+  LWF   Jean Meneses           LWF   73.25  #16
+  RWF   Joaquín Montecinos     RWF   72.24  #8
+  AMF   Carlos Palacios        AMF   73.14  #9
+  CMF   Charles Aránguiz       CMF   74.14  #20
+  DMF   Vicente Pizarro        DMF   73.64  #6
+  LB    Diego Ulloa            LB    69.82  #26
+  CB    Benjamín Kuscevic      CB    73.29  #19
+  CB    Igor Lichnovsky        CB    72.50  #4
+  RB    Óscar Opazo            RB    70.78  #18
+  GK    Lawrence Vigouroux     GK    73.58  #12
 
 Wildcard:
-  SLOT  PLAYER              POS  RATING  NO.
-  WILD  Felipe Loyola       CMF   73.83  #14
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  Felipe Loyola          CMF   73.83  #14
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Felipe Mora            CF    73.08  #9
+  LWF   Ben Brereton Díaz      LWF   72.45  #22
+  RWF   Alexander Aravena      RWF   72.94  #26
+  AMF   Leonardo Valencia      AMF   72.76  #19
+  CMF   Marcelino Núñez        CMF   73.79  #7
+  DMF   Claudio Baeza          DMF   73.54  #2
+  LB    Eugenio Mena           LB    71.61  #15
+  CB    Matías Catalán         CB    73.39  #21
+  CB    Gary Medel             CB    72.46  #17
+  RB    Guillermo Soto         RB    71.62  #20
+  GK    Gabriel Arias          GK    73.57  #12
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Diego Valencia         CF    70.85  #3
+  LWF   Bastián Yáñez          LWF   72.39  #8
+  RWF   Maximiliano Gutiérrez  RWF   72.06  #11
+  AMF   Luciano Cabral         AMF   72.35  #10
+  CMF   César Pérez            CMF   73.39  #24
+  DMF   Ulises Ortegoza        DMF   73.25  #16
+  LB    Misael Dávila          CMF   72.48  #18
+  CB    Matías Zaldivia        CB    71.48  #13
+  CB    Daniel González        CB    71.42  #4
+  RB    Francisco Salinas      RB    70.66  #25
+  GK    Brayan Cortés          GK    73.46  #23
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  Fernando de Paul       GK    72.76  #1

@@ -1,31 +1,67 @@
+First Squad
+
 Starters:
-  SLOT  PLAYER               POS  RATING  NO.
-  CF    Lassina Traoré       CF    73.08  #2
-  LWF   Dango Ouattara       LWF   94.09  #7
-  RWF   Ousseni Bouda        RWF   72.86  #11
-  AMF   Cedric Badolo        AMF   69.35  #8
-  CMF   Ibrahim Blati Touré  CMF   69.58  #22
-  DMF   Ismahila Ouédraogo   DMF   70.23  #18
-  LB    Arsène Kouassi       LB    73.75  #26
-  CB    Edmond Tapsoba       CB    94.98  #12
-  CB    Adamo Nagalo         CB    73.46  #4
-  RB    Issa Kaboré          RB    74.08  #9
-  GK    Hervé Koffi          GK    76.66  #16
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Lassina Traoré         CF    73.08  #2
+  LWF   Dango Ouattara         LWF   94.09  #7
+  RWF   Ousseni Bouda          RWF   72.86  #11
+  AMF   Cedric Badolo          AMF   69.35  #8
+  CMF   Ibrahim Blati Touré    CMF   69.58  #22
+  DMF   Ismahila Ouédraogo     DMF   70.23  #18
+  LB    Arsène Kouassi         LB    73.75  #26
+  CB    Edmond Tapsoba         CB    94.98  #12
+  CB    Adamo Nagalo           CB    73.46  #4
+  RB    Issa Kaboré            RB    74.08  #9
+  GK    Hervé Koffi            GK    76.66  #16
 
 Substitutes:
-  SLOT  PLAYER               POS  RATING  NO.
-  CF    Mohamed Konaté       CF    71.46  #13
-  LWF   Georgi Minoungou     LWF   70.94  #19
-  RWF   Bertrand Traoré      RWF   72.36  #10
-  AMF   Mohamed Zougrana     DMF   68.39  #28
-  CMF   Rachid Kouda         CMF   69.26  #20
-  DMF   Gustavo Sangaré      DMF   69.05  #17
-  LB    Mohamed Ouédraogo    LB    69.51  #3
-  CB    Nasser Djiga         CB    72.97  #5
-  CB    Issoufou Dayo        CB    72.56  #14
-  RB    Steeve Yago          RB    70.24  #25
-  GK    Hillel Konaté        GK    70.50  #23
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Mohamed Konaté         CF    71.46  #13
+  LWF   Georgi Minoungou       LWF   70.94  #19
+  RWF   Bertrand Traoré        RWF   72.36  #10
+  AMF   Mohamed Zougrana       DMF   68.39  #28
+  CMF   Rachid Kouda           CMF   69.26  #20
+  DMF   Gustavo Sangaré        DMF   69.05  #17
+  LB    Mohamed Ouédraogo      LB    69.51  #3
+  CB    Nasser Djiga           CB    72.97  #5
+  CB    Issoufou Dayo          CB    72.56  #14
+  RB    Steeve Yago            RB    70.24  #25
+  GK    Hillel Konaté          GK    70.50  #23
 
 Wildcard:
-  SLOT  PLAYER               POS  RATING  NO.
-  WILD  Kilian Nikièma       GK    70.50  #1
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  Kilian Nikièma         GK    70.50  #1
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Dango Ouattara         RMF   94.01  #7
+  LWF   Pierre Landry Kaboré   CF    69.13  #27
+  RWF   Cyriaque Irié          RWF   69.31  #21
+  AMF   Stephane Aziz Ki       AMF   67.51  #10
+  CMF   Aboubacar Bassinga     CMF   65.41  #2
+  DMF   Lohann Doucet          DMF   69.29  #8
+  LB    Arthur Zagré           LB    70.06  #22
+  CB    Saïdou Simporé         CB    68.47  #24
+  CB    VACANT
+  RB    VACANT
+  GK    Farid Ouédraogo        GK    70.33  #1
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Elohim Kaboré          CF    65.41  #17
+  LWF   VACANT
+  RWF   Georgi Minoungou       RMF   70.12  #19
+  AMF   Abdoul Kader Ouattara  CF    62.45  #14
+  CMF   Josué Tiendrébéogo     CMF   64.70  #18
+  DMF   Abdoul Yoda            DMF   62.79  #15
+  LB    Abdoul Guiebre         LB    68.97  #3
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  VACANT

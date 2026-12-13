@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                    POS  RATING  NO.
   WILD  VACANT
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Shahab Zahedi             CF    68.91  #4
+  LWF   VACANT
+  RWF   Mehdi Hashemnejad         RWF   68.55  #16
+  AMF   VACANT
+  CMF   VACANT
+  DMF   Alireza Alizadeh          DMF   68.37  #25
+  LB    VACANT
+  CB    Saman Touranian           RB    64.72  #20
+  CB    VACANT
+  RB    Mehdi Shiri               RB    67.21  #26
+  GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Majid Aliyari             CF    67.70  #19
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                    POS  RATING  NO.
+  WILD  VACANT

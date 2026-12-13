@@ -1,31 +1,67 @@
+First Squad
+
 Starters:
-  SLOT  PLAYER                    POS  RATING  NO.
-  CF    Eldor Shomurodov          CF    75.01  #14
-  LWF   Jaloliddin Masharipov     LWF   71.66  #10
-  RWF   Alisher Odilov            RWF   70.11  #28
-  AMF   Abbosbek Fayzullaev       AMF   71.39  #22
-  CMF   Akmal Mozgovoy            CMF   70.52  #6
-  DMF   Odildzhon Khamrobekov     DMF   71.19  #9
-  LB    Ibrokhimkhalil Yuldoshev  LB    70.24  #24
-  CB    Abdukodir Khusanov        CB    94.13  #2
-  CB    Rustam Ashurmatov         CB    69.76  #5
-  RB    Khozhiakbar Alizhonov     RB    70.36  #3
-  GK    Sandzhar Kuvvatov         GK    69.46  #12
+  SLOT  PLAYER                       POS  RATING  NO.
+  CF    Eldor Shomurodov             CF    75.01  #14
+  LWF   Jaloliddin Masharipov        LWF   71.66  #10
+  RWF   Alisher Odilov               RWF   70.11  #28
+  AMF   Abbosbek Fayzullaev          AMF   71.39  #22
+  CMF   Akmal Mozgovoy               CMF   70.52  #6
+  DMF   Odildzhon Khamrobekov        DMF   71.19  #9
+  LB    Ibrokhimkhalil Yuldoshev     LB    70.24  #24
+  CB    Abdukodir Khusanov           CB    94.13  #2
+  CB    Rustam Ashurmatov            CB    69.76  #5
+  RB    Khozhiakbar Alizhonov        RB    70.36  #3
+  GK    Sandzhar Kuvvatov            GK    69.46  #12
 
 Substitutes:
-  SLOT  PLAYER                    POS  RATING  NO.
-  CF    Bobur Abdikholikov        CF    67.91  #25
-  LWF   Murodbek Bobojonov        SS    66.77  #11
-  RWF   Dostonbek Khamdamov       RWF   69.90  #17
-  AMF   Jamshid Iskanderov        AMF   67.86  #8
-  CMF   Abrorbek Ismoilov         CMF   68.78  #29
-  DMF   Abdulla Abdullaev         DMF   67.97  #18
-  LB    Sherzod Nasrullaev        LB    69.46  #13
-  CB    Umar Eshmurodov           CB    69.21  #15
-  CB    Khusniddin Alikulov       CB    68.25  #23
-  RB    Bekhruz Karimov           RB    68.94  #4
-  GK    Abduvokhid Nematov        GK    69.22  #1
+  SLOT  PLAYER                       POS  RATING  NO.
+  CF    Bobur Abdikholikov           CF    67.91  #25
+  LWF   Murodbek Bobojonov           SS    66.77  #11
+  RWF   Dostonbek Khamdamov          RWF   69.90  #17
+  AMF   Jamshid Iskanderov           AMF   67.86  #8
+  CMF   Abrorbek Ismoilov            CMF   68.78  #29
+  DMF   Abdulla Abdullaev            DMF   67.97  #18
+  LB    Sherzod Nasrullaev           LB    69.46  #13
+  CB    Umar Eshmurodov              CB    69.21  #15
+  CB    Khusniddin Alikulov          CB    68.25  #23
+  RB    Bekhruz Karimov              RB    68.94  #4
+  GK    Abduvokhid Nematov           GK    69.22  #1
 
 Wildcard:
-  SLOT  PLAYER                    POS  RATING  NO.
-  WILD  Khozhimat Erkinov         RWF   69.39  #7
+  SLOT  PLAYER                       POS  RATING  NO.
+  WILD  Khozhimat Erkinov            RWF   69.39  #7
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                       POS  RATING  NO.
+  CF    VACANT
+  LWF   Oybek Bozorov                LWF   69.33  #22
+  RWF   VACANT
+  AMF   Sharof Mukhitdinov           LB    68.76  #2
+  CMF   Sardor Sobirkhuzhaev         CMF   70.28  #17
+  DMF   Oybek Rustamov               DMF   67.56  #6
+  LB    Farrukh Sayfiev              LB    69.04  #4
+  CB    Golib Gaybullaev             CB    67.91  #13
+  CB    Alibek Davronov              CB    67.32  #30
+  RB    Dilshod Saitov               RB    68.45  #8
+  GK    Akbar Turaev                 GK    68.35  #21
+
+Substitutes:
+  SLOT  PLAYER                       POS  RATING  NO.
+  CF    VACANT
+  LWF   Khurshid Giyosov             LWF   69.04  #23
+  RWF   VACANT
+  AMF   Bekhruz Uktamov              CMF   60.26  #18
+  CMF   Ikromzhon Alibaev            CMF   67.81  #19
+  DMF   VACANT
+  LB    Akramzhon Komilov            LB    68.40  #3
+  CB    Mukhammadrasul Abdumazhidov  CB    64.95  #27
+  CB    Nurmukhammad Abduganiev      CB    63.60  #26
+  RB    VACANT
+  GK    Botirali Ergashev            GK    67.63  #16
+
+Wildcard:
+  SLOT  PLAYER                       POS  RATING  NO.
+  WILD  Vladimir Nazarov             GK    66.06  #1

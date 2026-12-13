@@ -7,12 +7,11 @@ import tempfile
 import unicodedata
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RANKING_PATH = ROOT / "nations" / "ranking.json"
-WORKFLOW_PATH = ROOT / ".github" / "workflows" / "ranking.yml"
 RANKING_PAGE = "https://inside.fifa.com/fifa-rankings/world-ranking/men"
 FIFA_API = "https://api.fifa.com/api/v3"
 USER_AGENT = (
@@ -99,31 +98,6 @@ def latest_schedule():
     if next_update.tzinfo is None:
         next_update = next_update.replace(tzinfo=timezone.utc)
     return ranking_date, schedule_id, next_update.astimezone(timezone.utc)
-
-
-def next_check_time(next_update):
-    target = next_update
-    now = datetime.now(timezone.utc)
-    while target <= now:
-        target += timedelta(days=7)
-    return target
-
-
-def update_workflow_schedule(run_at):
-    cron = f"{run_at.minute} {run_at.hour} {run_at.day} {run_at.month} *"
-    content = WORKFLOW_PATH.read_text(encoding="utf-8")
-    updated, count = re.subn(
-        r'(?m)^([ \t]+- cron: )"[^"]+"$',
-        lambda match: f'{match.group(1)}"{cron}"',
-        content,
-        count=1,
-    )
-    if count != 1:
-        raise RuntimeError(f"Could not update the schedule in {WORKFLOW_PATH}")
-    if updated != content:
-        WORKFLOW_PATH.write_text(updated, encoding="utf-8")
-        return True
-    return False
 
 
 def read_snapshot(schedule_id):
@@ -232,19 +206,17 @@ def set_github_output(values):
 def main():
     current = json.loads(RANKING_PATH.read_text(encoding="utf-8"))
     ranking_date, schedule_id, next_update = latest_schedule()
-    run_at = next_check_time(next_update)
-    schedule_changed = update_workflow_schedule(run_at)
+    next_date = next_update.date().isoformat()
     if ranking_date <= current["ranking_date"]:
         print(
             f"FIFA ranking is unchanged ({current['ranking_date']}); "
-            f"page reports {ranking_date}. Next check: {run_at.isoformat()}"
+            f"page reports {ranking_date}. Next FIFA update: {next_date}"
         )
         set_github_output(
             {
                 "updated": "false",
-                "schedule_changed": str(schedule_changed).lower(),
                 "ranking_date": current["ranking_date"],
-                "scheduled_at": run_at.isoformat(),
+                "next_update": next_date,
                 "nations": "",
             }
         )
@@ -277,13 +249,12 @@ def main():
     changed = " ".join(dict.fromkeys(changed_nations))
     print(f"Updated FIFA ranking to {ranking_date} ({len(updated_rows)} teams).")
     print(f"Moved {len(moves)} nation folders; workflow nations: {changed or 'none'}")
-    print(f"Next check: {run_at.isoformat()}")
+    print(f"Next FIFA update: {next_date}")
     set_github_output(
         {
             "updated": "true",
-            "schedule_changed": str(schedule_changed).lower(),
             "ranking_date": ranking_date,
-            "scheduled_at": run_at.isoformat(),
+            "next_update": next_date,
             "nations": changed,
         }
     )

@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Milan Djuric         CF    72.68  #18
@@ -29,3 +31,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
   WILD  Dal Varesanovic      AMF   68.39  #21
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    VACANT
+  LWF   Kerim Alajbegovic    LMF   93.26  #19
+  RWF   Edin Visca           RWF   73.10  #8
+  AMF   VACANT
+  CMF   Denis Huseinbasic    CMF   71.23  #16
+  DMF   VACANT
+  LB    Emir Karić           LB    69.89  #18
+  CB    Adrian Barisic       CB    71.74  #5
+  CB    Eman Košpo           CB    69.39  #3
+  RB    VACANT
+  GK    Belmin Dizdarevic    GK    65.83  #1
+
+Substitutes:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Nidal Celik          CB    69.24  #2
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER               POS  RATING  NO.
+  WILD  VACANT

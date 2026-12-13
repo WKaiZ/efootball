@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                    POS  RATING  NO.
   WILD  Elliot Stroud             LMF   71.69  #7
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Victor Edvardsen          SS    70.22  #14
+  LWF   Emil Forsberg             LWF   74.71  #10
+  RWF   Dejan Kulusevski          RMF   94.24  #21
+  AMF   VACANT
+  CMF   Darijan Bojanic           CMF   70.31  #5
+  DMF   VACANT
+  LB    Ken Sema                  LMF   71.73  #13
+  CB    VACANT
+  CB    VACANT
+  RB    Joe Mendes                RB    72.36  #2
+  GK    Patrik Carlgren           GK    71.56  #23
+
+Substitutes:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Alieu Njie                LWF   65.47  #22
+  LWF   Momodou Sonko             LWF   67.71  #17
+  RWF   Roony Bardghji            RMF   92.90  #19
+  AMF   VACANT
+  CMF   Melker Widell             CMF   69.66  #7
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    Herman Johansson          RB    72.13  #6
+  GK    Melker Ellborg            GK    69.94  #1
+
+Wildcard:
+  SLOT  PLAYER                    POS  RATING  NO.
+  WILD  VACANT

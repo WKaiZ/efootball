@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER           POS  RATING  NO.
   WILD  Geon-hui Kim     CB    70.52  #25
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER           POS  RATING  NO.
+  CF    Ui-jo Hwang      CF    71.20  #16
+  LWF   Min-kyu Song     LWF   70.53  #17
+  RWF   Dong-jun Lee     RWF   69.22  #9
+  AMF   Sang-ho Na       AMF   70.83  #7
+  CMF   Jens Castrop     CMF   71.55  #23
+  DMF   Woo-young Jung   DMF   69.70  #5
+  LB    Ki-je Lee        LB    68.49  #2
+  CB    Kyung-won Kwon   CB    70.21  #20
+  CB    Wi-je Cho        CB    70.18  #14
+  RB    Tae-hwan Kim     RB    69.24  #3
+  GK    Chang-geun Lee   GK    70.50  #1
+
+Substitutes:
+  SLOT  PLAYER           POS  RATING  NO.
+  CF    Gun-hee Kim      CF    67.62  #15
+  LWF   Ji-sung Eom      LMF   69.52  #25
+  RWF   Chung-yong Lee   RWF   68.79  #18
+  AMF   Sang-yun Kang    AMF   69.36  #13
+  CMF   Seung-ho Paik    CMF   70.26  #8
+  DMF   Myung-joo Lee    CMF   68.49  #6
+  LB    Sang-woo Kang    LB    67.64  #12
+  CB    Young-gwon Kim   CB    70.17  #19
+  CB    Kee-hee Kim      CB    70.11  #4
+  RB    Seung-wook Park  CB    69.11  #22
+  GK    Dong-jun Kim     GK    70.48  #21
+
+Wildcard:
+  SLOT  PLAYER           POS  RATING  NO.
+  WILD  Seon-min Moon    RWF   67.36  #11

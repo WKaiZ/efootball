@@ -65,3 +65,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
   WILD  Jesús Ramírez       CF    71.66  #13
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    VACANT
+  LWF   Edson Tortolero     LWF   70.45  #18
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Jorge Yriarte       CMF   69.02  #6
+  DMF   VACANT
+  LB    Renne Rivas         LB    65.67  #17
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    Javier Otero        GK    69.02  #12
+
+Substitutes:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  VACANT

@@ -1,3 +1,5 @@
+First Squad
+
 Starters:
   SLOT  PLAYER                 POS  RATING  NO.
   CF    Caio Canedo            CF    72.75  #11
@@ -30,3 +32,37 @@ Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
   WILD  Hamad Al-Meqbaali      GK    67.97  #22
   WILD  Abdulrahman Saleh      LB    66.25  #25
+
+Second Squad
+
+Starters:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Mohammad Juma          CF    65.26  #15
+  LWF   VACANT
+  RWF   Jonatas Santos         RWF   67.30  #16
+  AMF   Nicolás Giménez        AMF   72.14  #8
+  CMF   Mohammed Al-Baloushi   CMF   65.94  #14
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    Khaled Al-Senani       GK    67.44  #22
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   Gastón Álvarez Suarez  AMF   71.21  #12
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  VACANT

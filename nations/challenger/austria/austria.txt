@@ -66,3 +66,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
   WILD  Heinz Lindner          GK    70.47  #1
+
+Third Squad
+
+Starters:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Carney Chukwuemeka     CMF   73.78  #17
+  DMF   VACANT
+  LB    VACANT
+  CB    David Affengruber      CB    72.48  #2
+  CB    VACANT
+  RB    VACANT
+  GK    Florian Wiegele        GK    71.80  #12
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    Nikolas Polster        GK    69.78  #13
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  Daniel Bachmann        GK    68.29  #23
