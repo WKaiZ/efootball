@@ -11,3 +11,21 @@ Starters:
   CB    VACANT
   RB    VACANT
   GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    VACANT
+  LWF   Ryan Ponti              LMF   64.71  #18
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  VACANT

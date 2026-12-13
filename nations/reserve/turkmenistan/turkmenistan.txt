@@ -11,3 +11,22 @@ Starters:
   CB    Guychmyrat Annagulyyev  CB    69.81  #2
   RB    Ibrayym Mammedov        RB    69.49  #12
   GK    Rustem Ahallyyev        GK    65.94  #1
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Didar Durdyyev          CF    68.70  #11
+  LWF   Shamammet Hydyrov       LWF   66.54  #24
+  RWF   Begench Akmammedov      RWF   67.37  #19
+  AMF   Shanazar Tirkishov      RMF   69.40  #14
+  CMF   Velmyrat Ballakov       CMF   68.44  #23
+  DMF   VACANT
+  LB    Arzuvguly Sapargulyev   LB    65.86  #20
+  CB    Mekan Saparov           CB    69.68  #4
+  CB    Ykhlas Toydzhanov       CB    66.67  #3
+  RB    Berdimurad Rezhebov     RB    65.62  #6
+  GK    Kakageldi Berdiyev      GK    63.85  #16
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  Meylis Diniyev          CF    67.80  #22
+  WILD  Rahman Myratberdiyev    RMF   66.19  #10

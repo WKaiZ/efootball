@@ -928,13 +928,26 @@ class Search:
         if self.queue or self.verbose:
             self.out(f"  {'search':<10} {len(worse)} slot(s) worse than {self.country}.txt, {ups} upgrade target(s)"
                      + (f", {resumed} pending target(s) resumed" if pending else ""))
-        stopped = self.settle(base)
+        stopped = self.drop_targets_without_cards() or self.settle(base)
         left = self.queue + [t for t in self.incomplete if t not in self.queue]
         self.update_pending(left, pending)
         if stopped:
             self.out(f"  {'search':<10} ! stopped: {stopped}; {len(left)} target(s) saved to standard_pending")
         return {"worse": worse, "planned": self.planned, "stopped": stopped, "pending": left,
                 "unresolved": self.unresolved, "relinked": self.relinked}
+
+    def drop_targets_without_cards(self):
+        if not self.queue or any(s["occupant"] for sq in self.sim["squads"]
+                                 for s in sq["starters"] + (sq["substitutes"] or [])):
+            return None
+        try:
+            if next(cardfetch.ranked_cards(self.country), None) is not None:
+                return None
+        except INTERRUPTS as exc:
+            return f"{type(exc).__module__}.{type(exc).__name__}: {exc}"
+        self.out(f"  {'search':<10} no Standard cards on pesdb for {self.country}")
+        self.queue.clear()
+        return None
 
     def settle(self, base):
         self.rounds = 1

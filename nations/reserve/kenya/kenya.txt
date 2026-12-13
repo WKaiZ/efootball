@@ -11,3 +11,21 @@ Starters:
   CB    Zak Vyner         CB    72.51  #6
   RB    Ronney Onyango    RB    67.81  #16
   GK    Patrick Matasi    GK    69.70  #18
+
+Substitutes:
+  SLOT  PLAYER            POS  RATING  NO.
+  CF    Jonah Ayunga      CF    69.46  #9
+  LWF   Job Ochieng       LWF   68.91  #19
+  RWF   John Avire        CF    68.02  #21
+  AMF   Duke Abuya        CMF   66.62  #8
+  CMF   Richard Odada     CMF   67.44  #12
+  DMF   Amos Nondi        DMF   69.54  #15
+  LB    Erick Otieno      LMF   72.17  #13
+  CB    Daniel Anyembe    CB    70.37  #24
+  CB    Brian Onyango     CB    69.72  #5
+  RB    Daniel Sakari     RB    64.87  #7
+  GK    Bryne Odhiambo    GK    68.12  #23
+
+Wildcard:
+  SLOT  PLAYER            POS  RATING  NO.
+  WILD  Johnstone Omurwa  CB    67.58  #4

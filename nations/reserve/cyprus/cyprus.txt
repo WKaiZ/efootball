@@ -11,3 +11,22 @@ Starters:
   CB    Andreas Karo              CB    71.57  #2
   RB    Minas Antoniou            RB    71.18  #8
   GK    Neofytos Michail          GK    71.63  #22
+
+Substitutes:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Pieros Sotiriou           CF    72.07  #16
+  LWF   Andreas Makris            CF    70.75  #11
+  RWF   Loizos Loizou             RWF   70.01  #10
+  AMF   VACANT
+  CMF   Hector Kyprianou          DMF   69.90  #17
+  DMF   Kostakis Artymatas        DMF   70.85  #18
+  LB    Nikolas Ioannou           LB    70.09  #14
+  CB    Nikolas Panagiotou        CB    71.39  #3
+  CB    Stelios Andreou           CB    71.12  #4
+  RB    Marios Stylianou          RB    70.41  #12
+  GK    Dimitris Dimitriou        GK    70.45  #13
+
+Wildcard:
+  SLOT  PLAYER                    POS  RATING  NO.
+  WILD  Alex Gogic                CB    70.54  #15
+  WILD  Joël Mall                 GK    68.38  #1

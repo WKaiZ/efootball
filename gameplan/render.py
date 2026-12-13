@@ -20,11 +20,9 @@ def _row(slot, assignment):
     return (assignment.slot, p.name, p.position, p.rating, assignment.jersey)
 
 
-def format_squad(starter_asg, sub_asg, wildcard_asgs, slots, *, starters_only=False):
+def format_squad(starter_asg, sub_asg, wildcard_asgs, slots):
     lines = ["Starters:"]
     lines += [_row(slot, a) for slot, a in order_cb_pairs_by_rating(list(zip(slots, starter_asg)))]
-    if starters_only:
-        return lines
     lines += ["", "Substitutes:"]
     lines += [_row(slot, a) for slot, a in order_cb_pairs_by_rating(list(zip(slots, sub_asg)))]
     lines += ["", "Wildcard:"]
@@ -42,7 +40,7 @@ def squad_lines(squads, group, squad_names=("First", "Second", "Third")):
             lines.extend(format_squad(st, sb, wc, slots))
         return lines
     slots, st, sb, wc = squads[0]
-    return format_squad(st, sb, wc, slots, starters_only=group == "reserve")
+    return format_squad(st, sb, wc, slots)
 
 
 def display_width(text):

@@ -11,3 +11,21 @@ Starters:
   CB    VACANT
   RB    Junior Sambia       RB    67.92  #17
   GK    Geoffrey Lembet     GK    67.56  #1
+
+Substitutes:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  VACANT

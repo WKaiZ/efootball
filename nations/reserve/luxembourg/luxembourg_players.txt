@@ -1,6 +1,8 @@
 Danel Sinani, SS, 70.28, False, Standard, [LWF, SS, RWF, AMF], [CF, CMF, LMF, RMF]
+Hamza Kadamani, LMF, 62.82, True, Standard, [LMF, LWF], [RWF, AMF, RMF, CMF]
 Diego Duarte, RMF, 63.05, False, Standard, [AMF, CMF, RMF], [LWF, CF, SS, RWF, DMF]
 Leandro Barreiro, CMF, 73.30, False, Standard, [AMF, CMF, DMF], []
+Enzo dos Santos, CMF, 63.92, True, Standard, [CMF], [AMF, DMF]
 Mathias Olesen, DMF, 69.46, True, Standard, [CMF, DMF], [AMF, CB]
 Seid Korac, CB, 67.19, False, Standard, [CB], [RB]
 Laurent Jans, RB, 67.38, True, Standard, [RB], [LB, CB, RMF]

@@ -737,7 +737,7 @@ async def _scrape_numbers_for_id(session, card, pid, label):
     html, timed_out = await _scrape_numbers(session, card["name"], pid, label)
     if timed_out:
         _restore(conn, pid, snap)
-        return None, [], "Transfermarkt timeout; not cached"
+        return None, [], "Transfermarkt page did not load; not cached"
     if html and jf_tm.html_looks_like_waf_challenge(html):
         _restore(conn, pid, snap)
         raise Blocked(f"bot check on Transfermarkt page for {card['name']} [{pid}]")
@@ -909,6 +909,10 @@ async def find_tm_id(session, country, card, names=None, extra_names=(), skip_na
             return more[0], f"{more[1]}; the card's club breaks the tie over Transfermarkt {pid}", None, errors
         return pid, f"{how}; no same-name, same-age player found at {club}", None, errors
 
+    if is_national_card(card):
+        hit = national_card_hit(names, await national_roster(session, country), card)
+        if hit:
+            return hit[0], hit[1], None, errors
     for pid, name in pesdb_candidates(session.conn, names, label):
         if pid in rejected:
             continue
@@ -1005,15 +1009,23 @@ async def _pick_hit(card, club, fits, strict, rejected, names=None, label=None, 
     pool = sorted(fits, key=lambda r: _nation_rank(r, label))
     clubby = [r for r in pool if _known(club) and clubs.same_club(club, r["club"])]
     others = [] if club_only else [r for r in pool if r not in clubby and _name_fits(names, r["name"], True)]
-    passed = []
+    passed, age_off = [], []
     for r in clubby + others[:PICK_LIMIT]:
         if not cached_tm_club(r["pid"]):
             _save_club(r["pid"], r["club"], {"name": r["name"]})
-        j = await asyncio.to_thread(judge, card, club, r["pid"], r["club"], _strong_name(names, r["name"]), False)
+        strong = _strong_name(names, r["name"])
+        j = await asyncio.to_thread(judge, card, club, r["pid"], r["club"], strong, False)
         if j["ok"]:
             passed.append((r, j))
+        elif j["age"] is False and strong and r in clubby and identity.is_full_name(r["name"]):
+            age_off.append((r, {**j, "club": True, "ev": f"{clubs.evidence(club, r['club'])[1]}; same club and name "
+                                                         f"outweigh the age ({j['ev']})"}))
+            rejected[r["pid"]] = f"identity mismatch: {r['name']}, {r['club']} ({r['pid']}): {j['ev']}"
         elif j["ok"] is False or strict:
             rejected[r["pid"]] = f"identity mismatch: {r['name']}, {r['club'] or 'unknown'} ({r['pid']}): {j['ev']}"
+    if not passed and len(age_off) == 1:
+        passed = age_off
+        rejected.pop(age_off[0][0]["pid"], None)
     with_club = [x for x in passed if x[1]["club"]]
     choice = with_club or ([] if club_only else passed)
     if len(choice) > 1:
@@ -1561,6 +1573,21 @@ def roster_fingerprint(card, fp, roster, known, rejected):
     return pick["pid"], (f"{ROSTER_HOW} fingerprint -> {identity.describe(pick)}: only player born "
                          f"{fp['by']} with {fp.get('foot')} foot, {fp.get('height')} cm, {card['pos']}; card name "
                          f"'{card['name']}' not found by Transfermarkt's quick search")
+
+
+def is_national_card(card):
+    entry = efhub.load_cache().get(str(int(card["id"]))) or {}
+    return "club" in entry and not _known(entry["club"])
+
+
+def national_card_hit(names, roster, card):
+    fp = card_fp(card, fetch=False)
+    if not fp:
+        return None
+    p, why = identity.national_card_player(roster, names, fp, card["pos"])
+    if not p:
+        return None
+    return p["pid"], f"{ROSTER_HOW} name -> {identity.describe(p)}; club not listed on efHUB, a national-team card: {why}"
 
 
 def roster_by_name(names, roster, fp):

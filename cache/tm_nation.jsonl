@@ -15,12 +15,14 @@
 {"k": "bosnia-and-herzegovina", "v": {"id": "3446", "name": "Bosnia-Herzegovina", "t": "2026-12-03"}}
 {"k": "botswana", "v": {"id": "15229", "name": "Botswana", "t": "2026-12-04"}}
 {"k": "brazil", "v": {"id": "3439", "name": "Brazil", "t": "2026-12-08"}}
+{"k": "brunei", "v": {"id": "14233", "name": "Brunei Darussalam", "t": "2026-12-12"}}
 {"k": "bulgaria", "v": {"id": "3394", "name": "Bulgaria", "t": "2026-12-03"}}
 {"k": "burkina-faso", "v": {"id": "5872", "name": "Burkina Faso", "t": "2026-12-04"}}
 {"k": "cabo-verde", "v": {"id": "4311", "name": "Cape Verde", "t": "2026-12-03"}}
 {"k": "cambodia", "v": {"id": "16038", "name": "Cambodia", "t": "2026-12-04"}}
 {"k": "cameroon", "v": {"id": "3434", "name": "Cameroon", "t": "2026-12-03"}}
 {"k": "canada", "v": {"id": "3510", "name": "Canada", "t": "2026-12-03"}}
+{"k": "central-african-republic", "v": {"id": "12933", "name": "Central African Republic", "t": "2026-12-12"}}
 {"k": "chad", "v": {"id": "13978", "name": "Chad", "t": "2026-12-04"}}
 {"k": "chile", "v": {"id": "3700", "name": "Chile", "t": "2026-12-03"}}
 {"k": "china-pr", "v": {"id": "5598", "name": "China", "t": "2026-12-03"}}
@@ -31,6 +33,7 @@
 {"k": "costa-rica", "v": {"id": "8497", "name": "Costa Rica", "t": "2026-12-03"}}
 {"k": "cote-divoire", "v": {"id": "3591", "name": "Ivory Coast", "t": "2026-12-03"}}
 {"k": "curacao", "v": {"id": "32364", "name": "Curaçao", "t": "2026-12-03"}}
+{"k": "cyprus", "v": {"id": "3668", "name": "Cyprus", "t": "2026-12-12"}}
 {"k": "czechia", "v": {"id": "3445", "name": "Czechia", "t": "2026-12-03"}}
 {"k": "denmark", "v": {"id": "3436", "name": "Denmark", "t": "2026-12-04"}}
 {"k": "dominican-republic", "v": {"id": "15232", "name": "Dominican Republic", "t": "2026-12-04"}}
@@ -53,6 +56,7 @@
 {"k": "guinea-bissau", "v": {"id": "3701", "name": "Guinea-Bissau", "t": "2026-12-04"}}
 {"k": "haiti", "v": {"id": "14161", "name": "Haiti", "t": "2026-12-03"}}
 {"k": "honduras", "v": {"id": "3590", "name": "Honduras", "t": "2026-12-09"}}
+{"k": "hong-kong", "v": {"id": "15977", "name": "Hong Kong", "t": "2026-12-12"}}
 {"k": "hungary", "v": {"id": "3468", "name": "Hungary", "t": "2026-12-03"}}
 {"k": "iceland", "v": {"id": "3574", "name": "Iceland", "t": "2026-12-09"}}
 {"k": "india", "v": {"id": "13957", "name": "India", "t": "2026-12-04"}}
@@ -64,11 +68,15 @@
 {"k": "jamaica", "v": {"id": "3671", "name": "Jamaica", "t": "2026-12-03"}}
 {"k": "japan", "v": {"id": "3435", "name": "Japan", "t": "2026-12-09"}}
 {"k": "jordan", "v": {"id": "15737", "name": "Jordan", "t": "2026-12-04"}}
+{"k": "kenya", "v": {"id": "8987", "name": "Kenya", "t": "2026-12-12"}}
 {"k": "korea-republic", "v": {"id": "3589", "name": "South Korea", "t": "2026-12-03"}}
 {"k": "kosovo", "v": {"id": "53982", "name": "Kosovo", "t": "2026-12-04"}}
 {"k": "kuwait", "v": {"id": "3432", "name": "Kuwait", "t": "2026-12-04"}}
 {"k": "kyrgyz-republic", "v": {"id": null, "t": "2026-12-04"}}
 {"k": "latvia", "v": {"id": "3555", "name": "Latvia", "t": "2026-12-04"}}
+{"k": "lebanon", "v": {"id": "3586", "name": "Lebanon", "t": "2026-12-12"}}
+{"k": "libya", "v": {"id": null, "t": "2026-12-12"}}
+{"k": "liechtenstein", "v": {"id": "5673", "name": "Liechtenstein", "t": "2026-12-12"}}
 {"k": "lithuania", "v": {"id": "3851", "name": "Lithuania", "t": "2026-12-04"}}
 {"k": "luxembourg", "v": {"id": "3580", "name": "Luxembourg", "t": "2026-12-04"}}
 {"k": "madagascar", "v": {"id": "14635", "name": "Madagascar", "t": "2026-12-04"}}
@@ -82,12 +90,14 @@
 {"k": "mozambique", "v": {"id": "5129", "name": "Mozambique", "t": "2026-12-04"}}
 {"k": "myanmar", "v": {"id": "16423", "name": "Myanmar", "t": "2026-12-04"}}
 {"k": "namibia", "v": {"id": "3573", "name": "Namibia", "t": "2026-12-04"}}
+{"k": "nepal", "v": {"id": null, "t": "2026-12-12"}}
 {"k": "netherlands", "v": {"id": "3379", "name": "Netherlands", "t": "2026-12-04"}}
 {"k": "new-zealand", "v": {"id": "9171", "name": "New Zealand", "t": "2026-12-09"}}
 {"k": "nigeria", "v": {"id": "3444", "name": "Nigeria", "t": "2026-12-03"}}
 {"k": "north-macedonia", "v": {"id": "5148", "name": "North Macedonia", "t": "2026-12-04"}}
 {"k": "northern-ireland", "v": {"id": "5674", "name": "Northern Ireland", "t": "2026-12-04"}}
 {"k": "oman", "v": {"id": "14165", "name": "Oman", "t": "2026-12-04"}}
+{"k": "pakistan", "v": {"id": null, "t": "2026-12-12"}}
 {"k": "palestine", "v": {"id": "17758", "name": "Palestine", "t": "2026-12-04"}}
 {"k": "panama", "v": {"id": "3577", "name": "Panama", "t": "2026-12-09"}}
 {"k": "paraguay", "v": {"id": "3581", "name": "Paraguay", "t": "2026-12-03"}}
@@ -95,6 +105,7 @@
 {"k": "philippines", "v": {"id": "15234", "name": "Philippines", "t": "2026-12-04"}}
 {"k": "poland", "v": {"id": "3442", "name": "Poland", "t": "2026-12-03"}}
 {"k": "portugal", "v": {"id": "3300", "name": "Portugal", "t": "2026-12-05"}}
+{"k": "puerto-rico", "v": {"id": "17759", "name": "Puerto Rico", "t": "2026-12-12"}}
 {"k": "qatar", "v": {"id": "14162", "name": "Qatar", "t": "2026-12-04"}}
 {"k": "republic-of-ireland", "v": {"id": "3509", "name": "Republic of Ireland", "t": "2026-12-04"}}
 {"k": "romania", "v": {"id": "3447", "name": "Romania", "t": "2026-12-04"}}
@@ -107,6 +118,7 @@
 {"k": "singapore", "v": {"id": "15357", "name": "Singapore", "t": "2026-12-04"}}
 {"k": "slovakia", "v": {"id": "3503", "name": "Slovakia", "t": "2026-12-03"}}
 {"k": "slovenia", "v": {"id": "3588", "name": "Slovenia", "t": "2026-12-03"}}
+{"k": "somalia", "v": {"id": null, "t": "2026-12-12"}}
 {"k": "south-africa", "v": {"id": "3806", "name": "South Africa", "t": "2026-12-03"}}
 {"k": "spain", "v": {"id": "3375", "name": "Spain", "t": "2026-12-04"}}
 {"k": "st-lucia", "v": {"id": "17761", "name": "Saint Lucia", "t": "2026-12-04"}}
@@ -119,8 +131,10 @@
 {"k": "tanzania", "v": {"id": "14666", "name": "Tanzania", "t": "2026-12-04"}}
 {"k": "thailand", "v": {"id": "5676", "name": "Thailand", "t": "2026-12-04"}}
 {"k": "timor-leste", "v": {"id": "17757", "name": "Timor-Leste", "t": "2026-12-04"}}
+{"k": "togo", "v": {"id": "3815", "name": "Togo", "t": "2026-12-12"}}
 {"k": "tunisia", "v": {"id": "3670", "name": "Tunisia", "t": "2026-12-04"}}
 {"k": "turkiye", "v": {"id": "3381", "name": "Turkiye", "t": "2026-12-09"}}
+{"k": "turkmenistan", "v": {"id": "14248", "name": "Turkmenistan", "t": "2026-12-12"}}
 {"k": "uganda", "v": {"id": "13497", "name": "Uganda", "t": "2026-12-04"}}
 {"k": "ukraine", "v": {"id": "3699", "name": "Ukraine", "t": "2026-12-03"}}
 {"k": "united-arab-emirates", "v": {"id": "5147", "name": "United Arab Emirates", "t": "2026-12-04"}}
@@ -130,5 +144,6 @@
 {"k": "venezuela", "v": {"id": "3504", "name": "Venezuela", "t": "2026-12-03"}}
 {"k": "vietnam", "v": {"id": "8778", "name": "Vietnam", "t": "2026-12-04"}}
 {"k": "wales", "v": {"id": "3864", "name": "Wales", "t": "2026-12-03"}}
+{"k": "yemen", "v": {"id": null, "t": "2026-12-12"}}
 {"k": "zambia", "v": {"id": "3703", "name": "Zambia", "t": "2026-12-04"}}
 {"k": "zimbabwe", "v": {"id": "3583", "name": "Zimbabwe", "t": "2026-12-04"}}

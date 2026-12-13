@@ -11,3 +11,21 @@ Starters:
   CB    Noah Sonko Sundberg    CB    69.05  #14
   RB    Saidy Janko            RB    72.68  #17
   GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Alassana Jatta         CF    70.27  #11
+  LWF   Ablie Jallow           RMF   69.14  #3
+  RWF   Ebrima Colley          RWF   71.23  #19
+  AMF   VACANT
+  CMF   VACANT
+  DMF   Yaya Bojang            CB    65.95  #6
+  LB    VACANT
+  CB    James Gomez            CB    68.43  #12
+  CB    Alagie Saine           CB    67.53  #4
+  RB    Joseph Ceesay          RB    68.30  #15
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  Adama Bojang           CF    66.90  #20

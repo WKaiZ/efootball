@@ -11,3 +11,21 @@ Starters:
   CB    Opa Sangante       CB    70.57  #22
   RB    Houboulang Mendes  RB    70.14  #5
   GK    Celton Biai        GK    70.01  #23
+
+Substitutes:
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    Beto               CF    75.32  #9
+  LWF   Tamble             CF    68.62  #18
+  RWF   Flinto Costa       RWF   65.03  #25
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Gilberto Batista   CB    69.66  #13
+  CB    Elydjah Mendy      CB    67.75  #24
+  RB    Jefferson Encada   RB    67.46  #15
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER             POS  RATING  NO.
+  WILD  VACANT

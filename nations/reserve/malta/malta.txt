@@ -11,3 +11,22 @@ Starters:
   CB    James Carragher      CB    67.07  #4
   RB    Juan Corbalan        RB    66.09  #21
   GK    Henry Bonello        GK    66.64  #1
+
+Substitutes:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Alexander Satariano  CF    65.96  #14
+  LWF   VACANT
+  RWF   Basil Tuma           RWF   64.03  #17
+  AMF   Jake Grech           AMF   64.08  #9
+  CMF   Yannick Yankam       CMF   69.68  #23
+  DMF   Brandon Paiber       CMF   64.50  #7
+  LB    Ryan Camenzuli       LB    65.61  #3
+  CB    Enrico Pepe          CB    66.97  #13
+  CB    Kurt Shaw            CB    66.38  #5
+  RB    Adam Magri Overend   RB    64.23  #2
+  GK    Rashed Al-Tumi       GK    64.69  #16
+
+Wildcard:
+  SLOT  PLAYER               POS  RATING  NO.
+  WILD  Stephen Pisani       CMF   64.78  #18
+  WILD  James Sissons        GK    63.77  #12

@@ -28,6 +28,11 @@ MANUAL_ID_OVERRIDES = {
         "dudu": {"player_id": "447999", "preserve_name": True},
         "juninho": {"player_id": "451232", "preserve_name": True},
         "fernando": {"player_id": "254761", "preserve_name": True},
+        "chan hoi pak paco": {"player_id": "542258", "preserve_name": True},
+        "wong tse yeung": {"player_id": "491840", "preserve_name": True},
+    },
+    "india": {
+        "hmingthanmawia ralte": {"player_id": "561099", "preserve_name": True},
     },
     "dpr-korea": {
         "hun ri": {"player_id": "551941", "preserve_name": True},
@@ -242,7 +247,7 @@ MANUAL_ID_OVERRIDES = {
         "beto": {"player_id": "595809", "preserve_name": True},
     },
     "iraq": {
-        "hussein ali": {"player_id": "585325", "preserve_name": True},
+        "hussein ali": {"player_id": "535744", "preserve_name": True},
         "ali jasim": {"player_id": "877672", "preserve_name": True},
         "mujtaba muhsen": {"player_id": "1330985", "preserve_name": True},
     },
@@ -342,7 +347,9 @@ ESPN_TEAM_NAME_ALIASES = {
 
 ESPN_TEAM_ID_OVERRIDES = {
     "jordan": "2917",
+    "macau china": "6722",
     "mozambique": "8939",
+    "sri lanka": "5782",
 }
 
 COUNTRY_DISPLAY_NAMES = {
@@ -454,12 +461,37 @@ PLAYER_NAME_ALIASES = {
     "equatorial-guinea": [
         ("Esteban Orozco", "Esteban Obiang", "Esteban Orozco Fernández", "Esteban Obiang Obono"),
     ],
+    "australia": [
+        ("Tom Glover", "Thomas Glover"),
+    ],
+    "united-arab-emirates": [
+        ("Hamad Al-Meqbaali", "Hamad Al Meqebaali"),
+    ],
+    "gambia": [
+        ("Ebou Adams", "Ebrima Adams"),
+    ],
+    "madagascar": [
+        ("Ylan El Hadary", "El Hadary Raheriniaina"),
+    ],
+    "malta": [
+        ("Ilyas Chouaref", "Ylyas Chouaref"),
+    ],
+    "sudan": [
+        ("Mo Eisa", "Mohamed Eisa"),
+    ],
+    "togo": [
+        ("Dakonam Djené", "Djené"),
+        ("Jean Claude", "Kodjo Jean Claude Aziangbe"),
+    ],
     "qatar": [
         ("Homam Al-Amin", "Homam Ahmed", "Homam Elamin", "Homam Elamin Mohamed Ahmed"),
     ],
 }
 
 ESPN_EVENT_PLAYER_NAME_OVERRIDES = {
+    "401927178": {
+        "domingos": "domingos andrade",
+    },
     "401930242": {
         "tuan khai nguyen luong": "kyle colonna",
     },

@@ -9,6 +9,7 @@
 {"k": "al khaldiya sc|chad", "v": {"country": "Bahrain", "id": "86257", "name": "Al-Khaldiya SC", "reserve": {"id": "124607", "name": "Al-Khaldiya SC U19"}, "t": "2026-12-04"}}
 {"k": "al khaldiya sc|egypt", "v": {"country": "Bahrain", "id": "86257", "name": "Al-Khaldiya SC", "reserve": {"id": "124607", "name": "Al-Khaldiya SC U19"}, "t": "2026-12-09"}}
 {"k": "al kuwait sc|egypt", "v": {"country": "Kuwait", "id": "15482", "name": "Kuwait SC", "reserve": {"id": "31222", "name": "Kuwait U23"}, "t": "2026-12-09"}}
+{"k": "al kuwait sc|kuwait", "v": {"country": "Kuwait", "id": "15482", "name": "Kuwait SC", "reserve": {"id": "31222", "name": "Kuwait U23"}, "t": "2026-12-12"}}
 {"k": "al kuwait sc|morocco", "v": {"country": "Kuwait", "id": "15482", "name": "Kuwait SC", "reserve": {"id": "31222", "name": "Kuwait U23"}, "t": "2026-12-09"}}
 {"k": "al muharraq sc|bahrain", "v": {"country": "Bahrain", "id": "8546", "name": "Muharraq SC", "reserve": {"id": "87334", "name": "Al-Muharraq SC U19"}, "t": "2026-12-04"}}
 {"k": "al nahda|oman", "v": {"country": "Oman", "id": "28035", "name": "Al-Nahda Club", "reserve": null, "t": "2026-12-09"}}
@@ -31,6 +32,7 @@
 {"k": "casablanca rb|congo dr", "v": {"country": "Morocco", "id": "6603", "name": "Wydad Casablanca", "reserve": {"id": "37485", "name": "Wydad Athletic Club Casablanca Reserve"}, "t": "2026-12-09"}}
 {"k": "casablanca vb|senegal", "v": {"country": "Morocco", "id": "2068", "name": "Raja Club Athletic", "reserve": {"id": "38138", "name": "Raja Club Athletic Reserves"}, "t": "2026-12-09"}}
 {"k": "cd santa clara|portugal", "v": {"country": "Portugal", "id": "2423", "name": "CD Santa Clara", "reserve": {"id": "110983", "name": "CD Santa Clara U23"}, "t": "2026-12-09"}}
+{"k": "chonburi fc|philippines", "v": {"country": "Thailand", "id": "12533", "name": "Chonburi FC", "reserve": {"id": "58005", "name": "Chonburi FC U21"}, "t": "2026-12-12"}}
 {"k": "concepcion aa|chile", "v": {"country": "Chile", "id": "5622", "name": "Universidad de Concepción", "reserve": {"id": "22637", "name": "Universidad de Concepción U21"}, "t": "2026-12-09"}}
 {"k": "cordoba a|colombia", "v": {"country": "Colombia", "id": "39252", "name": "Jaguares de Córdoba", "reserve": {"id": "68370", "name": "Jaguares de Córdoba U20"}, "t": "2026-12-09"}}
 {"k": "cordoba vb|portugal", "v": {"country": "Spain", "id": "993", "name": "Córdoba CF", "reserve": {"id": "12834", "name": "Córdoba CF B"}, "t": "2026-12-09"}}
@@ -43,6 +45,8 @@
 {"k": "lausanne bw|switzerland", "v": {"country": "Switzerland", "id": "527", "name": "FC Lausanne-Sport", "reserve": {"id": "15446", "name": "FC Lausanne-Sport II"}, "t": "2026-12-09"}}
 {"k": "new england bw|usa", "v": {"country": "United States", "id": "626", "name": "New England Revolution", "reserve": {"id": "77984", "name": "New England Revolution II"}, "t": "2026-12-09"}}
 {"k": "pasto raa|colombia", "v": {"country": "Colombia", "id": "10090", "name": "Asociación Deportivo Pasto", "reserve": {"id": "22633", "name": "Deportivo Pasto U20"}, "t": "2026-12-08"}}
+{"k": "penang fc|hong kong", "v": {"country": "Malaysia", "id": "27577", "name": "Penang FC", "reserve": {"id": "132288", "name": "Penang FC II"}, "t": "2026-12-12"}}
+{"k": "phnom penh crown fc|cambodia", "v": {"country": "Cambodia", "id": "16043", "name": "Phnom Penh Crown", "reserve": {"id": "93805", "name": "Phnom Penh Crown Youth"}, "t": "2026-12-12"}}
 {"k": "rabat jn|cote d'ivoire", "v": {"country": "Morocco", "id": "79389", "name": "Union Touarga Sportif", "reserve": {"id": "120847", "name": "Union Touarga Sportif Reserve"}, "t": "2026-12-09"}}
 {"k": "rabat vnr|congo dr", "v": {"country": "Morocco", "id": "9099", "name": "AS FAR Rabat", "reserve": {"id": "37719", "name": "FAR Rabat Reserve"}, "t": "2026-12-09"}}
 {"k": "rayong fc|thailand", "v": {"country": "Thailand", "id": "48190", "name": "Rayong FC", "reserve": {"id": "122707", "name": "Rayong FC U21"}, "t": "2026-12-09"}}

@@ -52,10 +52,7 @@ def _input_standard_cards(conn, players_path, country, group):
 def _considered_cards(conn, roles_by_pos, group):
     considered = set()
 
-    def collect(role, _slot, stage):
-        if group == "reserve":
-            if not stage.startswith(("starter_", "starter_replacement_", "starter_vacancy_")):
-                return
+    def collect(role, _slot, _stage):
         if is_standard(role):
             considered.add((str(role.player_id), role.position))
 

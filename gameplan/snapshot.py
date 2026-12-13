@@ -24,15 +24,11 @@ def occupant(assignment):
 
 
 def snapshot_from_squads(country, group, squads):
-    reserve = group == "reserve" and len(squads) == 1
     out = []
     for i, (slots, st, sb, wc) in enumerate(squads):
         starters = [{"slot": s, "occupant": occupant(a)} for s, a in zip(slots, st)]
-        if reserve:
-            subs, wildcards = None, None
-        else:
-            subs = [{"slot": s, "occupant": occupant(a)} for s, a in zip(slots, sb)]
-            wildcards = [occupant(a) for a in wc]
+        subs = [{"slot": s, "occupant": occupant(a)} for s, a in zip(slots, sb)]
+        wildcards = [occupant(a) for a in wc]
         out.append({
             "name": SQUAD_NAMES[i],
             "formation": list(slots),

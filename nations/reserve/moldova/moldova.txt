@@ -1,13 +1,31 @@
 Starters:
-  SLOT  PLAYER           POS  RATING  NO.
+  SLOT  PLAYER                POS  RATING  NO.
   CF    VACANT
-  LWF   Nicky Clescenco  LWF   68.01  #20
+  LWF   Nicky Clescenco       LWF   68.01  #20
   RWF   VACANT
-  AMF   Sergiu Perciun   CMF   63.15  #9
-  CMF   Artur Ioniță     CMF   70.07  #7
+  AMF   Sergiu Perciun        CMF   63.15  #9
+  CMF   Artur Ioniță          CMF   70.07  #7
   DMF   VACANT
-  LB    Oleg Reabciuk    LB    71.53  #2
-  CB    Iurie Iovu       CB    70.84  #18
+  LB    Oleg Reabciuk         LB    71.53  #2
+  CB    Iurie Iovu            CB    70.84  #18
   CB    VACANT
   RB    VACANT
   GK    VACANT
+
+Substitutes:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    Mihail Gherasimencov  LB    66.33  #6
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  VACANT

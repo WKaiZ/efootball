@@ -11,3 +11,21 @@ Starters:
   CB    Hassan Al-Enezi      CB    66.41  #2
   RB    VACANT
   GK    Khaled Al-Rashidi    GK    68.05  #1
+
+Substitutes:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Salman Al-Awadhi     CF    65.39  #21
+  LWF   Ebrahim Kameel       CF    64.93  #9
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Redha Hani           CMF   65.47  #14
+  DMF   VACANT
+  LB    Mohsen Al-Ghareeb    LB    64.24  #12
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    Saud Al-Hoshan       GK    65.27  #23
+
+Wildcard:
+  SLOT  PLAYER               POS  RATING  NO.
+  WILD  VACANT

@@ -1,6 +1,7 @@
 Warren Caddy, CF, 67.28, True, Standard, [CF], [SS, RWF]
 Njiva Rakotoharimalala, LWF, 68.74, False, Standard, [LWF, CF], [RWF, RMF, LMF]
-Ylan El Hadary, LWF, 61.97, False, Standard, [LWF, RWF, AMF], [LMF, RMF]
+Ylan El Hadary, LWF, 61.97, True, Standard, [LWF, RWF, AMF], [LMF, RMF]
+Ryan Ponti, LMF, 64.71, True, Standard, [LMF, LWF], [CF, SS, RWF, AMF, RMF, LB]
 Marco Ilaimaharitra, DMF, 71.93, True, Standard, [CMF, DMF], [AMF]
 Rayan Raveloson, DMF, 69.93, True, Standard, [CMF, DMF, CB, RMF, RB], [RWF, AMF, LMF]
 Andy Pelmard, CB, 71.35, False, Standard, [CB], [DMF, LB, RB]

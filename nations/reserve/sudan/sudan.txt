@@ -1,13 +1,31 @@
 Starters:
-  SLOT  PLAYER               POS  RATING  NO.
-  CF    Mo Eisa              CF    68.22  #20
-  LWF   Musa Ali Hussein     LWF   60.22  #14
-  RWF   Aamir Abdallah       RWF   63.59  #10
-  AMF   Abdelrazig Omer      AMF   62.77  #8
-  CMF   Walieldin Khidir     CMF   64.80  #5
-  DMF   Salaheldin Adil      DMF   66.01  #15
-  LB    Bakhit Khamis        LB    64.69  #12
-  CB    Mustafa Karshom      CB    65.21  #6
-  CB    Mohamed Saeed Ahmed  CB    65.17  #3
-  RB    Sheddy Barglan       RB    64.73  #25
-  GK    Monged Elneel        GK    64.78  #21
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Mo Eisa               CF    68.22  #11
+  LWF   Musa Ali Hussein      LWF   60.22  #14
+  RWF   Aamir Abdallah        RWF   63.59  #10
+  AMF   Abdelrazig Omer       AMF   62.77  #8
+  CMF   Walieldin Khidir      CMF   64.80  #5
+  DMF   Salaheldin Adil       DMF   66.01  #15
+  LB    Bakhit Khamis         LB    64.69  #12
+  CB    Mustafa Karshom       CB    65.21  #6
+  CB    Mohamed Saeed Ahmed   CB    65.17  #3
+  RB    Sheddy Barglan        RB    64.73  #25
+  GK    Monged Elneel         GK    64.78  #21
+
+Substitutes:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    Mohamed Abdelrahman   CF    65.61  #19
+  LWF   Al-Gozoli Nooh        SS    63.51  #7
+  RWF   Yasir Mozamil         RWF   61.97  #9
+  AMF   Yaser Awad Boshara    LMF   59.98  #22
+  CMF   Abdelsamad Manan      CMF   61.26  #23
+  DMF   Mohamed Abuaagla      DMF   65.50  #2
+  LB    Mazin Mohamedein      LB    64.50  #17
+  CB    Mohamed Kasri Hakeem  CB    62.45  #26
+  CB    Altayeb Abaker        CB    62.31  #4
+  RB    Awad Zaid             CB    61.09  #18
+  GK    Ali Abu-Eshrein       GK    64.01  #1
+
+Wildcard:
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  Abo Eisa              LMF   66.75  #20

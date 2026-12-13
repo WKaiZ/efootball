@@ -37,20 +37,7 @@ Wildcard:
   WILD  VACANT
 """
 
-EXPECTED_RESERVE = """Starters:
-  SLOT  PLAYER      POS  RATING  NO.
-  CF    Nine        CF    96.10  #9
-  LWF   Left Wing   LWF   74.00  #11
-  RWF   Right Wing  RWF   73.50  #7
-  AMF   Playmaker   AMF   80.25  #10
-  CMF   Box Mid     CMF   72.00  #8
-  DMF   Anchor      DMF   71.00  #6
-  LB    Left Back   LB    70.00  #3
-  CB    Stopper     CB    75.00  #4
-  CB    Sweeper     CB    74.00  #5
-  RB    Right Back  RB    70.50  #2
-  GK    Keeper      GK    72.00  #1
-"""
+EXPECTED_RESERVE = EXPECTED_BACKUP
 
 
 def fixture_roster():
@@ -87,7 +74,7 @@ class RenderFixtureTest(unittest.TestCase):
     def test_backup_squad_matches_expected_fixture(self):
         self.assertEqual(fixture_roster().render("backup"), EXPECTED_BACKUP)
 
-    def test_reserve_squad_lists_starters_only(self):
+    def test_reserve_squad_renders_a_full_squad(self):
         self.assertEqual(fixture_roster().render("reserve"), EXPECTED_RESERVE)
 
     def test_unchanged_roster_redrafts_to_the_same_text_and_no_worse_slots(self):

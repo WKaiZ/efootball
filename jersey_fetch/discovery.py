@@ -15,6 +15,8 @@ from jersey_fetch.transfermarkt import (
     fetch_quick_search_html,
     fetch_transfermarkt_paced,
     html_looks_like_waf_challenge,
+    open_page,
+    page_html,
     tm_pace,
 )
 
@@ -375,10 +377,9 @@ async def get_transfermarkt_id(player, page, country_label=None, position_hint=N
     search_url = f"https://www.transfermarkt.com/suche/spieler?query={urllib.parse.quote(search_query)}"
     await tm_pace()
     try:
-        await page.goto(search_url)
-        await page.wait_for_load_state("domcontentloaded")
+        await open_page(page, search_url)
         await page.wait_for_timeout(1500)
-        if html_looks_like_waf_challenge(await page.content()):
+        if html_looks_like_waf_challenge(await page_html(page)):
             raise Blocked(f"bot check on Transfermarkt search '{search_query}'")
         links = await page.query_selector_all('a[href*="/spieler/"]')
         for link in links[:15]:

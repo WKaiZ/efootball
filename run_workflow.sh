@@ -82,7 +82,7 @@ fetch_args=()
 
 for group in "${groups[@]:-}"; do
   for players_file in "$ROOT_DIR"/nations/"$group"/*/*_players.txt; do
-    if [ ! -f "$players_file" ] || ! grep -Eq '^[[:space:]]*[^#[:space:]].*,' "$players_file"; then
+    if [ ! -f "$players_file" ]; then
       continue
     fi
     country="$(basename "$(dirname "$players_file")")"
@@ -105,9 +105,6 @@ if [ "${#countries[@]}" -eq 0 ] && [ "$selection_given" -eq 0 ]; then
     if [ ! -f "$players_file" ]; then
       continue
     fi
-    if ! grep -Eq '^[[:space:]]*[^#[:space:]].*,' "$players_file"; then
-      continue
-    fi
     country="$(basename "$(dirname "$players_file")")"
     duplicate=0
     for existing in "${seen[@]:-}"; do
@@ -128,7 +125,7 @@ if [ "${#countries[@]}" -eq 0 ] && [ "$selection_given" -eq 0 ]; then
 fi
 
 if [ "${#countries[@]}" -eq 0 ]; then
-  echo "Error: no nations with populated *_players.txt files matched the selection." >&2
+  echo "Error: no nations with *_players.txt files matched the selection." >&2
   exit 1
 fi
 
@@ -143,6 +140,11 @@ conda activate "$ENV_NAME"
 cd "$ROOT_DIR"
 
 export EFOOTBALL_WORKFLOW_LOCK_HELD=1
+LOG_DIR="$ROOT_DIR/logs"
+mkdir -p "$LOG_DIR"
+find "$LOG_DIR" -type f \( -name 'workflow-*.log' -o -name 'workflow.log' \) -mmin +4320 -delete
+WORKFLOW_LOG="$LOG_DIR/workflow-$(date '+%Y%m%d-%H%M%S')-$$.log"
+printf 'Workflow started %s\n' "$(date '+%Y-%m-%dT%H:%M:%S%z')" >> "$WORKFLOW_LOG"
 
 run_country() {
   local country="$1"
@@ -164,11 +166,24 @@ run_country() {
   fi
 }
 
+first_country=1
 for country in "${countries[@]}"; do
   group="$(find "$ROOT_DIR/nations" -mindepth 2 -maxdepth 2 -type d -name "$country" 2>/dev/null | head -n 1 | xargs -n 1 dirname | xargs -n 1 basename)" || group=""
-  echo
+  old_squad="$(mktemp)"
+  trap 'rm -f "$old_squad"' EXIT
+  squad_path="$ROOT_DIR/nations/$group/$country/$country.txt"
+  if [ -f "$squad_path" ]; then
+    cp "$squad_path" "$old_squad"
+  fi
+  printf '\n%s · %s\n' "$country" "${group:-unknown}" >> "$WORKFLOW_LOG"
+  run_country "$country" >> "$WORKFLOW_LOG" 2>&1
+  if [ "$first_country" -eq 0 ]; then
+    printf '\n'
+  fi
   printf '%s · %s\n' "$country" "${group:-unknown}"
-  printf '%s\n' "$(printf '─%.0s' $(seq 1 56))"
-  run_country "$country"
+  first_country=0
+  python scripts/print_squad_changes.py "$old_squad" "$squad_path"
+  rm -f "$old_squad"
+  old_squad=""
 done
 

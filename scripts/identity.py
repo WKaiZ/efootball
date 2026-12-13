@@ -8,6 +8,7 @@ from jersey_fetch.names import normalize_name
 ROSTER_URL = "https://www.transfermarkt.com/-/kader/verein/{club}/saison_id/{season}/plus/1"
 ROSTER_SEASONS = 3
 HEIGHT_TOLERANCE = 7
+NAME_WORD_LENGTH = 4
 
 TM_POSITIONS = {
     "goalkeeper": ({"GK"}, set()),
@@ -25,7 +26,9 @@ TM_POSITIONS = {
     "centre-forward": ({"CF"}, {"SS"}),
     "defender": ({"CB", "LB", "RB"}, set()),
     "midfield": ({"DMF", "CMF", "AMF", "LMF", "RMF"}, set()),
+    "midfielder": ({"DMF", "CMF", "AMF", "LMF", "RMF"}, set()),
     "attack": ({"CF", "SS", "LWF", "RWF"}, set()),
+    "striker": ({"CF", "SS", "LWF", "RWF"}, set()),
 }
 
 
@@ -140,6 +143,52 @@ def by_name(roster, names, card_age=None, ref_year=None):
             continue
         hits.append(p)
     return hits
+
+
+def is_full_name(name):
+    return sum(len(word) > 1 for word in cardfetch.norm(name).split()) > 1
+
+
+def _name_words(name):
+    words = cardfetch.norm(name).split()
+    spelled = [re.sub(r"(.)\1+", r"\1", word) for word in [*words, *map("".join, zip(words, words[1:]))]]
+    return {word for word in spelled if len(word) >= NAME_WORD_LENGTH}
+
+
+def _only(players, *tests):
+    for test in tests:
+        if len(players) > 1:
+            players = [p for p in players if test(p)] or players
+    return players[0] if len(players) == 1 else None
+
+
+def national_card_player(roster, names, fp, pos):
+    full = [n for n in names if is_full_name(n)]
+    words = set().union(*(_name_words(n) for n in names))
+
+    def identical(p):
+        return any(3 in (cardfetch.name_score(n, p["name"]), cardfetch.loose_score(n, p["name"])) for n in full)
+
+    def same_year(p):
+        return birth_year(p.get("born")) == fp["by"]
+
+    def plays(p):
+        return position_fits(p.get("pos"), fp, pos) is True
+
+    def can_play(p):
+        return plays(p) or position_fits(p.get("pos"), {"prof": fp.get("semi", [])}, pos) is True
+
+    def full_match(p):
+        return is_full_name(p["name"]) and names_fit(full, p["name"])
+
+    named = [p for p in by_name(roster, names, fp["age"], fp["year"]) if full_match(p) or plays(p)]
+    if named:
+        return _only(named, identical, same_year, plays), "name and age agree"
+    same_name = [p for p in roster if identical(p)]
+    if same_name:
+        return _only(same_name, plays), "identical name, the only one there, though the age differs"
+    partial = [p for p in roster if same_year(p) and can_play(p) and words & _name_words(p["name"])]
+    return _only(partial), "part of the name, birth year and position agree"
 
 
 def card_positions(fp, pos):

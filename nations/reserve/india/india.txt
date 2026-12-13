@@ -11,3 +11,22 @@ Starters:
   CB    Sandesh Jhingan        CB    69.11  #5
   RB    Nikhil Poojary         RB    68.61  #21
   GK    Gurpreet Singh Sandhu  GK    69.65  #1
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    David Lalhlansanga     CF    63.80  #22
+  LWF   Sahal Abdul Samad      LWF   67.52  #18
+  RWF   Udanta Singh           RWF   68.17  #14
+  AMF   Liston Colaco          LMF   67.23  #17
+  CMF   VACANT
+  DMF   Apuia                  DMF   66.71  #6
+  LB    Akash Mishra           LB    65.86  #19
+  CB    Valpuia                CB    66.57  #24
+  CB    Sandip Mandi           LB    65.77  #25
+  RB    Rahul Bheke            RB    67.75  #2
+  GK    Amrinder Singh         GK    67.88  #23
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  Ashique Kuruniyan      LMF   68.19  #13
+  WILD  Bipin Singh            LWF   67.24  #12

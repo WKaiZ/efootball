@@ -8,6 +8,7 @@ from contextlib import suppress
 from pathlib import Path
 
 from playwright.async_api import Error as PlaywrightError
+from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 
 from jersey_fetch.constants import (
     TRANSFERMARKT_PLAYWRIGHT_UA,
@@ -114,6 +115,29 @@ def try_transfermarkt_html_curl(url: str, *, require_grid=False):
         return None
 
 
+NAVIGATION_TRIES = 3
+
+
+async def _past_navigation(page, action):
+    for left in reversed(range(NAVIGATION_TRIES)):
+        try:
+            return await action()
+        except PlaywrightTimeoutError:
+            raise
+        except PlaywrightError:
+            if not left or page.is_closed():
+                raise
+            await page.wait_for_timeout(2000)
+
+
+async def open_page(page, url, timeout=60000):
+    await _past_navigation(page, lambda: page.goto(url, wait_until="domcontentloaded", timeout=timeout))
+
+
+async def page_html(page):
+    return await _past_navigation(page, page.content)
+
+
 async def fetch_transfermarkt_html_browser(playwright, url: str):
     interactive = os.environ.get("TRANSFERMARKT_INTERACTIVE", "").lower() in {"1", "true", "yes"}
     browser = None
@@ -138,7 +162,7 @@ async def fetch_transfermarkt_html_browser(playwright, url: str):
         if not interactive:
             await context.add_init_script(_TRANSFERMARKT_STEALTH_JS)
         page = context.pages[0] if context.pages else await context.new_page()
-        await page.goto("https://www.transfermarkt.com/", wait_until="domcontentloaded", timeout=60000)
+        await open_page(page, "https://www.transfermarkt.com/")
         await page.wait_for_timeout(800)
         for selector in [
             'button[title*="Accept"]',
@@ -152,9 +176,9 @@ async def fetch_transfermarkt_html_browser(playwright, url: str):
                     break
             except Exception:
                 pass
-        await page.goto(url, wait_until="domcontentloaded", timeout=120000)
+        await open_page(page, url, timeout=120000)
         await page.wait_for_timeout(1500)
-        html = await page.content()
+        html = await page_html(page)
         if interactive and html_looks_like_waf_challenge(html):
             print(f"  {'tm':<10} complete Transfermarkt's human verification in the browser (waiting up to 5 minutes)",
                   flush=True)
@@ -170,7 +194,7 @@ async def fetch_transfermarkt_html_browser(playwright, url: str):
         elif html_looks_like_waf_challenge(html):
             await page.reload(wait_until="domcontentloaded", timeout=90000)
             await page.wait_for_timeout(2000)
-            html = await page.content()
+            html = await page_html(page)
         return html
     finally:
         try:

@@ -11,3 +11,22 @@ Starters:
   CB    Jay Idzes           CB    94.06  #3
   RB    Kevin Diks          RMF   94.46  #2
   GK    Emil Audero         GK    73.57  #1
+
+Substitutes:
+  SLOT  PLAYER              POS  RATING  NO.
+  CF    Ramadhan Sananta    CF    65.69  #13
+  LWF   VACANT
+  RWF   Eliano Reijnders    RMF   68.98  #14
+  AMF   Marselino Ferdinan  AMF   67.23  #7
+  CMF   Ricky Kambuaya      CMF   68.22  #15
+  DMF   Thom Haye           DMF   72.20  #19
+  LB    Nathan Tjoe-A-On    LB    67.57  #22
+  CB    Jordi Amat          CB    71.02  #4
+  CB    Justin Hubner       CB    69.70  #18
+  RB    Sandy Walsh         RB    69.32  #6
+  GK    Maarten Paes        GK    72.63  #12
+
+Wildcard:
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  Ernando Ari         GK    67.83  #16
+  WILD  Rizky Ridho         CB    67.26  #5

@@ -11,3 +11,21 @@ Starters:
   CB    VACANT
   RB    Marlon Mena Martinez  RB    63.92  #5
   GK    Noam Baumann          GK    67.97  #22
+
+Substitutes:
+  SLOT  PLAYER                POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    Xavier Valdez         GK    65.72  #1
+
+Wildcard:
+  SLOT  PLAYER                POS  RATING  NO.
+  WILD  VACANT

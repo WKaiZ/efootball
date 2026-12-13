@@ -1,13 +1,31 @@
 Starters:
-  SLOT  PLAYER              POS  RATING  NO.
-  CF    Joël Piroe          CF    73.47  #9
-  LWF   Jay-Roy Grot        CF    68.56  #21
-  RWF   Gyrano Kerk         RWF   71.22  #7
-  AMF   Tjaronn Chery       AMF   72.31  #10
-  CMF   Shiloh 't Zand      AMF   68.47  #6
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Joël Piroe              CF    73.47  #9
+  LWF   Jay-Roy Grot            CF    68.56  #21
+  RWF   Gyrano Kerk             RWF   71.22  #7
+  AMF   Tjaronn Chery           AMF   72.31  #10
+  CMF   Shiloh 't Zand          AMF   68.47  #6
   DMF   VACANT
-  LB    Ridgeciano Haps     LB    71.29  #5
-  CB    Myenty Abena        CB    69.74  #12
+  LB    Ridgeciano Haps         LB    71.29  #5
+  CB    Myenty Abena            CB    69.74  #12
   CB    VACANT
-  RB    Anfernee Dijksteel  RB    71.62  #2
-  GK    Etienne Vaessen     GK    72.89  #23
+  RB    Anfernee Dijksteel      RB    71.62  #2
+  GK    Etienne Vaessen         GK    72.89  #23
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Dylan Vente             CF    71.06  #15
+  LWF   Djenairo Daniels        CF    66.92  #18
+  RWF   Jahnoah Markelo         RWF   69.57  #17
+  AMF   Richonell Margaret      AMF   68.92  #14
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    Djavan Anderson         RB    68.33  #4
+  GK    Jahnilo Wiegel-Triebel  GK    64.28  #1
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  VACANT

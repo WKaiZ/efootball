@@ -38,6 +38,8 @@ class World:
         return list(self.lists.get(pos, []))
 
     def ranked_cards(self, country, pos=None, plays=None, availability="standard", min_interval=None, label=None):
+        if not pos and not plays:
+            return iter(sorted((c for cards in self.lists.values() for c in cards), key=lambda c: -c["ovr"]))
         self.ranked_calls.append((tuple(pos or ()), plays))
         return iter(())
 
@@ -318,6 +320,36 @@ class InterruptionTest(SearchCase):
         resumed = [t for t in second.enqueued if t["origin"].startswith("pending since ")]
         self.assertEqual(len(resumed), len(saved))
         self.assertEqual(self.world.pending, {})
+
+
+class NationWithoutPlayersTest(SearchCase):
+    def setUp(self):
+        super().setUp()
+        self.roster = Roster()
+
+    def test_no_cards_on_pesdb_ends_the_search_without_searching_any_slot(self):
+        search = self.start()
+        result = search.run()
+        self.assertTrue(search.enqueued)
+        self.assertEqual(search.__dict__.get("searched", []), [])
+        self.assertEqual(self.world.ranked_calls, [])
+        self.assertEqual((result["planned"], result["pending"], result["stopped"]), ([], [], None))
+        self.assertEqual(self.world.pending, {})
+        self.assertTrue(any("no Standard cards on pesdb for testland" in line for line in self.output))
+
+    def test_cards_on_pesdb_are_added(self):
+        self.person("star", "Star Nine", [9])
+        self.world.card(9010, "Star Nine", "CF", 70.0, "star", [9])
+        result = self.start().run()
+        self.assertEqual([p["tm_name"] for p in result["planned"]], ["Star Nine"])
+
+    def test_unreachable_pesdb_keeps_the_targets_for_the_next_run(self):
+        search = self.start()
+        with mock.patch.object(cardfetch, "ranked_cards", side_effect=cardfetch.Unavailable("pesdb is down")):
+            result = search.run()
+        self.assertIn("pesdb is down", result["stopped"])
+        self.assertEqual({target_key(t) for t in result["pending"]}, {target_key(t) for t in search.enqueued})
+        self.assertIn("testland", self.world.pending)
 
 
 class GoalkeeperTiersTest(SearchCase):

@@ -2,7 +2,7 @@ Starters:
   SLOT  PLAYER           POS  RATING  NO.
   CF    Aymen Hussein    CF    72.71  #18
   LWF   Ahmed Qasem      LWF   71.32  #11
-  RWF   Murad Mohammed   LWF   67.47  #16
+  RWF   Hussein Ali      LWF   69.23  #9
   AMF   Bashar Resan     AMF   69.32  #13
   CMF   Kevin Yakob      CMF   68.84  #19
   DMF   Saad Abdulameer  DMF   69.99  #21
@@ -14,8 +14,8 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER           POS  RATING  NO.
-  CF    Mohammed Jawad   CF    70.58  #9
-  LWF   Marko Farji      LWF   65.83  #7
+  CF    VACANT
+  LWF   Murad Mohammed   LWF   67.47  #16
   RWF   Ahmed Farhan     LWF   65.10  #17
   AMF   Bassam Shakir    AMF   64.42  #14
   CMF   Zidane Iqbal     CMF   68.77  #10
@@ -28,4 +28,5 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER           POS  RATING  NO.
+  WILD  Marko Farji      LWF   65.83  #7
   WILD  Hasan Ahmed      GK    63.52  #20

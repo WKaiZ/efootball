@@ -815,7 +815,8 @@
     ["MID", 57, ["LMF", "CMF", "DMF", "AMF", "RMF"]],
     ["FWD", 84, ["LWF", "CF", "SS", "RWF"]],
   ];
-  const firstStarters = (c) => c.players.filter(p => (p.squad || "first") === "first" && p.section === "starters");
+  const firstSquadPlayers = (c) => c.players.filter(p => (p.squad || "first") === "first");
+  const firstStarters = (c) => firstSquadPlayers(c).filter(p => p.section === "starters");
   const hasCompleteStarterSquad = (c) => firstStarters(c).length === 11;
   const countryHash = (id) => [...id].reduce((h, ch) => (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0, 0);
   function dailySquad(countries, day = Math.floor(Date.now() / 86400000)) {
@@ -898,13 +899,13 @@
   const RECORDS_MAX = 12;
 
   const RANK_PREVIEW = 8;
-  const STARTING_XI_SIZE = 11;
-  const strengthLabel = "first-squad starting XI score";
+  const FIRST_SQUAD_SIZE = 23;
+  const strengthLabel = "first-squad average";
+  const squadAverage = (ratings) => ratings.reduce((sum, rating) => sum + rating, 0) / FIRST_SQUAD_SIZE;
   function strength(countries) {
     return countries.map(c => {
-      const starters = firstStarters(c).sort((a, b) => b.rating - a.rating).slice(0, STARTING_XI_SIZE);
-      const sum = starters.reduce((n, p) => n + p.rating, 0);
-      return { c, avg: sum / STARTING_XI_SIZE, count: starters.length };
+      const ratings = firstSquadPlayers(c).map(p => p.rating);
+      return { c, avg: squadAverage(ratings), count: ratings.length };
     }).sort((a, b) => b.avg - a.avg || a.c.name.localeCompare(b.c.name));
   }
 
@@ -913,7 +914,7 @@
     const max = rated.length ? rated[0].avg : 0, min = rated.length ? rated[rated.length - 1].avg : 0;
     const width = (v) => v <= 0 ? 0 : max === min ? 100 : 8 + 92 * (v - min) / (max - min);
     return expandList(rows.map(({ c, avg, count }, i) => `
-      <a class="rank-row has-move" href="#${esc(c.id)}" data-id="${esc(c.id)}" data-tier="${esc(c.group || "")}" title="${esc(`${c.name} · ${avg.toFixed(1)} ${strengthLabel} · ${count}/${STARTING_XI_SIZE} starter slots filled; empty slots count as 0`)}">
+      <a class="rank-row has-move" href="#${esc(c.id)}" data-id="${esc(c.id)}" data-tier="${esc(c.group || "")}" title="${esc(`${c.name} · ${avg.toFixed(1)} ${strengthLabel} · ${count}/${FIRST_SQUAD_SIZE} squad slots filled; empty slots count as 0`)}">
         <span class="rank-n">${String(i + 1).padStart(2, "0")}</span>
         <span class="rank-move"></span>
         <span class="rank-nation"><span>${c.flag||""}</span><span class="nm">${esc(c.name)}</span>${tierLabel(c)}</span>
@@ -950,7 +951,7 @@
             <button type="button" data-days="7">7 days</button><button type="button" data-days="30">30 days</button></div>
             <div id="movers"><div class="feed-more">loading history…</div></div>`)}
       </div>
-      ${panel("Strength rankings", `average of 11 first-squad starter slots · empty slots count as 0 · <span id="rank-window">▲▼ rank change, last ${moverDays} days</span>`, `<div class="strength">
+      ${panel("Strength rankings", `average of all ${FIRST_SQUAD_SIZE} first-squad slots (starters, substitutes, wildcard) · empty slots count as 0 · <span id="rank-window">▲▼ rank change, last ${moverDays} days</span>`, `<div class="strength">
           <div class="strength-list" id="rankings">${rankingsHTML(rows)}</div>
           <div class="strength-chart" id="nation-chart"><div class="feed-more">loading history…</div></div>
         </div>`)}`;
@@ -1485,7 +1486,7 @@
     };
   };
   const rankText = (p, pos, kind) => p.rank == null ? (kind === "nation" ? "no squad cards recorded" : "not rated")
-    : kind === "nation" ? `#${p.rank} of ${p.total} nations · ${strengthLabel} ${p.avg.toFixed(2)}${p.listed ? "" : " · no first-squad starters"}`
+    : kind === "nation" ? `#${p.rank} of ${p.total} nations · ${strengthLabel} ${p.avg.toFixed(2)}${p.listed ? "" : " · no first-squad players"}`
     : p.listed ? `#${p.rank} of ${p.total} ${esc(p.pos || pos)}s · in squad`
     : `would rank #${p.rank} of ${p.total} · not in a squad, placed by its pool rating`;
 
@@ -1588,15 +1589,14 @@
           const ptr = ptrs[ni];
           while (ptr[ci] + 1 < snaps.length && snaps[ptr[ci] + 1].d <= d) ptr[ci]++;
           if (ptr[ci] < 0) return;
-          const assignment = snaps[ptr[ci]].a.find(a => a[0] === "first" && a[1] === "starters");
+          const assignment = snaps[ptr[ci]].a.find(a => a[0] === "first");
           if (assignment) ratings.push(assignment[4]);
         });
         return { id: n.id, ratings };
       });
       const scores = samples.map(x => ({
         id: x.id,
-        avg: x.ratings.sort((a, b) => b - a).slice(0, STARTING_XI_SIZE)
-          .reduce((sum, rating) => sum + rating, 0) / STARTING_XI_SIZE,
+        avg: squadAverage(x.ratings),
         listed: x.ratings.length > 0,
       }));
       const ranked = scores.sort((a, b) => b.avg - a.avg ||
@@ -1702,7 +1702,7 @@
       const m = moves.get(r.dataset.id);
       el.className = `rank-move${m && m.delta > 0 ? " up" : m && m.delta < 0 ? " down" : ""}`;
       el.textContent = !m ? "" : m.delta > 0 ? `▲${m.delta}` : m.delta < 0 ? `▼${-m.delta}` : "–";
-      el.title = !m ? `no first-squad starters ${days} days ago`
+      el.title = !m ? `no first-squad players ${days} days ago`
         : m.delta ? `#${m.from} → #${m.to} over the last ${days} days` : `no change over the last ${days} days`;
     });
   }

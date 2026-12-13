@@ -1,13 +1,31 @@
 Starters:
-  SLOT  PLAYER              POS  RATING  NO.
+  SLOT  PLAYER                    POS  RATING  NO.
   CF    VACANT
-  LWF   Hakeme Yazid Said   LWF   64.21  #10
+  LWF   Hakeme Yazid Said         LWF   64.21  #10
   RWF   VACANT
-  AMF   Azwan Ali Rahman    AMF   64.97  #7
-  CMF   Abdul Hariz         CMF   61.61  #16
+  AMF   Azwan Ali Rahman          AMF   64.97  #7
+  CMF   Abdul Hariz               CMF   61.61  #16
   DMF   VACANT
   LB    VACANT
-  CB    Yura Indera Putera  CB    63.92  #23
-  CB    Hanif Hamir         CB    63.58  #21
-  RB    Nazry Aiman         RB    61.92  #22
-  GK    Haimie Nyaring      GK    65.75  #1
+  CB    Yura Indera Putera        CB    63.92  #23
+  CB    Hanif Hamir               CB    63.58  #21
+  RB    Nazry Aiman               RB    61.92  #22
+  GK    Haimie Nyaring            GK    65.75  #1
+
+Substitutes:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    VACANT
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Martin Haddy              CMF   59.14  #6
+  DMF   VACANT
+  LB    VACANT
+  CB    Nur Ikhwan Othman         CB    62.51  #5
+  CB    VACANT
+  RB    Syafiq Safiuddin Shariff  RB    61.23  #12
+  GK    Ishyra Asmin              GK    62.97  #18
+
+Wildcard:
+  SLOT  PLAYER                    POS  RATING  NO.
+  WILD  VACANT

@@ -3,7 +3,7 @@ from gameplan.formation import choose_formation
 from gameplan.jerseys import JerseyHistory
 from gameplan.models import DraftedSquad
 
-SQUADS_PER_GROUP = {"contender": 3, "challenger": 2}
+SQUADS_PER_GROUP = {"contender": 3, "challenger": 2, "backup": 1, "reserve": 1}
 SQUAD_NAMES = ["First", "Second", "Third"]
 
 

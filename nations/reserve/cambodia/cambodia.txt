@@ -11,3 +11,21 @@ Starters:
   CB    Pisa Choum             CB    62.32  #4
   RB    Krya Saret             RB    65.88  #13
   GK    Dara Vireak            GK    65.86  #21
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    Ty Sa                  RMF   62.72  #17
+  LWF   VACANT
+  RWF   Devit Yem              RWF   62.41  #16
+  AMF   Sosidan Nhean          RWF   61.40  #10
+  CMF   Sokyuth Kim            CMF   60.88  #19
+  DMF   VACANT
+  LB    VACANT
+  CB    Chanchav Choun         CB    61.73  #2
+  CB    VACANT
+  RB    VACANT
+  GK    Vichet Um              GK    63.41  #22
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  VACANT

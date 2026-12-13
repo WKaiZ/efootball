@@ -11,3 +11,21 @@ Starters:
   CB    VACANT
   RB    Laurent Jans           RB    67.38  #18
   GK    Tiago Pereira Cardoso  GK    64.93  #12
+
+Substitutes:
+  SLOT  PLAYER                 POS  RATING  NO.
+  CF    VACANT
+  LWF   Hamza Kadamani         LMF   62.82  #17
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Enzo dos Santos        CMF   63.92  #8
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                 POS  RATING  NO.
+  WILD  VACANT

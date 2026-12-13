@@ -5,7 +5,7 @@ import sys
 from collections import Counter
 
 from bs4 import BeautifulSoup
-from playwright.async_api import TimeoutError as PlaywrightTimeoutError
+from playwright.async_api import Error as PlaywrightError
 from playwright.async_api import async_playwright
 
 from jersey_fetch.constants import DEBUG_HTML_DIR
@@ -104,8 +104,8 @@ async def fetch_numbers_for_player(
     url = f"https://www.transfermarkt.com/-/rueckennummern/spieler/{player_id}"
     try:
         html = await fetch_transfermarkt_rueckennummern_html(playwright, url)
-    except PlaywrightTimeoutError:
-        print(f"  Timeout loading {url}. Skipping for now.")
+    except PlaywrightError as exc:
+        print(f"  Could not load {url} ({str(exc).splitlines()[0]}). Skipping for now.")
         if espn_seed_entry:
             official_name = db_name_override or name
             warn_jersey_entries_nation_mismatch(
