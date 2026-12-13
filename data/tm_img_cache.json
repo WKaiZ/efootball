@@ -5478,7 +5478,24 @@
   "979235": "https://img.a.transfermarkt.technology/portrait/big/979235-1789572089.jpg",
   "699632": "https://img.a.transfermarkt.technology/portrait/big/699632-1792067470.png",
   "1129903": "https://img.a.transfermarkt.technology/portrait/big/1129903-1768658306.jpg",
-  "672597": "https://img.a.transfermarkt.technology/portrait/big/672597-1789572265.jpg"
+  "672597": "https://img.a.transfermarkt.technology/portrait/big/672597-1789572265.jpg",
+  "600481": "https://img.a.transfermarkt.technology/portrait/big/600481-1771708710.jpg",
+  "409106": "https://img.a.transfermarkt.technology/portrait/big/409106-1793807938.jpg",
+  "251912": "https://img.a.transfermarkt.technology/portrait/big/251912-1707384080.jpg",
+  "211804": "https://img.a.transfermarkt.technology/portrait/big/211804-1523873886.jpg",
+  "1071138": "https://img.a.transfermarkt.technology/portrait/big/1071138-1748855907.jpg",
+  "295360": "https://img.a.transfermarkt.technology/portrait/big/295360-1762902331.png",
+  "121791": "https://img.a.transfermarkt.technology/portrait/big/121791-1719228967.jpg",
+  "157154": "https://img.a.transfermarkt.technology/portrait/big/157154-1719228805.jpg",
+  "865550": "https://img.a.transfermarkt.technology/portrait/big/865550-1717420702.jpg",
+  "1291709": "https://img.a.transfermarkt.technology/portrait/big/1291709-1773927100.png",
+  "542073": "https://img.a.transfermarkt.technology/portrait/big/542073-1739892748.png",
+  "312520": "https://img.a.transfermarkt.technology/portrait/big/312520-1772647258.JPG",
+  "285548": "https://img.a.transfermarkt.technology/portrait/big/285548-1721727706.png",
+  "353035": "https://img.a.transfermarkt.technology/portrait/big/353035-1715629857.JPG",
+  "282145": "https://img.a.transfermarkt.technology/portrait/big/282145-1772053413.jpg",
+  "661269": "https://img.a.transfermarkt.technology/portrait/big/661269-1790104980.jpg",
+  "265590": "https://img.a.transfermarkt.technology/portrait/big/265590-1741555558.png"
  },
  "tm_null": {
   "1146046": 3,
@@ -5571,8 +5588,8 @@
   "1337831": 3,
   "310671": 3,
   "735527": 3,
-  "1060671": 1,
-  "1060545": 1
+  "1060671": 2,
+  "1060545": 2
  },
  "tm_err": {}
 }
