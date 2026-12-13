@@ -17642,7 +17642,8 @@
    "max": 95,
    "status": "confirmed",
    "t": "2026-12-12",
-   "rating": "95.11"
+   "rating": "95.11",
+   "asof": "2026-03-18"
   },
   "germany|robin koch|CB|Highlight|93": {
    "asof": "2026-03-18",
