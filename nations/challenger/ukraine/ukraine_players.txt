@@ -13,7 +13,7 @@ Mykhaylo Mudryk, LWF, 74.89, False, Standard, [LWF, LMF], [CF, SS, AMF, RWF, RMF
 Viktor Tsygankov, RWF, 75.68, False, Standard, [RWF, RMF, CMF], [LWF, LMF, CF, SS, AMF, DMF]
 Oleksandr Zubkov, RWF, 75.15, False, Standard, [RWF, RMF], [LWF, LMF, SS, AMF]
 Andriy Yarmolenko, RWF, 71.76, False, Standard, [RWF, CF], [SS, RMF]
-Gennadiy Synchuk, RWF, 70.90, False, Standard, [RWF, AMF, RMF], [LWF, LMF, CMF]
+Gennadiy Synchuk, RWF, 70.90, True, Standard, [RWF, AMF, RMF], [LWF, LMF, CMF]
 Oleksiy Gutsulyak, RWF, 70.58, False, Standard, [RWF, CMF], [CF, SS, AMF, RMF, DMF]
 Georgiy Sudakov, AMF, 76.49, True, Standard, [AMF, CMF], [SS, DMF]
 Artem Bondarenko, AMF, 71.68, False, Standard, [AMF], [SS, LMF, RMF, CMF]

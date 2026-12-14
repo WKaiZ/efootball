@@ -55,5 +55,19 @@ class RecentNames(unittest.TestCase):
             self.assertIn(normalize_name(country_display_name(country)), ESPN_TEAM_ID_OVERRIDES)
 
 
+class ClosestRowTest(unittest.TestCase):
+    def test_the_exact_name_beats_a_similar_one_whatever_the_row_order(self):
+        player = {"aliases": {"l. myung-jae", "lee myung-jae", "myung-jae"}, "role": "D", "jersey": 2}
+        match = {"country": "Korea Republic", "season": "2026", "date": "2026-11-17", "event_id": "1",
+                 "roster": [player]}
+        rows = {"myung-joo lee": {"name": "Myung-joo Lee", "roles": {"M", "D"}},
+                "myung-jae lee": {"name": "Myung-jae Lee", "roles": {"M", "D"}}}
+        for order in (list(rows), list(reversed(rows))):
+            flags, numbers, unmatched = map_recent_players_with_unmatched({k: rows[k] for k in order}, match)
+            self.assertEqual([k for k, v in flags.items() if v], ["myung-jae lee"])
+            self.assertEqual(numbers["myung-jae lee"]["number"], 2)
+            self.assertEqual(unmatched, [])
+
+
 if __name__ == "__main__":
     unittest.main()

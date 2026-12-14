@@ -416,6 +416,9 @@ PLAYER_NAME_ALIASES = {
     "france": [
         ("Junior Kroupi", "Eli Junior Kroupi", "Elie Junior Kroupi"),
     ],
+    "ghana": [
+        ("Abdul Fatawu", "Fatawu Issahaku"),
+    ],
     "greece": [
         ("Anastasios Douvikas", "Tasos Douvikas"),
         ("Konstantinos Tsimikas", "Kostas Tsimikas"),
@@ -449,6 +452,7 @@ PLAYER_NAME_ALIASES = {
     ],
     "bolivia": [
         ("Miguelito", "Miguel Terceros"),
+        ("Carlos Melgar", "Tonino Melgar"),
     ],
     "luxembourg": [
         ("Tiago Pereira Cardoso", "Tiago Pereira"),
@@ -473,6 +477,7 @@ PLAYER_NAME_ALIASES = {
     "uzbekistan": [
         ("Odildzhon Khamrobekov", "Odiljon Xamrobekov"),
         ("Dilshod Murtozoev", "Dilshod Murtazayev"),
+        ("Samandar Muratbaev", "Samandar Murodboyev"),
     ],
     "gabon": [
         ("Michel Mboula", "Urie-Michel Mboula"),
@@ -516,6 +521,18 @@ PLAYER_NAME_ALIASES = {
     ],
     "ukraine": [
         ("Gennadiy Synchuk", "Hennadii Synchuk"),
+    ],
+    "usa": [
+        ("Andrew Thomas", "Andy Thomas"),
+    ],
+    "uganda": [
+        ("Rogers Torach", "Rogers Ochaki"),
+    ],
+    "philippines": [
+        ("Jarvey Gayoso", "Javier Gayoso"),
+    ],
+    "mozambique": [
+        ("Fernando Chamboco", "Chamboco Data Chamboco"),
     ],
 }
 

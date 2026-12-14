@@ -21,17 +21,16 @@ Substitutes:
   RWF   Bruno                  SS    67.34  #21
   AMF   VACANT
   CMF   Abdulla Hamad          CMF   67.59  #14
-  DMF   Solomon Sosu           DMF   61.02  #24
+  DMF   Mohamed Omar Al-Attas  CB    67.53  #13
   LB    Rúben Amaral           LB    67.56  #2
   CB    Ala Zhir               CB    68.67  #5
   CB    Khalifa Al-Hammadi     CB    68.38  #12
-  RB    Mohamed Omar Al-Attas  CB    67.53  #13
+  RB    Abdulrahman Saleh      LB    66.25  #25
   GK    Khalid Eisa            GK    69.04  #17
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
   WILD  Hamad Al-Meqbaali      GK    67.97  #22
-  WILD  Abdulrahman Saleh      LB    66.25  #25
 
 Second Squad
 

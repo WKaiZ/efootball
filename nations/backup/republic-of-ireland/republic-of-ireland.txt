@@ -41,7 +41,7 @@ Starters:
   RWF   Kasey McAteer       RMF   70.82  #12
   AMF   Jamie McGrath       AMF   71.33  #18
   CMF   Alan Browne         CMF   71.19  #6
-  DMF   Bosun Lawal         CB    70.59  #4
+  DMF   Bosun Lawal         CB    70.59  #21
   LB    Callum O'Dowda      LB    71.22  #3
   CB    Mark McGuinness     CB    73.00  #20
   CB    Andrew Omobamidele  CB    72.64  #5
@@ -52,16 +52,17 @@ Substitutes:
   SLOT  PLAYER              POS  RATING  NO.
   CF    Michael Obafemi     CF    71.55  #19
   LWF   Callum Robinson     CF    71.32  #7
-  RWF   Mark Sykes          RMF   70.54  #22
+  RWF   VACANT
   AMF   Andy Moran          AMF   69.44  #17
   CMF   Jack Taylor         CMF   70.31  #14
   DMF   Killian Phillips    CMF   70.13  #24
   LB    Robbie Brady        LMF   69.96  #11
-  CB    Jimmy Dunne         CB    72.60  #21
+  CB    Jimmy Dunne         CB    72.60  #22
   CB    John Egan           CB    71.95  #15
   RB    VACANT
   GK    Kieran O'Hara       GK    68.60  #23
 
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
+  WILD  Shane Duffy         CB    70.93  #4
   WILD  Joe Hodge           CMF   69.60  #26

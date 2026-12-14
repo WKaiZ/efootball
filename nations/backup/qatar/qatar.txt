@@ -7,7 +7,7 @@ Starters:
   RWF   Hashim Ali         RWF   69.46  #20
   AMF   Hassan Al-Haydos   AMF   72.35  #10
   CMF   Abdullah Al-Ahrak  CMF   70.28  #8
-  DMF   Jassem Gaber       DMF   69.82  #3
+  DMF   Jassem Gaber       DMF   69.82  #4
   LB    Homam Al-Amin      LB    70.74  #14
   CB    Boualem Khoukhi    CB    72.44  #16
   CB    Tarek Salman       CB    70.77  #5
@@ -22,8 +22,8 @@ Substitutes:
   AMF   Mohamed Manai      AMF   68.37  #26
   CMF   Mustafa Mashaal    AMF   67.39  #24
   DMF   VACANT
-  LB    Mohammed Waad      LB    68.76  #4
-  CB    Youssef Ayman      CB    70.39  #6
+  LB    Abdullah Yousef    RB    68.66  #23
+  CB    Youssef Ayman      CB    70.39  #3
   CB    Dame Traoré        CB    70.26  #15
   RB    Musab Khoder       RB    69.52  #13
   GK    Mahmoud Abunada    GK    70.19  #1
@@ -31,19 +31,19 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER             POS  RATING  NO.
   WILD  Khalifa N'Diaye    GK    69.10  #21
-  WILD  Abdullah Yousef    RB    68.66  #23
+  WILD  Ibrahim Al-Hassan  AMF   63.86  #25
 
 Second Squad
 
 Starters:
   SLOT  PLAYER             POS  RATING  NO.
-  CF    VACANT
+  CF    Hazem Ahmed        LB    68.08  #2
   LWF   VACANT
   RWF   VACANT
   AMF   Ali Asad           AMF   71.13  #8
   CMF   VACANT
   DMF   VACANT
-  LB    Hazem Ahmed        LB    68.08  #2
+  LB    Mohammed Waad      LB    68.76  #4
   CB    VACANT
   CB    VACANT
   RB    Ayoub Al-Oui       RB    69.29  #13

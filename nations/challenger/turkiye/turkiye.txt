@@ -23,8 +23,8 @@ Substitutes:
   CMF   Berkay Özcan         CMF   72.06  #27
   DMF   Salih Özcan          DMF   94.43  #5
   LB    Eren Elmalı          LB    73.27  #13
-  CB    Ozan Kabak           CB    74.34  #15
-  CB    Çağlar Söyüncü       CB    72.46  #4
+  CB    Ozan Kabak           CB    74.34  #4
+  CB    Ahmetcan Kaplan      CB    72.54  #15
   RB    Zeki Çelik           RB    94.23  #2
   GK    Berke Özer           GK    91.99  #12
 
@@ -43,18 +43,18 @@ Starters:
   CMF   Hakan Çalhanoğlu     CMF   97.17  #10
   DMF   İsmail Yüksek        DMF   75.02  #16
   LB    Rıdvan Yılmaz        LB    72.89  #25
-  CB    Ahmetcan Kaplan      CB    72.54  #14
+  CB    Çağlar Söyüncü       CB    72.46  #6
   CB    Emirhan Topçu        CB    72.39  #4
   RB    Mert Müldür          RB    73.21  #18
   GK    Mert Günok           GK    73.64  #1
 
 Substitutes:
   SLOT  PLAYER               POS  RATING  NO.
-  CF    Deniz Gül            CF    71.48  #13
-  LWF   Oğuz Aydın           LWF   72.80  #19
+  CF    Deniz Gül            CF    71.48  #19
+  LWF   Oğuz Aydın           LWF   72.80  #24
   RWF   İrfan Can Kahveci    RWF   74.26  #17
   AMF   Abdülkadir Ömür      AMF   71.47  #20
-  CMF   Ozan Tufan           CMF   73.04  #6
+  CMF   Berkan Kutlu         CMF   71.32  #13
   DMF   Okay Yokuşlu         DMF   72.27  #5
   LB    Mustafa Eskihellaç   LB    72.05  #22
   CB    Samet Akaydin        CB    70.89  #3
@@ -74,12 +74,12 @@ Starters:
   LWF   Aral Şimşir          LWF   74.26  #21
   RWF   Arda Güler           RMF   96.00  #8
   AMF   Emre Kılınç          LWF   72.15  #19
-  CMF   Berkan Kutlu         CMF   71.32  #18
+  CMF   Ozan Tufan           CMF   73.04  #6
   DMF   Demir Ege Tıknaz     DMF   72.49  #25
   LB    Yasin Özcan          LB    69.65  #14
   CB    Kaan Ayhan           CB    71.87  #22
   CB    Cenk Özkacar         CB    71.37  #4
-  RB    Ömer Ali Şahiner     RB    70.15  #6
+  RB    Ahmet Oğuz           RB    70.13  #18
   GK    Altay Bayındır       GK    72.46  #1
 
 Substitutes:

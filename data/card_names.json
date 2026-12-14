@@ -5,7 +5,8 @@
  },
  "jordan": {
   "Noor Bane Ataya": "Nour Bani Ateyah",
-  "Murad Al-Faluji": "Murad Araft"
+  "Murad Al-Faluji": "Murad Araft",
+  "Abdel Rahman Al-Talalga": "Abd.Rahman Altalalga"
  },
  "ir-iran": {
   "Mohammadhossein Eslami": "Mohd Hossein Eslami",
@@ -23,7 +24,8 @@
   "Khaled Al-Senani": "Khaled Saif Alsenani"
  },
  "kuwait": {
-  "Eid Al-Rasheedi": "Eid Al Rashedi"
+  "Eid Al-Rasheedi": "Eid Al Rashedi",
+  "Mohammad Frieh": "Mohammad Al-Rashidi"
  },
  "brazil": {
   "Savinho": "Sávio"
@@ -40,7 +42,8 @@
  "oman": {
   "Abdul Aziz Al-Shamousi": "Abdul Aziz Khalfan",
   "Mohammed Faraj": "Mohammed Al Rawahi",
-  "Marwan Mubarak": "Marwan Taaib"
+  "Marwan Mubarak": "Marwan Taaib",
+  "Abdulsalam Al-Shukaili": "Abd Salam Alshukaili"
  },
  "qatar": {
   "Hazem Ahmed": "Hazem Shehata",
@@ -90,9 +93,14 @@
   "Mohamed Belhadj Mahmoud": "Hadj Mahmoud"
  },
  "korea-republic": {
-  "Ji-su Park": "Park Ji-Soo"
+  "Ji-su Park": "Park Ji-Soo",
+  "Min-kyu Park": "Pak Min-Gyu",
+  "Tae-joon Park": "Park Tae-Jun"
  },
  "argentina": {
   "Gonzalo Martínez": "Pity Martínez"
+ },
+ "saudi-arabia": {
+  "Abdulrahman Al-Sanbi": "Abdulrahman Alsanbi"
  }
 }

@@ -11,7 +11,7 @@ Starters:
   LB    Mohanad Jeahze       LB    70.27  #3
   CB    Zaid Tahseen         CB    68.93  #4
   CB    Maytham Jabbar       CB    68.28  #2
-  RB    Frans Putros         CB    67.38  #6
+  RB    Ahmed Zero           RB    63.47  #7
   GK    Jalal Hassan         GK    69.57  #12
 
 Substitutes:
@@ -23,14 +23,13 @@ Substitutes:
   CMF   Zidane Iqbal         CMF   68.77  #10
   DMF   VACANT
   LB    Ahmed Yahya          LB    67.47  #15
+  CB    Frans Putros         CB    67.38  #6
   CB    Ruslan Hanoon        CB    65.88  #23
-  CB    Adam Rasheed         CB    64.83  #24
-  RB    VACANT
+  RB    Adam Rasheed         CB    64.83  #24
   GK    Mohammed Salih       GK    66.30  #1
 
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
-  WILD  Marko Farji          LWF   65.83  #7
   WILD  Hasan Ahmed          GK    63.52  #20
 
 Second Squad
@@ -38,7 +37,7 @@ Second Squad
 Starters:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Mohanad Ali          CF    70.91  #10
-  LWF   VACANT
+  LWF   Marko Farji          LWF   65.83  #21
   RWF   VACANT
   AMF   Haydeer Abdulkareem  AMF   63.87  #17
   CMF   VACANT

@@ -20,18 +20,17 @@ Substitutes:
   LWF   Aleksandar Trajkovski  SS    70.80  #19
   RWF   Lirim Qamili           RWF   68.43  #17
   AMF   Enis Bardhi            AMF   73.22  #10
-  CMF   Tihomir Kostadinov     CMF   71.16  #18
-  DMF   Agon Elezi             DMF   69.36  #15
+  CMF   Tihomir Kostadinov     CMF   71.16  #16
+  DMF   Agon Elezi             DMF   69.36  #18
   LB    Stefan Ashkovski       LMF   69.81  #3
   CB    Gjoko Zajkov           CB    71.33  #5
   CB    Nikola Serafimov       CB    70.82  #4
-  RB    VACANT
+  RB    Jovan Manev            CB    69.80  #15
   GK    Damjan Siskovski       GK    71.63  #12
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
   WILD  Dejan Iliev            GK    71.50  #1
-  WILD  David Babunski         CMF   70.70  #16
 
 Second Squad
 
@@ -41,11 +40,11 @@ Starters:
   LWF   VACANT
   RWF   VACANT
   AMF   VACANT
-  CMF   Sefer Emini            CMF   67.48  #18
-  DMF   VACANT
+  CMF   David Babunski         CMF   70.70  #8
+  DMF   Sefer Emini            CMF   67.48  #18
   LB    Bojan Dimoski          LB    69.32  #13
   CB    Andrej Stojcevski      CB    70.34  #4
-  CB    Jovan Manev            CB    69.80  #5
+  CB    VACANT
   RB    VACANT
   GK    VACANT
 

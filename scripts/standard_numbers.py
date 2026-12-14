@@ -958,6 +958,8 @@ async def find_tm_id(session, country, card, names=None, extra_names=(), skip_na
         more = await name_club_search(session, card, club, label, tried, others, errors, club_only=True)
         more = more or await squad_search(session, card, club, names, label, others, errors, exact=True)
         if more and more[0] != str(pid):
+            if clubs.drop_vote(club, pid):
+                LEARNED[:] = [n for n in LEARNED if not (n.startswith(f"alias {club} = ") and " pending (" in n)]
             return more[0], f"{more[1]}; the card's club breaks the tie over Transfermarkt {pid}", None, errors
         return pid, f"{how}; no same-name, same-age player found at {club}", None, errors
 
@@ -1362,6 +1364,8 @@ def squad_fingerprint(card, fp, players):
     fits = [p for p in players if _born_year(p.get("born")) == fp["by"]
             and card["pos"] in (identity.tm_positions(p.get("pos")) or (set(), set()))[0]]
     if len(fits) != 1 or not fits[0].get("height"):
+        return []
+    if len(_name_words(fits[0]["name"])) > 1 and not shares_name(card["name"], fits[0]["name"]):
         return []
     return fits if abs(fits[0]["height"] - fp["height"]) <= SQUAD_HEIGHT_TOLERANCE else []
 

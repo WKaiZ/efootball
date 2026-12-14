@@ -130,6 +130,16 @@ class ClubSquadPageTest(unittest.TestCase):
     def member(pid, name, age, pos):
         return {"pid": pid, "name": name, "age": age, "pos": pos, "nations": ["Jordan"], "born": None}
 
+    def test_birth_year_height_and_position_at_the_club_need_part_of_the_name(self):
+        def found(card_name, tm_name):
+            card = {"id": "179553", "name": card_name, "pos": "LB", "ovr": 60}
+            players = [player("1", tm_name, 21, height=185)]
+            return [p["pid"] for p in standard_numbers.squad_fingerprint(card, fingerprint(21, "LB", 185), players)]
+
+        self.assertEqual(found("Mohammad Al-Rashidi", "Mohammad Frieh"), ["1"])
+        self.assertEqual(found("Mansour Al Balushi", "Amadou Niang"), [])
+        self.assertEqual(found("Carlos Renteria", "Neneco"), ["1"])
+
     def test_a_club_with_a_short_name_gets_a_second_search_term(self):
         self.assertEqual(standard_numbers.club_core_term("Al Ain FC"), "al-ain")
         self.assertEqual(standard_numbers.club_core_term("Al Wasl FC"), "wasl")
@@ -213,6 +223,17 @@ class ClubSquadPageTest(unittest.TestCase):
 
     def test_the_squad_page_of_the_cards_club_beats_a_namesake_elsewhere(self):
         self.assertEqual(self.lookup([self.member("363795", "Wei Chen", 28, "Goalkeeper")]), "363795")
+
+    def test_a_replaced_player_takes_his_club_vote_with_him(self):
+        votes = {"Shanghai Port FC": [{"tm": "589939", "cards": ["16896535"], "clubs": ["Taichung Futuro"]},
+                                      {"tm": "7", "cards": ["1"], "clubs": ["Shanghai Port"]}]}
+        store = {}
+        with mock.patch.object(clubs, "_load_candidates", lambda: {k: [dict(p) for p in v] for k, v in votes.items()}), \
+                mock.patch.object(clubs, "_write_candidates", store.update):
+            self.lookup([self.member("1", "Wei Liu", 28, "Goalkeeper")])
+            self.assertEqual(store, {})
+            self.lookup([self.member("363795", "Wei Chen", 28, "Goalkeeper")])
+        self.assertEqual(store, {"Shanghai Port FC": votes["Shanghai Port FC"][1:]})
 
     def test_only_the_same_name_and_age_at_the_club_replace_the_player_found(self):
         self.assertEqual(self.lookup([self.member("1", "Wei Liu", 28, "Goalkeeper")]), "589939")

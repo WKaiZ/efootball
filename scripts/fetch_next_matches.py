@@ -27,6 +27,8 @@ MAX_DUE = int(os.environ.get("MATCHDAY_MAX_NATIONS", "30"))
 ENDED_WINDOW = timedelta(days=3)
 FULL_EVERY = timedelta(days=float(os.environ.get("ESPN_SCHEDULE_FULL_DAYS", "7")))
 FULL_MARK = "_full_refresh"
+WAIT_HORIZON = timedelta(hours=float(os.environ.get("MATCHDAY_WAIT_HOURS", "24")))
+WAKE_MARGIN = timedelta(minutes=1)
 
 
 def populated_nations():
@@ -139,6 +141,13 @@ def ended(sched, now):
     return False
 
 
+def next_due(nations, since, now):
+    kickoffs = [_kickoff(ev.get("date") or "") for slug in nations
+                for ev in (cachedb.get("espn_schedule", slug) or {}).get("next") or []]
+    times = [kickoff + lineup.RESULT_DELAY for kickoff in kickoffs if kickoff]
+    return min((t for t in times if since < t <= now + WAIT_HORIZON), default=None)
+
+
 def full_refresh(nations, now):
     failed = refresh(nations, now)
     if len(failed) < len(nations):
@@ -190,6 +199,11 @@ def main(argv):
             print(f"{slug}: latest lineup still outstanding", file=sys.stderr)
             return 1
         cachedb.put("matchday", slug, {k: entry.get(k) for k in ("event_id", "date")})
+        return 0
+    if len(argv) == 2 and argv[0] == "--next-due":
+        since = datetime.fromtimestamp(int(argv[1]), timezone.utc)
+        target = next_due(populated_nations(), since, now)
+        print(int((target + WAKE_MARGIN).timestamp()) if target else "")
         return 0
     if argv[:1] == ["--due"]:
         with redirect_stdout(sys.stderr):

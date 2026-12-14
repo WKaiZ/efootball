@@ -7,7 +7,7 @@ Starters:
   RWF   Bongokuhle Hlongwane  RWF   71.33  #12
   AMF   Themba Zwane          AMF   69.33  #11
   CMF   Teboho Mokoena        CMF   71.28  #4
-  DMF   Bathusi Aubaas        DMF   68.43  #30
+  DMF   Bathusi Aubaas        DMF   68.43  #15
   LB    Aubrey Modiba         LB    71.10  #6
   CB    Mbekezeli Mbokazi     CB    73.35  #14
   CB    Olwethu Makhanya      CB    73.04  #24
@@ -17,8 +17,8 @@ Starters:
 Substitutes:
   SLOT  PLAYER                POS  RATING  NO.
   CF    Tshegofatso Mabasa    CF    70.62  #7
-  LWF   Puso Dithejane        LWF   69.31  #23
-  RWF   Elias Mokwana         RWF   67.62  #17
+  LWF   Puso Dithejane        LWF   69.31  #2
+  RWF   Mohau Nkota           RWF   69.28  #23
   AMF   Patrick Maswanganyi   AMF   69.28  #8
   CMF   Yaya Sithole          CMF   68.33  #13
   DMF   Thalente Mbatha       DMF   66.45  #5
@@ -30,16 +30,16 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER                POS  RATING  NO.
-  WILD  Iqraam Rayners        CF    69.98  #15
+  WILD  Evidence Makgopa      CF    69.60  #17
 
 Second Squad
 
 Starters:
   SLOT  PLAYER                POS  RATING  NO.
-  CF    Evidence Makgopa      CF    69.60  #17
+  CF    Iqraam Rayners        CF    69.98  #12
   LWF   Shandre Campbell      LWF   68.89  #24
-  RWF   Mohau Nkota           RWF   69.28  #11
-  AMF   Sipho Mbule           AMF   68.27  #12
+  RWF   Devin Titus           RWF   69.26  #18
+  AMF   Sipho Mbule           AMF   68.27  #17
   CMF   Luke Le Roux          CMF   69.24  #8
   DMF   VACANT
   LB    Bradley Cross         LB    67.52  #26
@@ -52,11 +52,11 @@ Substitutes:
   SLOT  PLAYER                POS  RATING  NO.
   CF    VACANT
   LWF   Thapelo Maseko        LWF   67.19  #9
-  RWF   Devin Titus           RWF   69.26  #18
-  AMF   VACANT
+  RWF   Gift Links            LMF   73.16  #7
+  AMF   Mduduzi Shabalala     AMF   60.63  #11
   CMF   VACANT
   DMF   VACANT
-  LB    Gift Links            LMF   73.16  #7
+  LB    VACANT
   CB    Thabo Moloisane       CB    62.53  #3
   CB    VACANT
   RB    VACANT
@@ -72,8 +72,8 @@ Starters:
   SLOT  PLAYER                POS  RATING  NO.
   CF    VACANT
   LWF   Tshepang Moremi       LWF   68.66  #8
-  RWF   VACANT
-  AMF   Mduduzi Shabalala     AMF   60.63  #26
+  RWF   Elias Mokwana         RWF   67.62  #12
+  AMF   Oswin Appollis        LMF   70.01  #7
   CMF   VACANT
   DMF   VACANT
   LB    VACANT
@@ -85,7 +85,7 @@ Starters:
 Substitutes:
   SLOT  PLAYER                POS  RATING  NO.
   CF    VACANT
-  LWF   Oswin Appollis        LMF   70.01  #7
+  LWF   VACANT
   RWF   VACANT
   AMF   VACANT
   CMF   VACANT

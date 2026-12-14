@@ -37,9 +37,9 @@ Second Squad
 Starters:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Ronaldo Martínez     CF    74.29  #21
-  LWF   Enso González        LWF   69.56  #17
+  LWF   Ramón Sosa           LMF   74.44  #7
   RWF   Ángel Romero         RWF   72.90  #11
-  AMF   Hugo Cuenca          AMF   66.33  #7
+  AMF   Hugo Cuenca          AMF   66.33  #17
   CMF   Mathías Villasanti   CMF   74.11  #20
   DMF   Ramón Martínez       CMF   68.64  #14
   LB    Agustín Sández       LB    73.40  #13
@@ -51,8 +51,8 @@ Starters:
 Substitutes:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Isidro Pitta         CF    74.25  #25
-  LWF   Ramón Sosa           LMF   74.44  #19
-  RWF   Antonio Sanabria     CF    73.40  #9
+  LWF   Antonio Sanabria     CF    73.40  #9
+  RWF   VACANT
   AMF   Matías Galarza       CMF   72.31  #8
   CMF   Damián Bobadilla     CMF   73.21  #16
   DMF   Hugo Martínez        CMF   68.73  #6
@@ -64,16 +64,16 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
-  WILD  VACANT
+  WILD  Marino Arzamendia    GK    64.86  #19
 
 Third Squad
 
 Starters:
   SLOT  PLAYER               POS  RATING  NO.
   CF    Adam Bareiro         CF    73.38  #7
-  LWF   VACANT
+  LWF   Enso González        LWF   69.56  #17
   RWF   VACANT
-  AMF   Jorge Recalde        CF    71.25  #17
+  AMF   VACANT
   CMF   VACANT
   DMF   VACANT
   LB    VACANT
@@ -94,7 +94,7 @@ Substitutes:
   CB    VACANT
   CB    VACANT
   RB    VACANT
-  GK    Marino Arzamendia    GK    64.86  #19
+  GK    VACANT
 
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.

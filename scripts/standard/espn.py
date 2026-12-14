@@ -3,6 +3,7 @@ from datetime import date
 import cardfetch
 import efhub
 from common import runlock
+from jersey_fetch.names import player_name_alias_variants
 from jersey_fetch.players_file import local_position_role
 from standard.cards import cached_data_only, current_cards, efhub_entry
 from standard.data import CARD_CACHE_PATH, CARD_NAMES_PATH
@@ -70,6 +71,7 @@ def _card_roles(card, entry=None):
 
 def espn_lookup(country, espn_player, existing_names, nation_cards):
     names = espn_match_names(espn_player["aliases"])
+    names += sorted({v for n in names for v in player_name_alias_variants(country, n)} - set(names))
     role = espn_player.get("role")
     base = {"espn": names[0], "role": role, "jersey": espn_player.get("jersey"), "names": names}
     for row_name in existing_names:

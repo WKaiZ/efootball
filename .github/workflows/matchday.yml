@@ -14,14 +14,15 @@ permissions:
   contents: write
   actions: write
 
-concurrency:
-  group: matchday
-  cancel-in-progress: false
-
 jobs:
   refetch:
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    concurrency:
+      group: matchday
+      cancel-in-progress: false
+    outputs:
+      checked: ${{ steps.due.outputs.checked }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,6 +38,7 @@ jobs:
           REQUESTED: ${{ inputs.nations }}
         run: |
           pip install -q requests
+          echo "checked=$(date +%s)" >> "$GITHUB_OUTPUT"
           if [ -n "$REQUESTED" ]; then
             picked=""
             read -ra asked <<< "$REQUESTED"
@@ -138,3 +140,45 @@ jobs:
         run: |
           echo "::error::run_workflow.sh failed for: ${{ steps.run.outputs.failed }}"
           exit 1
+
+  wait:
+    needs: refetch
+    if: ${{ !cancelled() && needs.refetch.result != 'cancelled' && needs.refetch.outputs.checked != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    concurrency:
+      group: matchday-wait
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Find when the next match is due
+        id: next
+        env:
+          CHECKED: ${{ needs.refetch.outputs.checked }}
+        run: |
+          pip install -q requests
+          wake="$(python3 scripts/fetch_next_matches.py --next-due "$CHECKED")"
+          echo "wake=$wake" >> "$GITHUB_OUTPUT"
+          if [ -n "$wake" ]; then
+            echo "Next match due: $(date -u -d "@$wake" '+%Y-%m-%d %H:%M UTC')" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No match due soon; the hourly schedule takes over" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Wait, then start the next run
+        if: steps.next.outputs.wake != ''
+        env:
+          WAKE: ${{ steps.next.outputs.wake }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          left=$(( WAKE - $(date +%s) ))
+          if [ "$left" -gt 18000 ]; then left=18000; fi
+          if [ "$left" -gt 0 ]; then sleep "$left"; fi
+          gh workflow run matchday.yml --ref main

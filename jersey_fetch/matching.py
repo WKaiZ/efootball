@@ -201,5 +201,7 @@ def espn_local_name_match_tiebreak(key, aliases):
     dists = []
     for a in aliases:
         if compatible_name_tokens(key, a):
-            dists.append((0 if a in fulls else 1, levenshtein(key, a)))
-    return min(dists) if dists else (2, 9999)
+            swapped = " ".join(reversed(a.split()))
+            dists.append((0 if a in fulls else 1, min(levenshtein(key, a), levenshtein(key, swapped))))
+    rank, distance = min(dists) if dists else (2, 9999)
+    return (-rank, -distance)

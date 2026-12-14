@@ -52,7 +52,7 @@ Substitutes:
   SLOT  PLAYER                    POS  RATING  NO.
   CF    Yussuf Poulsen            CF    74.36  #20
   LWF   Martin Braithwaite        CF    74.29  #9
-  RWF   Rasmus Falk               CMF   72.23  #11
+  RWF   Andreas Skov Olsen        RWF   74.20  #11
   AMF   Lucas Andersen            AMF   70.83  #23
   CMF   Philip Billing            CMF   75.18  #18
   DMF   Jens Jønsson              DMF   72.01  #7
@@ -74,8 +74,8 @@ Starters:
   LWF   Mikkel Damsgaard          LMF   94.97  #14
   RWF   VACANT
   AMF   VACANT
-  CMF   Victor Froholdt           CMF   75.14  #7
-  DMF   Matt O'Riley              CMF   75.04  #23
+  CMF   Victor Froholdt           CMF   75.14  #12
+  DMF   Oliver Abildgaard         DMF   70.05  #7
   LB    VACANT
   CB    Alexander Scholz          CB    73.49  #2
   CB    Erik Sviatchenko          CB    73.05  #10
@@ -86,16 +86,18 @@ Substitutes:
   SLOT  PLAYER                    POS  RATING  NO.
   CF    Marcus Ingvartsen         CF    74.05  #20
   LWF   Jonas Wind                CF    73.31  #17
-  RWF   Mikael Uhre               CF    73.48  #9
-  AMF   VACANT
-  CMF   Morten Frendrup           CMF   74.26  #6
-  DMF   Daniel Wass               CMF   73.27  #19
+  RWF   Rasmus Falk               CMF   72.23  #11
+  AMF   Maurits Kjærgaard         CMF   71.05  #21
+  CMF   Matt O'Riley              CMF   75.04  #23
+  DMF   Morten Frendrup           CMF   74.26  #6
   LB    VACANT
+  CB    Andreas Maxsø             CB    70.57  #13
   CB    VACANT
-  CB    VACANT
-  RB    VACANT
-  GK    VACANT
+  RB    Daniel Wass               CMF   73.27  #19
+  GK    Andreas Hansen            GK    72.57  #22
 
 Wildcard:
   SLOT  PLAYER                    POS  RATING  NO.
-  WILD  VACANT
+  WILD  Mikael Uhre               CF    73.48  #9
+  WILD  Andreas Cornelius         CF    72.61  #8
+  WILD  Andreas Jungdal           GK    71.60  #1
