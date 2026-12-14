@@ -5601,7 +5601,24 @@
   "502682": "https://img.a.transfermarkt.technology/portrait/big/502682-1795549619.jpg",
   "412758": "https://img.a.transfermarkt.technology/portrait/big/412758-1788762441.jpg",
   "701062": "https://img.a.transfermarkt.technology/portrait/big/701062-1790541406.jpg",
-  "658533": "https://img.a.transfermarkt.technology/portrait/big/658533-1672485121.jpg"
+  "658533": "https://img.a.transfermarkt.technology/portrait/big/658533-1672485121.jpg",
+  "241076": "https://img.a.transfermarkt.technology/portrait/big/241076-1663687225.jpg",
+  "916394": "https://img.a.transfermarkt.technology/portrait/big/916394-1752674085.jpg",
+  "1085546": "https://img.a.transfermarkt.technology/portrait/big/1085546-1771689964.jpg",
+  "628825": "https://img.a.transfermarkt.technology/portrait/big/628825-1722445255.JPG",
+  "454611": "https://img.a.transfermarkt.technology/portrait/big/454611-1749199507.jpg",
+  "786554": "https://img.a.transfermarkt.technology/portrait/big/786554-1760988686.jpg",
+  "738040": "https://img.a.transfermarkt.technology/portrait/big/738040-1752673889.jpg",
+  "1189317": "https://img.a.transfermarkt.technology/portrait/big/1189317-1789550203.png",
+  "487693": "https://img.a.transfermarkt.technology/portrait/big/487693-1688651697.jpg",
+  "627408": "https://img.a.transfermarkt.technology/portrait/big/627408-1751554958.jpg",
+  "401771": "https://img.a.transfermarkt.technology/portrait/big/401771-1751555028.jpg",
+  "1105188": "https://img.a.transfermarkt.technology/portrait/big/1105188-1751554869.jpg",
+  "157910": "https://img.a.transfermarkt.technology/portrait/big/157910-1732629407.jpg",
+  "381349": "https://img.a.transfermarkt.technology/portrait/big/381349-1785853854.jpg",
+  "490970": "https://img.a.transfermarkt.technology/portrait/big/490970-1711132597.jpg",
+  "464444": "https://img.a.transfermarkt.technology/portrait/big/464444-1764058843.png",
+  "942393": "https://img.a.transfermarkt.technology/portrait/big/942393-1730810099.png"
  },
  "tm_null": {
   "1146046": 3,
@@ -5696,10 +5713,12 @@
   "735527": 3,
   "1060671": 3,
   "1060545": 3,
-  "1049373": 2,
-  "1159851": 2,
-  "1125732": 1,
-  "934838": 1
+  "1049373": 3,
+  "1159851": 3,
+  "1125732": 2,
+  "934838": 2,
+  "605012": 1,
+  "561022": 1
  },
  "tm_err": {}
 }
