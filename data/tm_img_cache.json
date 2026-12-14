@@ -5582,7 +5582,26 @@
   "457743": "https://img.a.transfermarkt.technology/portrait/big/457743-1754769111.png",
   "936703": "https://img.a.transfermarkt.technology/portrait/big/936703-1724512500.jpg",
   "1107570": "https://img.a.transfermarkt.technology/portrait/big/1107570-1752849806.jpg",
-  "170903": "https://img.a.transfermarkt.technology/portrait/big/170903-1762899782.png"
+  "170903": "https://img.a.transfermarkt.technology/portrait/big/170903-1762899782.png",
+  "671799": "https://img.a.transfermarkt.technology/portrait/big/671799-1792836572.jpg",
+  "216426": "https://img.a.transfermarkt.technology/portrait/big/216426-1681075727.png",
+  "359385": "https://img.a.transfermarkt.technology/portrait/big/359385-1628699321.jpg",
+  "401440": "https://img.a.transfermarkt.technology/portrait/big/401440-1743005806.jpg",
+  "452714": "https://img.a.transfermarkt.technology/portrait/big/452714-1740584824.png",
+  "1314350": "https://img.a.transfermarkt.technology/portrait/big/1314350-1788292660.jpg",
+  "842479": "https://img.a.transfermarkt.technology/portrait/big/842479-1792590392.jpg",
+  "378521": "https://img.a.transfermarkt.technology/portrait/big/378521-1715904382.png",
+  "646189": "https://img.a.transfermarkt.technology/portrait/big/646189-1750348347.jpg",
+  "741587": "https://img.a.transfermarkt.technology/portrait/big/741587-1785841626.jpg",
+  "679754": "https://img.a.transfermarkt.technology/portrait/big/679754-1758100281.png",
+  "242632": "https://img.a.transfermarkt.technology/portrait/big/242632-1663177745.jpg",
+  "433887": "https://img.a.transfermarkt.technology/portrait/big/433887-1726155378.png",
+  "679597": "https://img.a.transfermarkt.technology/portrait/big/679597-1785854202.jpg",
+  "809180": "https://img.a.transfermarkt.technology/portrait/big/809180-1765799231.jpg",
+  "502682": "https://img.a.transfermarkt.technology/portrait/big/502682-1795549619.jpg",
+  "412758": "https://img.a.transfermarkt.technology/portrait/big/412758-1788762441.jpg",
+  "701062": "https://img.a.transfermarkt.technology/portrait/big/701062-1790541406.jpg",
+  "658533": "https://img.a.transfermarkt.technology/portrait/big/658533-1672485121.jpg"
  },
  "tm_null": {
   "1146046": 3,
@@ -5677,8 +5696,10 @@
   "735527": 3,
   "1060671": 3,
   "1060545": 3,
-  "1049373": 1,
-  "1159851": 1
+  "1049373": 2,
+  "1159851": 2,
+  "1125732": 1,
+  "934838": 1
  },
  "tm_err": {}
 }
