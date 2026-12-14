@@ -20,6 +20,7 @@ data/                        JSON kept out of pes.db (all committed):
   card_cache.json            card image ids per player row (also written by CI)
   img_cache.json             FotMob photo ids (written by CI)
   tm_img_cache.json          Transfermarkt photo URLs (written by CI)
+  site_clubs.json            club on each special card and current club of each player, for the site's Players page (written by CI)
   overrides.json             hand-edited Transfermarkt id overrides
   card_names.json            hand-edited players-file name -> pesdb name
   club_aliases.json          made-up eFootball club names -> real clubs (auto-learned, reviewed)
@@ -84,6 +85,12 @@ The formation starts from `CF, LWF, RWF, AMF, CMF, DMF, LB, CB, CB, RB, GK` and 
 1. Runs `scripts/efootball_build.py`, which reads every nation's player and squad files plus `pes.db`, derives squad history from git, and writes `docs/squads.json`, `docs/players.json` and `docs/history.json`.
 2. Resolves player photos (Transfermarkt, then FotMob) and card images, within a per-run request budget, caching results under `data/`.
 3. Commits the updated JSON and caches back to `main`, which GitHub Pages serves.
+
+The Players page filters by the club on the card. Standard cards have it in `cache/efhub.jsonl`. For players with an Epic, BigTime or Showtime card, and special cards of players without a current club, the build reads one efHUB page per player, which names the club of each of that player's cards, and keeps it in `data/site_clubs.json` (`cards`). Other Highlight cards are taken to be at the player's current club. Made-up club names are shown as the real club: by `data/club_aliases.json`, by name, or when at least two players with that card club are all at the same real club. A club without a match keeps the name on the card.
+
+A card with no club, or with a national team in its place, uses the player's current Transfermarkt club. The build asks Transfermarkt for 100 players per request, new players first and then those not checked for 14 days, and saves the answers in the same file (`players`). If a site does not answer, the saved clubs are used.
+
+A special card that still has no club (a national-team card of a retired player, for example) uses the club the player was at when the card is set. pesdb names the card's pack with a year, season or day ("Netherlands 1988", "Chelsea B 16-17", "Big Time Belgium 14 Jul '18"), and the Transfermarkt transfer history gives the club at that date. A year means the middle of June, a season the turn of the year, and a day in July counts as 30 June, so a summer tournament belongs to the season before it. The answers are kept in the same file (`past`).
 
 Photo misses are logged as `null` (the page loaded but shows no photo; given up after 3, counted in `tm_null` in `data/tm_img_cache.json`) or `blocked` (no route reached the page; retried next run, nothing counted). To settle them by hand, ask Transfermarkt's JSON API: `https://tmapi.transfermarkt.technology/player/<id>` has a `portraitUrl` exactly when the player has a photo, and it answers when the HTML pages are blocked. Put a found URL under `transfermarkt` and remove the id from `tm_null`. The FotMob fallback in `data/img_cache.json` (key `<country>|<lowercased name without accents>`) is a name-only search that can pick a namesake, so check its birth date (the `birthDate` in the player page's ld+json) against Transfermarkt's `lifeDates.dateOfBirth`. Search Vietnamese, Korean and Chinese names surname first. A key set to `false` means the player has no photo: the build never searches it again and shows initials. A `null` key is searched again on every build.
 
@@ -232,6 +239,9 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 | `EFOOTBALL_CARD_TYPES` | `all` | Card types to look up: `all`, `special`, `standard` |
 | `EFOOTBALL_CARD_NEWEST_AFTER` | `2026-11-23` | Rows changed after this date take the newest card |
 | `EFOOTBALL_TM_LIMIT` | `23` | Transfermarkt photos resolved per build run |
+| `EFOOTBALL_SITE_CARD_LIMIT` | `20` | Players whose special cards' clubs are looked up on efHUB per build run, and cards dated on pesdb |
+| `EFOOTBALL_SITE_CLUB_LIMIT` | `1500` | Players whose club is looked up per build run |
+| `EFOOTBALL_SITE_CLUB_TTL_DAYS` | `14` | Days before a player's club is looked up again |
 | `TRANSFERMARKT_INTERACTIVE` | unset | `1` opens a browser for Transfermarkt verification |
 | `EFOOTBALL_PESDB_VERSION_CHECK_MINUTES` | `60` | Minutes between checks of pesdb's Updates page for a new game version |
 | `EFOOTBALL_PESDB_LIST_TTL_HOURS` | `24` | Hours a cached pesdb list is reused, only while the game version is unknown |
@@ -273,6 +283,7 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 - `common/runlock.py`: the workflow lock (`.workflow.lock`). `run_workflow.sh` holds it for each nation's six steps, and each script takes it when run alone, so two workflow runs (for example `backup` and `contender` in two terminals) take turns per nation instead of overwriting each other's `pes.db` rows and caches; the waiting run prints which run holds the lock.
 - `scripts/identity.py`: matches cards to Transfermarkt players from national squad pages and efHUB fingerprints.
 - `scripts/tmfetch.py`, `scripts/imgcache.py`: Transfermarkt photo fetching and cache.
+- `scripts/siteclubs.py`: finds the club shown for each card on the site (the club on the card, else the player's current club).
 - `scripts/sort_players.py`, `scripts/prune_db.py`, `scripts/merge_json_conflict.py`: maintenance (sort player files, drop orphaned DB rows, merge JSON conflicts).
 
 ## Code structure
@@ -334,6 +345,8 @@ Notes:
 - `test_standard_search.py`: the Standard search with pesdb, efHUB, Transfermarkt and the pending store faked. Covers knock-on targets, more than eight rounds, a round whose only change is a replacement, targets never searched twice, an interrupted run resuming from pending, and the GK tiers.
 - `test_recent_numbers.py`: a recent player's ESPN shirt number as jersey row 0, for rows added by the Standard search and on a normal run; it replaces an older match's number and is left out when ESPN lists none.
 - `test_espn_card_alias.py`: a `PLAYER_NAME_ALIASES` entry lets a latest-match player without a row find a card listed under the other name.
+- `test_site_vacant.py`: the site data lists the empty starting places of every squad, not only the first.
+- `test_site_clubs.py`: the club on the card wins, cards without a club and national-team cards use the current club, made-up names show the real club, and a retired player's national-team card uses the club at the date of its pack. The club lookup takes the current club and not the national team, asks only for new or old entries, and keeps the saved clubs when Transfermarkt does not answer.
 - `test_match_wait.py`: when a matchday run waits for the next match: the first one to become due, none twice, none lost during a long refetch, and none more than a day away.
 - `test_squad_changes.py`: the change summary ignores column padding and still reports changed players, ratings and numbers.
 - `test_prune.py`: prune keeps bench and wildcard cards, in reserve nations as in backup ones.

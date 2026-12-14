@@ -17,8 +17,11 @@ sys.path.insert(0, ROOT)
 
 from jersey_fetch.storage import get_manual_override
 
+import cachedb
 import cardfetch
+import clubs
 import imgcache
+import siteclubs
 import tmfetch
 
 REPO_URL = "https://github.com/WKaiZ/efootball"
@@ -780,7 +783,7 @@ def _parse_players(text):
 VACANT_RE = re.compile(r"^\s*\[?(?P<slot>[A-Z]{2,4})\]?\s+VACANT\s*$")
 
 def _parse_vacant(text):
-    vacant, squad, section = [], "first", None
+    vacant, squad, section = {}, "first", None
     for line in text.splitlines():
         low = line.strip().lower()
         if low in SQUAD_HEADERS:
@@ -789,10 +792,10 @@ def _parse_vacant(text):
             section = "starters"
         elif low.startswith(("substitutes", "wildcard")):
             section = None
-        elif squad == "first" and section == "starters":
+        elif section == "starters":
             m = VACANT_RE.match(line)
             if m:
-                vacant.append(m["slot"])
+                vacant.setdefault(squad, []).append(m["slot"])
     return vacant
 
 def _assign_medals(players):
@@ -971,6 +974,8 @@ def build():
     _backfill_transfermarkt(all_players + extras, cache)
     _resolve_fotmob(all_players + extras, cache)
 
+    club_cache = siteclubs.refresh([e["tm_id"] for pool in pools.values() for e in pool], today, log)
+
     card_cache = load_card_cache()
     card_wants = [(c, p["name"], p["pos"], p["card_type"], p["rating"], p.get("days") or 0)
                   for c, p in all_players]
@@ -1013,10 +1018,16 @@ def build():
         "countries": out_countries,
     }
     json.dump(out, open(SQUADS_PATH, "w"), ensure_ascii=False, indent=1)
+    def card_id(c, e, r):
+        return str((card_cache["cards"].get(card_key(c, e["name"], r[0], r[2], r[1])) or {}).get("id") or "")
+
+    club_names = add_card_clubs(pools, card_id, club_cache, today)
     json.dump({
         "updated": out["updated"],
+        "clubs": club_names,
         "countries": {c: [{"name": e["name"], "recent": e["recent"],
-                           "rows": [r + [card_img(c, e["name"], r[0], r[2], r[1])] for r in e["rows"]],
+                           "rows": [r + [card_img(c, e["name"], r[0], r[2], r[1]), club]
+                                    for r, club in zip(e["rows"], e["clubs"])],
                            "img": photo(c, e["name"], e["tm_id"]), "tm": tm_link(e["tm_id"])}
                           for e in pool] for c, pool in pools.items()},
     }, open(PLAYERS_PATH, "w"), ensure_ascii=False, separators=(",", ":"))
@@ -1030,6 +1041,28 @@ def build():
     log(f"Wrote squads.json: {len(out_countries)} nations, {have}/{tot} photos "
         f"({sum(1 for v in tm_cache.values() if v)} via Transfermarkt backfill), "
         f"{cards}/{tot} card images.")
+
+def add_card_clubs(pools, card_id, club_cache, today):
+    standard = cachedb.efhub_all()
+    cards = [(e, card_id(c, e, r)) for c, pool in pools.items() for e in pool for r in e["rows"]]
+    groups = [siteclubs.cards_to_check([(card_id(c, e, r), r[2]) for r in e["rows"]],
+                                       siteclubs.club_of(club_cache, e["tm_id"]), standard)
+              for c, pool in pools.items() for e in pool]
+    siteclubs.refresh_cards(groups, log, club_cache)
+    nations = {n for c in pools for n in (c.replace("-", " "), display_name(c))} | set(cardfetch.NATION_LABELS.values())
+    folded = {clubs.fold(n) for n in nations}
+    rows = [((standard.get(card) or {}).get("club") or club_cache["cards"].get(card),
+             siteclubs.club_of(club_cache, e["tm_id"])) for e, card in cards]
+    siteclubs.refresh_past([(card, e["tm_id"]) for (e, card), (club, current) in zip(cards, rows)
+                            if card in club_cache["cards"] and not current and not siteclubs.club_on_card(club, folded)],
+                           today, log, club_cache)
+    rows = [(club, current or siteclubs.past_club(club_cache, card)) for (_, card), (club, current) in zip(cards, rows)]
+    ids, names = siteclubs.resolve(rows, nations, club_cache["clubs"])
+    for e, _ in cards:
+        e["clubs"] = []
+    for (e, _), club in zip(cards, ids):
+        e["clubs"].append(club)
+    return dict(sorted(names.items()))
 
 def card_key(country, name, pos, card_type, rating):
     group = cardfetch.card_group(card_type)

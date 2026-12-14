@@ -28,18 +28,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "albania",
@@ -481,7 +483,17 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "CF",
+     "LWF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "algeria",
@@ -1517,7 +1529,14 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "DMF",
+     "CB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "american-samoa",
@@ -1526,19 +1545,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "andorra",
@@ -1566,18 +1587,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "angola",
@@ -2235,7 +2258,13 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "AMF",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "anguilla",
@@ -2244,19 +2273,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "antigua-and-barbuda",
@@ -2265,19 +2296,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "argentina",
@@ -3972,7 +4005,7 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/661136"
     }
    ],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "armenia",
@@ -4090,14 +4123,16 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "RWF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "RWF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "aruba",
@@ -4106,19 +4141,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "australia",
@@ -5190,7 +5227,12 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "austria",
@@ -5992,7 +6034,18 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "azerbaijan",
@@ -6074,15 +6127,17 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "LB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "LB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "bahamas",
@@ -6091,19 +6146,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "bahrain",
@@ -6491,7 +6548,19 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "bangladesh",
@@ -6519,18 +6588,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "barbados",
@@ -6558,18 +6629,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "belarus",
@@ -6597,18 +6670,33 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ],
+    "second": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "belgium",
@@ -7878,7 +7966,19 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "LB",
+     "RB"
+    ],
+    "fourth": [
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB"
+    ]
+   }
   },
   {
    "id": "belize",
@@ -7887,19 +7987,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "benin",
@@ -8467,7 +8569,16 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LWF",
+     "AMF",
+     "CMF",
+     "LB",
+     "CB",
+     "CB"
+    ]
+   }
   },
   {
    "id": "bermuda",
@@ -8476,19 +8587,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "bhutan",
@@ -8497,19 +8610,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "bolivia",
@@ -9041,7 +9156,15 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "CF",
+     "RWF",
+     "AMF",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "bosnia-and-herzegovina",
@@ -9555,9 +9678,17 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LB"
-   ]
+   "vacant": {
+    "first": [
+     "LB"
+    ],
+    "second": [
+     "CF",
+     "AMF",
+     "DMF",
+     "RB"
+    ]
+   }
   },
   {
    "id": "botswana",
@@ -9981,7 +10112,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "brazil",
@@ -11690,7 +11821,7 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/520662"
     }
    ],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "british-virgin-islands",
@@ -11699,19 +11830,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "brunei",
@@ -11919,12 +12052,14 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "RWF",
-    "DMF",
-    "LB"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "RWF",
+     "DMF",
+     "LB"
+    ]
+   }
   },
   {
    "id": "bulgaria",
@@ -12456,7 +12591,16 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LWF",
+     "AMF",
+     "CMF",
+     "LB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "burkina-faso",
@@ -13150,7 +13294,12 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "burundi",
@@ -13196,17 +13345,19 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "cabo-verde",
@@ -13594,9 +13745,22 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "DMF"
-   ]
+   "vacant": {
+    "first": [
+     "DMF"
+    ],
+    "second": [
+     "CF",
+     "RWF",
+     "AMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "cambodia",
@@ -13930,7 +14094,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "cameroon",
@@ -15110,7 +15274,11 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "LB"
+    ]
+   }
   },
   {
    "id": "canada",
@@ -16110,7 +16278,15 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "RB"
+    ]
+   }
   },
   {
    "id": "cayman-islands",
@@ -16119,19 +16295,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "central-african-republic",
@@ -16249,13 +16427,15 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "AMF",
-    "CMF",
-    "LB",
-    "CB"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "AMF",
+     "CMF",
+     "LB",
+     "CB"
+    ]
+   }
   },
   {
    "id": "chad",
@@ -16301,17 +16481,19 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RWF",
-    "AMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "chile",
@@ -17178,7 +17360,7 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/265726"
     }
    ],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "china-pr",
@@ -17836,7 +18018,11 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "CF"
+    ]
+   }
   },
   {
    "id": "chinese-taipei",
@@ -17845,19 +18031,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "colombia",
@@ -19594,7 +19782,7 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/55666"
     }
    ],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "comoros",
@@ -20018,7 +20206,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "congo",
@@ -20280,11 +20468,13 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "AMF",
-    "CB"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "AMF",
+     "CB"
+    ]
+   }
   },
   {
    "id": "congo-dr",
@@ -21140,7 +21330,18 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "LWF",
+     "RWF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "cook-islands",
@@ -21149,19 +21350,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "costa-rica",
@@ -21675,7 +21878,16 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "croatia",
@@ -22513,7 +22725,32 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LWF",
+     "RB"
+    ],
+    "third": [
+     "RWF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB",
+     "GK"
+    ],
+    "fourth": [
+     "CF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "cuba",
@@ -22541,18 +22778,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "curacao",
@@ -22832,9 +23071,23 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "GK"
+    ],
+    "second": [
+     "CF",
+     "LWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "cyprus",
@@ -23258,7 +23511,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "czechia",
@@ -23952,7 +24205,13 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "RWF",
+     "LB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "cote-divoire",
@@ -25078,7 +25337,13 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "DMF",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "denmark",
@@ -26276,7 +26541,13 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "RWF",
+     "AMF",
+     "LB"
+    ]
+   }
   },
   {
    "id": "djibouti",
@@ -26285,19 +26556,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "dominica",
@@ -26306,19 +26579,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "dominican-republic",
@@ -26436,14 +26711,16 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "CB",
-    "CB"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "CB",
+     "CB"
+    ]
+   }
   },
   {
    "id": "dpr-korea",
@@ -26471,18 +26748,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "ecuador",
@@ -27356,7 +27635,17 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "egypt",
@@ -28140,7 +28429,22 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "AMF"
+    ],
+    "third": [
+     "CF",
+     "LWF",
+     "RWF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "el-salvador",
@@ -28204,16 +28508,18 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB"
+    ]
+   }
   },
   {
    "id": "england",
@@ -29894,7 +30200,7 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/110864"
     }
    ],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "equatorial-guinea",
@@ -30318,7 +30624,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "eritrea",
@@ -30327,19 +30633,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "estonia",
@@ -30457,13 +30765,15 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RWF",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RWF",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "eswatini",
@@ -30472,19 +30782,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "ethiopia",
@@ -30493,19 +30805,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "faroe-islands",
@@ -30569,16 +30883,18 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "fiji",
@@ -30587,19 +30903,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "finland",
@@ -31239,7 +31557,13 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "RWF",
+     "CB",
+     "CB"
+    ]
+   }
   },
   {
    "id": "france",
@@ -32851,7 +33175,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "gabon",
@@ -33473,7 +33797,14 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "RWF",
+     "AMF",
+     "LB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "georgia",
@@ -33879,7 +34210,18 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "germany",
@@ -35401,7 +35743,11 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "fourth": [
+     "LB"
+    ]
+   }
   },
   {
    "id": "ghana",
@@ -36239,7 +36585,12 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "AMF",
+     "LB"
+    ]
+   }
   },
   {
    "id": "gibraltar",
@@ -36248,19 +36599,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "greece",
@@ -36900,7 +37253,25 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "RWF",
+     "LB",
+     "RB"
+    ],
+    "third": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "grenada",
@@ -36946,17 +37317,19 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "guam",
@@ -36965,19 +37338,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "guatemala",
@@ -37455,7 +37830,18 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "CF",
+     "RWF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "guinea",
@@ -37879,7 +38265,17 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LWF",
+     "AMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "guinea-bissau",
@@ -38177,9 +38573,11 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LB"
-   ]
+   "vacant": {
+    "first": [
+     "LB"
+    ]
+   }
   },
   {
    "id": "guyana",
@@ -38225,17 +38623,19 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "haiti",
@@ -38461,10 +38861,25 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "AMF",
-    "LB"
-   ]
+   "vacant": {
+    "first": [
+     "AMF",
+     "LB"
+    ],
+    "second": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "honduras",
@@ -38996,7 +39411,16 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LWF",
+     "AMF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "hong-kong",
@@ -39294,7 +39718,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "hungary",
@@ -40006,7 +40430,21 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "AMF"
+    ],
+    "third": [
+     "CF",
+     "LWF",
+     "RWF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "iceland",
@@ -40484,7 +40922,16 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LWF",
+     "RWF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB"
+    ]
+   }
   },
   {
    "id": "india",
@@ -40908,7 +41355,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "indonesia",
@@ -41332,7 +41779,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "ir-iran",
@@ -42134,7 +42581,19 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "RWF"
+    ],
+    "third": [
+     "LWF",
+     "AMF",
+     "CMF",
+     "LB",
+     "CB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "iraq",
@@ -42594,7 +43053,18 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "RWF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "israel",
@@ -43216,7 +43686,14 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "italy",
@@ -44897,7 +45374,7 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1077175"
     }
    ],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "jamaica",
@@ -45321,10 +45798,19 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CMF",
-    "DMF"
-   ]
+   "vacant": {
+    "first": [
+     "CMF",
+     "DMF"
+    ],
+    "second": [
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB"
+    ]
+   }
   },
   {
    "id": "japan",
@@ -47033,7 +47519,7 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/405395"
     }
    ],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "jordan",
@@ -47637,7 +48123,15 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "CF",
+     "AMF",
+     "DMF",
+     "LB",
+     "CB"
+    ]
+   }
   },
   {
    "id": "kazakhstan",
@@ -47665,18 +48159,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "kenya",
@@ -48100,7 +48596,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "korea-republic",
@@ -49352,7 +49848,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "kosovo",
@@ -49776,7 +50272,17 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "CF",
+     "LWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "kuwait",
@@ -50071,9 +50577,11 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/261655"
     }
    ],
-   "vacant": [
-    "RWF"
-   ]
+   "vacant": {
+    "first": [
+     "RWF"
+    ]
+   }
   },
   {
    "id": "kyrgyz-republic",
@@ -50082,19 +50590,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "laos",
@@ -50103,19 +50613,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "latvia",
@@ -50215,14 +50727,16 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "lebanon",
@@ -50268,18 +50782,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "lesotho",
@@ -50288,19 +50804,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "liberia",
@@ -50364,16 +50882,18 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "libya",
@@ -50382,19 +50902,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "liechtenstein",
@@ -50458,17 +50980,19 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "lithuania",
@@ -50550,15 +51074,17 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "AMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "AMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "luxembourg",
@@ -50730,12 +51256,14 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "RWF",
-    "LB",
-    "CB"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "RWF",
+     "LB",
+     "CB"
+    ]
+   }
   },
   {
    "id": "macau-china",
@@ -50744,19 +51272,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "madagascar",
@@ -50910,12 +51440,14 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "AMF",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "AMF",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "malawi",
@@ -50924,19 +51456,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "malaysia",
@@ -51360,7 +51894,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "maldives",
@@ -51369,19 +51903,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "mali",
@@ -52399,7 +52935,19 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "AMF"
+    ],
+    "third": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "malta",
@@ -52823,7 +53371,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "mauritania",
@@ -52995,12 +53543,14 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "RWF",
-    "LB",
-    "CB",
-    "RB"
-   ]
+   "vacant": {
+    "first": [
+     "RWF",
+     "LB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "mauritius",
@@ -53009,19 +53559,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "mexico",
@@ -53805,7 +54357,31 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LB"
+    ],
+    "third": [
+     "LWF",
+     "RWF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB"
+    ],
+    "fourth": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "moldova",
@@ -53923,14 +54499,16 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "RWF",
-    "DMF",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "RWF",
+     "DMF",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "mongolia",
@@ -53958,18 +54536,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "montenegro",
@@ -54627,7 +55207,13 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "RWF",
+     "AMF",
+     "CB"
+    ]
+   }
   },
   {
    "id": "montserrat",
@@ -54636,19 +55222,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "morocco",
@@ -56357,7 +56945,7 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/982855"
     }
    ],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "mozambique",
@@ -56871,7 +57459,17 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "LB",
+     "CB",
+     "CB"
+    ]
+   }
   },
   {
    "id": "myanmar",
@@ -56917,17 +57515,19 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "AMF",
-    "CMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "AMF",
+     "CMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "namibia",
@@ -56973,17 +57573,19 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "nepal",
@@ -56992,19 +57594,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "netherlands",
@@ -58670,7 +59274,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "new-caledonia",
@@ -58679,19 +59283,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "new-zealand",
@@ -59259,7 +59865,14 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LWF",
+     "RWF",
+     "CMF",
+     "DMF"
+    ]
+   }
   },
   {
    "id": "nicaragua",
@@ -59268,19 +59881,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "niger",
@@ -59362,15 +59977,17 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "nigeria",
@@ -60424,7 +61041,14 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "RWF",
+     "DMF",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "north-macedonia",
@@ -60938,7 +61562,16 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "northern-ireland",
@@ -61398,9 +62031,19 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LB"
-   ]
+   "vacant": {
+    "first": [
+     "LB"
+    ],
+    "second": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "LB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "norway",
@@ -62328,7 +62971,31 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "RB"
+    ],
+    "third": [
+     "CF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB"
+    ],
+    "fourth": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "oman",
@@ -62986,7 +63653,13 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LWF",
+     "RWF",
+     "AMF"
+    ]
+   }
   },
   {
    "id": "pakistan",
@@ -62995,19 +63668,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "palestine",
@@ -63089,16 +63764,31 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RWF",
-    "AMF",
-    "DMF",
-    "LB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB",
+     "GK"
+    ],
+    "second": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "panama",
@@ -63720,7 +64410,26 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "AMF",
+     "CMF",
+     "DMF",
+     "RB"
+    ],
+    "third": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "papua-new-guinea",
@@ -63729,19 +64438,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "paraguay",
@@ -64612,7 +65323,19 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/282145"
     }
    ],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "RB"
+    ],
+    "third": [
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "peru",
@@ -65108,7 +65831,17 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "RWF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "philippines",
@@ -65370,10 +66103,12 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "LB"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "LB"
+    ]
+   }
   },
   {
    "id": "poland",
@@ -66175,7 +66910,21 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LB"
+    ],
+    "third": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "LB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "portugal",
@@ -67604,7 +68353,13 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/206947"
     }
    ],
-   "vacant": []
+   "vacant": {
+    "fourth": [
+     "AMF",
+     "DMF",
+     "CB"
+    ]
+   }
   },
   {
    "id": "puerto-rico",
@@ -67650,18 +68405,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "qatar",
@@ -68211,7 +68968,16 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LWF",
+     "RWF",
+     "CMF",
+     "DMF",
+     "CB",
+     "CB"
+    ]
+   }
   },
   {
    "id": "republic-of-ireland",
@@ -69046,7 +69812,7 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/437874"
     }
    ],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "romania",
@@ -69722,7 +70488,13 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "RWF",
+     "CMF",
+     "GK"
+    ]
+   }
   },
   {
    "id": "russia",
@@ -69822,15 +70594,43 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB"
+    ],
+    "second": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ],
+    "third": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "rwanda",
@@ -69858,18 +70658,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "samoa",
@@ -69878,19 +70680,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "san-marino",
@@ -69899,19 +70703,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "saudi-arabia",
@@ -70764,7 +71570,7 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/164593"
     }
    ],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "scotland",
@@ -71962,7 +72768,11 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "RWF"
+    ]
+   }
   },
   {
    "id": "senegal",
@@ -73376,7 +74186,18 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "AMF"
+    ],
+    "fourth": [
+     "AMF",
+     "CMF",
+     "LB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "serbia",
@@ -74214,9 +75035,25 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "RWF"
-   ]
+   "vacant": {
+    "first": [
+     "RWF"
+    ],
+    "second": [
+     "LWF",
+     "RWF",
+     "LB",
+     "RB"
+    ],
+    "third": [
+     "LWF",
+     "RWF",
+     "CMF",
+     "LB",
+     "CB",
+     "CB"
+    ]
+   }
   },
   {
    "id": "seychelles",
@@ -74225,19 +75062,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "sierra-leone",
@@ -74301,17 +75140,19 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "singapore",
@@ -74717,7 +75558,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "slovakia",
@@ -75033,10 +75874,38 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RB"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RB"
+    ],
+    "second": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ],
+    "third": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "slovenia",
@@ -75694,7 +76563,24 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "RWF",
+     "DMF"
+    ],
+    "third": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "solomon-islands",
@@ -75703,19 +76589,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "somalia",
@@ -75724,19 +76612,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "south-africa",
@@ -76484,7 +77374,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "DMF"
+    ],
+    "third": [
+     "CF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "south-sudan",
@@ -76512,18 +77415,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "spain",
@@ -78246,7 +79151,7 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/246968"
     }
    ],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "sri-lanka",
@@ -78255,19 +79160,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "st-kitts-and-nevis",
@@ -78295,18 +79202,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "st-lucia",
@@ -78370,16 +79279,18 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "st-vincent-and-grenadines",
@@ -78407,18 +79318,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "sudan",
@@ -78842,7 +79755,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "suriname",
@@ -79122,10 +80035,12 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "DMF",
-    "CB"
-   ]
+   "vacant": {
+    "first": [
+     "DMF",
+     "CB"
+    ]
+   }
   },
   {
    "id": "sweden",
@@ -80197,7 +81112,14 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "AMF",
+     "DMF",
+     "CB",
+     "CB"
+    ]
+   }
   },
   {
    "id": "switzerland",
@@ -81467,7 +82389,21 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "LB"
+    ],
+    "fourth": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "syria",
@@ -81675,11 +82611,25 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "RWF",
-    "DMF",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "RWF",
+     "DMF",
+     "GK"
+    ],
+    "second": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "sao-tome-and-principe",
@@ -81707,18 +82657,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "tahiti",
@@ -81727,19 +82679,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "tajikistan",
@@ -81748,19 +82702,34 @@
    "group": "backup",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ],
+    "second": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "tanzania",
@@ -82199,7 +83168,7 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/182201"
     }
    ],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "thailand",
@@ -83037,7 +84006,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "gambia",
@@ -83317,12 +84286,14 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "AMF",
-    "DMF",
-    "LB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "AMF",
+     "DMF",
+     "LB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "timor-leste",
@@ -83350,18 +84321,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "togo",
@@ -83569,12 +84542,14 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "LWF",
-    "AMF",
-    "LB",
-    "RB"
-   ]
+   "vacant": {
+    "first": [
+     "LWF",
+     "AMF",
+     "LB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "tonga",
@@ -83583,19 +84558,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "trinidad-and-tobago",
@@ -83731,12 +84708,14 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "AMF",
-    "CB",
-    "RB"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "AMF",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "tunisia",
@@ -84430,7 +85409,12 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "RWF",
+     "RB"
+    ]
+   }
   },
   {
    "id": "turkmenistan",
@@ -84854,7 +85838,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "turks-and-caicos-islands",
@@ -84863,19 +85847,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "turkiye",
@@ -86127,7 +87113,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "uganda",
@@ -86641,9 +87627,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "RB"
-   ]
+   "vacant": {
+    "first": [
+     "RB"
+    ],
+    "second": [
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "CB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "ukraine",
@@ -87301,7 +88298,26 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LWF",
+     "RB",
+     "GK"
+    ],
+    "third": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "united-arab-emirates",
@@ -87815,7 +88831,16 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "LWF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "uruguay",
@@ -89211,7 +90236,18 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "third": [
+     "AMF"
+    ],
+    "fourth": [
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "us-virgin-islands",
@@ -89220,19 +90256,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "usa",
@@ -90955,7 +91993,7 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/354613"
     }
    ],
-   "vacant": []
+   "vacant": {}
   },
   {
    "id": "uzbekistan",
@@ -91667,7 +92705,12 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "CF",
+     "RWF"
+    ]
+   }
   },
   {
    "id": "vanuatu",
@@ -91676,19 +92719,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "venezuela",
@@ -92454,7 +93499,24 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "RWF",
+     "LB"
+    ],
+    "third": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "vietnam",
@@ -92860,9 +93922,20 @@
     }
    ],
    "dropouts": [],
-   "vacant": [
-    "RWF"
-   ]
+   "vacant": {
+    "first": [
+     "RWF"
+    ],
+    "second": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "DMF",
+     "LB",
+     "CB"
+    ]
+   }
   },
   {
    "id": "wales",
@@ -93574,7 +94647,25 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "DMF",
+     "RB"
+    ],
+    "third": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "yemen",
@@ -93583,19 +94674,21 @@
    "group": "reserve",
    "players": [],
    "dropouts": [],
-   "vacant": [
-    "CF",
-    "LWF",
-    "RWF",
-    "AMF",
-    "CMF",
-    "DMF",
-    "LB",
-    "CB",
-    "CB",
-    "RB",
-    "GK"
-   ]
+   "vacant": {
+    "first": [
+     "CF",
+     "LWF",
+     "RWF",
+     "AMF",
+     "CMF",
+     "DMF",
+     "LB",
+     "CB",
+     "CB",
+     "RB",
+     "GK"
+    ]
+   }
   },
   {
    "id": "zambia",
@@ -94145,7 +95238,14 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {
+    "second": [
+     "RWF",
+     "CB",
+     "CB",
+     "RB"
+    ]
+   }
   },
   {
    "id": "zimbabwe",
@@ -94569,7 +95669,7 @@
     }
    ],
    "dropouts": [],
-   "vacant": []
+   "vacant": {}
   }
  ]
 }

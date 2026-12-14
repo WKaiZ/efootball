@@ -1,4 +1,5 @@
 import gzip
+import json
 import os
 import re
 import subprocess
@@ -38,6 +39,7 @@ BROWSER = dict(BASIC, **{
 })
 
 READER = "https://r.jina.ai/"
+API = "https://tmapi.transfermarkt.technology"
 PROFILE_PATH = "/x/profil/spieler/{id}"
 SEARCH_PATH = "/schnellsuche/ergebnis/schnellsuche?query={q}"
 
@@ -138,6 +140,17 @@ def _attempt(path, classify):
         _current, _used = i, s["name"]
         return verdict
     raise Blocked(", ".join(problems))
+
+
+def api_json(path):
+    strategy = {"host": API, "headers": dict(BASIC, Accept="application/json"), "proxy": SOCKS_PROXY}
+    try:
+        payload = json.loads(_fetch(strategy, path))
+    except Exception as e:
+        raise Blocked(f"api:{type(e).__name__} {str(e)[:80]}") from e
+    if not payload.get("success"):
+        raise Blocked("api:no success")
+    return payload.get("data") or []
 
 
 def _portrait(html, tid):
