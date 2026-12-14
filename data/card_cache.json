@@ -25406,6 +25406,15 @@
    "type": "Epic",
    "rating": "96.72"
   },
+  "japan|kento hashimoto|LB|Standard|68": {
+   "id": "138602",
+   "type": "Standard",
+   "ovr": 68,
+   "max": 68,
+   "rating": "68.44",
+   "status": "confirmed",
+   "t": "2026-12-14"
+  },
   "japan|kento shiogai|CF|Highlight|94": {
    "asof": "2026-07-02",
    "id": "105855374758570",
@@ -26283,6 +26292,15 @@
    "rating": "68.45",
    "status": "confirmed",
    "t": "2026-12-04"
+  },
+  "jordan|mahmoud shawkat|GK|Standard|65": {
+   "id": "16923588",
+   "type": "Standard",
+   "ovr": 65,
+   "max": 65,
+   "rating": "65.49",
+   "status": "confirmed",
+   "t": "2026-12-14"
   },
   "jordan|mohammad abu zrayq|RWF|Standard|66": {
    "id": "146374",
@@ -31595,15 +31613,6 @@
    "type": "Highlight",
    "rating": "93.17"
   },
-  "netherlands|bart ramselaar|AMF|Standard|71": {
-   "id": "16885614",
-   "type": "Standard",
-   "ovr": 71,
-   "max": 71,
-   "rating": "71.08",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
   "netherlands|bart verbruggen|GK|Highlight|94": {
    "asof": "2026-11-08",
    "id": "52904870417884",
@@ -32239,15 +32248,6 @@
    "ovr": 72,
    "max": 72,
    "rating": "72.34",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
-  "netherlands|myron boadu|CF|Standard|71": {
-   "id": "117832",
-   "type": "Standard",
-   "ovr": 71,
-   "max": 71,
-   "rating": "71.83",
    "status": "confirmed",
    "t": "2026-12-13"
   },
@@ -51820,5 +51820,14 @@
    "t": "2026-12-12"
   }
  },
- "miss": {}
+ "miss": {
+  "united-arab-emirates|solomon sosu|DMF|Standard|61": {
+   "n": 1,
+   "t": "2026-12-14"
+  },
+  "uzbekistan|bekhruz uktamov|CMF|Standard|60": {
+   "n": 1,
+   "t": "2026-12-14"
+  }
+ }
 }
