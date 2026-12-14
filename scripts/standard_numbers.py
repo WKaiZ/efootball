@@ -954,8 +954,9 @@ async def find_tm_id(session, country, card, names=None, extra_names=(), skip_na
     async def settle(pid, how, club_ok):
         if club_ok is not False or not _known(club):
             return pid, how, None, errors
-        more = await name_club_search(session, card, club, label, tried, {**rejected, str(pid): how}, errors,
-                                      club_only=True)
+        others = {**rejected, str(pid): how}
+        more = await name_club_search(session, card, club, label, tried, others, errors, club_only=True)
+        more = more or await squad_search(session, card, club, names, label, others, errors, exact=True)
         if more and more[0] != str(pid):
             return more[0], f"{more[1]}; the card's club breaks the tie over Transfermarkt {pid}", None, errors
         return pid, f"{how}; no same-name, same-age player found at {club}", None, errors
@@ -1395,7 +1396,7 @@ def _squad_shown(p, team):
     return f"{p['name']} ({born}age {_shown(p.get('age'))}, {team['name']})"
 
 
-async def squad_search(session, card, club, names, label, rejected, errors):
+async def squad_search(session, card, club, names, label, rejected, errors, exact=False):
     if not _known(club):
         return None
     team = await find_club(session, club, errors, label)
@@ -1414,8 +1415,12 @@ async def squad_search(session, card, club, names, label, rejected, errors):
         looked.append(f"{t['name']} [{t['id']}]")
         SQUAD_POSITIONS.update({p["pid"]: p["pos"] for p in players if p.get("pos")})
         players = [p for p in players if not keeper_clash(card["pos"], p.get("pos"))]
-        hits = squad_matches(names, card_age, players, card["pos"])
-        built = not hits
+        if exact:
+            hits = [p for p in players if _name_fits(names, p["name"], True)
+                    and clubs.age_matches(card_age, p.get("age"))]
+        else:
+            hits = squad_matches(names, card_age, players, card["pos"])
+        built = not hits and not exact
         if built:
             hits = squad_fingerprint(card, fp, players)
         if not hits:

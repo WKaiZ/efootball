@@ -99,3 +99,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER              POS  RATING  NO.
   WILD  Fermín López        AMF   95.07  #25
+
+Fourth Squad
+
+Starters:
+  SLOT  PLAYER              POS  RATING  NO.
+  SS    Raúl                SS    95.50  #7
+  LWF   Bryan Zaragoza      LWF   93.24  #15
+  RWF   Gerard Moreno       CF    95.17  #9
+  AMF   Ansu Fati           AMF   94.23  #12
+  CMF   Fabián Ruiz         CMF   95.97  #8
+  DMF   Pepelu              DMF   95.34  #5
+  LB    José Gayà           LB    94.99  #14
+  CB    Dani Vivian         CB    95.07  #4
+  CB    Pau Torres          CB    94.84  #2
+  RB    Lucas Vázquez       RB    93.81  #11
+  GK    David de Gea        GK    93.04  #1
+
+Substitutes:
+  SLOT  PLAYER              POS  RATING  NO.
+  SS    Álex Baena          CF    94.01  #16
+  LWF   Bryan Gil           LWF   74.51  #22
+  RWF   Iago Aspas          RWF   75.36  #19
+  AMF   Pablo Fornals       AMF   93.22  #21
+  CMF   Aleix García        CMF   95.10  #18
+  DMF   Marc Roca           DMF   93.17  #3
+  LB    Marcos Alonso       LB    94.16  #17
+  CB    Mario Hermoso       CB    94.00  #6
+  CB    Unai Núñez          CB    73.43  #20
+  RB    Héctor Bellerín     RB    92.02  #10
+  GK    Robert Sánchez      GK    75.62  #23
+
+Wildcard:
+  SLOT  PLAYER              POS  RATING  NO.
+  WILD  Samu Aghehowa       CF    94.38  #26

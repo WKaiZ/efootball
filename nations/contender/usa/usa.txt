@@ -99,3 +99,38 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
   WILD  Jordan Morris           CF    73.13  #13
+
+Fourth Squad
+
+Starters:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Julian Hall             CF    72.85  #9
+  LWF   Christian Pulisic       LWF   95.31  #10
+  RWF   Giovanni Reyna          AMF   72.82  #7
+  AMF   Brenden Aaronson        AMF   73.14  #11
+  CMF   Gianluca Busio          CMF   73.02  #14
+  DMF   Keaton Parks            DMF   72.36  #25
+  LB    Sam Vines               LB    70.70  #3
+  CB    Justen Glad             CB    73.82  #15
+  CB    Nkosi Tafari            CB    73.03  #4
+  RB    Nathan Harriel          RB    72.25  #20
+  GK    Gabriel Slonina         GK    73.63  #21
+
+Substitutes:
+  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Duncan McGuire          CF    72.48  #13
+  LWF   Caleb Wiley             LB    69.15  #5
+  RWF   VACANT
+  AMF   Caden Clark             AMF   71.00  #23
+  CMF   Jackson Yueill          CMF   72.18  #24
+  DMF   Andrés Perea            DMF   71.42  #8
+  LB    Reed Baker-Whiting      LB    69.89  #2
+  CB    Mauricio Pineda         DMF   71.07  #22
+  CB    Justin Che              RB    68.57  #17
+  RB    Shaq Moore              RB    71.93  #18
+  GK    Patrick Schulte         GK    73.56  #16
+
+Wildcard:
+  SLOT  PLAYER                  POS  RATING  NO.
+  WILD  Brian Schwake           GK    73.04  #19
+  WILD  JT Marcinkowski         GK    72.82  #12

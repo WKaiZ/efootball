@@ -15,6 +15,8 @@ from common import runlock
 from common.paths import DB_PATH, ROOT
 from efootball_build import card_key, norm as _norm
 from fetch_game_data import load_player_id_map, parse_line, resolve_players_file, resolve_row_id
+from jersey_fetch.players_file import country_display_name
+from jersey_fetch.storage import init_db, seed_jersey
 from standard.cards import split_csv
 from standard.data import CARD_CACHE_PATH, CARD_NAMES_PATH, save_pending, set_player_name
 
@@ -247,6 +249,19 @@ def update_card_cache(country, plan, added, raw, today):
     return out, stats, seeded
 
 
+def seed_numbers(country, added, out=print):
+    seeded = [p for p in added if p.get("seed")]
+    if not seeded:
+        return
+    conn = init_db()
+    try:
+        for p in seeded:
+            if seed_jersey(conn, p["tm_id"], p["seed"], country_display_name(country), p["tm_name"]):
+                out(f"  {'seed':<10} {p['tm_name']} #{p['seed']['number']}")
+    finally:
+        conn.close()
+
+
 def reload_nation(country):
     old_argv = sys.argv[:]
     try:
@@ -290,6 +305,7 @@ def _write_changes(country, plan, planned, pending_before, out=print, verbose=Fa
         if alias_added:
             atomic_bytes(CARD_NAMES_PATH, json_bytes(names, names_newline))
         reload_nation(country)
+        seed_numbers(country, added, out)
     except BaseException as exc:
         for path, data in originals.items():
             _restore(path, data)

@@ -108,6 +108,19 @@ def merge_jersey_entries(espn_entry, transfermarkt_entries):
     return [espn_entry] + entries
 
 
+def _entry_keys(entries):
+    return [((e.get("season") or "").strip(), e.get("country"), int(e["number"])) for e in entries]
+
+
+def seed_jersey(conn, player_id, seed, nation_label, name=None):
+    existing = load_jersey_entries_for_player(conn, player_id)
+    merged = merge_jersey_entries(seed, strip_seeded_head_entries(existing, nation_label))
+    if _entry_keys(merged) == _entry_keys(existing):
+        return False
+    store_jersey_entries(conn, player_id, get_official_name(conn, player_id) or name or str(player_id), merged)
+    return True
+
+
 def _split_jersey_entries_by_nation(entries, expected_nation_label):
     variants = nation_label_variants(expected_nation_label)
     matching = []

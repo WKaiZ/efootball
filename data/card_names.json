@@ -1,12 +1,10 @@
 {
  "china-pr": {
   "Tyias Browning": "Jiang Guangtai",
-  "Nico Yennaris": "Li Ke",
-  "Xin Xu": "Yang Shiyuan"
+  "Nico Yennaris": "Li Ke"
  },
  "jordan": {
   "Noor Bane Ataya": "Nour Bani Ateyah",
-  "Mahmoud Shawkat": "Mahmoud Al Kwamleh",
   "Murad Al-Faluji": "Murad Araft"
  },
  "ir-iran": {
@@ -22,8 +20,7 @@
  },
  "united-arab-emirates": {
   "Rúben Amaral": "Rúben Canedo",
-  "Khaled Al-Senani": "Khaled Saif Alsenani",
-  "Solomon Sosu": "Hamid Mohammed"
+  "Khaled Al-Senani": "Khaled Saif Alsenani"
  },
  "kuwait": {
   "Eid Al-Rasheedi": "Eid Al Rashedi"
@@ -91,9 +88,6 @@
  },
  "tunisia": {
   "Mohamed Belhadj Mahmoud": "Hadj Mahmoud"
- },
- "uzbekistan": {
-  "Bekhruz Uktamov": "Dilshod Abdullayev"
  },
  "korea-republic": {
   "Ji-su Park": "Park Ji-Soo"

@@ -110,10 +110,10 @@ Starters:
   AMF   Yáser Asprilla           AMF   72.97  #22
   CMF   Nelson Palacio           CMF   71.96  #25
   DMF   Dani Torres              DMF   72.05  #16
-  LB    Juan Mosquera            LB    69.38  #4
+  LB    Jimer Fory               LMF   71.60  #13
   CB    Francisco Meza           CB    71.68  #3
   CB    Kevin Balanta            CB    71.31  #24
-  RB    Juan Guillermo Cuadrado  RMF   72.22  #10
+  RB    Juan Guillermo Cuadrado  RMF   72.22  #4
   GK    Andres Mosquera          GK    73.14  #1
 
 Substitutes:
@@ -124,7 +124,7 @@ Substitutes:
   AMF   David Silva              AMF   72.80  #14
   CMF   Rafael Carrascal         CMF   71.90  #8
   DMF   Kevin Castaño            DMF   72.04  #5
-  LB    Jimer Fory               LMF   71.60  #13
+  LB    VACANT
   CB    Nicolás Hernández        CB    70.33  #2
   CB    Royer Caicedo            CB    64.77  #15
   RB    Seba Pérez               DMF   69.67  #21
@@ -134,3 +134,4 @@ Wildcard:
   SLOT  PLAYER                   POS  RATING  NO.
   WILD  Rafael Santos Borré      CF    74.27  #7
   WILD  Dayro Moreno             CF    73.28  #17
+  WILD  Miguel Borja             CF    73.26  #23

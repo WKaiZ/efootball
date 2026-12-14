@@ -3,8 +3,10 @@
 {"k": "adelaide united fc|australia", "v": {"country": "Australia", "id": "875", "name": "Adelaide United", "reserve": {"id": "27119", "name": "Adelaide United U21"}, "t": "2026-12-13"}}
 {"k": "air force club|iraq", "v": {"country": "Iraq", "id": "23805", "name": "Al-Quwa Al-Jawiya", "reserve": {"id": "86186", "name": "Al-Quwa Al-Jawiya Youth"}, "t": "2026-12-04"}}
 {"k": "al ahli saudi fc|senegal", "v": {"country": "Saudi Arabia", "id": "18487", "name": "Al-Ahli SFC", "reserve": {"id": "132476", "name": "Al-Ahli SFC U21"}, "t": "2026-12-09"}}
+{"k": "al ain fc|benin", "v": {"country": "United Arab Emirates", "id": "2150", "name": "Al-Ain FC", "reserve": {"id": "104036", "name": "Al-Ain FC U21"}, "t": "2026-12-13"}}
 {"k": "al ain fc|cote d'ivoire", "v": {"country": "United Arab Emirates", "id": "2150", "name": "Al-Ain FC", "reserve": {"id": "104036", "name": "Al-Ain FC U21"}, "t": "2026-12-13"}}
 {"k": "al ain fc|mali", "v": {"country": "United Arab Emirates", "id": "2150", "name": "Al-Ain FC", "reserve": {"id": "104036", "name": "Al-Ain FC U21"}, "t": "2026-12-13"}}
+{"k": "al ain fc|senegal", "v": {"country": "United Arab Emirates", "id": "2150", "name": "Al-Ain FC", "reserve": {"id": "104036", "name": "Al-Ain FC U21"}, "t": "2026-12-13"}}
 {"k": "al faisaly sc|jordan", "v": {"country": "Jordan", "id": "13592", "name": "Al-Faisaly SC", "reserve": {"id": "133783", "name": "Al-Faisaly SC U23"}, "t": "2026-12-09"}}
 {"k": "al gharafa sc|qatar", "v": {"country": "Qatar", "id": "6297", "name": "Al-Gharafa SC", "reserve": {"id": "112484", "name": "Al-Gharafa SC Academy"}, "t": "2026-12-09"}}
 {"k": "al hussein sc|jordan", "v": {"country": "Jordan", "id": "15795", "name": "Al-Hussein SC (Irbid)", "reserve": {"id": "89985", "name": "Al-Hussein SC (Irbid) Youth"}, "t": "2026-12-09"}}
@@ -12,6 +14,7 @@
 {"k": "al khaldiya sc|bahrain", "v": {"country": "Bahrain", "id": "86257", "name": "Al-Khaldiya SC", "reserve": {"id": "124607", "name": "Al-Khaldiya SC U19"}, "t": "2026-12-04"}}
 {"k": "al khaldiya sc|chad", "v": {"country": "Bahrain", "id": "86257", "name": "Al-Khaldiya SC", "reserve": {"id": "124607", "name": "Al-Khaldiya SC U19"}, "t": "2026-12-04"}}
 {"k": "al khaldiya sc|egypt", "v": {"country": "Bahrain", "id": "86257", "name": "Al-Khaldiya SC", "reserve": {"id": "124607", "name": "Al-Khaldiya SC U19"}, "t": "2026-12-09"}}
+{"k": "al khaldiya sc|senegal", "v": {"country": "Bahrain", "id": "86257", "name": "Al-Khaldiya SC", "reserve": {"id": "124607", "name": "Al-Khaldiya SC U19"}, "t": "2026-12-13"}}
 {"k": "al khaldiya sc|tunisia", "v": {"country": "Bahrain", "id": "86257", "name": "Al-Khaldiya SC", "reserve": {"id": "124607", "name": "Al-Khaldiya SC U19"}, "t": "2026-12-13"}}
 {"k": "al kuwait sc|egypt", "v": {"country": "Kuwait", "id": "15482", "name": "Kuwait SC", "reserve": {"id": "31222", "name": "Kuwait U23"}, "t": "2026-12-09"}}
 {"k": "al kuwait sc|kuwait", "v": {"country": "Kuwait", "id": "15482", "name": "Kuwait SC", "reserve": {"id": "31222", "name": "Kuwait U23"}, "t": "2026-12-12"}}
@@ -91,6 +94,7 @@
 {"k": "santiago rbv|ecuador", "v": {"country": "Chile", "id": "6536", "name": "CD Palestino", "reserve": {"id": "24424", "name": "CD Palestino U21"}, "t": "2026-12-09"}}
 {"k": "sao paulo fc|brazil", "v": {"country": "Brazil", "id": "585", "name": "São Paulo Futebol Clube", "reserve": {"id": "14708", "name": "São Paulo FC U20"}, "t": "2026-12-13"}}
 {"k": "sc internacional|brazil", "v": {"country": "Brazil", "id": "6600", "name": "Sport Club Internacional", "reserve": {"id": "15083", "name": "SC Internacional U20"}, "t": "2026-12-13"}}
+{"k": "seattle gb|usa", "v": {"country": "United States", "id": "9636", "name": "Seattle Sounders FC", "reserve": {"id": "52151", "name": "Seattle Sounders FC Academy"}, "t": "2026-12-13"}}
 {"k": "selangor fc|ghana", "v": {"country": "Malaysia", "id": "15831", "name": "Selangor FC", "reserve": {"id": "36117", "name": "Selangor FC II"}, "t": "2026-12-12"}}
 {"k": "shabab al ahli dubai fc|united arab emirates", "v": {"country": "United Arab Emirates", "id": "60529", "name": "Shabab Al-Ahli Club", "reserve": {"id": "132483", "name": "Al-Shabab FC U21"}, "t": "2026-12-10"}}
 {"k": "shanghai port fc|china pr", "v": {"country": "China", "id": "27190", "name": "Shanghai Port", "reserve": {"id": "115122", "name": "Shanghai Port B"}, "t": "2026-12-12"}}

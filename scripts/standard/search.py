@@ -21,6 +21,7 @@ from gameplan.snapshot import parse_squad_text
 from jersey_fetch import lineup
 from jersey_fetch.names import normalize_name
 from jersey_fetch.players_file import country_display_name
+from jersey_fetch.storage import seed_jersey
 from standard.cards import (
     cached_data_only, current_iter, data_only_text, efhub_entry, main_position, outfield_gk_familiarity,
     positions_change, split_csv
@@ -170,12 +171,13 @@ class Search:
         return profiles, keyed
 
     def recent_for(self, pid, card, tm_name, prof, semi, numbers=()):
+        mine = [p for p in self.planned if p["tm_id"] == pid]
         same = [bool(r["recent"]) for n, r in self.rows if self.row_pids.get(n) == pid]
-        same += [p["recent"] for p in self.planned if p["tm_id"] == pid]
+        same += [p["recent"] for p in mine]
         if same:
-            return any(same)
+            return any(same), next((p["seed"] for p in mine if p.get("seed")), None)
         if not self.lineup:
-            return False
+            return False, None
         profiles, keyed = self._recent_profiles()
         key = normalize_name(tm_name)
         profile = profiles.setdefault(key, {"name": tm_name, "roles": set()})
@@ -185,7 +187,7 @@ class Search:
         self.recent_alts[key] = self.recent_alts.get(key, set()) | mine[key]
         confirm = lineup.evidence(self.country, keyed, {key: [int(n) for n in numbers if str(n).isdigit()]})
         result = lineup.match_recent(profiles, self.lineup, self.recent_alts, confirm)
-        return bool(result["flags"].get(key))
+        return bool(result["flags"].get(key)), result["numbers"].get(key)
 
     def _file_index(self):
         cache = load_card_cache()
@@ -562,16 +564,18 @@ class Search:
             tm_name = new
             renamed = True
             c.execute("UPDATE players SET name = ? WHERE player_id = ?", (new, pid))
-        recent = self.recent_for(pid, card, tm_name, prof, semi, nums.get("numbers") or ())
+        recent, seed = self.recent_for(pid, card, tm_name, prof, semi, nums.get("numbers") or ())
         if recent:
             c.execute("UPDATE game_data SET recent = 1 WHERE country = ? AND player_id = ? AND position = ?",
                       (self.country, pid, card["pos"]))
+        if seed:
+            seed_jersey(c, pid, seed, country_display_name(self.country), tm_name)
         before = self.sim
         self.sim = self.simulate()
         places = placements(self.sim, pid, card["pos"])
         self.planned.append({
             "name": card["name"], "tm_name": tm_name, "tm_id": pid, "pos": card["pos"],
-            "rating": round(rating, 2), "recent": recent, "card_id": card["id"], "ovr": card["ovr"],
+            "rating": round(rating, 2), "recent": recent, "seed": seed, "card_id": card["id"], "ovr": card["ovr"],
             "max": card.get("max", card["ovr"]), "type": card.get("type", "Standard"),
             "prof": prof, "semi": semi, "numbers": nums["numbers"], "outcome": outcome,
             "target": f"{t['squad']} {t['section']} {t['slot']}", "where": describe_places(self.sim, places),

@@ -99,3 +99,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                    POS  RATING  NO.
   WILD  Donyell Malen             CF    94.55  #15
+
+Fourth Squad
+
+Starters:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Wout Weghorst             CF    93.99  #9
+  LWF   Noa Lang                  LWF   76.26  #17
+  RWF   Jens Toornstra            CMF   69.33  #18
+  AMF   Memphis Depay             AMF   94.47  #10
+  CMF   Frenkie de Jong           CMF   95.01  #21
+  DMF   Jerdy Schouten            DMF   94.44  #8
+  LB    Owen Wijndal              LB    70.41  #5
+  CB    Daley Blind               CB    74.72  #3
+  CB    Perr Schuurs              CB    73.04  #14
+  RB    Mats Wieffer              RB    74.25  #12
+  GK    Jasper Cillessen          GK    74.45  #1
+
+Substitutes:
+  SLOT  PLAYER                    POS  RATING  NO.
+  CF    Brian Brobbey             CF    93.50  #19
+  LWF   Luciano Valente           CMF   75.26  #22
+  RWF   Georginio Wijnaldum       CMF   75.76  #7
+  AMF   Teun Koopmeiners          AMF   94.35  #20
+  CMF   Davy Klaassen             CMF   92.97  #6
+  DMF   Marten de Roon            DMF   78.25  #16
+  LB    Tonny Vilhena             CMF   71.04  #11
+  CB    Wesley Hoedt              CB    72.71  #4
+  CB    Nick Viergever            CB    72.38  #15
+  RB    Hans Hateboer             RB    72.27  #2
+  GK    Kjell Scherpen            GK    74.43  #23
+
+Wildcard:
+  SLOT  PLAYER                    POS  RATING  NO.
+  WILD  Quinten Timber            CMF   75.56  #26

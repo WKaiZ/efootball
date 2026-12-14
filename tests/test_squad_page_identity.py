@@ -1,5 +1,6 @@
 import asyncio
 import unittest
+from contextlib import ExitStack
 from datetime import date
 from unittest import mock
 
@@ -167,6 +168,56 @@ class ClubSquadPageTest(unittest.TestCase):
         players = [self.member("1", "Mohamed El Garably", 27, "Goalkeeper"),
                    self.member("2", "Mohammed Abdulhakeem", 26, "Goalkeeper")]
         self.assertEqual(self.find("Mohammad Al Gharably", players, 27, "GK"), "1")
+
+    def lookup(self, players, age=28, pos="GK"):
+        card = {"id": "16896535", "name": "Chen Wei", "pos": pos, "ovr": 66}
+        ages = {"589939": 29, **{p["pid"]: p["age"] for p in players}}
+
+        class Session:
+            conn = p = None
+
+            async def page(self):
+                return None
+
+        async def nothing(*args, **kwargs):
+            return []
+
+        async def no_id(*args, **kwargs):
+            return None
+
+        async def namesake(session, card, club, label, tried, rejected, errors=None, club_only=False):
+            return None if club_only else ("589939", "ESPN search -> Hung-Wei Chen, Taichung Futuro", False)
+
+        async def find_club(session, wanted, errors, label):
+            return {"id": "27190", "name": "Shanghai Port"}
+
+        async def squad_players(session, team):
+            return players
+
+        def club_of(pid):
+            return {"club": "Taichung Futuro" if pid == "589939" else "Shanghai Port", "profile": True}
+
+        with ExitStack() as stack:
+            for name, value in {
+                "national_roster": nothing, "pesdb_candidates": lambda *args: [], "quick_search": nothing,
+                "get_transfermarkt_id": no_id, "name_club_search": namesake, "find_club": find_club,
+                "squad_players": squad_players, "cached_tm_club": club_of, "club_entry": club_of,
+                "card_club": lambda card: "Shanghai Port FC", "card_identity": lambda card: (age, 188),
+                "card_fp": lambda card, fetch=True: None, "is_national_card": lambda card: False,
+                "identity_facts": lambda card, pid: (abs(age - ages[pid]) <= 1, "facts", None),
+                "record_identity": lambda *args: "",
+            }.items():
+                stack.enter_context(mock.patch.object(standard_numbers, name, value))
+            stack.enter_context(mock.patch.object(standard_numbers.efhub, "load_cache", lambda: {}))
+            return asyncio.run(standard_numbers.find_tm_id(Session(), "china-pr", card))[0]
+
+    def test_the_squad_page_of_the_cards_club_beats_a_namesake_elsewhere(self):
+        self.assertEqual(self.lookup([self.member("363795", "Wei Chen", 28, "Goalkeeper")]), "363795")
+
+    def test_only_the_same_name_and_age_at_the_club_replace_the_player_found(self):
+        self.assertEqual(self.lookup([self.member("1", "Wei Liu", 28, "Goalkeeper")]), "589939")
+        self.assertEqual(self.lookup([self.member("1", "Wei Chen", 21, "Goalkeeper")]), "589939")
+        self.assertEqual(self.lookup([self.member("1", "Wei Chen", 28, "Centre-Back")]), "589939")
 
     def test_a_goalkeeper_is_never_an_outfield_player(self):
         players = [self.member("1", "Zhen Wei", 29, "Centre-Back"), self.member("2", "Wei Chen", 28, "Goalkeeper")]

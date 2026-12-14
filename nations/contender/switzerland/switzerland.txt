@@ -99,3 +99,37 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
   WILD  David von Ballmoos   GK    71.10  #12
+
+Fourth Squad
+
+Starters:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Michael Frey         CF    70.80  #14
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   Vincent Sierro       CMF   74.12  #6
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    Jérémy Frick         GK    67.87  #21
+
+Substitutes:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Winsley Boteli       CF    70.37  #11
+  LWF   VACANT
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER               POS  RATING  NO.
+  WILD  VACANT

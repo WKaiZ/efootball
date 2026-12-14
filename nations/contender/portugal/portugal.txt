@@ -101,3 +101,37 @@ Wildcard:
   SLOT  PLAYER               POS  RATING  NO.
   WILD  Rodrigo Mora         AMF   74.48  #24
   WILD  Geovany Quenda       RWF   73.36  #13
+
+Fourth Squad
+
+Starters:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    Dany Mota            CF    73.11  #9
+  LWF   Pedro Neto           LWF   94.91  #17
+  RWF   Rafa Silva           SS    94.01  #15
+  AMF   VACANT
+  CMF   Matheus Nunes        CMF   93.18  #6
+  DMF   VACANT
+  LB    Diogo Dalot          RMF   93.14  #2
+  CB    Diogo Leite          CB    75.40  #5
+  CB    VACANT
+  RB    Tiago Santos         RB    74.48  #14
+  GK    João Carvalho        GK    64.98  #12
+
+Substitutes:
+  SLOT  PLAYER               POS  RATING  NO.
+  CF    VACANT
+  LWF   Gonçalo Guedes       LWF   77.73  #19
+  RWF   Carlos Forbs         RWF   74.35  #7
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    Cédric Soares        RB    72.79  #21
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER               POS  RATING  NO.
+  WILD  VACANT

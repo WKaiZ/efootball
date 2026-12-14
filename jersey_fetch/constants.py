@@ -403,6 +403,9 @@ PLAYER_NAME_ALIASES = {
         ("Jair Cunha", "Jair Paula"),
         ("Pedro Morisco", "Pedro Luccas"),
     ],
+    "cameroon": [
+        ("Angel Yondjo", "Matah Yondjio"),
+    ],
     "denmark": [
         ("Rasmus Nissen Kristensen", "Rasmus Kristensen"),
     ],

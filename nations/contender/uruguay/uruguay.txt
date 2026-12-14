@@ -104,3 +104,37 @@ Wildcard:
   WILD  Gastón Guruceaga         GK    71.01  #23
   WILD  Luciano Rodríguez        CF    70.69  #25
   WILD  Kevin Amaro              RB    70.56  #4
+
+Fourth Squad
+
+Starters:
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Rodrigo Aguirre          CF    72.87  #18
+  LWF   Alexander Machado        CF    66.76  #22
+  RWF   Lucas Villalba           RWF   70.61  #9
+  AMF   Tiago Palacios           AMF   74.77  #8
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    Lucas Monzón             CB    71.32  #3
+  CB    VACANT
+  RB    VACANT
+  GK    Franco Israel            GK    72.47  #12
+
+Substitutes:
+  SLOT  PLAYER                   POS  RATING  NO.
+  CF    Ignacio Ramírez          CF    71.97  #21
+  LWF   Matías Fonseca           CF    68.73  #11
+  RWF   VACANT
+  AMF   VACANT
+  CMF   VACANT
+  DMF   VACANT
+  LB    VACANT
+  CB    VACANT
+  CB    VACANT
+  RB    VACANT
+  GK    VACANT
+
+Wildcard:
+  SLOT  PLAYER                   POS  RATING  NO.
+  WILD  VACANT

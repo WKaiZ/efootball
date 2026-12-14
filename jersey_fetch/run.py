@@ -173,7 +173,7 @@ def _format_numbers(nums, by_number):
 
 def seed_recent_numbers_into_db(
     conn, country_name, country_label, player_rows, recent_numbers, reset_seeded=False,
-    recent_flags=None, row_ids=None,
+    recent_flags=None, row_ids=None, skip_unfetched=False,
 ):
     recent_flags = recent_flags or {}
     row_ids = row_ids or {}
@@ -210,6 +210,8 @@ def seed_recent_numbers_into_db(
             print(f"  {'seed':<10} skipped {name} ({player_position}): no cached Transfermarkt ID (--refetch fetches new players)")
             continue
         existing = load_jersey_entries_for_player(conn, pid_str)
+        if skip_unfetched and not existing:
+            continue
         base = (
             strip_seeded_head_entries(existing, country_label)
             if reset_seeded and (seed_entry or remove_stale_seed)
@@ -401,7 +403,8 @@ async def main():
         conn = init_db()
         try:
             seed_recent_numbers_into_db(
-                conn, country_name, country_label, player_rows, recent_numbers
+                conn, country_name, country_label, player_rows, recent_numbers,
+                reset_seeded=True, skip_unfetched=True,
             )
         finally:
             conn.close()
@@ -521,6 +524,11 @@ async def main():
         if browser is not None:
             await browser.close()
         print(f"  {'fetch':<10} {len(fetched_player_ids)} players · {scraped_count} scraped")
+        if not force_refetch:
+            seed_recent_numbers_into_db(
+                conn, country_name, country_label, player_rows, recent_numbers,
+                reset_seeded=True, row_ids=resolved_row_ids, skip_unfetched=True,
+            )
         if name_changes:
             new_lines, changed = rewrite_players_txt(raw_lines, name_changes=name_changes)
             if changed:
