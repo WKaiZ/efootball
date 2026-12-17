@@ -9865,6 +9865,15 @@
    "status": "confirmed",
    "t": "2026-11-26"
   },
+  "colombia|adrian ramos|CF|Standard|72": {
+   "id": "40751",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.23",
+   "status": "confirmed",
+   "t": "2026-12-17"
+  },
   "colombia|alejandro rodriguez|GK|Standard|68": {
    "id": "144352",
    "type": "Standard",
@@ -9972,6 +9981,15 @@
    "t": "2026-11-23",
    "type": "Standard",
    "rating": "74.52"
+  },
+  "colombia|carlos bacca|CF|Standard|72": {
+   "id": "41640",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.24",
+   "status": "confirmed",
+   "t": "2026-12-17"
   },
   "colombia|carlos cuesta|CB|Standard|74": {
    "id": "117505",
@@ -10270,6 +10288,15 @@
    "t": "2026-11-23",
    "type": "Standard",
    "rating": "72.45"
+  },
+  "colombia|homer martinez|DMF|Standard|68": {
+   "id": "128979",
+   "type": "Standard",
+   "ovr": 68,
+   "max": 68,
+   "rating": "68.41",
+   "status": "confirmed",
+   "t": "2026-12-17"
   },
   "colombia|hugo rodallega|CF|Standard|74": {
    "id": "32782",
@@ -10699,6 +10726,15 @@
    "status": "confirmed",
    "t": "2026-12-13"
   },
+  "colombia|radamel falcao|CF|Standard|72": {
+   "id": "31044",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.57",
+   "status": "confirmed",
+   "t": "2026-12-17"
+  },
   "colombia|rafael carrascal|CMF|Standard|71": {
    "id": "120058",
    "type": "Standard",
@@ -10888,6 +10924,15 @@
    "t": "2026-11-23",
    "type": "Standard",
    "rating": "73.57"
+  },
+  "colombia|yimmi chara|RMF|Standard|72": {
+   "id": "47772",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.88",
+   "status": "confirmed",
+   "t": "2026-12-17"
   },
   "comoros|abdelmajid djae|CF|Standard|63": {
    "id": "181344",
@@ -34488,13 +34533,12 @@
    "t": "2026-12-02"
   },
   "norway|martin ødegaard|AMF|Highlight|95": {
-   "asof": "2026-06-23",
-   "id": "56163408385004",
-   "max": 97,
-   "ovr": 95,
-   "status": "confirmed",
-   "t": "2026-11-23",
+   "id": "52906480997356",
    "type": "Trending",
+   "ovr": 95,
+   "max": 97,
+   "status": "confirmed",
+   "t": "2026-12-17",
    "rating": "95.99"
   },
   "norway|martin ødegaard|CMF|Showtime|": {
@@ -34503,7 +34547,7 @@
    "max": 99,
    "ovr": 85,
    "status": "confirmed",
-   "t": "2026-11-23",
+   "t": "2026-12-17",
    "type": "Showtime",
    "rating": "97.57"
   },
@@ -48382,14 +48426,13 @@
    "rating": "95.52"
   },
   "uruguay|federico valverde|RMF|Highlight|96": {
-   "id": "52898964815095",
+   "id": "52895743589623",
    "type": "Trending",
    "ovr": 95,
-   "max": 95,
+   "max": 97,
    "status": "confirmed",
-   "t": "2026-12-11",
-   "rating": "96.02",
-   "asof": "2026-07-30"
+   "t": "2026-12-17",
+   "rating": "96.02"
   },
   "uruguay|federico vinas|CF|Standard|74": {
    "id": "145758",

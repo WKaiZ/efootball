@@ -40,6 +40,7 @@
 {"k": "as nancy lorraine|france", "v": {"country": "France", "id": "1159", "name": "AS Nancy-Lorraine", "reserve": {"id": "10840", "name": "AS Nancy-Lorraine B"}, "t": "2026-12-13"}}
 {"k": "avellaneda ab|uruguay", "v": {"country": "Argentina", "id": "1444", "name": "Racing Club", "reserve": {"id": "14857", "name": "Racing Club II"}, "t": "2026-12-09"}}
 {"k": "banfield vb|argentina", "v": {"country": "Argentina", "id": "830", "name": "CA Banfield", "reserve": {"id": "14830", "name": "CA Banfield II"}, "t": "2026-12-08"}}
+{"k": "barranquilla rb|colombia", "v": {"country": "Colombia", "id": "11854", "name": "Junior FC", "reserve": {"id": "24472", "name": "Junior FC U20"}, "t": "2026-12-17"}}
 {"k": "beijing fc|china pr", "v": {"country": "China", "id": "3176", "name": "Beijing Guoan", "reserve": {"id": "93911", "name": "Beijing Guoan U20"}, "t": "2026-12-12"}}
 {"k": "beveren gb|belgium", "v": {"country": "Belgium", "id": "28643", "name": "SK Beveren", "reserve": {"id": "49388", "name": "SK Beveren U21"}, "t": "2026-12-08"}}
 {"k": "blaublitz akita|japan", "v": {"country": "Japan", "id": "23580", "name": "Blaublitz Akita", "reserve": {"id": "57806", "name": "Blaublitz Akita U18"}, "t": "2026-12-13"}}
@@ -99,6 +100,7 @@
 {"k": "rabat jn|cote d'ivoire", "v": {"country": "Morocco", "id": "79389", "name": "Union Touarga Sportif", "reserve": {"id": "120847", "name": "Union Touarga Sportif Reserve"}, "t": "2026-12-09"}}
 {"k": "rabat vnr|congo dr", "v": {"country": "Morocco", "id": "9099", "name": "AS FAR Rabat", "reserve": {"id": "37719", "name": "FAR Rabat Reserve"}, "t": "2026-12-09"}}
 {"k": "rayong fc|thailand", "v": {"country": "Thailand", "id": "48190", "name": "Rayong FC", "reserve": {"id": "122707", "name": "Rayong FC U21"}, "t": "2026-12-09"}}
+{"k": "red bull bragantino|brazil", "v": {"country": "Brazil", "id": "8793", "name": "Red Bull Bragantino", "reserve": {"id": "19325", "name": "RB Bragantino U20"}, "t": "2026-12-17"}}
 {"k": "rionegro ra|colombia", "v": {"country": "Colombia", "id": "20590", "name": "Rionegro Águilas", "reserve": {"id": "57115", "name": "Rionegro Águilas U20"}, "t": "2026-12-13"}}
 {"k": "saint gilles bg|georgia", "v": {"country": "Belgium", "id": "3948", "name": "Union Saint-Gilloise", "reserve": {"id": "10666", "name": "Union Saint-Gilloise U23"}, "t": "2026-12-09"}}
 {"k": "santa fe de bogota r|colombia", "v": {"country": "Colombia", "id": "11648", "name": "Independiente Santa Fe", "reserve": {"id": "22896", "name": "Independiente Santa Fe U20"}, "t": "2026-12-09"}}

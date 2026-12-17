@@ -88,6 +88,7 @@ MANUAL_ID_OVERRIDES = {
         },
         "danilo santos": {"player_id": "808509", "preserve_name": True},
         "serginho": {"player_id": "5819", "preserve_name": True},
+        "weverton": {"player_id": "69400", "preserve_name": True},
     },
     "bulgaria": {
         "stanislav ivanov": {"player_id": "412537", "preserve_name": True},
