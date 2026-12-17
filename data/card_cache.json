@@ -19104,6 +19104,16 @@
    "type": "Pinned",
    "rating": "96.78"
   },
+  "germany|felix nmecha|CMF|Showtime|": {
+   "id": "106802146570881",
+   "type": "Showtime",
+   "ovr": 85,
+   "max": 98,
+   "rating": "96.78",
+   "status": "likely",
+   "t": "2026-12-17",
+   "asof": "2026-10-22"
+  },
   "germany|felix nmecha|DMF|Showtime|": {
    "asof": "2026-06-18",
    "id": "106781477040769",
@@ -24878,7 +24888,8 @@
    "max": 95,
    "status": "confirmed",
    "t": "2026-12-17",
-   "rating": "95.22"
+   "rating": "95.22",
+   "asof": "2026-10-08"
   },
   "italy|raoul bellanova|RB|Highlight|94": {
    "asof": "2026-03-22",
