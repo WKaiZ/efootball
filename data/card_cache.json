@@ -5463,15 +5463,6 @@
    "type": "Trending",
    "rating": "95.22"
   },
-  "brazil|ederson moraes|GK|Standard|78": {
-   "id": "46815",
-   "type": "Standard",
-   "ovr": 78,
-   "max": 88,
-   "rating": "78.44",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
   "brazil|ederson|CMF|Highlight|94": {
    "asof": "2026-03-22",
    "id": "52883932442165",
@@ -5607,15 +5598,6 @@
    "t": "2026-11-23",
    "type": "Trending",
    "rating": "94.02"
-  },
-  "brazil|gabriel martinelli|LWF|Standard|77": {
-   "id": "16909734",
-   "type": "Standard",
-   "ovr": 77,
-   "max": 77,
-   "rating": "77.27",
-   "status": "confirmed",
-   "t": "2026-12-08"
   },
   "brazil|gabriel paulista|CB|Standard|74": {
    "id": "58691",
@@ -6439,6 +6421,16 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "94.11"
+  },
+  "brazil|weverton|GK|Highlight|93": {
+   "id": "53991765506120",
+   "type": "Trending",
+   "ovr": 93,
+   "max": 93,
+   "rating": "93.93",
+   "status": "likely",
+   "t": "2026-12-17",
+   "asof": "2026-12-17"
   },
   "brazil|willian arao|DMF|Standard|73": {
    "id": "46237",
@@ -10361,6 +10353,16 @@
    "t": "2026-11-23",
    "type": "Standard",
    "rating": "71.62"
+  },
+  "colombia|jhon arias|AMF|Highlight|93": {
+   "id": "53991765562679",
+   "type": "Trending",
+   "ovr": 93,
+   "max": 93,
+   "rating": "93.99",
+   "status": "likely",
+   "t": "2026-12-17",
+   "asof": "2026-12-17"
   },
   "colombia|jhon arias|LWF|Standard|75": {
    "id": "120119",
@@ -15032,14 +15034,14 @@
    "t": "2026-12-09"
   },
   "ecuador|willian pacho|CB|Highlight|95": {
-   "asof": "2026-06-13",
-   "id": "55072486740874",
-   "max": 95,
-   "ovr": 95,
-   "status": "confirmed",
-   "t": "2026-11-23",
+   "id": "52913728803722",
    "type": "Trending",
-   "rating": "95.99"
+   "ovr": 95,
+   "max": 97,
+   "rating": "95.72",
+   "status": "likely",
+   "t": "2026-12-17",
+   "asof": "2026-12-17"
   },
   "ecuador|yaimar medina|LB|Standard|71": {
    "id": "174417",
@@ -34550,7 +34552,8 @@
    "max": 97,
    "status": "confirmed",
    "t": "2026-12-17",
-   "rating": "95.99"
+   "rating": "95.99",
+   "asof": "2026-06-23"
   },
   "norway|martin ødegaard|CMF|Showtime|": {
    "asof": "2026-06-18",
@@ -48443,7 +48446,8 @@
    "max": 97,
    "status": "confirmed",
    "t": "2026-12-17",
-   "rating": "96.02"
+   "rating": "96.02",
+   "asof": "2026-07-30"
   },
   "uruguay|federico vinas|CF|Standard|74": {
    "id": "145758",
