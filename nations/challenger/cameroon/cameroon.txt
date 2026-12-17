@@ -8,7 +8,7 @@ Starters:
   AMF   Olivier Ntcham            CMF   73.00  #21
   CMF   Frank Anguissa            CMF   93.93  #8
   DMF   Carlos Baleba             DMF   78.08  #17
-  LB    Nouhou                    LB    74.68  #5
+  LB    Mahamadou Nagida          LB    92.99  #18
   CB    Enzo Boyomo               CB    94.56  #22
   CB    Enzo Ebosse               CB    74.47  #24
   RB    Enzo Tchato               RB    69.97  #26
@@ -22,7 +22,7 @@ Substitutes:
   AMF   Junior Dina Ebimbe        RMF   72.98  #25
   CMF   Arthur Avom               CMF   73.35  #15
   DMF   Boris Enow                DMF   72.59  #14
-  LB    Darlin Yongwa             LB    73.18  #18
+  LB    Nouhou                    LB    74.68  #5
   CB    Christopher Wooh          CB    74.38  #4
   CB    Gerzino Nyamsi            CB    73.75  #6
   RB    Junior Tchamadeu          RB    69.90  #2
@@ -42,7 +42,7 @@ Starters:
   AMF   Karl Etta Eyong           CF    70.33  #21
   CMF   Olivier Kemen             CMF   72.14  #20
   DMF   Petrus Boumal             DMF   72.43  #17
-  LB    Lilian Njoh               LB    70.88  #25
+  LB    Darlin Yongwa             LB    73.18  #13
   CB    Oumar Gonzalez            CB    73.07  #15
   CB    Harold Moukoudi           CB    73.03  #2
   RB    Malcom Bokele             CB    72.44  #4
@@ -50,13 +50,13 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                    POS  RATING  NO.
-  CF    Eric-Maxim Choupo-Moting  CF    75.44  #13
+  CF    Eric-Maxim Choupo-Moting  CF    75.44  #11
   LWF   Ignatius Ganago           CF    70.76  #12
   RMF   Patrick Soko              RWF   72.24  #7
-  AMF   VACANT
+  AMF   Ryan Fosso                CMF   68.62  #19
   CMF   Jean Onana                CMF   71.91  #8
-  DMF   Martin Hongla             DMF   70.98  #19
-  LB    Mahamadou Nagida          LB    68.54  #18
+  DMF   Martin Hongla             DMF   70.98  #18
+  LB    Lilian Njoh               LB    70.88  #25
   CB    Michael Ngadeu            CB    72.14  #5
   CB    Guy-Marcelin Kilama       CB    71.59  #3
   RB    Che Malone                CB    71.44  #6
@@ -65,38 +65,38 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                    POS  RATING  NO.
   WILD  Christian Kofane          CF    70.55  #26
-  WILD  Stephane Keller           CB    70.18  #24
 
 Third Squad
 
 Starters:
   SLOT  PLAYER                    POS  RATING  NO.
   CF    Danny Namaso              CF    73.24  #14
-  LWF   Leonel Ateba              CF    70.20  #13
+  LWF   Clinton N'Jie             RWF   70.58  #17
   RWF   Nathan Ngoumou            RWF   71.64  #7
   AMF   Bryan Mbeumo              AMF   95.01  #10
   CMF   Pierre Kunde              CMF   70.30  #15
   DMF   Martin Ndzie              DMF   69.40  #12
   LB    VACANT
+  CB    Stephane Keller           CB    70.18  #24
   CB    Kévin Keben               CB    69.68  #4
-  CB    Samuel Kotto              CB    69.39  #17
   RB    Jackson Tchatchoua        RMF   73.61  #2
   GK    Blondy Nna Noukeu         GK    68.63  #1
 
 Substitutes:
   SLOT  PLAYER                    POS  RATING  NO.
   CF    Frank Magri               CF    72.73  #9
-  LWF   Bil Nsongo                CF    70.38  #20
+  LWF   Faris Moumbagna           CF    70.84  #19
   RWF   Harouna Djibirin          RWF   64.68  #8
   AMF   Angel Yondjo              CF    62.29  #21
-  CMF   Ryan Fosso                CMF   68.62  #19
+  CMF   VACANT
   DMF   Arnold Kamdem             DMF   67.40  #27
   LB    VACANT
-  CB    Ngweni Ndasi              CB    67.25  #22
-  CB    VACANT
+  CB    Samuel Kotto              CB    69.39  #5
+  CB    Ngweni Ndasi              CB    67.25  #13
   RB    VACANT
   GK    Edouard Sombang           GK    63.59  #28
 
 Wildcard:
   SLOT  PLAYER                    POS  RATING  NO.
+  WILD  Bil Nsongo                CF    70.38  #20
   WILD  Geovanni Vianney Ndjee    CF    62.69  #26

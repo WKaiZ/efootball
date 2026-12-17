@@ -25737,6 +25737,15 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
+  "japan|riku handa|RB|Standard|71": {
+   "id": "16908505",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.16",
+   "status": "confirmed",
+   "t": "2026-12-16"
+  },
   "japan|ritsu doan|RMF|Showtime|": {
    "asof": "2026-07-16",
    "id": "106783356067329",

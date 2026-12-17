@@ -119,8 +119,8 @@ Starters:
 Substitutes:
   SLOT  PLAYER                  POS  RATING  NO.
   CF    Danny Welbeck           CF    78.58  #9
-  LWF   Marcus Rashford         LWF   78.13  #11
-  RWF   Jarrod Bowen            RWF   78.97  #10
+  LWF   Jack Grealish           LWF   93.16  #10
+  RWF   Phil Foden              RMF   96.81  #11
   AMF   Eberechi Eze            AMF   94.76  #21
   CMF   Jobe Bellingham         CMF   95.15  #16
   DMF   Ross Barkley            DMF   92.01  #8
@@ -132,4 +132,4 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER                  POS  RATING  NO.
-  WILD  Phil Foden              RMF   96.81  #19
+  WILD  Jack Wilshere           CMF   94.97  #19

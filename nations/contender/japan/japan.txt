@@ -58,8 +58,8 @@ Substitutes:
   DMF   Ayumu Seko             DMF   91.46  #21
   LB    Sota Miura             LB    71.67  #24
   CB    Maya Yoshida           CB    93.28  #48
-  CB    Genta Miura            CB    91.27  #5
-  RB    Miki Yamane            RB    74.13  #2
+  CB    Shuto Nakano           CB    92.99  #2
+  RB    Ryuta Koike            RB    71.33  #25
   GK    Seigo Narazaki         GK    96.92  #18
 
 Wildcard:
@@ -76,24 +76,24 @@ Starters:
   AMF   Takefusa Kubo          AMF   96.71  #20
   CMF   Shunta Tanaka          DMF   93.85  #3
   DMF   Wataru Endo            DMF   95.06  #6
-  LB    Yuto Nagatomo          LMF   92.33  #5
+  LB    Yuto Nagatomo          LMF   92.33  #13
   CB    Yugo Tatsuta           CB    91.98  #22
-  CB    Tsukasa Shiotani       CB    90.72  #18
+  CB    Genta Miura            CB    91.27  #5
   RB    Takehiro Tomiyasu      RB    75.26  #16
   GK    Tomoki Hayakawa        GK    96.23  #23
 
 Substitutes:
   SLOT  PLAYER                 POS  RATING  NO.
   CF    Yoichiro Kakitani      CF    93.97  #11
-  LMF   Daiki Suga             LMF   71.00  #2
+  LMF   Daiki Suga             LMF   71.00  #15
   RWF   Ritsu Doan             RWF   78.22  #10
-  AMF   Yuito Suzuki           AMF   94.23  #8
+  AMF   Yuito Suzuki           AMF   94.23  #18
   CMF   Reo Hatate             CMF   75.03  #21
   DMF   Ao Tanaka              DMF   92.85  #17
-  LB    Daiki Sugioka          LB    69.23  #13
+  LB    Ryoya Morishita        RB    72.33  #24
   CB    Ko Itakura             CB    75.28  #4
   CB    Junnosuke Suzuki       CB    71.83  #25
-  RB    Ryoya Morishita        RB    72.33  #24
+  RB    Miki Yamane            RB    74.13  #2
   GK    Keisuke Osako          GK    94.37  #12
 
 Wildcard:
@@ -104,12 +104,12 @@ Fourth Squad
 
 Starters:
   SLOT  PLAYER                 POS  RATING  NO.
-  CF    Yuki Kakita            CF    91.11  #19
+  CF    Teruhito Nakagawa      CF    91.98  #10
   LWF   Shuto Machino          SS    94.03  #11
   RWF   Yuito Suzuki           SS    94.12  #18
   AMF   Junya Ito              AMF   96.50  #14
   CMF   Yasuto Wakizaka        AMF   92.24  #17
-  DMF   Koki Kumasaka          DMF   91.38  #30
+  DMF   Tomoki Iwata           DMF   92.03  #19
   LB    Ryoya Ogawa            LB    70.73  #16
   CB    Wataru Endo            CB    93.56  #6
   CB    Haruya Fujii           CB    91.53  #22
@@ -119,15 +119,15 @@ Starters:
 Substitutes:
   SLOT  PLAYER                 POS  RATING  NO.
   CF    Kyogo Furuhashi        CF    74.27  #9
-  LWF   Daizen Maeda           LWF   76.15  #24
+  LWF   Daizen Maeda           LWF   76.15  #25
   RWF   Takefusa Kubo          RWF   76.24  #20
   AMF   Takumi Minamino        AMF   93.15  #8
   CMF   Ao Tanaka              CMF   74.11  #7
-  DMF   Hidemasa Morita        DMF   75.27  #5
-  LB    Yuto Nagatomo          RB    70.51  #13
+  DMF   Koki Kumasaka          DMF   91.38  #30
+  LB    Kashif Bangnagande     LB    70.25  #5
   CB    Naomichi Ueda          CB    73.10  #2
   CB    Sho Sasaki             CB    72.75  #4
-  RB    Ryuta Koike            RB    71.33  #25
+  RB    Riku Handa             RB    71.16  #27
   GK    Taishi Brandon Nozawa  GK    92.07  #12
 
 Wildcard:
