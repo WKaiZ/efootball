@@ -36,6 +36,8 @@
 {"k": "1004619", "v": {"clubs": [{"club_id": "9323", "games": 5, "number": 11, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "23101", "games": 18, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23658", "games": 12, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25250", "games": 7, "number": 24, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1004661", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "1004681", "v": {"clubs": [{"club_id": "3447", "games": 3, "number": 23, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "16864", "games": 12, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "73100", "games": 8, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "1004724", "v": {"clubs": [{"club_id": "23130", "games": 11, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
+{"k": "1004736", "v": {"clubs": [{"club_id": "23130", "games": 4, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "1004829", "v": {"clubs": [{"club_id": "23658", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1004834", "v": {"clubs": [{"club_id": "3444", "games": 2, "number": null, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1004950", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -85,6 +87,7 @@
 {"k": "1011594", "v": {"clubs": [], "t": "2026-12-12"}}
 {"k": "1011738", "v": {"clubs": [{"club_id": "21340", "games": 5, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22907", "games": 4, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "23260", "games": 9, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30322", "games": 14, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31269", "games": 8, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53638", "games": 4, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1011936", "v": {"clubs": [{"club_id": "9315", "games": 1, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16337", "games": 4, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16338", "games": 13, "number": 9, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "23219", "games": 3, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23282", "games": 7, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34680", "games": 1, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
+{"k": "1012158", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1012988", "v": {"clubs": [{"club_id": "5598", "games": 6, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "7689", "games": 3, "number": 23, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "28420", "games": 3, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "35185", "games": 8, "number": 23, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "36037", "games": 1, "number": 25, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "53844", "games": 6, "number": 23, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "1013051", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "1013172", "v": {"clubs": [{"club_id": "16868", "games": 6, "number": null, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -235,6 +238,7 @@
 {"k": "1043706", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "1044831", "v": {"clubs": [{"club_id": "4311", "games": 3, "number": 20, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "30503", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
 {"k": "1044893", "v": {"clubs": [{"club_id": "3591", "games": 0, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "34868", "games": 0, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "104505", "v": {"clubs": [{"club_id": "7658", "games": 4, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "1045122", "v": {"clubs": [{"club_id": "30322", "games": 3, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1045195", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1045344", "v": {"clubs": [{"club_id": "3699", "games": 0, "number": 29, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16274", "games": 7, "number": 9, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "21233", "games": 2, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23313", "games": 8, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31726", "games": 3, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -293,6 +297,7 @@
 {"k": "1053206", "v": {"clubs": [{"club_id": "10831", "games": 7, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25250", "games": 3, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1053208", "v": {"clubs": [{"club_id": "10831", "games": 3, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "10844", "games": 14, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23101", "games": 7, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23658", "games": 5, "number": 19, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "25250", "games": 3, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1053213", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "105436", "v": {"clubs": [{"club_id": "23130", "games": 14, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "1054439", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "1054511", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "1054631", "v": {"clubs": [{"club_id": "10830", "games": 10, "number": 13, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "14162", "games": 14, "number": 13, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "23659", "games": 9, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -420,6 +425,7 @@
 {"k": "1074132", "v": {"clubs": [{"club_id": "19429", "games": 1, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22998", "games": 1, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "107426", "v": {"clubs": [{"club_id": "5147", "games": 62, "number": 1, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "53826", "games": 2, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "1074505", "v": {"clubs": [{"club_id": "29809", "games": 15, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31463", "games": 2, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "119236", "games": 2, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "1074917", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1074923", "v": {"clubs": [], "t": "2026-12-04"}}
 {"k": "1074926", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1074962", "v": {"clubs": [{"club_id": "25501", "games": 2, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
@@ -477,19 +483,25 @@
 {"k": "1083024", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1083369", "v": {"clubs": [{"club_id": "16371", "games": 1, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 2, "number": 12, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "16374", "games": 1, "number": 22, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "30503", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31372", "games": 0, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "108354", "v": {"clubs": [{"club_id": "3441", "games": 124, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "22978", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "1083604", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1083755", "v": {"clubs": [{"club_id": "11941", "games": 1, "number": 12, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "21705", "games": 3, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "36178", "games": 1, "number": 1, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
 {"k": "1083966", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "1083969", "v": {"clubs": [], "t": "2026-12-17"}}
+{"k": "1083970", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1084539", "v": {"clubs": [{"club_id": "5710", "games": 3, "number": 21, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "17368", "games": 5, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17662", "games": 8, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "27300", "games": 2, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "1084629", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1084638", "v": {"clubs": [{"club_id": "3817", "games": 2, "number": 14, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "5710", "games": 4, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9067", "games": 2, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17662", "games": 7, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1084756", "v": {"clubs": [{"club_id": "27256", "games": 6, "number": 12, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "34413", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "35746", "games": 4, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "68813", "games": 5, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1084972", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "1085040", "v": {"clubs": [{"club_id": "34658", "games": 0, "number": 22, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "34659", "games": 1, "number": 23, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "1085060", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1085270", "v": {"clubs": [{"club_id": "22513", "games": 1, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22514", "games": 7, "number": 21, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "28162", "games": 4, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1085489", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1085546", "v": {"clubs": [{"club_id": "13342", "games": 12, "number": 8, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "25514", "games": 3, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "32643", "games": 11, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "45284", "games": 2, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "102975", "games": 6, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "119237", "games": 4, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1085625", "v": {"clubs": [{"club_id": "34867", "games": 0, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1085751", "v": {"clubs": [{"club_id": "22462", "games": 10, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22584", "games": 4, "number": 10, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "28161", "games": 14, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34692", "games": 4, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1086377", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "1086381", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1086461", "v": {"clubs": [{"club_id": "20902", "games": 3, "number": 13, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "28076", "games": 3, "number": 18, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1086462", "v": {"clubs": [{"club_id": "20902", "games": 6, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1086466", "v": {"clubs": [{"club_id": "16430", "games": 8, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "109633", "games": 0, "number": 19, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
@@ -501,6 +513,7 @@
 {"k": "1087362", "v": {"clubs": [{"club_id": "5674", "games": 8, "number": 4, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "17621", "games": 4, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25790", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "28031", "games": 8, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "47789", "games": 2, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1087411", "v": {"clubs": [{"club_id": "3432", "games": 23, "number": 2, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "97667", "games": 0, "number": null, "state": "UNKNOWN"}], "t": "2026-12-04"}}
 {"k": "1087842", "v": {"clubs": [{"club_id": "7658", "games": 4, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "1088070", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1088110", "v": {"clubs": [{"club_id": "23658", "games": 8, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1088534", "v": {"clubs": [{"club_id": "20902", "games": 12, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21741", "games": 6, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28076", "games": 4, "number": 10, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1088642", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -520,8 +533,10 @@
 {"k": "1093061", "v": {"clubs": [{"club_id": "16371", "games": 11, "number": 6, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "16372", "games": 3, "number": 16, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "23137", "games": 23, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30503", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31372", "games": 7, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1093277", "v": {"clubs": [{"club_id": "3505", "games": 1, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "11946", "games": 18, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25514", "games": 13, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28164", "games": 5, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "35707", "games": 0, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1093482", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "1093626", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1093811", "v": {"clubs": [{"club_id": "16371", "games": 12, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16372", "games": 10, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 15, "number": 3, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "23137", "games": 4, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1094135", "v": {"clubs": [{"club_id": "34903", "games": 3, "number": 5, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "37630", "games": 24, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "1094501", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1096186", "v": {"clubs": [{"club_id": "11946", "games": 4, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "25514", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25721", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28164", "games": 2, "number": 9, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "28330", "games": 2, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31200", "games": 4, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34700", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1096744", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1097113", "v": {"clubs": [{"club_id": "10831", "games": 1, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34867", "games": 0, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -539,8 +554,10 @@
 {"k": "1099726", "v": {"clubs": [{"club_id": "3499", "games": 7, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37497", "games": 7, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1099844", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "1099924", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "1100071", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1100298", "v": {"clubs": [{"club_id": "30503", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1100642", "v": {"clubs": [{"club_id": "3381", "games": 3, "number": null, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "9568", "games": 4, "number": 5, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "22462", "games": 8, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22584", "games": 13, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22585", "games": 6, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "1101124", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1101374", "v": {"clubs": [{"club_id": "20901", "games": 8, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20902", "games": 4, "number": 5, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "21741", "games": 6, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28143", "games": 8, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1101539", "v": {"clubs": [{"club_id": "3674", "games": 9, "number": 18, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "31520", "games": 9, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1101641", "v": {"clubs": [{"club_id": "23658", "games": 6, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -625,6 +642,7 @@
 {"k": "111041", "v": {"clubs": [{"club_id": "9323", "games": 7, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "10831", "games": 13, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "10844", "games": 9, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "14635", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23101", "games": 9, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23658", "games": 7, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25250", "games": 7, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "40468", "games": 0, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "1110453", "v": {"clubs": [{"club_id": "20902", "games": 13, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21741", "games": 1, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28076", "games": 3, "number": 15, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "111051", "v": {"clubs": [{"club_id": "3499", "games": 35, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9323", "games": 9, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "10831", "games": 3, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23101", "games": 8, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23658", "games": 8, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25250", "games": 3, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "40468", "games": 1, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "1110645", "v": {"clubs": [{"club_id": "7658", "games": 4, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "1110732", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "11111", "v": {"clubs": [{"club_id": "3437", "games": 26, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11940", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53819", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1111215", "v": {"clubs": [{"club_id": "6186", "games": 3, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
@@ -656,6 +674,7 @@
 {"k": "1115583", "v": {"clubs": [{"club_id": "20901", "games": 12, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20902", "games": 3, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "21741", "games": 5, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28143", "games": 9, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1115868", "v": {"clubs": [{"club_id": "6219", "games": 2, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "1116052", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "1116605", "v": {"clubs": [{"club_id": "7658", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "1116965", "v": {"clubs": [{"club_id": "79857", "games": 3, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "87605", "games": 3, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "1117092", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1117145", "v": {"clubs": [], "t": "2026-12-12"}}
@@ -690,6 +709,7 @@
 {"k": "1119920", "v": {"clubs": [{"club_id": "48616", "games": 3, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "1119948", "v": {"clubs": [{"club_id": "8778", "games": 1, "number": 5, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1120020", "v": {"clubs": [{"club_id": "25249", "games": 5, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34868", "games": 4, "number": 12, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "1120188", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "112052", "v": {"clubs": [{"club_id": "3379", "games": 36, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "10933", "games": 3, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11944", "games": 8, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16341", "games": 16, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1120655", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1121269", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -732,6 +752,7 @@
 {"k": "1129903", "v": {"clubs": [{"club_id": "3444", "games": 2, "number": 25, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "22981", "games": 5, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1129950", "v": {"clubs": [{"club_id": "9534", "games": 1, "number": null, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "16817", "games": 2, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "19429", "games": 11, "number": 11, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "22998", "games": 13, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23140", "games": 11, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28155", "games": 5, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1130046", "v": {"clubs": [], "t": "2026-12-09"}}
+{"k": "1130185", "v": {"clubs": [{"club_id": "7658", "games": 6, "number": 9, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "1130473", "v": {"clubs": [{"club_id": "7689", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "1130508", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1130618", "v": {"clubs": [{"club_id": "22414", "games": 5, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "25785", "games": 13, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "26034", "games": 2, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53670", "games": 3, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -801,6 +822,7 @@
 {"k": "1143045", "v": {"clubs": [{"club_id": "13485", "games": 5, "number": null, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "1143092", "v": {"clubs": [{"club_id": "32765", "games": 1, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "39540", "games": 3, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "40739", "games": 3, "number": 9, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1143375", "v": {"clubs": [], "t": "2026-12-09"}}
+{"k": "114341", "v": {"clubs": [{"club_id": "7658", "games": 5, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "1143430", "v": {"clubs": [{"club_id": "16340", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16341", "games": 2, "number": 18, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1143458", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1143504", "v": {"clubs": [], "t": "2026-12-12"}}
@@ -869,6 +891,7 @@
 {"k": "1156312", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1156320", "v": {"clubs": [], "t": "2026-12-12"}}
 {"k": "1156479", "v": {"clubs": [{"club_id": "3614", "games": 6, "number": 28, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "34867", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "1156558", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1157624", "v": {"clubs": [], "t": "2026-12-12"}}
 {"k": "1158287", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "1158814", "v": {"clubs": [], "t": "2026-12-09"}}
@@ -1019,6 +1042,7 @@
 {"k": "1179416", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1179604", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1179829", "v": {"clubs": [{"club_id": "16337", "games": 2, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16338", "games": 8, "number": 16, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "23219", "games": 2, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34680", "games": 0, "number": null, "state": "UNKNOWN"}], "t": "2026-12-08"}}
+{"k": "1180021", "v": {"clubs": [{"club_id": "7658", "games": 11, "number": 11, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "23130", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "1180070", "v": {"clubs": [{"club_id": "23139", "games": 0, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28154", "games": 8, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "32240", "games": 0, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "32646", "games": 16, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53859", "games": 0, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "89250", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "112554", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1180386", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "1180570", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -1197,19 +1221,23 @@
 {"k": "121532", "v": {"clubs": [{"club_id": "3668", "games": 85, "number": 18, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "24967", "games": 5, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25962", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28434", "games": 11, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "1215722", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1215725", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "1215842", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1216075", "v": {"clubs": [{"club_id": "10831", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23658", "games": 1, "number": 26, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1216307", "v": {"clubs": [], "t": "2026-12-04"}}
 {"k": "1216906", "v": {"clubs": [{"club_id": "16371", "games": 5, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16372", "games": 3, "number": 12, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 1, "number": 12, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "121791", "v": {"clubs": [{"club_id": "3577", "games": 109, "number": 15, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "29432", "games": 7, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "35965", "games": 2, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1218658", "v": {"clubs": [{"club_id": "3586", "games": 10, "number": 20, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "22574", "games": 1, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28266", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "87607", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "1218761", "v": {"clubs": [{"club_id": "3591", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34868", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "1219123", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1219849", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "121985", "v": {"clubs": [{"club_id": "3439", "games": 4, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "7658", "games": 13, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53818", "games": 6, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
 {"k": "121986", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "1220180", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1220232", "v": {"clubs": [{"club_id": "3449", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1221003", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1221014", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1221253", "v": {"clubs": [{"club_id": "70426", "games": 0, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "73114", "games": 2, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "1221388", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1223290", "v": {"clubs": [], "t": "2026-12-04"}}
 {"k": "1223297", "v": {"clubs": [{"club_id": "22462", "games": 15, "number": 4, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "28161", "games": 15, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34692", "games": 9, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1223318", "v": {"clubs": [{"club_id": "22462", "games": 14, "number": 5, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "22584", "games": 8, "number": 5, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "28161", "games": 3, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34692", "games": 5, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -1217,6 +1245,8 @@
 {"k": "1223490", "v": {"clubs": [{"club_id": "3590", "games": 10, "number": 18, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "22979", "games": 5, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1223633", "v": {"clubs": [{"club_id": "22585", "games": 2, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34692", "games": 2, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1223685", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "1223829", "v": {"clubs": [], "t": "2026-12-17"}}
+{"k": "1223877", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1224200", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "12249", "v": {"clubs": [{"club_id": "3437", "games": 65, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11940", "games": 14, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "52540", "games": 6, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53819", "games": 3, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1225290", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -1355,6 +1385,7 @@
 {"k": "1253570", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1253921", "v": {"clubs": [{"club_id": "7658", "games": 1, "number": null, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1254123", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "1254649", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1254786", "v": {"clubs": [{"club_id": "23658", "games": 4, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1254833", "v": {"clubs": [{"club_id": "28266", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1255424", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -1382,8 +1413,10 @@
 {"k": "1259597", "v": {"clubs": [{"club_id": "26181", "games": 5, "number": 14, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "30329", "games": 3, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30431", "games": 6, "number": 16, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "34693", "games": 3, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
 {"k": "1259760", "v": {"clubs": [{"club_id": "21233", "games": 3, "number": 2, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "23313", "games": 6, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "26508", "games": 9, "number": 2, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "31726", "games": 3, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1259986", "v": {"clubs": [{"club_id": "20901", "games": 13, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20902", "games": 7, "number": 11, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "21741", "games": 8, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "1261179", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1261395", "v": {"clubs": [{"club_id": "3437", "games": 1, "number": 25, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
 {"k": "1261464", "v": {"clubs": [], "t": "2026-12-08"}}
+{"k": "1261642", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1261762", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1261825", "v": {"clubs": [{"club_id": "16783", "games": 1, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "20902", "games": 7, "number": 15, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "21741", "games": 2, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28076", "games": 2, "number": 22, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1262530", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -1414,6 +1447,7 @@
 {"k": "1267429", "v": {"clubs": [{"club_id": "31520", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34868", "games": 1, "number": 10, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1267613", "v": {"clubs": [{"club_id": "22998", "games": 2, "number": null, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "23140", "games": 10, "number": 7, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "28155", "games": 13, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28436", "games": 2, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1267968", "v": {"clubs": [{"club_id": "20901", "games": 16, "number": 8, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "21741", "games": 6, "number": 8, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "28143", "games": 8, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "1268048", "v": {"clubs": [{"club_id": "7658", "games": 3, "number": 27, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "23130", "games": 14, "number": 15, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "48143", "games": 4, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "65623", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "1268078", "v": {"clubs": [], "t": "2026-12-12"}}
 {"k": "1268194", "v": {"clubs": [{"club_id": "16371", "games": 0, "number": 12, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "30503", "games": 2, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1269229", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -1472,6 +1506,7 @@
 {"k": "128375", "v": {"clubs": [{"club_id": "3589", "games": 38, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22983", "games": 10, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28208", "games": 11, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34950", "games": 13, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53812", "games": 6, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1283879", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1283981", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "1284051", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1284488", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1284766", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1284784", "v": {"clubs": [{"club_id": "3856", "games": 6, "number": 18, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -1661,6 +1696,7 @@
 {"k": "1320139", "v": {"clubs": [{"club_id": "28266", "games": 8, "number": 6, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "1320343", "v": {"clubs": [{"club_id": "23313", "games": 0, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "26508", "games": 1, "number": 23, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "31726", "games": 2, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1320500", "v": {"clubs": [{"club_id": "14165", "games": 0, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "46156", "games": 0, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "97857", "games": 2, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "132060", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1321032", "v": {"clubs": [{"club_id": "28986", "games": 0, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "66612", "games": 1, "number": 13, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "73096", "games": 4, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "1321035", "v": {"clubs": [{"club_id": "73096", "games": 4, "number": 8, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "1321042", "v": {"clubs": [{"club_id": "7214", "games": 2, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "28986", "games": 9, "number": 18, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "73096", "games": 3, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
@@ -1778,6 +1814,7 @@
 {"k": "1355817", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1355954", "v": {"clubs": [{"club_id": "3441", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1356043", "v": {"clubs": [], "t": "2026-12-09"}}
+{"k": "135617", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1356496", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1356499", "v": {"clubs": [{"club_id": "22976", "games": 1, "number": 20, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "39276", "games": 3, "number": 20, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "135849", "v": {"clubs": [{"club_id": "3583", "games": 51, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
@@ -1785,7 +1822,9 @@
 {"k": "1360186", "v": {"clubs": [{"club_id": "16868", "games": 6, "number": 8, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1360939", "v": {"clubs": [{"club_id": "23912", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "1361045", "v": {"clubs": [{"club_id": "21426", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "1361587", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "136212", "v": {"clubs": [{"club_id": "39417", "games": 3, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "1362701", "v": {"clubs": [{"club_id": "7658", "games": 6, "number": 20, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "1362801", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "1363245", "v": {"clubs": [{"club_id": "87616", "games": 2, "number": 17, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "1363293", "v": {"clubs": [{"club_id": "3591", "games": 2, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "34868", "games": 5, "number": 8, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -1793,6 +1832,8 @@
 {"k": "1364855", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1364925", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1365020", "v": {"clubs": [{"club_id": "16373", "games": 6, "number": 17, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "1365157", "v": {"clubs": [], "t": "2026-12-17"}}
+{"k": "1365158", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1365590", "v": {"clubs": [{"club_id": "3505", "games": 0, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1365897", "v": {"clubs": [{"club_id": "7658", "games": 7, "number": 8, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "23130", "games": 13, "number": 5, "state": "RETIRED_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1366181", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -1883,6 +1924,7 @@
 {"k": "1382897", "v": {"clubs": [], "t": "2026-12-12"}}
 {"k": "1383098", "v": {"clubs": [{"club_id": "25514", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31200", "games": 0, "number": null, "state": "UNKNOWN"}], "t": "2026-12-09"}}
 {"k": "1383135", "v": {"clubs": [{"club_id": "32649", "games": 7, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "1383716", "v": {"clubs": [{"club_id": "7658", "games": 10, "number": 18, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "1384923", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1384942", "v": {"clubs": [{"club_id": "14666", "games": 2, "number": null, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "1385669", "v": {"clubs": [], "t": "2026-12-09"}}
@@ -1927,6 +1969,7 @@
 {"k": "1397549", "v": {"clubs": [{"club_id": "3955", "games": 4, "number": 24, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "38132", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "101269", "games": 0, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "1397718", "v": {"clubs": [{"club_id": "25507", "games": 12, "number": 6, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "40436", "games": 8, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "1398415", "v": {"clubs": [], "t": "2026-12-09"}}
+{"k": "1398433", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "1398494", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1398548", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "139867", "v": {"clubs": [{"club_id": "5750", "games": 39, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
@@ -2185,6 +2228,7 @@
 {"k": "1499041", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "149948", "v": {"clubs": [{"club_id": "15357", "games": 65, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34352", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34658", "games": 9, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "115526", "games": 0, "number": null, "state": "UNKNOWN"}], "t": "2026-12-12"}}
 {"k": "149956", "v": {"clubs": [{"club_id": "15357", "games": 137, "number": 21, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "34658", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "1499605", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "149996", "v": {"clubs": [{"club_id": "3574", "games": 6, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22414", "games": 10, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25785", "games": 6, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "26034", "games": 4, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "1500424", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "1500437", "v": {"clubs": [], "t": "2026-12-09"}}
@@ -2401,6 +2445,7 @@
 {"k": "164277", "v": {"clubs": [{"club_id": "3435", "games": 20, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "164534", "v": {"clubs": [{"club_id": "21100", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "164759", "v": {"clubs": [{"club_id": "3442", "games": 20, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9324", "games": 11, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16297", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16298", "games": 11, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16299", "games": 4, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23136", "games": 0, "number": null, "state": "UNKNOWN"}], "t": "2026-12-03"}}
+{"k": "164997", "v": {"clubs": [{"club_id": "7658", "games": 7, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "165334", "v": {"clubs": [{"club_id": "3380", "games": 1, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16868", "games": 14, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17622", "games": 9, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25791", "games": 10, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30136", "games": 3, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "165345", "v": {"clubs": [{"club_id": "17622", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25791", "games": 3, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30136", "games": 3, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "165361", "v": {"clubs": [{"club_id": "3816", "games": 16, "number": 28, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
@@ -2418,6 +2463,7 @@
 {"k": "168074", "v": {"clubs": [{"club_id": "3468", "games": 3, "number": 22, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "168166", "v": {"clubs": [{"club_id": "9315", "games": 1, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16337", "games": 5, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16338", "games": 10, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23219", "games": 8, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23282", "games": 5, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34680", "games": 1, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
 {"k": "168259", "v": {"clubs": [{"club_id": "3700", "games": 1, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "74816", "games": 0, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "169052", "v": {"clubs": [{"club_id": "3439", "games": 2, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "16911", "v": {"clubs": [{"club_id": "3436", "games": 120, "number": 1, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "16783", "games": 17, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20902", "games": 8, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28076", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "169511", "v": {"clubs": [{"club_id": "9566", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17383", "games": 3, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21136", "games": 19, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21137", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "39543", "games": 1, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "170239", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -2464,6 +2510,7 @@
 {"k": "180579", "v": {"clubs": [{"club_id": "3589", "games": 23, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34950", "games": 3, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53812", "games": 1, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "181547", "v": {"clubs": [{"club_id": "3300", "games": 2, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16371", "games": 4, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16372", "games": 9, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 2, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16374", "games": 17, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23137", "games": 17, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31372", "games": 8, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53807", "games": 4, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "181687", "v": {"clubs": [{"club_id": "3433", "games": 44, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22976", "games": 2, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "181768", "v": {"clubs": [{"club_id": "23130", "games": 14, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "181921", "v": {"clubs": [{"club_id": "3433", "games": 4, "number": 12, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "22976", "games": 15, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "32269", "games": 13, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "32270", "games": 6, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "39276", "games": 4, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "182108", "v": {"clubs": [{"club_id": "3816", "games": 10, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28266", "games": 16, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53817", "games": 7, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "182367", "v": {"clubs": [{"club_id": "15234", "games": 19, "number": 1, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
@@ -2528,6 +2575,7 @@
 {"k": "193881", "v": {"clubs": [{"club_id": "16868", "games": 20, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30136", "games": 9, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31230", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "193928", "v": {"clubs": [{"club_id": "5547", "games": 13, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20267", "games": 10, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30519", "games": 4, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "193968", "v": {"clubs": [{"club_id": "15457", "games": 75, "number": 3, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "27265", "games": 3, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "39285", "games": 2, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53909", "games": 12, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "64230", "games": 4, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
+{"k": "194145", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "194389", "v": {"clubs": [{"club_id": "3589", "games": 14, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22983", "games": 7, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28208", "games": 7, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34950", "games": 1, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "42665", "games": 0, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "194493", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "194909", "v": {"clubs": [{"club_id": "8497", "games": 14, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "36209", "games": 7, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "45532", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -2580,11 +2628,13 @@
 {"k": "204176", "v": {"clubs": [{"club_id": "3381", "games": 9, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9568", "games": 0, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22462", "games": 11, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22584", "games": 5, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22585", "games": 8, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22586", "games": 3, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28161", "games": 12, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34692", "games": 5, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "204189", "v": {"clubs": [{"club_id": "3381", "games": 0, "number": 23, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "9568", "games": 5, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22462", "games": 5, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22584", "games": 5, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22585", "games": 1, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22586", "games": 2, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28161", "games": 2, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "204982", "v": {"clubs": [{"club_id": "5547", "games": 19, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20267", "games": 8, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25725", "games": 8, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28147", "games": 7, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30519", "games": 12, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34696", "games": 7, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53907", "games": 3, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "205179", "v": {"clubs": [{"club_id": "7658", "games": 0, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "205849", "v": {"clubs": [{"club_id": "5148", "games": 48, "number": 5, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "16844", "games": 22, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25784", "games": 12, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "26031", "games": 8, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37913", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "43877", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "206782", "v": {"clubs": [{"club_id": "3560", "games": 100, "number": 12, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "53808", "games": 0, "number": null, "state": "UNKNOWN"}], "t": "2026-12-03"}}
 {"k": "206895", "v": {"clubs": [{"club_id": "14248", "games": 39, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "207061", "v": {"clubs": [{"club_id": "9171", "games": 23, "number": 3, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "207190", "v": {"clubs": [{"club_id": "7214", "games": 110, "number": 3, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
+{"k": "207446", "v": {"clubs": [{"club_id": "7658", "games": 0, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "207593", "v": {"clubs": [{"club_id": "3441", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "5710", "games": 2, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9067", "games": 7, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "27300", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
 {"k": "208076", "v": {"clubs": [{"club_id": "8987", "games": 35, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "208164", "v": {"clubs": [{"club_id": "14165", "games": 116, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "46156", "games": 6, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
@@ -2667,6 +2717,7 @@
 {"k": "225360", "v": {"clubs": [{"club_id": "8776", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "225393", "v": {"clubs": [{"club_id": "3668", "games": 33, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28434", "games": 8, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "225427", "v": {"clubs": [{"club_id": "3668", "games": 7, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "24967", "games": 3, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28434", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "225432", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "225452", "v": {"clubs": [{"club_id": "21340", "games": 16, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22907", "games": 9, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23260", "games": 14, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30322", "games": 7, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31269", "games": 2, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-16"}}
 {"k": "225479", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "225693", "v": {"clubs": [{"club_id": "3439", "games": 36, "number": 17, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "7658", "games": 5, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37018", "games": 6, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
@@ -2674,6 +2725,7 @@
 {"k": "226178", "v": {"clubs": [{"club_id": "3561", "games": 2, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11952", "games": 5, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "26099", "games": 11, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "226792", "v": {"clubs": [{"club_id": "15234", "games": 76, "number": 12, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "98615", "games": 3, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "226802", "v": {"clubs": [{"club_id": "3378", "games": 2, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9317", "games": 4, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "227016", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "227039", "v": {"clubs": [{"club_id": "16783", "games": 1, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "227081", "v": {"clubs": [{"club_id": "3437", "games": 19, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53819", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
 {"k": "227084", "v": {"clubs": [{"club_id": "5709", "games": 10, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "5710", "games": 13, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9067", "games": 3, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17368", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17662", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "27300", "games": 2, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -2685,12 +2737,14 @@
 {"k": "229610", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "229640", "v": {"clubs": [{"club_id": "3505", "games": 6, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "229719", "v": {"clubs": [{"club_id": "7689", "games": 3, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28420", "games": 10, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "35185", "games": 5, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "36037", "games": 3, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "229736", "v": {"clubs": [{"club_id": "7658", "games": 5, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37018", "games": 3, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "229949", "v": {"clubs": [{"club_id": "3585", "games": 51, "number": 11, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "230014", "v": {"clubs": [{"club_id": "3437", "games": 0, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "231025", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "231289", "v": {"clubs": [{"club_id": "3300", "games": 22, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "7658", "games": 4, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37018", "games": 1, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-05"}}
 {"k": "231316", "v": {"clubs": [{"club_id": "5704", "games": 37, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "38133", "games": 3, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53828", "games": 3, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "231425", "v": {"clubs": [{"club_id": "3510", "games": 1, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "15738", "games": 51, "number": 22, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
+{"k": "231614", "v": {"clubs": [{"club_id": "7658", "games": 4, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37018", "games": 4, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "231916", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "232015", "v": {"clubs": [{"club_id": "9324", "games": 4, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16297", "games": 7, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16298", "games": 11, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16299", "games": 8, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23136", "games": 8, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28244", "games": 1, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28647", "games": 1, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "233167", "v": {"clubs": [{"club_id": "22983", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -2815,6 +2869,7 @@
 {"k": "257785", "v": {"clubs": [{"club_id": "3381", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9568", "games": 2, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22585", "games": 7, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "258005", "v": {"clubs": [{"club_id": "16371", "games": 6, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16372", "games": 11, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 1, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16374", "games": 21, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23137", "games": 12, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30503", "games": 2, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31372", "games": 8, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "258015", "v": {"clubs": [{"club_id": "16371", "games": 5, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16372", "games": 13, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 12, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16374", "games": 13, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23137", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "30503", "games": 2, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31372", "games": 9, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "258070", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "258304", "v": {"clubs": [{"club_id": "3806", "games": 6, "number": 22, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "28649", "games": 1, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "258379", "v": {"clubs": [{"club_id": "34950", "games": 4, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "258482", "v": {"clubs": [{"club_id": "3438", "games": 0, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9566", "games": 18, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17383", "games": 3, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21137", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-05"}}
@@ -2916,6 +2971,7 @@
 {"k": "272920", "v": {"clubs": [{"club_id": "8987", "games": 56, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "272999", "v": {"clubs": [{"club_id": "3581", "games": 84, "number": 10, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "22982", "games": 8, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
 {"k": "273130", "v": {"clubs": [{"club_id": "22989", "games": 18, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
+{"k": "273438", "v": {"clubs": [{"club_id": "7658", "games": 11, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23130", "games": 7, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53818", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "273689", "v": {"clubs": [{"club_id": "3587", "games": 30, "number": 9, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "24963", "games": 15, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "26100", "games": 6, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "36026", "games": 5, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "273721", "v": {"clubs": [{"club_id": "5676", "games": 19, "number": 23, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "40464", "games": 3, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "274235", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -2935,6 +2991,7 @@
 {"k": "276764", "v": {"clubs": [{"club_id": "16868", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "276914", "v": {"clubs": [{"club_id": "16868", "games": 5, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17622", "games": 15, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25791", "games": 8, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "27269", "games": 1, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "277033", "v": {"clubs": [{"club_id": "3864", "games": 48, "number": 7, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "22907", "games": 5, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "24966", "games": 3, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
+{"k": "277318", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "277635", "v": {"clubs": [{"club_id": "3674", "games": 10, "number": 27, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "43985", "games": 0, "number": null, "state": "UNKNOWN"}], "t": "2026-12-09"}}
 {"k": "277697", "v": {"clubs": [{"club_id": "3509", "games": 39, "number": 6, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "21103", "games": 13, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23102", "games": 14, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "277782", "v": {"clubs": [{"club_id": "3380", "games": 2, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16868", "games": 12, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -3028,6 +3085,7 @@
 {"k": "292358", "v": {"clubs": [{"club_id": "14666", "games": 76, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-05"}}
 {"k": "29241", "v": {"clubs": [{"club_id": "3439", "games": 113, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53818", "games": 8, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
 {"k": "292534", "v": {"clubs": [{"club_id": "3557", "games": 5, "number": 4, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "8595", "games": 0, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23487", "games": 6, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23488", "games": 5, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "24978", "games": 3, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "41525", "games": 2, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "292731", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "292818", "v": {"clubs": [{"club_id": "3591", "games": 10, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9323", "games": 19, "number": 14, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "10844", "games": 2, "number": null, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "23658", "games": 7, "number": 15, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "25250", "games": 3, "number": null, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "43985", "games": 0, "number": null, "state": "UNKNOWN"}], "t": "2026-12-09"}}
 {"k": "293247", "v": {"clubs": [{"club_id": "9534", "games": 3, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "293279", "v": {"clubs": [{"club_id": "20901", "games": 12, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20902", "games": 9, "number": 20, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "21741", "games": 5, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28076", "games": 6, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28143", "games": 7, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -3111,6 +3169,7 @@
 {"k": "312520", "v": {"clubs": [{"club_id": "3581", "games": 4, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "312562", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "312575", "v": {"clubs": [{"club_id": "28266", "games": 4, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
+{"k": "312683", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "312690", "v": {"clubs": [{"club_id": "3563", "games": 4, "number": 16, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "22990", "games": 6, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "33815", "games": 18, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "113139", "games": 0, "number": null, "state": "UNKNOWN"}], "t": "2026-12-13"}}
 {"k": "312731", "v": {"clubs": [], "t": "2026-12-08"}}
 {"k": "313241", "v": {"clubs": [{"club_id": "11941", "games": 5, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28207", "games": 1, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -3180,6 +3239,7 @@
 {"k": "323831", "v": {"clubs": [{"club_id": "3816", "games": 44, "number": 19, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "28266", "games": 11, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
 {"k": "323838", "v": {"clubs": [{"club_id": "3816", "games": 0, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28266", "games": 14, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "323842", "v": {"clubs": [], "t": "2026-12-09"}}
+{"k": "323874", "v": {"clubs": [{"club_id": "23130", "games": 11, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "65623", "games": 1, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "323910", "v": {"clubs": [{"club_id": "3439", "games": 3, "number": 16, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "7658", "games": 6, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23130", "games": 12, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37018", "games": 3, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "48143", "games": 3, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "65623", "games": 1, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "323918", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "323934", "v": {"clubs": [{"club_id": "23130", "games": 3, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "65623", "games": 1, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -3216,6 +3276,7 @@
 {"k": "329373", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "329812", "v": {"clubs": [{"club_id": "16372", "games": 21, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 8, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16374", "games": 18, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23137", "games": 15, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30503", "games": 2, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31372", "games": 9, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "329813", "v": {"clubs": [{"club_id": "16371", "games": 3, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16372", "games": 9, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 9, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16374", "games": 2, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23137", "games": 3, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31372", "games": 3, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "329843", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "330126", "v": {"clubs": [{"club_id": "3442", "games": 56, "number": 11, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "9324", "games": 11, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16297", "games": 4, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16298", "games": 7, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16299", "games": 3, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "330214", "v": {"clubs": [{"club_id": "41202", "games": 7, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "42612", "games": 0, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "330871", "v": {"clubs": [{"club_id": "3381", "games": 1, "number": 23, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "9568", "games": 9, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22584", "games": 4, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22585", "games": 6, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22586", "games": 3, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -3278,6 +3339,7 @@
 {"k": "339079", "v": {"clubs": [{"club_id": "8771", "games": 0, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22987", "games": 0, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25565", "games": 1, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25793", "games": 4, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "26035", "games": 2, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "339328", "v": {"clubs": [{"club_id": "3379", "games": 11, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "10933", "games": 12, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11944", "games": 6, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16340", "games": 3, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16341", "games": 15, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16342", "games": 6, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34684", "games": 5, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "39118", "games": 3, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "339340", "v": {"clubs": [{"club_id": "3379", "games": 9, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "10933", "games": 14, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11944", "games": 7, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16340", "games": 2, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16342", "games": 3, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "39118", "games": 8, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "339711", "v": {"clubs": [{"club_id": "7658", "games": 5, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "339760", "v": {"clubs": [{"club_id": "28266", "games": 5, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "339829", "v": {"clubs": [{"club_id": "3434", "games": 44, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "340018", "v": {"clubs": [{"club_id": "15229", "games": 50, "number": 18, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
@@ -3355,18 +3417,22 @@
 {"k": "346849", "v": {"clubs": [{"club_id": "9316", "games": 12, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "12519", "games": 4, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "19532", "games": 11, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "19533", "games": 3, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22027", "games": 6, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "39414", "games": 3, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
 {"k": "346881", "v": {"clubs": [{"club_id": "9534", "games": 13, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16817", "games": 5, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "19429", "games": 15, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22998", "games": 2, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23140", "games": 12, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28155", "games": 7, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28436", "games": 4, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "346922", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "346935", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "347138", "v": {"clubs": [{"club_id": "3380", "games": 53, "number": 9, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "347193", "v": {"clubs": [{"club_id": "22989", "games": 1, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "347253", "v": {"clubs": [{"club_id": "3300", "games": 0, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16374", "games": 16, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "347617", "v": {"clubs": [], "t": "2026-12-09"}}
+{"k": "347913", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "348039", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "348425", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "348601", "v": {"clubs": [{"club_id": "3614", "games": 4, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "348617", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "348630", "v": {"clubs": [{"club_id": "5750", "games": 9, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "348772", "v": {"clubs": [{"club_id": "3575", "games": 14, "number": 19, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "134572", "games": 1, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "348778", "v": {"clubs": [{"club_id": "5709", "games": 2, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "5710", "games": 3, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9067", "games": 4, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "349536", "v": {"clubs": [{"club_id": "3817", "games": 4, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "5709", "games": 1, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "349707", "v": {"clubs": [{"club_id": "3505", "games": 16, "number": 24, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11946", "games": 8, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28164", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "31200", "games": 13, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "35707", "games": 6, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "350342", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "350347", "v": {"clubs": [{"club_id": "9171", "games": 7, "number": 12, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "25510", "games": 9, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "27263", "games": 12, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "32207", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53827", "games": 4, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "350357", "v": {"clubs": [{"club_id": "9171", "games": 31, "number": 10, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "25510", "games": 9, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "27263", "games": 12, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53827", "games": 3, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "35047", "v": {"clubs": [{"club_id": "3382", "games": 140, "number": 6, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "9315", "games": 10, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16337", "games": 5, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16338", "games": 3, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23219", "games": 19, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23282", "games": 2, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34680", "games": 1, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
@@ -3375,6 +3441,7 @@
 {"k": "351204", "v": {"clubs": [{"club_id": "8987", "games": 12, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "351441", "v": {"clubs": [{"club_id": "3394", "games": 2, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21361", "games": 15, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "351843", "v": {"clubs": [{"club_id": "19753", "games": 6, "number": 6, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "351894", "v": {"clubs": [{"club_id": "7658", "games": 5, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23130", "games": 9, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "351941", "v": {"clubs": [{"club_id": "5750", "games": 5, "number": 22, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "31463", "games": 0, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "352020", "v": {"clubs": [{"club_id": "16430", "games": 25, "number": 1, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "352392", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -3451,10 +3518,12 @@
 {"k": "363227", "v": {"clubs": [{"club_id": "3380", "games": 0, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "363424", "v": {"clubs": [{"club_id": "5709", "games": 1, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "363466", "v": {"clubs": [{"club_id": "16783", "games": 1, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20902", "games": 8, "number": 2, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "21741", "games": 3, "number": 13, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "28076", "games": 6, "number": 12, "state": "RETIRED_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "363781", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "363795", "v": {"clubs": [{"club_id": "35185", "games": 12, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "36037", "games": 3, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53844", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "66786", "games": 1, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "364135", "v": {"clubs": [{"club_id": "3376", "games": 28, "number": 9, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "11947", "games": 9, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21100", "games": 1, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21426", "games": 6, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23133", "games": 17, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23243", "games": 4, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28461", "games": 6, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "364206", "v": {"clubs": [{"club_id": "23243", "games": 4, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28461", "games": 7, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "364237", "v": {"clubs": [{"club_id": "3499", "games": 3, "number": 25, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37497", "games": 10, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "364261", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "364278", "v": {"clubs": [{"club_id": "6186", "games": 15, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "8595", "games": 0, "number": 13, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "23488", "games": 1, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "24978", "games": 2, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "364299", "v": {"clubs": [{"club_id": "22981", "games": 4, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
 {"k": "364314", "v": {"clubs": [{"club_id": "3591", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "25249", "games": 3, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "43985", "games": 1, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -3476,6 +3545,7 @@
 {"k": "366744", "v": {"clubs": [{"club_id": "3591", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "366775", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "366783", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "366939", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "367149", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "367195", "v": {"clubs": [{"club_id": "3441", "games": 1, "number": null, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "367230", "v": {"clubs": [], "t": "2026-12-09"}}
@@ -3504,6 +3574,7 @@
 {"k": "373187", "v": {"clubs": [], "t": "2026-12-08"}}
 {"k": "373193", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "373373", "v": {"clubs": [{"club_id": "3437", "games": 16, "number": 2, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
+{"k": "373446", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "373696", "v": {"clubs": [{"club_id": "5872", "games": 32, "number": 24, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "373939", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "374039", "v": {"clubs": [], "t": "2026-12-09"}}
@@ -3541,6 +3612,7 @@
 {"k": "379438", "v": {"clubs": [{"club_id": "3589", "games": 26, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34950", "games": 9, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "42665", "games": 5, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53812", "games": 4, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "379444", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "379807", "v": {"clubs": [{"club_id": "7658", "games": 9, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17383", "games": 4, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37018", "games": 10, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
+{"k": "380350", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "380365", "v": {"clubs": [], "t": "2026-12-04"}}
 {"k": "380473", "v": {"clubs": [{"club_id": "3575", "games": 13, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34903", "games": 5, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37630", "games": 5, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "380919", "v": {"clubs": [{"club_id": "3446", "games": 13, "number": 2, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "11941", "games": 8, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21705", "games": 4, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
@@ -3595,6 +3667,7 @@
 {"k": "392124", "v": {"clubs": [{"club_id": "5710", "games": 2, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9067", "games": 3, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17368", "games": 2, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17662", "games": 5, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "27300", "games": 1, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "392133", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "392179", "v": {"clubs": [{"club_id": "3557", "games": 14, "number": 14, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "8595", "games": 1, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "46607", "games": 2, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "392487", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "392516", "v": {"clubs": [{"club_id": "11947", "games": 1, "number": 25, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21100", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "392545", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "392717", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -3663,6 +3736,7 @@
 {"k": "400929", "v": {"clubs": [{"club_id": "13957", "games": 50, "number": 2, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "401046", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "401440", "v": {"clubs": [{"club_id": "8497", "games": 5, "number": 16, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "25503", "games": 2, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "36209", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "401526", "v": {"clubs": [{"club_id": "23130", "games": 3, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37018", "games": 1, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53818", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "401576", "v": {"clubs": [{"club_id": "3581", "games": 11, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25501", "games": 6, "number": 13, "state": "RETIRED_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "401587", "v": {"clubs": [{"club_id": "11940", "games": 7, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25501", "games": 9, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "82699", "games": 6, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "401598", "v": {"clubs": [{"club_id": "9324", "games": 2, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16299", "games": 2, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28244", "games": 1, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -3682,12 +3756,14 @@
 {"k": "402519", "v": {"clubs": [{"club_id": "3700", "games": 1, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "402874", "v": {"clubs": [{"club_id": "16274", "games": 1, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "403151", "v": {"clubs": [{"club_id": "3375", "games": 3, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "403315", "v": {"clubs": [{"club_id": "3439", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37018", "games": 2, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53818", "games": 6, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "403566", "v": {"clubs": [{"club_id": "17622", "games": 9, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25791", "games": 7, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30136", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34687", "games": 1, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "403568", "v": {"clubs": [{"club_id": "3380", "games": 4, "number": null, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "16868", "games": 10, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17622", "games": 13, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25791", "games": 9, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30136", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "403569", "v": {"clubs": [{"club_id": "16868", "games": 12, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17622", "games": 7, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25791", "games": 5, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30136", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "403574", "v": {"clubs": [{"club_id": "16868", "games": 3, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17622", "games": 14, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25791", "games": 8, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30136", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34687", "games": 1, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "403690", "v": {"clubs": [{"club_id": "16783", "games": 9, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20901", "games": 5, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20902", "games": 11, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21741", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28076", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28143", "games": 5, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "403692", "v": {"clubs": [{"club_id": "16783", "games": 0, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20901", "games": 8, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20902", "games": 12, "number": 6, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "21741", "games": 4, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28076", "games": 2, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "403718", "v": {"clubs": [{"club_id": "23130", "games": 0, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "403834", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "403898", "v": {"clubs": [{"club_id": "3817", "games": 7, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "5709", "games": 1, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "5710", "games": 4, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9067", "games": 5, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17368", "games": 4, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17662", "games": 3, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "40433", "v": {"clubs": [{"club_id": "3700", "games": 168, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23657", "games": 14, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "48616", "games": 4, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
@@ -3741,6 +3817,7 @@
 {"k": "412092", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "412517", "v": {"clubs": [{"club_id": "3588", "games": 4, "number": 4, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "16272", "games": 13, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22906", "games": 2, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "26425", "games": 5, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "412537", "v": {"clubs": [{"club_id": "3394", "games": 8, "number": 9, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "21361", "games": 10, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "27256", "games": 22, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "35746", "games": 9, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
+{"k": "412594", "v": {"clubs": [{"club_id": "3439", "games": 2, "number": 25, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "412696", "v": {"clubs": [{"club_id": "34950", "games": 3, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "42665", "games": 6, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "412741", "v": {"clubs": [{"club_id": "16868", "games": 3, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17622", "games": 1, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31230", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "412758", "v": {"clubs": [{"club_id": "3669", "games": 11, "number": 17, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "12148", "games": 24, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25740", "games": 12, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25787", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -3789,6 +3866,7 @@
 {"k": "419025", "v": {"clubs": [{"club_id": "3509", "games": 7, "number": 14, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "21103", "games": 28, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23102", "games": 7, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23132", "games": 6, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30323", "games": 4, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37709", "games": 2, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "419929", "v": {"clubs": [{"club_id": "21340", "games": 4, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22907", "games": 5, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23260", "games": 3, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31269", "games": 2, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "419936", "v": {"clubs": [{"club_id": "3504", "games": 9, "number": 21, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "65751", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
+{"k": "420064", "v": {"clubs": [{"club_id": "3439", "games": 5, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "7658", "games": 13, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37018", "games": 11, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "420196", "v": {"clubs": [{"club_id": "10933", "games": 5, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16340", "games": 5, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "39118", "games": 3, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "420248", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "420640", "v": {"clubs": [{"club_id": "34950", "games": 1, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -3816,6 +3894,7 @@
 {"k": "423112", "v": {"clubs": [{"club_id": "3435", "games": 1, "number": 24, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28425", "games": 10, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28642", "games": 6, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "29810", "games": 5, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53813", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "77815", "games": 0, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "423750", "v": {"clubs": [{"club_id": "16868", "games": 1, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "423752", "v": {"clubs": [{"club_id": "16868", "games": 2, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17622", "games": 15, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25791", "games": 8, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "423981", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "424014", "v": {"clubs": [{"club_id": "3380", "games": 1, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "16868", "games": 1, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17622", "games": 3, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25791", "games": 4, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30136", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31230", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "424019", "v": {"clubs": [{"club_id": "17621", "games": 2, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25790", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28031", "games": 10, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34687", "games": 1, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "424043", "v": {"clubs": [{"club_id": "11940", "games": 3, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
@@ -3867,6 +3946,7 @@
 {"k": "432421", "v": {"clubs": [{"club_id": "15357", "games": 48, "number": 16, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "34352", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "34658", "games": 20, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34659", "games": 13, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "432588", "v": {"clubs": [{"club_id": "14233", "games": 26, "number": 5, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "57335", "games": 11, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "74353", "games": 5, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "432914", "v": {"clubs": [{"club_id": "3439", "games": 0, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23130", "games": 0, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
+{"k": "432953", "v": {"clubs": [{"club_id": "3439", "games": 6, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "432982", "v": {"clubs": [{"club_id": "3436", "games": 42, "number": 11, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "16783", "games": 18, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20902", "games": 11, "number": 11, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "21741", "games": 1, "number": 18, "state": "RETIRED_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "433049", "v": {"clubs": [{"club_id": "3575", "games": 94, "number": 19, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "34903", "games": 2, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37630", "games": 7, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "433091", "v": {"clubs": [{"club_id": "11946", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31200", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -3887,6 +3967,7 @@
 {"k": "435000", "v": {"clubs": [{"club_id": "15738", "games": 15, "number": 19, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "435001", "v": {"clubs": [{"club_id": "3437", "games": 1, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11940", "games": 9, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "52540", "games": 10, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
 {"k": "435208", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "435331", "v": {"clubs": [{"club_id": "7658", "games": 1, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "435406", "v": {"clubs": [{"club_id": "3499", "games": 0, "number": null, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "435670", "v": {"clubs": [{"club_id": "5676", "games": 4, "number": 25, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "40463", "games": 4, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "40464", "games": 2, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53931", "games": 0, "number": null, "state": "UNKNOWN"}], "t": "2026-12-13"}}
 {"k": "435689", "v": {"clubs": [{"club_id": "5676", "games": 24, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -3931,6 +4012,7 @@
 {"k": "443949", "v": {"clubs": [{"club_id": "5676", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "40463", "games": 3, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "40464", "games": 16, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53931", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "87597", "games": 3, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "444208", "v": {"clubs": [{"club_id": "3509", "games": 12, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21103", "games": 5, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23102", "games": 4, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37709", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "444495", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "445101", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "445281", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "445283", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "445529", "v": {"clubs": [{"club_id": "5676", "games": 2, "number": 26, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "39289", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "40463", "games": 5, "number": 24, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "40464", "games": 6, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "87597", "games": 4, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -3955,6 +4037,7 @@
 {"k": "450218", "v": {"clubs": [{"club_id": "3382", "games": 0, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9315", "games": 4, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
 {"k": "450233", "v": {"clubs": [{"club_id": "5750", "games": 7, "number": 12, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "29809", "games": 9, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31463", "games": 22, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "51509", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "75238", "games": 4, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "450417", "v": {"clubs": [{"club_id": "3670", "games": 53, "number": 6, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-10"}}
+{"k": "450461", "v": {"clubs": [{"club_id": "23130", "games": 0, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "48143", "games": 1, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "451055", "v": {"clubs": [{"club_id": "5676", "games": 24, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "451115", "v": {"clubs": [{"club_id": "3563", "games": 0, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22990", "games": 4, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "33815", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-10"}}
 {"k": "451310", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -4073,10 +4156,13 @@
 {"k": "468244", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "468264", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "468283", "v": {"clubs": [{"club_id": "5598", "games": 7, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "26944", "games": 6, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28420", "games": 4, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "35185", "games": 4, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "36037", "games": 1, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "468301", "v": {"clubs": [{"club_id": "7658", "games": 11, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23130", "games": 19, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37018", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
+{"k": "468304", "v": {"clubs": [{"club_id": "23130", "games": 14, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "468323", "v": {"clubs": [{"club_id": "7658", "games": 2, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23130", "games": 18, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "468332", "v": {"clubs": [{"club_id": "16371", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "468338", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "468513", "v": {"clubs": [{"club_id": "15738", "games": 20, "number": 3, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "469136", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "469695", "v": {"clubs": [{"club_id": "3588", "games": 7, "number": 14, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "16272", "games": 9, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21142", "games": 22, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22906", "games": 31, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25728", "games": 5, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "26425", "games": 3, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53687", "games": 6, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "469762", "v": {"clubs": [], "t": "2026-12-08"}}
 {"k": "469782", "v": {"clubs": [{"club_id": "20902", "games": 3, "number": 16, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "25514", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34700", "games": 9, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -4124,6 +4210,7 @@
 {"k": "480116", "v": {"clubs": [{"club_id": "9565", "games": 10, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22907", "games": 9, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "480250", "v": {"clubs": [{"club_id": "15738", "games": 43, "number": 7, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "35870", "games": 4, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "40874", "games": 1, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53914", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "67207", "games": 8, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "87599", "games": 0, "number": null, "state": "UNKNOWN"}], "t": "2026-12-12"}}
 {"k": "480258", "v": {"clubs": [{"club_id": "15738", "games": 39, "number": 13, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "480274", "v": {"clubs": [{"club_id": "7658", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "480395", "v": {"clubs": [{"club_id": "13497", "games": 40, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-10"}}
 {"k": "480417", "v": {"clubs": [{"club_id": "3581", "games": 0, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22982", "games": 5, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "78275", "games": 1, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "480422", "v": {"clubs": [{"club_id": "22982", "games": 3, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -4223,6 +4310,7 @@
 {"k": "491840", "v": {"clubs": [{"club_id": "35870", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "491956", "v": {"clubs": [{"club_id": "16864", "games": 2, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21428", "games": 0, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "27851", "games": 10, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "32196", "games": 5, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37515", "games": 7, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "73100", "games": 9, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "492289", "v": {"clubs": [], "t": "2026-12-09"}}
+{"k": "492313", "v": {"clubs": [{"club_id": "7658", "games": 1, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23130", "games": 4, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "492489", "v": {"clubs": [{"club_id": "20901", "games": 1, "number": 12, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "21741", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28143", "games": 3, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "492634", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "492730", "v": {"clubs": [{"club_id": "22360", "games": 2, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "24750", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "28425", "games": 2, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -4384,6 +4472,7 @@
 {"k": "521174", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "521225", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "521234", "v": {"clubs": [], "t": "2026-12-09"}}
+{"k": "521339", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "521407", "v": {"clubs": [{"club_id": "3575", "games": 6, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "522131", "v": {"clubs": [{"club_id": "28266", "games": 11, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "45444", "games": 8, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "522204", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -4432,6 +4521,7 @@
 {"k": "529712", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "529885", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "530447", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "530737", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "530750", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "530851", "v": {"clubs": [{"club_id": "11947", "games": 5, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21100", "games": 7, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21426", "games": 2, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21746", "games": 9, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23133", "games": 22, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23243", "games": 13, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "530969", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -4471,6 +4561,7 @@
 {"k": "534304", "v": {"clubs": [{"club_id": "3433", "games": 2, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "32270", "games": 2, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "39276", "games": 2, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "534377", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "534398", "v": {"clubs": [{"club_id": "3614", "games": 6, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "534473", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "534701", "v": {"clubs": [{"club_id": "3509", "games": 3, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "535028", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "535029", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -4578,7 +4669,9 @@
 {"k": "545810", "v": {"clubs": [{"club_id": "3433", "games": 11, "number": 4, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "32270", "games": 16, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "100451", "games": 0, "number": null, "state": "UNKNOWN"}], "t": "2026-12-09"}}
 {"k": "54596", "v": {"clubs": [], "t": "2026-12-08"}}
 {"k": "546000", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "546033", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "546036", "v": {"clubs": [], "t": "2026-12-08"}}
+{"k": "546172", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "546530", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "546712", "v": {"clubs": [{"club_id": "3670", "games": 48, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "20902", "games": 9, "number": 7, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "43903", "games": 2, "number": 31, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "546880", "v": {"clubs": [{"club_id": "10831", "games": 22, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "10844", "games": 5, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23658", "games": 1, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25250", "games": 5, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "32850", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -4593,6 +4686,7 @@
 {"k": "548371", "v": {"clubs": [{"club_id": "13958", "games": 33, "number": 7, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "37475", "games": 15, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "54033", "games": 4, "number": 10, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "70426", "games": 16, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "80256", "games": 3, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "548467", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "548619", "v": {"clubs": [], "t": "2026-12-08"}}
+{"k": "548846", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "548937", "v": {"clubs": [{"club_id": "39118", "games": 4, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "549027", "v": {"clubs": [{"club_id": "16371", "games": 2, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16372", "games": 7, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 2, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16374", "games": 5, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23137", "games": 6, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31372", "games": 9, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "549183", "v": {"clubs": [], "t": "2026-12-09"}}
@@ -4603,6 +4697,7 @@
 {"k": "549597", "v": {"clubs": [{"club_id": "3700", "games": 3, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23657", "games": 13, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "74816", "games": 3, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "549612", "v": {"clubs": [{"club_id": "5676", "games": 1, "number": 43, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "39289", "games": 6, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "40463", "games": 3, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "40464", "games": 11, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "87597", "games": 2, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "549791", "v": {"clubs": [{"club_id": "6187", "games": 26, "number": 7, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
+{"k": "549943", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "550466", "v": {"clubs": [{"club_id": "3394", "games": 27, "number": 19, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "21361", "games": 6, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "27256", "games": 9, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "550549", "v": {"clubs": [{"club_id": "16371", "games": 6, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16372", "games": 18, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16374", "games": 9, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23137", "games": 14, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "550585", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -4615,6 +4710,7 @@
 {"k": "551981", "v": {"clubs": [{"club_id": "16371", "games": 1, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16372", "games": 5, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 6, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23137", "games": 8, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30503", "games": 5, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31372", "games": 13, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "552185", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "552231", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "552242", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "552373", "v": {"clubs": [{"club_id": "13957", "games": 36, "number": 17, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "36150", "games": 1, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "552471", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "552541", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -4625,6 +4721,7 @@
 {"k": "553062", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "553282", "v": {"clubs": [{"club_id": "3817", "games": 2, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "5709", "games": 3, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "5710", "games": 3, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9067", "games": 1, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17368", "games": 5, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17662", "games": 1, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "27300", "games": 1, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "553328", "v": {"clubs": [{"club_id": "16783", "games": 20, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20901", "games": 15, "number": 8, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "20902", "games": 8, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21741", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28076", "games": 1, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28143", "games": 6, "number": 8, "state": "RETIRED_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "553469", "v": {"clubs": [{"club_id": "3439", "games": 1, "number": 25, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "553513", "v": {"clubs": [{"club_id": "21100", "games": 3, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21746", "games": 1, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23133", "games": 6, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "553839", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "553842", "v": {"clubs": [{"club_id": "46607", "games": 2, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -4666,6 +4763,7 @@
 {"k": "560406", "v": {"clubs": [{"club_id": "10830", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "39283", "games": 1, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53866", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "560725", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "560761", "v": {"clubs": [{"club_id": "13957", "games": 44, "number": 18, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "36150", "games": 3, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "560903", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "560991", "v": {"clubs": [{"club_id": "14165", "games": 0, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "46156", "games": 3, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "560992", "v": {"clubs": [{"club_id": "14165", "games": 23, "number": 3, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "46156", "games": 4, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "561002", "v": {"clubs": [{"club_id": "14165", "games": 2, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "29295", "games": 3, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "46156", "games": 7, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
@@ -4766,6 +4864,7 @@
 {"k": "569755", "v": {"clubs": [{"club_id": "3575", "games": 0, "number": 24, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "570272", "v": {"clubs": [{"club_id": "3563", "games": 31, "number": 18, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "30418", "games": 3, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "33815", "games": 15, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-10"}}
 {"k": "570470", "v": {"clubs": [{"club_id": "52540", "games": 2, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "570582", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "570597", "v": {"clubs": [], "t": "2026-12-08"}}
 {"k": "571339", "v": {"clubs": [{"club_id": "5598", "games": 0, "number": 30, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "36037", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "571402", "v": {"clubs": [{"club_id": "14248", "games": 19, "number": 23, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "33539", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "78559", "games": 7, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
@@ -4790,6 +4889,7 @@
 {"k": "573981", "v": {"clubs": [{"club_id": "9568", "games": 12, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22585", "games": 3, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "574188", "v": {"clubs": [{"club_id": "34950", "games": 2, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "574352", "v": {"clubs": [{"club_id": "3585", "games": 18, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "41196", "games": 1, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "574904", "v": {"clubs": [{"club_id": "7658", "games": 10, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "575368", "v": {"clubs": [{"club_id": "3505", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11946", "games": 12, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28164", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "35707", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "575594", "v": {"clubs": [{"club_id": "3575", "games": 1, "number": 25, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34903", "games": 3, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "575610", "v": {"clubs": [{"club_id": "3815", "games": 25, "number": 18, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "32302", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "76818", "games": 1, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "95544", "games": 2, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
@@ -4811,6 +4911,7 @@
 {"k": "577881", "v": {"clubs": [{"club_id": "3670", "games": 63, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "49062", "games": 0, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "578421", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "578804", "v": {"clubs": [{"club_id": "11944", "games": 4, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
+{"k": "578872", "v": {"clubs": [{"club_id": "3439", "games": 1, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53818", "games": 8, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "578992", "v": {"clubs": [{"club_id": "3807", "games": 2, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "31200", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "32240", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "579124", "v": {"clubs": [{"club_id": "3806", "games": 2, "number": 28, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22984", "games": 3, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "579263", "v": {"clubs": [{"club_id": "3441", "games": 2, "number": 20, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "46770", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
@@ -4899,6 +5000,7 @@
 {"k": "591848", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "591916", "v": {"clubs": [{"club_id": "3375", "games": 1, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9567", "games": 8, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "12609", "games": 4, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20947", "games": 4, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "592358", "v": {"clubs": [], "t": "2026-12-09"}}
+{"k": "592373", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "592396", "v": {"clubs": [{"club_id": "3614", "games": 30, "number": 4, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "28137", "games": 6, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "32344", "games": 9, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34867", "games": 4, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "592400", "v": {"clubs": [{"club_id": "3614", "games": 3, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28137", "games": 3, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34867", "games": 1, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "592878", "v": {"clubs": [{"club_id": "3443", "games": 14, "number": 11, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "20791", "games": 3, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20792", "games": 12, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20796", "games": 26, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -4908,6 +5010,7 @@
 {"k": "593337", "v": {"clubs": [{"club_id": "3807", "games": 3, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28154", "games": 4, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "32240", "games": 11, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "32646", "games": 5, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "593349", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "593356", "v": {"clubs": [], "t": "2026-12-08"}}
+{"k": "593382", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "593412", "v": {"clubs": [{"club_id": "37630", "games": 2, "number": 29, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "593431", "v": {"clubs": [{"club_id": "34903", "games": 6, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37630", "games": 10, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53820", "games": 2, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "134572", "games": 1, "number": 26, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "593774", "v": {"clubs": [{"club_id": "37630", "games": 4, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -4978,6 +5081,7 @@
 {"k": "607225", "v": {"clubs": [{"club_id": "10844", "games": 3, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23101", "games": 6, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23658", "games": 10, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25250", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "607226", "v": {"clubs": [{"club_id": "9323", "games": 10, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "10831", "games": 5, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "10844", "games": 9, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23101", "games": 17, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23658", "games": 12, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "607249", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "608216", "v": {"clubs": [{"club_id": "3439", "games": 0, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "7658", "games": 7, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37018", "games": 2, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53818", "games": 3, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "608832", "v": {"clubs": [{"club_id": "3817", "games": 13, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "5709", "games": 9, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "5710", "games": 2, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "9067", "games": 1, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "60889", "v": {"clubs": [{"club_id": "3700", "games": 161, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23657", "games": 13, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "609887", "v": {"clubs": [{"club_id": "3433", "games": 3, "number": 22, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "23260", "games": 2, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30322", "games": 2, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31269", "games": 1, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -5002,16 +5106,19 @@
 {"k": "611912", "v": {"clubs": [{"club_id": "16868", "games": 0, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "612041", "v": {"clubs": [{"club_id": "3575", "games": 4, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "612065", "v": {"clubs": [], "t": "2026-12-09"}}
+{"k": "612162", "v": {"clubs": [{"club_id": "23130", "games": 2, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "612517", "v": {"clubs": [{"club_id": "9565", "games": 5, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21340", "games": 6, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22907", "games": 7, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30322", "games": 10, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53638", "games": 1, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "613040", "v": {"clubs": [{"club_id": "34903", "games": 0, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37630", "games": 1, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "613093", "v": {"clubs": [], "t": "2026-12-08"}}
 {"k": "613167", "v": {"clubs": [{"club_id": "15977", "games": 5, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "67932", "games": 1, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "113140", "games": 6, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "613190", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "613393", "v": {"clubs": [{"club_id": "11947", "games": 7, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21100", "games": 8, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21746", "games": 7, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23133", "games": 12, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "613725", "v": {"clubs": [{"club_id": "3381", "games": 40, "number": 16, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "613781", "v": {"clubs": [{"club_id": "9317", "games": 11, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22246", "games": 4, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "613873", "v": {"clubs": [{"club_id": "11940", "games": 6, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "102981", "games": 4, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "614030", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "614288", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "614328", "v": {"clubs": [{"club_id": "7658", "games": 4, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "614464", "v": {"clubs": [{"club_id": "11945", "games": 2, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21668", "games": 10, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21669", "games": 0, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
 {"k": "614524", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "614742", "v": {"clubs": [{"club_id": "34868", "games": 2, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -5086,6 +5193,7 @@
 {"k": "625718", "v": {"clubs": [{"club_id": "39289", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "625768", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "625838", "v": {"clubs": [{"club_id": "3509", "games": 0, "number": 23, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "3864", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "626110", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "626592", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "626854", "v": {"clubs": [{"club_id": "46607", "games": 2, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "627141", "v": {"clubs": [], "t": "2026-12-16"}}
@@ -5174,6 +5282,7 @@
 {"k": "638187", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "638188", "v": {"clubs": [{"club_id": "3816", "games": 1, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "638217", "v": {"clubs": [], "t": "2026-12-04"}}
+{"k": "638269", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "638385", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "638416", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "638535", "v": {"clubs": [{"club_id": "25511", "games": 8, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34950", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "38310", "games": 1, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "66879", "games": 5, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -5218,6 +5327,7 @@
 {"k": "643327", "v": {"clubs": [{"club_id": "34950", "games": 2, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "38310", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "76096", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "643750", "v": {"clubs": [{"club_id": "3816", "games": 0, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "45444", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "643925", "v": {"clubs": [{"club_id": "40464", "games": 2, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "87597", "games": 3, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "644204", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "644255", "v": {"clubs": [{"club_id": "16371", "games": 15, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16372", "games": 4, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 0, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23137", "games": 13, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30503", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31372", "games": 7, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "644401", "v": {"clubs": [{"club_id": "9565", "games": 4, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "644563", "v": {"clubs": [], "t": "2026-12-09"}}
@@ -5229,6 +5339,7 @@
 {"k": "645850", "v": {"clubs": [{"club_id": "25511", "games": 11, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34950", "games": 6, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "42665", "games": 0, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "66879", "games": 1, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "646189", "v": {"clubs": [{"club_id": "3443", "games": 18, "number": 18, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "20794", "games": 2, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20796", "games": 15, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "646353", "v": {"clubs": [{"club_id": "9565", "games": 1, "number": 22, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "21340", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22907", "games": 0, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "646432", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "646478", "v": {"clubs": [{"club_id": "3436", "games": 3, "number": 26, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16783", "games": 15, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "20902", "games": 6, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28143", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "646679", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "646701", "v": {"clubs": [{"club_id": "16340", "games": 8, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16341", "games": 3, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16342", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "39118", "games": 1, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -5497,6 +5608,7 @@
 {"k": "671145", "v": {"clubs": [], "t": "2026-12-08"}}
 {"k": "671292", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "671548", "v": {"clubs": [{"club_id": "3445", "games": 6, "number": 13, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "8771", "games": 9, "number": 18, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "21102", "games": 10, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22987", "games": 9, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25565", "games": 11, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25793", "games": 9, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34690", "games": 10, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "671572", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "671593", "v": {"clubs": [{"club_id": "3674", "games": 2, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "46122", "games": 4, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "671665", "v": {"clubs": [{"club_id": "34680", "games": 0, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
 {"k": "671669", "v": {"clubs": [{"club_id": "16374", "games": 4, "number": 18, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "34680", "games": 1, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -5511,6 +5623,7 @@
 {"k": "671959", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "672052", "v": {"clubs": [{"club_id": "3446", "games": 1, "number": 24, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11941", "games": 15, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21705", "games": 9, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "36178", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "672055", "v": {"clubs": [{"club_id": "16864", "games": 7, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "672202", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "672391", "v": {"clubs": [{"club_id": "3807", "games": 21, "number": 2, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "32646", "games": 0, "number": 26, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "672597", "v": {"clubs": [{"club_id": "3444", "games": 2, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31096", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "673382", "v": {"clubs": [{"club_id": "3444", "games": 1, "number": null, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "22981", "games": 2, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -5587,6 +5700,7 @@
 {"k": "68636", "v": {"clubs": [{"club_id": "15357", "games": 160, "number": 14, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "34658", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "115526", "games": 0, "number": null, "state": "UNKNOWN"}], "t": "2026-12-04"}}
 {"k": "686429", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "686462", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "686597", "v": {"clubs": [{"club_id": "7658", "games": 1, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23130", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "687529", "v": {"clubs": [{"club_id": "3584", "games": 7, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "687622", "v": {"clubs": [{"club_id": "3557", "games": 8, "number": 7, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "687630", "v": {"clubs": [{"club_id": "9315", "games": 2, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16338", "games": 8, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
@@ -5594,6 +5708,7 @@
 {"k": "688207", "v": {"clubs": [{"club_id": "11940", "games": 4, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "52540", "games": 9, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "688246", "v": {"clubs": [{"club_id": "16338", "games": 3, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
 {"k": "688620", "v": {"clubs": [{"club_id": "22998", "games": 4, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23140", "games": 8, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "56252", "games": 13, "number": 10, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "688684", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "688707", "v": {"clubs": [{"club_id": "3441", "games": 22, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "688779", "v": {"clubs": [{"club_id": "3505", "games": 5, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "689146", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -5606,6 +5721,7 @@
 {"k": "690737", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "690799", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "691356", "v": {"clubs": [{"club_id": "16817", "games": 3, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "691811", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "691841", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "691958", "v": {"clubs": [{"club_id": "19755", "games": 5, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "692020", "v": {"clubs": [], "t": "2026-12-09"}}
@@ -5730,6 +5846,7 @@
 {"k": "710899", "v": {"clubs": [{"club_id": "9534", "games": 2, "number": null, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "28155", "games": 3, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28436", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "710969", "v": {"clubs": [{"club_id": "3438", "games": 1, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "3446", "games": 16, "number": 9, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "9566", "games": 3, "number": 9, "state": "RETIRED_NATIONAL_PLAYER"}, {"club_id": "17383", "games": 14, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21136", "games": 2, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "33183", "games": 2, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "43925", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "711281", "v": {"clubs": [{"club_id": "34903", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "711337", "v": {"clubs": [{"club_id": "3439", "games": 2, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37018", "games": 2, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53818", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "711428", "v": {"clubs": [{"club_id": "3585", "games": 15, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "711517", "v": {"clubs": [{"club_id": "3505", "games": 3, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11946", "games": 8, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25514", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "34700", "games": 6, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "35707", "games": 2, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53846", "games": 4, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "711572", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -5782,6 +5899,7 @@
 {"k": "721227", "v": {"clubs": [{"club_id": "3376", "games": 1, "number": null, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "11947", "games": 12, "number": 7, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "21100", "games": 3, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21426", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21746", "games": 1, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "721782", "v": {"clubs": [], "t": "2026-12-12"}}
 {"k": "721825", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "722133", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "722365", "v": {"clubs": [{"club_id": "46770", "games": 5, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "722417", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "722739", "v": {"clubs": [{"club_id": "19758", "games": 3, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -5827,6 +5945,7 @@
 {"k": "727252", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "727480", "v": {"clubs": [{"club_id": "10933", "games": 15, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11944", "games": 4, "number": 17, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "16340", "games": 5, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16341", "games": 7, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34684", "games": 4, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "72772", "v": {"clubs": [{"club_id": "3300", "games": 4, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16371", "games": 3, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16372", "games": 3, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 3, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16374", "games": 17, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "727751", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "72776", "v": {"clubs": [{"club_id": "3585", "games": 21, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "16371", "games": 2, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 2, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23137", "games": 0, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "728221", "v": {"clubs": [{"club_id": "3437", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11940", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "52540", "games": 3, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "728262", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -5878,6 +5997,7 @@
 {"k": "735813", "v": {"clubs": [{"club_id": "10830", "games": 29, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "14162", "games": 43, "number": 3, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "23659", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53866", "games": 3, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "736005", "v": {"clubs": [{"club_id": "10830", "games": 20, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "14162", "games": 27, "number": 26, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53866", "games": 3, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "736545", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "736652", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "736752", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "736876", "v": {"clubs": [], "t": "2026-12-03"}}
 {"k": "737182", "v": {"clubs": [{"club_id": "34903", "games": 2, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -5920,6 +6040,7 @@
 {"k": "741685", "v": {"clubs": [{"club_id": "11940", "games": 3, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
 {"k": "741931", "v": {"clubs": [{"club_id": "16783", "games": 5, "number": 20, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "20902", "games": 1, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21741", "games": 4, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28076", "games": 4, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "741936", "v": {"clubs": [{"club_id": "15234", "games": 13, "number": 2, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "34771", "games": 4, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "742073", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "742095", "v": {"clubs": [], "t": "2026-12-08"}}
 {"k": "742163", "v": {"clubs": [{"club_id": "3509", "games": 2, "number": null, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "21103", "games": 8, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30136", "games": 1, "number": null, "state": "RETIRED_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "742297", "v": {"clubs": [{"club_id": "3505", "games": 2, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11946", "games": 11, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34700", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "35707", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -5938,6 +6059,7 @@
 {"k": "743532", "v": {"clubs": [{"club_id": "10844", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "743533", "v": {"clubs": [{"club_id": "10831", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "10844", "games": 7, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23101", "games": 1, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23658", "games": 2, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25250", "games": 1, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "743556", "v": {"clubs": [{"club_id": "16868", "games": 5, "number": 22, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "17622", "games": 3, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "27269", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "30136", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "743593", "v": {"clubs": [{"club_id": "7658", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "65623", "games": 3, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "743629", "v": {"clubs": [{"club_id": "8497", "games": 39, "number": 10, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "22977", "games": 18, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "48774", "games": 3, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "743864", "v": {"clubs": [{"club_id": "3563", "games": 7, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30418", "games": 2, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "33815", "games": 28, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "39292", "games": 0, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "113139", "games": 8, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "74421", "v": {"clubs": [{"club_id": "25508", "games": 3, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -6089,6 +6211,7 @@
 {"k": "796298", "v": {"clubs": [{"club_id": "21340", "games": 8, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22907", "games": 1, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23260", "games": 4, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31269", "games": 1, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53638", "games": 1, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "796429", "v": {"clubs": [{"club_id": "3505", "games": 0, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11946", "games": 10, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34700", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "796589", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "796796", "v": {"clubs": [{"club_id": "7658", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "796803", "v": {"clubs": [{"club_id": "3807", "games": 8, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "32240", "games": 14, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "32646", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "53859", "games": 4, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "796862", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "796865", "v": {"clubs": [{"club_id": "3499", "games": 3, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -6100,6 +6223,7 @@
 {"k": "797461", "v": {"clubs": [{"club_id": "16338", "games": 3, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
 {"k": "797572", "v": {"clubs": [{"club_id": "9566", "games": 11, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "17383", "games": 15, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21136", "games": 2, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21137", "games": 4, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "33183", "games": 1, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "797824", "v": {"clubs": [{"club_id": "3446", "games": 5, "number": 20, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "11941", "games": 8, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21705", "games": 3, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "798114", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "798925", "v": {"clubs": [{"club_id": "3674", "games": 10, "number": 13, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "46122", "games": 8, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53848", "games": 3, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "798927", "v": {"clubs": [{"club_id": "34868", "games": 2, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "799405", "v": {"clubs": [{"club_id": "28209", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34592", "games": 9, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -6178,6 +6302,7 @@
 {"k": "807925", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "807941", "v": {"clubs": [{"club_id": "9534", "games": 8, "number": 8, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "16817", "games": 5, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "808128", "v": {"clubs": [], "t": "2026-12-13"}}
+{"k": "808443", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "808452", "v": {"clubs": [{"club_id": "16868", "games": 3, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "808477", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "808578", "v": {"clubs": [], "t": "2026-12-09"}}
@@ -6192,6 +6317,7 @@
 {"k": "810909", "v": {"clubs": [{"club_id": "9323", "games": 1, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "10831", "games": 9, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23101", "games": 9, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23658", "games": 19, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "810971", "v": {"clubs": [{"club_id": "9534", "games": 0, "number": 14, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "811084", "v": {"clubs": [], "t": "2026-12-09"}}
+{"k": "811219", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "811430", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "811432", "v": {"clubs": [{"club_id": "19758", "games": 2, "number": 15, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "81173", "v": {"clubs": [{"club_id": "3262", "games": 0, "number": 22, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -6211,10 +6337,14 @@
 {"k": "814930", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "81532", "v": {"clubs": [{"club_id": "8497", "games": 168, "number": 5, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "22977", "games": 7, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25503", "games": 9, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-03"}}
 {"k": "815346", "v": {"clubs": [{"club_id": "3674", "games": 10, "number": 4, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "815384", "v": {"clubs": [{"club_id": "37018", "games": 0, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "81543", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "815430", "v": {"clubs": [{"club_id": "5676", "games": 0, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "815558", "v": {"clubs": [{"club_id": "3439", "games": 2, "number": 20, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "816060", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "816093", "v": {"clubs": [{"club_id": "19755", "games": 5, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "95964", "games": 4, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "816135", "v": {"clubs": [{"club_id": "7658", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
+{"k": "816144", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "816308", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "816572", "v": {"clubs": [{"club_id": "3701", "games": 3, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 3, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "816580", "v": {"clubs": [{"club_id": "3300", "games": 0, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16374", "games": 5, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -6255,6 +6385,7 @@
 {"k": "825592", "v": {"clubs": [{"club_id": "10844", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "825835", "v": {"clubs": [{"club_id": "16371", "games": 2, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16372", "games": 5, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 6, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16374", "games": 13, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "826103", "v": {"clubs": [{"club_id": "3445", "games": 5, "number": 24, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "8771", "games": 7, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "25793", "games": 0, "number": null, "state": "UNKNOWN"}], "t": "2026-12-12"}}
+{"k": "826278", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "826490", "v": {"clubs": [{"club_id": "16371", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23137", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30503", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31372", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "826527", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "826719", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -6425,6 +6556,7 @@
 {"k": "862272", "v": {"clubs": [{"club_id": "34658", "games": 1, "number": 18, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "34659", "games": 3, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "102372", "games": 3, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "862279", "v": {"clubs": [{"club_id": "34658", "games": 9, "number": 10, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "34659", "games": 4, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "36785", "games": 2, "number": 11, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "102372", "games": 2, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "862352", "v": {"clubs": [{"club_id": "36329", "games": 0, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "862574", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "862606", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "862628", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "862748", "v": {"clubs": [{"club_id": "9534", "games": 11, "number": 1, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "16817", "games": 3, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "19429", "games": 8, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22998", "games": 3, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23140", "games": 4, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -6495,6 +6627,7 @@
 {"k": "873679", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "873900", "v": {"clubs": [], "t": "2026-12-12"}}
 {"k": "873953", "v": {"clubs": [{"club_id": "15738", "games": 21, "number": 6, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "35870", "games": 12, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "40874", "games": 0, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
+{"k": "874223", "v": {"clubs": [{"club_id": "37018", "games": 0, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-17"}}
 {"k": "874237", "v": {"clubs": [{"club_id": "15738", "games": 11, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "35870", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "67207", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "874303", "v": {"clubs": [{"club_id": "38229", "games": 0, "number": null, "state": "UNKNOWN"}], "t": "2026-12-12"}}
 {"k": "874351", "v": {"clubs": [{"club_id": "15738", "games": 5, "number": 25, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
@@ -6514,8 +6647,10 @@
 {"k": "876174", "v": {"clubs": [{"club_id": "5129", "games": 26, "number": 24, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "876290", "v": {"clubs": [{"club_id": "34950", "games": 2, "number": 5, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "53812", "games": 0, "number": 20, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "876295", "v": {"clubs": [{"club_id": "22983", "games": 6, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28152", "games": 4, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "76096", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "876343", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "876400", "v": {"clubs": [{"club_id": "3376", "games": 1, "number": 25, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11947", "games": 5, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "21100", "games": 9, "number": 20, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "21426", "games": 13, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23133", "games": 5, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23243", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "876809", "v": {"clubs": [{"club_id": "3505", "games": 1, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "14666", "games": 1, "number": null, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "35707", "games": 4, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
+{"k": "876874", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "877124", "v": {"clubs": [{"club_id": "3394", "games": 6, "number": 2, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "21361", "games": 8, "number": 4, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "25727", "games": 3, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "27256", "games": 5, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28140", "games": 1, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "35746", "games": 3, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "877140", "v": {"clubs": [{"club_id": "16373", "games": 2, "number": 19, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16374", "games": 2, "number": 16, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "877234", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -6523,6 +6658,7 @@
 {"k": "877600", "v": {"clubs": [{"club_id": "14165", "games": 3, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "29295", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "46156", "games": 5, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "66874", "games": 5, "number": 23, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "877682", "v": {"clubs": [{"club_id": "15737", "games": 5, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "43853", "games": 3, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "64232", "games": 13, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "877683", "v": {"clubs": [{"club_id": "15737", "games": 1, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "27260", "games": 4, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "43853", "games": 3, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "64232", "games": 17, "number": 7, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "108253", "games": 3, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "877787", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "878045", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "878150", "v": {"clubs": [{"club_id": "9565", "games": 3, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "21340", "games": 8, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22907", "games": 3, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23260", "games": 8, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30322", "games": 1, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31269", "games": 3, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-16"}}
 {"k": "878164", "v": {"clubs": [], "t": "2026-12-13"}}
@@ -6857,6 +6993,7 @@
 {"k": "936234", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "936500", "v": {"clubs": [{"club_id": "19755", "games": 8, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "936536", "v": {"clubs": [{"club_id": "7658", "games": 1, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16372", "games": 3, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16373", "games": 2, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16374", "games": 1, "number": 19, "state": "RECENT_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
+{"k": "936544", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "936581", "v": {"clubs": [], "t": "2026-12-03"}}
 {"k": "936703", "v": {"clubs": [{"club_id": "3591", "games": 3, "number": 6, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "5872", "games": 9, "number": 6, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "34868", "games": 1, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "937072", "v": {"clubs": [{"club_id": "16337", "games": 4, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16338", "games": 9, "number": 2, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23219", "games": 5, "number": 14, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23282", "games": 2, "number": 17, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34903", "games": 2, "number": 16, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
@@ -6929,6 +7066,7 @@
 {"k": "949113", "v": {"clubs": [{"club_id": "3499", "games": 0, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "34870", "games": 2, "number": 13, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "37497", "games": 10, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
 {"k": "949179", "v": {"clubs": [{"club_id": "25249", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "949320", "v": {"clubs": [{"club_id": "3560", "games": 24, "number": 15, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-04"}}
+{"k": "949337", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "949854", "v": {"clubs": [{"club_id": "15737", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "64232", "games": 13, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "950031", "v": {"clubs": [{"club_id": "5676", "games": 16, "number": 11, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "40464", "games": 5, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "87597", "games": 6, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "950091", "v": {"clubs": [{"club_id": "9317", "games": 9, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22246", "games": 11, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "26469", "games": 13, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "39435", "games": 3, "number": 9, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -7019,6 +7157,7 @@
 {"k": "966946", "v": {"clubs": [{"club_id": "7689", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "28420", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "66786", "games": 1, "number": 31, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "967216", "v": {"clubs": [{"club_id": "5676", "games": 38, "number": 17, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "40464", "games": 22, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "87597", "games": 6, "number": 8, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "967319", "v": {"clubs": [{"club_id": "9565", "games": 3, "number": 17, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "21340", "games": 8, "number": 11, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "22907", "games": 10, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "31269", "games": 6, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-16"}}
+{"k": "967601", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "967976", "v": {"clubs": [{"club_id": "5147", "games": 6, "number": 24, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "53826", "games": 0, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "968430", "v": {"clubs": [{"club_id": "64231", "games": 1, "number": 20, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-10"}}
 {"k": "968485", "v": {"clubs": [{"club_id": "64231", "games": 4, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-10"}}
@@ -7089,6 +7228,7 @@
 {"k": "977739", "v": {"clubs": [], "t": "2026-12-08"}}
 {"k": "977877", "v": {"clubs": [{"club_id": "16337", "games": 3, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16338", "games": 10, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "23219", "games": 2, "number": 10, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-08"}}
 {"k": "978037", "v": {"clubs": [{"club_id": "37018", "games": 0, "number": 15, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "978150", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "978197", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "978485", "v": {"clubs": [{"club_id": "3434", "games": 2, "number": 27, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "22980", "games": 3, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "978949", "v": {"clubs": [{"club_id": "28266", "games": 5, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "45444", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "94747", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
@@ -7124,6 +7264,7 @@
 {"k": "982267", "v": {"clubs": [{"club_id": "3441", "games": 11, "number": null, "state": "CURRENT_NATIONAL_PLAYER"}], "t": "2026-12-12"}}
 {"k": "982393", "v": {"clubs": [{"club_id": "23658", "games": 3, "number": 3, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "982403", "v": {"clubs": [{"club_id": "37524", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "982617", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "98262", "v": {"clubs": [], "t": "2026-12-13"}}
 {"k": "982633", "v": {"clubs": [{"club_id": "52540", "games": 13, "number": 1, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "53819", "games": 1, "number": 12, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
 {"k": "982863", "v": {"clubs": [{"club_id": "23658", "games": 4, "number": 18, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
@@ -7157,6 +7298,7 @@
 {"k": "986794", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "987074", "v": {"clubs": [{"club_id": "3864", "games": 6, "number": 16, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "24966", "games": 1, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "26181", "games": 10, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30329", "games": 3, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "30431", "games": 10, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34693", "games": 1, "number": 7, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "46496", "games": 0, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "987355", "v": {"clubs": [{"club_id": "10933", "games": 11, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "11944", "games": 1, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16340", "games": 3, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "16341", "games": 12, "number": 5, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "34684", "games": 2, "number": 5, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "39118", "games": 3, "number": 4, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-13"}}
+{"k": "987568", "v": {"clubs": [], "t": "2026-12-17"}}
 {"k": "987672", "v": {"clubs": [{"club_id": "11953", "games": 4, "number": 8, "state": "RECENT_NATIONAL_PLAYER"}, {"club_id": "16267", "games": 6, "number": 23, "state": "CURRENT_NATIONAL_PLAYER"}, {"club_id": "26101", "games": 14, "number": 21, "state": "FORMER_NATIONAL_PLAYER"}, {"club_id": "34415", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "40099", "games": 0, "number": null, "state": "UNKNOWN"}, {"club_id": "51304", "games": 2, "number": null, "state": "FORMER_NATIONAL_PLAYER"}], "t": "2026-12-09"}}
 {"k": "988112", "v": {"clubs": [], "t": "2026-12-09"}}
 {"k": "988242", "v": {"clubs": [], "t": "2026-12-09"}}

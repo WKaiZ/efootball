@@ -56,6 +56,7 @@ STATS = {"tm_id_searches": 0, "tm_scrapes": 0, "tm_club_fetches": 0, "tm_quick_s
 HISTORY_URL = jf_tm.TMAPI_BASE + "/transfer/history/player/{pid}"
 ROSTER_HOW = "Transfermarkt national squad"
 ROSTER_NAME_HEIGHT = 3
+OVERRIDE_AGE_GAP = 10
 TWIN_HOW = "twin of card"
 TRUSTED_HOW = ("manual override", "get_transfermarkt_id", "pes.db", "quick search", "name+club web search",
                "ESPN search", "Transfermarkt squad page", ROSTER_HOW, TWIN_HOW)
@@ -193,6 +194,13 @@ def resolve_override(country, card, names):
         if o:
             return o["player_id"], f"manual override (jersey_fetch) for '{n}'"
     return None, None
+
+
+def _unless_overridden(country, card, hit):
+    o = get_manual_override(country, card["name"], position=card["pos"])
+    if hit and o and str(o["player_id"]) != str(hit.get("tm_id") or ""):
+        return None
+    return hit
 
 
 def no_page_entry(country, card):
@@ -880,6 +888,22 @@ def _strong_name(names, tm_name):
     return _name_fits(names, tm_name, True) and not _initial_only(names, tm_name)
 
 
+def _surname_clash(names, pid, tm_name):
+    if len(cardfetch.norm(tm_name).split()) < 2:
+        return False
+    multi = [w for w in (cardfetch.norm(n).split() for n in names) if len(w) > 1]
+    if not multi:
+        return False
+    words = set(cardfetch.norm(tm_name).split())
+    if all(not set(w[1:]) & words for w in multi):
+        try:
+            full = (tm_profile_sync(pid) or {}).get("full_name")
+        except ClubLookupFailed:
+            return False
+        words |= set(cardfetch.norm(full or "").split())
+    return all(not set(w[1:]) & words for w in multi)
+
+
 def pesdb_candidates(conn, names, label):
     wanted = set(names)
     out = []
@@ -924,6 +948,11 @@ async def override_namesake(session, card, pid):
         return f"position conflict: the card is {card['pos']}, Transfermarkt {pid} is {known_position(pid)}"
     if club_ok is False and (age_ok is False or (gap or 0) > ROSTER_NAME_HEIGHT):
         return f"identity mismatch ({pid}): manual override belongs to a namesake: {facts}; {club_ev}"
+    if club_ok is not True and age_ok is False:
+        age = card_identity(card)[0]
+        tm_age = (cached_tm_club(pid) or {}).get("age")
+        if None not in (age, tm_age) and abs(int(age) - int(tm_age)) > OVERRIDE_AGE_GAP:
+            return f"identity mismatch ({pid}): manual override belongs to a namesake: {facts}; {club_ev}"
     return None
 
 
@@ -1077,6 +1106,10 @@ async def _pick_hit(card, club, fits, strict, rejected, names=None, label=None, 
         if not cached_tm_club(r["pid"]):
             _save_club(r["pid"], r["club"], {"name": r["name"]})
         strong = _strong_name(names, r["name"])
+        if not strict and not strong and await asyncio.to_thread(_surname_clash, names, r["pid"], r["name"]):
+            rejected[r["pid"]] = (f"identity mismatch: {r['name']}, {r['club'] or 'unknown'} ({r['pid']}): "
+                                  f"shares only a given name with '{names[0]}', no surname in common")
+            continue
         j = await asyncio.to_thread(judge, card, club, r["pid"], r["club"], strong, False)
         if j["ok"]:
             passed.append((r, j))
@@ -1789,7 +1822,7 @@ async def _tm_id_for_card(session, country, card, extra_names=()):
     page = no_page_entry(country, card)
     if page:
         return None, page["note"]
-    hit = load_entry(cid)
+    hit = _unless_overridden(country, card, load_entry(cid))
     retry = {}
     if hit and hit.get("nation") == country and _entry_valid(hit):
         if hit.get("tm_id"):
@@ -1917,7 +1950,7 @@ def cached_result(country, card):
     page = no_page_entry(country, card)
     if page:
         return _result(page, [], cached=True)
-    hit = load_entry(cid)
+    hit = _unless_overridden(country, card, load_entry(cid))
     if not hit or hit.get("nation") != country or not _entry_valid(hit):
         return None
     if migrate_nation_reject(hit, label) or _needs_reverify(hit):
@@ -1950,7 +1983,7 @@ async def _check_card(session, country, card, refresh=False):
         STATS["run_memo_hits"] += 1
         entry = RUN_MISSES[(country, cid)]
         return _result(entry, [], cached=True, transient=entry.get("status") is None)
-    hit = load_entry(cid)
+    hit = _unless_overridden(country, card, load_entry(cid))
     retry = {}
     if hit and hit.get("nation") == country and not refresh and _entry_valid(hit):
         moved = migrate_nation_reject(hit, label)

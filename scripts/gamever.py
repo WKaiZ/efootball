@@ -1,12 +1,13 @@
 import os
 import re
 import time
-from datetime import date
+from datetime import date, datetime, timedelta
 
 import cachedb
 
 UPDATES_URL = "https://pesdb.net/efootball/updates/"
 CHECK_MINUTES = float(os.environ.get("EFOOTBALL_PESDB_VERSION_CHECK_MINUTES", "60"))
+REFRESH_WEEKDAY = 3
 NS = "pesdb_version"
 _memo = {}
 
@@ -83,7 +84,15 @@ def entry_version(entry):
     return _version_before(day) if day else None
 
 
+def weekly_cutoff(now=None):
+    today = date.fromtimestamp(time.time() if now is None else now)
+    day = today - timedelta(days=(today.weekday() - REFRESH_WEEKDAY) % 7)
+    return datetime.combine(day, datetime.min.time()).timestamp()
+
+
 def list_fresh(entry, fallback_seconds):
+    if entry.get("fetched_at", 0) < weekly_cutoff():
+        return False
     cur = current()
     if not cur:
         return time.time() - entry.get("fetched_at", 0) < fallback_seconds

@@ -10,7 +10,7 @@ from efootball_build import card_key, norm as _norm
 from standard.cards import current_cards, efhub_rating, main_position, positions_change, split_csv
 from standard.data import file_names, load_aliases, load_card_cache, load_standard_rows, set_player_name
 from standard.matching import (
-    age_refused, approx_check, club_check, identity_gate, match_card, pick_new_name, row_player, settle_by_club
+    approx_check, club_check, identity_gate, identity_refused, match_card, pick_new_name, row_player, settle_by_club
 )
 
 
@@ -263,19 +263,19 @@ def _plan_row_by_name(country, row, cache, aliases, lists, shared=(), claimed=fr
             back = hit if cached_conflict else None
             found = match_card(cards, q, pos, rating)
             if not found.get("card"):
-                aged = age_refused(country, row, found.get("cards") or [])
+                aged = identity_refused(country, row, found.get("cards") or [], (query,))
                 if not aged:
                     break
                 for c, ev in aged:
-                    conflicts.append(f"#{c['id']} ({where}, '{c['name']}') refused, the ages conflict: {ev}")
+                    conflicts.append(f"#{c['id']} ({where}, '{c['name']}') refused, identity conflict: {ev}")
                     refused.add(c["id"])
                 cards = [c for c in cards if c["id"] not in refused]
                 continue
             card = found["card"]
             where_how = f"{where}, {found['how']} '{card['name']}'"
-            verdict, ev = identity_gate(country, row, card)
+            verdict, ev = identity_gate(country, row, card, (query,))
             if verdict == "conflict":
-                conflicts.append(f"#{card['id']} ({where_how}) refused, the ages conflict: {ev}")
+                conflicts.append(f"#{card['id']} ({where_how}) refused, identity conflict: {ev}")
                 refused.add(card["id"])
                 cards = [c for c in cards if c["id"] not in refused]
                 continue

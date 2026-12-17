@@ -89,6 +89,16 @@ MANUAL_ID_OVERRIDES = {
         "danilo santos": {"player_id": "808509", "preserve_name": True},
         "serginho": {"player_id": "5819", "preserve_name": True},
         "weverton": {"player_id": "69400", "preserve_name": True},
+        "richard": {"player_id": "530737", "preserve_name": True},
+        "luan santos": {"player_id": "574904", "preserve_name": True},
+        "kelvi": {"player_id": "740491", "preserve_name": True},
+        "gerson": {
+            "DMF": {"player_id": "105436", "preserve_name": True},
+        },
+        "vitor figueiredo": {"player_id": "1004736", "preserve_name": True},
+        "dudu": {"player_id": "691811", "preserve_name": True},
+        "gustavo henrique": {"player_id": "1101124", "preserve_name": True},
+        "rodrigues": {"player_id": "445101", "preserve_name": True},
     },
     "bulgaria": {
         "stanislav ivanov": {"player_id": "412537", "preserve_name": True},
@@ -146,6 +156,7 @@ MANUAL_ID_OVERRIDES = {
     },
     "ecuador": {
         "joao ortiz": {"player_id": "348630", "preserve_name": True},
+        "jairon grueso": {"player_id": None, "espn_id": "419749"},
     },
     "ir-iran": {
         "mehdi shiri": {"player_id": "280298", "preserve_name": True},
@@ -179,6 +190,14 @@ MANUAL_ID_OVERRIDES = {
             "GK": {"player_id": "100379", "preserve_name": True},
         },
         "sebastian gomez": {"player_id": "570522", "preserve_name": True},
+        "felipe ordonez": {"player_id": "963699", "preserve_name": True},
+        "luis vasquez": {"player_id": "684544", "preserve_name": True},
+        "emanuel betancur": {"player_id": "1572184", "preserve_name": True},
+        "andres gonzalez": {"player_id": None, "espn_id": "3103156"},
+        "antonio perlaza": {"player_id": None, "espn_id": "3144126"},
+        "arnol agualimpia": {"player_id": None, "espn_id": "3102823"},
+        "esteban valencia": {"player_id": None, "espn_id": "3102822"},
+        "juan hurtado": {"player_id": None, "espn_id": "273387"},
     },
     "senegal": {
         "pape fall": {"player_id": "1176295", "preserve_name": True},

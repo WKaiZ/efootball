@@ -134,21 +134,33 @@ def approx_check(country, row, card):
     return j["ok"], j["age"], f"{j['ev']} (TM {pid})"
 
 
-def identity_gate(country, row, card):
-    ok, age_ok, ev = approx_check(country, row, card)
-    if age_ok is False:
+def identity_gate(country, row, card, names=()):
+    pid, tm = row_club(country, row)
+    if not pid:
+        return "unresolved", "row has no Transfermarkt id in pes.db; identity not checked"
+    j = standard_numbers.judge(card, known_club(card) or "", pid, tm)
+    ev = f"{j['ev']} (TM {pid})"
+    if _refused(j, _same_name(card, row, names)):
         return "conflict", ev
-    return ("ok" if ok else "unresolved"), ev
+    return ("ok" if j["ok"] else "unresolved"), ev
 
 
-def age_refused(country, row, cards):
+def _same_name(card, row, names):
+    return _norm(card["name"]) in {_norm(n) for n in (row["name"], *names) if n}
+
+
+def _refused(j, same_name=False):
+    return j["ok"] is False or j["age"] is False or (bool(j["tie"]) and not same_name)
+
+
+def identity_refused(country, row, cards, names=()):
     pid, tm = row_club(country, row)
     if not pid:
         return []
     out = []
     for c in cards:
         j = standard_numbers.judge(c, known_club(c) or "", pid, tm, record=False)
-        if j["age"] is False:
+        if _refused(j, _same_name(c, row, names)):
             out.append((c, f"{j['ev']} (TM {pid})"))
     return out
 
