@@ -113,7 +113,7 @@ def patch_site(country, name, pos, card_type, rating, url):
                 continue
             for row in p["rows"]:
                 if same(row[0], row[2], row[1]):
-                    row[-1] = url
+                    row[-2] = url
                     patched += 1
         write_json(PLAYERS, players, compact=True)
     return patched

@@ -31,7 +31,7 @@ Florian Wirtz, LMF, 96.96, True, Highlight, [LMF, AMF, RWF], [LWF, RMF, CMF, CF,
 David Raum, LMF, 93.96, False, Highlight, [LMF, LB], [LWF]
 Serge Gnabry, LMF, 92.94, False, Highlight, [LWF, RWF, LMF, RMF], [CF, SS, AMF, CMF]
 Lothar Matthäus, CMF, 99.60, False, Epic, [DMF, CMF, CB], [AMF]
-Felix Nmecha, CMF, 96.78, True, Highlight, [DMF, CMF], [AMF]
+Felix Nmecha, CMF, 96.78, True, Showtime, [DMF, CMF], [AMF]
 Assan Ouédraogo, CMF, 94.02, False, Highlight, [AMF, CMF], [LMF, SS, DMF]
 Leon Goretzka, CMF, 94.00, False, Highlight, [AMF, CMF, DMF], [CB]
 Pascal Groß, CMF, 93.89, False, Highlight, [AMF, CMF, DMF, RMF, RB], []

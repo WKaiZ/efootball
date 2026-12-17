@@ -24811,13 +24811,12 @@
    "rating": "99.05"
   },
   "italy|pio esposito|CF|Highlight|95": {
-   "asof": "2026-10-08",
-   "id": "105890808235204",
+   "id": "52905138881732",
+   "type": "Trending",
+   "ovr": 94,
    "max": 95,
-   "ovr": 82,
    "status": "confirmed",
-   "t": "2026-11-23",
-   "type": "Highlight",
+   "t": "2026-12-17",
    "rating": "95.22"
   },
   "italy|raoul bellanova|RB|Highlight|94": {
