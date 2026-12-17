@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 11:14 UTC",
+ "updated": "2026-12-17 22:19 UTC",
  "source": "https://github.com/WKaiZ/efootball",
  "countries": [
   {
@@ -4117,7 +4117,7 @@
      "tenureRank": 0,
      "callups": 1,
      "joined": "2026-12-12",
-     "img": "https://images.fotmob.com/image_resources/playerimages/938297.png",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/515744-1753530814.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/515744",
      "card": "https://efimg.com/efootballhub22/images/player_cards/16917819_l.png"
     }
@@ -9959,7 +9959,7 @@
      "tenureRank": 0,
      "callups": 1,
      "joined": "2026-12-12",
-     "img": "https://images.fotmob.com/image_resources/playerimages/736082.png",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/429978-1767553763.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/429978",
      "card": "https://efimg.com/efootballhub22/images/player_cards/84059801_l.png"
     },
@@ -9977,7 +9977,7 @@
      "tenureRank": 0,
      "callups": 1,
      "joined": "2026-12-12",
-     "img": "https://images.fotmob.com/image_resources/playerimages/854041.png",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/513273-1727340005.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/513273",
      "card": "https://efimg.com/efootballhub22/images/player_cards/178841_l.png"
     },
@@ -9995,7 +9995,7 @@
      "tenureRank": 0,
      "callups": 1,
      "joined": "2026-12-12",
-     "img": "https://images.fotmob.com/image_resources/playerimages/1034033.png",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/661585-1767556989.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/661585",
      "card": "https://efimg.com/efootballhub22/images/player_cards/178831_l.png"
     },
@@ -10031,7 +10031,7 @@
      "tenureRank": 0,
      "callups": 1,
      "joined": "2026-12-12",
-     "img": "https://images.fotmob.com/image_resources/playerimages/1693148.png",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/1175279-1767556395.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1175279",
      "card": "https://efimg.com/efootballhub22/images/player_cards/179553_l.png"
     },
@@ -10049,7 +10049,7 @@
      "tenureRank": 0,
      "callups": 1,
      "joined": "2026-12-12",
-     "img": "https://images.fotmob.com/image_resources/playerimages/1371208.png",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/1021809-1727340147.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1021809",
      "card": "https://efimg.com/efootballhub22/images/player_cards/84059803_l.png"
     },
@@ -11255,19 +11255,19 @@
      "squad": "third",
      "section": "substitutes",
      "slot": "DMF",
-     "name": "Gerson",
+     "name": "Andreas Pereira",
      "pos": "CMF",
-     "rating": 76.67,
-     "number": 19,
-     "card_type": "Standard",
-     "since": "2026-12-13",
-     "days": 4,
+     "rating": 93.34,
+     "number": 24,
+     "card_type": "Highlight",
+     "since": "2026-12-17",
+     "days": 0,
      "tenureRank": 0,
-     "callups": 3,
+     "callups": 5,
      "joined": "2026-12-13",
-     "img": "https://images.fotmob.com/image_resources/playerimages/580604.png",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/341705",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/104527_l.png"
+     "img": "https://img.a.transfermarkt.technology/portrait/big/203394-1659355525.jpg",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/203394",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/53984249354285_l.png"
     },
     {
      "squad": "third",
@@ -11309,19 +11309,19 @@
      "squad": "third",
      "section": "substitutes",
      "slot": "CB",
-     "name": "David Luiz",
+     "name": "Jair Cunha",
      "pos": "CB",
-     "rating": 74.69,
+     "rating": 73.5,
      "number": 4,
      "card_type": "Standard",
-     "since": "2026-12-08",
-     "days": 9,
+     "since": "2026-12-17",
+     "days": 0,
      "tenureRank": 0,
      "callups": 1,
-     "joined": "2026-12-08",
-     "img": "https://img.a.transfermarkt.technology/portrait/big/46741-1758220529.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/46741",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/35207_l.png"
+     "joined": "2026-12-17",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/984096-1770845001.jpg",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/984096",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/153432_l.png"
     },
     {
      "squad": "third",
@@ -11453,19 +11453,19 @@
      "squad": "fourth",
      "section": "starters",
      "slot": "CMF",
-     "name": "Andreas Pereira",
-     "pos": "CMF",
-     "rating": 93.34,
-     "number": 24,
-     "card_type": "Highlight",
-     "since": "2026-12-13",
-     "days": 4,
+     "name": "Zé Roberto",
+     "pos": "LMF",
+     "rating": 97.1,
+     "number": 17,
+     "card_type": "Epic",
+     "since": "2026-12-17",
+     "days": 0,
      "tenureRank": 0,
-     "callups": 5,
-     "joined": "2026-12-13",
-     "img": "https://img.a.transfermarkt.technology/portrait/big/203394-1659355525.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/203394",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/53984249354285_l.png"
+     "callups": 6,
+     "joined": "2026-12-17",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/89-1419351240.jpg",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/89",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/88033407796838_l.png"
     },
     {
      "squad": "fourth",
@@ -11668,24 +11668,6 @@
     {
      "squad": "fourth",
      "section": "substitutes",
-     "slot": "DMF",
-     "name": "Fabinho",
-     "pos": "DMF",
-     "rating": 77.35,
-     "number": 17,
-     "card_type": "Standard",
-     "since": "2026-12-13",
-     "days": 4,
-     "tenureRank": 0,
-     "callups": 2,
-     "joined": "2026-12-13",
-     "img": "https://img.a.transfermarkt.technology/portrait/big/225693-1703282636.png",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/225693",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/63607_l.png"
-    },
-    {
-     "squad": "fourth",
-     "section": "substitutes",
      "slot": "LB",
      "name": "Mauro Júnior",
      "pos": "LB",
@@ -11705,6 +11687,24 @@
      "squad": "fourth",
      "section": "substitutes",
      "slot": "CB",
+     "name": "Danilo",
+     "pos": "CB",
+     "rating": 78.01,
+     "number": 22,
+     "card_type": "Standard",
+     "since": "2026-12-17",
+     "days": 0,
+     "tenureRank": 0,
+     "callups": 3,
+     "joined": "2026-11-01",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/145707-1663577215.jpg",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/145707",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/43989_l.png"
+    },
+    {
+     "squad": "fourth",
+     "section": "substitutes",
+     "slot": "CB",
      "name": "Diego Carlos",
      "pos": "CB",
      "rating": 76.42,
@@ -11718,24 +11718,6 @@
      "img": "https://img.a.transfermarkt.technology/portrait/big/329145-1737106245.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/329145",
      "card": "https://efimg.com/efootballhub22/images/player_cards/103268_l.png"
-    },
-    {
-     "squad": "fourth",
-     "section": "substitutes",
-     "slot": "CB",
-     "name": "Lucas Veríssimo",
-     "pos": "CB",
-     "rating": 75.98,
-     "number": 22,
-     "card_type": "Standard",
-     "since": "2026-12-13",
-     "days": 4,
-     "tenureRank": 0,
-     "callups": 1,
-     "joined": "2026-12-13",
-     "img": "https://img.a.transfermarkt.technology/portrait/big/411662-1762278206.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/411662",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/110681_l.png"
     },
     {
      "squad": "fourth",
@@ -11790,9 +11772,41 @@
      "img": "https://img.a.transfermarkt.technology/portrait/big/432895-1668696996.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/432895",
      "card": "https://efimg.com/efootballhub22/images/player_cards/106755707220784_l.png"
+    },
+    {
+     "squad": "fourth",
+     "section": "wildcard",
+     "slot": "WILD",
+     "name": "Ederson Moraes",
+     "pos": "GK",
+     "rating": 78.44,
+     "number": 1,
+     "card_type": "Standard",
+     "since": "2026-12-17",
+     "days": 0,
+     "tenureRank": 0,
+     "callups": 1,
+     "joined": "2026-12-13",
+     "img": null,
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/238223",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/46815_l.png"
     }
    ],
    "dropouts": [
+    {
+     "name": "Fabinho",
+     "pos": "DMF",
+     "rating": 77.35,
+     "number": 17,
+     "squad": "fourth",
+     "section": "substitutes",
+     "since": "2026-12-13",
+     "dropped": "2026-12-17",
+     "days": 4,
+     "callups": 2,
+     "img": "https://img.a.transfermarkt.technology/portrait/big/225693-1703282636.png",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/225693"
+    },
     {
      "name": "Gabriel Martinelli",
      "pos": "LWF",
@@ -11808,18 +11822,18 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/655488"
     },
     {
-     "name": "Zé Roberto",
-     "pos": "LMF",
-     "rating": 97.1,
-     "number": 9,
-     "squad": "second",
-     "section": "wildcard",
-     "since": "2026-12-09",
-     "dropped": "2026-12-10",
-     "days": 1,
-     "callups": 5,
-     "img": "https://img.a.transfermarkt.technology/portrait/big/89-1419351240.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/89"
+     "name": "Lucas Veríssimo",
+     "pos": "CB",
+     "rating": 75.98,
+     "number": 22,
+     "squad": "fourth",
+     "section": "substitutes",
+     "since": "2026-12-13",
+     "dropped": "2026-12-17",
+     "days": 4,
+     "callups": 1,
+     "img": "https://img.a.transfermarkt.technology/portrait/big/411662-1762278206.jpg",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/411662"
     },
     {
      "name": "Antony",
@@ -11836,6 +11850,20 @@
      "tm": "https://www.transfermarkt.com/x/profil/spieler/602105"
     },
     {
+     "name": "Paulo Henrique",
+     "pos": "RB",
+     "rating": 75.41,
+     "number": 25,
+     "squad": "second",
+     "section": "substitutes",
+     "since": "2026-08-27",
+     "dropped": "2026-09-03",
+     "days": 7,
+     "callups": 1,
+     "img": "https://img.a.transfermarkt.technology/portrait/big/412594-1759761629.jpg",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/412594"
+    },
+    {
      "name": "Pepe",
      "pos": "AMF",
      "rating": 94.19,
@@ -11848,6 +11876,20 @@
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/520662-1758830033.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/520662"
+    },
+    {
+     "name": "Caio Henrique",
+     "pos": "LB",
+     "rating": 94.42,
+     "number": 16,
+     "squad": "first",
+     "section": "substitutes",
+     "since": "2026-03-22",
+     "dropped": "2026-04-30",
+     "days": 39,
+     "callups": 1,
+     "img": "https://img.a.transfermarkt.technology/portrait/big/420064-1614091193.jpg",
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/420064"
     }
    ],
    "vacant": {}
@@ -42789,7 +42831,7 @@
      "tenureRank": 0,
      "callups": 2,
      "joined": "2026-12-12",
-     "img": "https://images.fotmob.com/image_resources/playerimages/877275.png",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/535744-1730810042.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/535744",
      "card": "https://efimg.com/efootballhub22/images/player_cards/16900569_l.png"
     },
@@ -92383,7 +92425,7 @@
      "tenureRank": 0,
      "callups": 1,
      "joined": "2026-12-10",
-     "img": "https://images.fotmob.com/image_resources/playerimages/770245.png",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/451115-1745496708.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/451115",
      "card": "https://efimg.com/efootballhub22/images/player_cards/122655_l.png"
     },
@@ -92437,7 +92479,7 @@
      "tenureRank": 0,
      "callups": 1,
      "joined": "2026-12-10",
-     "img": "https://images.fotmob.com/image_resources/playerimages/1132522.png",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/500289-1745331737.png",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/500289",
      "card": "https://efimg.com/efootballhub22/images/player_cards/16912953_l.png"
     },
@@ -95078,7 +95120,7 @@
      "tenureRank": 0,
      "callups": 1,
      "joined": "2026-12-10",
-     "img": null,
+     "img": "https://img.a.transfermarkt.technology/portrait/big/1072324-1722279049.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1072324",
      "card": "https://efimg.com/efootballhub22/images/player_cards/173783_l.png"
     },
@@ -95150,7 +95192,7 @@
      "tenureRank": 0,
      "callups": 1,
      "joined": "2026-12-10",
-     "img": "https://images.fotmob.com/image_resources/playerimages/1807301.png",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/1134304-1752133481.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/1134304",
      "card": "https://efimg.com/efootballhub22/images/player_cards/178093_l.png"
     },
@@ -95258,7 +95300,7 @@
      "tenureRank": 0,
      "callups": 1,
      "joined": "2026-12-10",
-     "img": "https://images.fotmob.com/image_resources/playerimages/846712.png",
+     "img": "https://img.a.transfermarkt.technology/portrait/big/496329-1772787639.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/496329",
      "card": "https://efimg.com/efootballhub22/images/player_cards/84059866_l.png"
     },
