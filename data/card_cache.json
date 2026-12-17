@@ -3779,6 +3779,16 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
+  "belgium|leandro trossard|RMF|Highlight|94": {
+   "id": "105867454305172",
+   "type": "Highlight",
+   "ovr": 81,
+   "max": 94,
+   "rating": "94.02",
+   "status": "likely",
+   "t": "2026-12-17",
+   "asof": "2026-12-16"
+  },
   "belgium|lois openda|CF|Highlight|95": {
    "asof": "2026-10-22",
    "id": "105896176904634",
@@ -8025,15 +8035,6 @@
    "ovr": 70,
    "max": 70,
    "rating": "70.88",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
-  "cameroon|mahamadou nagida|LB|Standard|68": {
-   "id": "165849",
-   "type": "Standard",
-   "ovr": 68,
-   "max": 68,
-   "rating": "68.54",
    "status": "confirmed",
    "t": "2026-12-09"
   },
@@ -15907,6 +15908,16 @@
    "type": "Trending",
    "rating": "93.95"
   },
+  "england|jack grealish|LWF|Highlight|93": {
+   "id": "105720888527611",
+   "type": "Highlight",
+   "ovr": 82,
+   "max": 95,
+   "rating": "93.16",
+   "status": "likely",
+   "t": "2026-12-17",
+   "asof": "2026-12-16"
+  },
   "england|jack wilshere|CMF|EpicBigTime|": {
    "asof": "2026-03-19",
    "id": "88033407833794",
@@ -16228,15 +16239,6 @@
    "t": "2026-11-23",
    "type": "Trending",
    "rating": "95.41"
-  },
-  "england|marcus rashford|LWF|Standard|78": {
-   "id": "110638",
-   "type": "Standard",
-   "ovr": 78,
-   "max": 90,
-   "rating": "78.13",
-   "status": "confirmed",
-   "t": "2026-12-13"
   },
   "england|mason greenwood|RWF|Standard|79": {
    "id": "126300",
@@ -17518,14 +17520,14 @@
    "rating": "93.81"
   },
   "france|florian thauvin|RWF|Highlight|94": {
-   "asof": "2026-03-18",
    "id": "105785312982423",
-   "max": 94,
-   "ovr": 80,
-   "status": "confirmed",
-   "t": "2026-11-23",
    "type": "Highlight",
-   "rating": "94.33"
+   "ovr": 80,
+   "max": 94,
+   "rating": "94.99",
+   "status": "confirmed",
+   "t": "2026-12-17",
+   "asof": "2026-12-16"
   },
   "france|florian thauvin|SS|Highlight|93": {
    "asof": "2026-05-29",
@@ -17625,15 +17627,15 @@
    "status": "confirmed",
    "t": "2026-12-13"
   },
-  "france|jean-philippe mateta|CF|Highlight|95": {
-   "asof": "2026-07-09",
-   "id": "105858595930001",
-   "max": null,
-   "ovr": null,
-   "status": "confirmed",
-   "t": "2026-11-22",
-   "type": "Pinned",
-   "rating": "95.13"
+  "france|jean-philippe mateta|CF|Highlight|94": {
+   "id": "105872286138257",
+   "type": "Highlight",
+   "ovr": 82,
+   "max": 95,
+   "rating": "94.99",
+   "status": "likely",
+   "t": "2026-12-17",
+   "asof": "2026-12-16"
   },
   "france|jeremy jacquet|CB|Highlight|94": {
    "asof": "2026-09-25",
@@ -19350,14 +19352,15 @@
    "type": "Highlight",
    "rating": "94.34"
   },
-  "germany|leon goretzka|CMF|Standard|78": {
-   "id": "60380",
-   "type": "Standard",
-   "ovr": 78,
-   "max": 78,
-   "rating": "78.14",
-   "status": "confirmed",
-   "t": "2026-12-02"
+  "germany|leon goretzka|CMF|Highlight|94": {
+   "id": "105849737505756",
+   "type": "Highlight",
+   "ovr": 82,
+   "max": 95,
+   "rating": "94.00",
+   "status": "likely",
+   "t": "2026-12-17",
+   "asof": "2026-12-16"
   },
   "germany|leroy sane|RWF|Highlight|94": {
    "asof": "2026-06-26",
@@ -25412,15 +25415,6 @@
    "status": "confirmed",
    "t": "2026-12-09"
   },
-  "japan|hidemasa morita|DMF|Standard|75": {
-   "id": "122538",
-   "type": "Standard",
-   "ovr": 75,
-   "max": 75,
-   "rating": "75.27",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
   "japan|hidetoshi nakata|AMF|EpicBigTime|": {
    "asof": "2026-06-01",
    "id": "88041460993495",
@@ -25958,6 +25952,16 @@
    "type": "Highlight",
    "rating": "94.03"
   },
+  "japan|shuto nakano|CB|Highlight|92": {
+   "id": "105842489858046",
+   "type": "Highlight",
+   "ovr": 74,
+   "max": 92,
+   "rating": "92.99",
+   "status": "likely",
+   "t": "2026-12-17",
+   "asof": "2026-12-16"
+  },
   "japan|shuto nakano|RMF|Standard|70": {
    "id": "152883",
    "type": "Standard",
@@ -26291,15 +26295,6 @@
    "t": "2026-12-09",
    "type": "Highlight",
    "rating": "92.33"
-  },
-  "japan|yuto nagatomo|RB|Standard|70": {
-   "id": "15814",
-   "type": "Standard",
-   "ovr": 70,
-   "max": 70,
-   "rating": "70.51",
-   "status": "confirmed",
-   "t": "2026-12-13"
   },
   "japan|zion suzuki|GK|Showtime|": {
    "asof": "2026-07-16",
@@ -36788,14 +36783,14 @@
    "t": "2026-12-02"
   },
   "portugal|fabio silva|CF|Highlight|93": {
-   "asof": "2026-10-22",
    "id": "105892687251310",
-   "max": 93,
-   "ovr": 93,
-   "status": "confirmed",
-   "t": "2026-11-23",
    "type": "Highlight",
-   "rating": "93.96"
+   "ovr": 93,
+   "max": 93,
+   "rating": "93.99",
+   "status": "confirmed",
+   "t": "2026-12-17",
+   "asof": "2026-12-16"
   },
   "portugal|ferro|CB|Standard|72": {
    "id": "128434",
@@ -51919,5 +51914,16 @@
    "t": "2026-12-12"
   }
  },
- "miss": {}
+ "miss": {
+  "cameroon|mahamadou nagida|LB|Highlight|92": {
+   "n": 1,
+   "t": "2026-12-17",
+   "asof": "2026-12-16"
+  },
+  "japan|teruhito nakagawa|CF|Highlight|91": {
+   "n": 1,
+   "t": "2026-12-17",
+   "asof": "2026-12-16"
+  }
+ }
 }

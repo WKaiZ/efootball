@@ -5618,7 +5618,22 @@
   "381349": "https://img.a.transfermarkt.technology/portrait/big/381349-1785853854.jpg",
   "490970": "https://img.a.transfermarkt.technology/portrait/big/490970-1711132597.jpg",
   "464444": "https://img.a.transfermarkt.technology/portrait/big/464444-1764058843.png",
-  "942393": "https://img.a.transfermarkt.technology/portrait/big/942393-1730810099.png"
+  "942393": "https://img.a.transfermarkt.technology/portrait/big/942393-1730810099.png",
+  "1108584": "https://img.a.transfermarkt.technology/portrait/big/1108584-1684863868.jpg",
+  "367633": "https://img.a.transfermarkt.technology/portrait/big/367633-1687245051.jpg",
+  "399361": "https://img.a.transfermarkt.technology/portrait/big/399361-1653327519.png",
+  "761326": "https://img.a.transfermarkt.technology/portrait/big/761326-1764689049.png",
+  "877682": "https://img.a.transfermarkt.technology/portrait/big/877682-1725801152.JPG",
+  "561697": "https://img.a.transfermarkt.technology/portrait/big/561697-1698756732.png",
+  "1378902": "https://img.a.transfermarkt.technology/portrait/big/1378902-1744394925.jpg",
+  "561481": "https://img.a.transfermarkt.technology/portrait/big/561481-1774859138.jpg",
+  "354155": "https://img.a.transfermarkt.technology/portrait/big/354155-1690018242.PNG",
+  "866177": "https://img.a.transfermarkt.technology/portrait/big/866177-1789479211.png",
+  "986324": "https://img.a.transfermarkt.technology/portrait/big/986324-1790672833.jpg",
+  "502017": "https://img.a.transfermarkt.technology/portrait/big/502017-1784896561.png",
+  "279909": "https://img.a.transfermarkt.technology/portrait/big/279909-1772786558.jpg",
+  "637931": "https://img.a.transfermarkt.technology/portrait/big/637931-1772789279.jpg",
+  "1225803": "https://img.a.transfermarkt.technology/portrait/big/1225803-1777300013.png"
  },
  "tm_null": {
   "1146046": 3,
@@ -5715,10 +5730,12 @@
   "1060545": 3,
   "1049373": 3,
   "1159851": 3,
-  "1125732": 2,
-  "934838": 2,
-  "605012": 1,
-  "561022": 1
+  "1125732": 3,
+  "934838": 3,
+  "605012": 2,
+  "561022": 2,
+  "975672": 1,
+  "875967": 1
  },
  "tm_err": {}
 }
