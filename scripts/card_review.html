@@ -78,14 +78,14 @@ function row(c) {
   el.className = "row" + (c.done ? " done" : "");
   el.innerHTML = `
     <div class="top">
-      <img src="${c.img}" alt="">
+      ${c.img ? `<img src="${c.img}" alt="">` : '<div style="width:110px;min-height:150px;border-radius:6px;background:#0b0d10"></div>'}
       <div class="info">
-        <b>${c.name}</b><span class="tag${c.reason === "approximate" && !c.done ? " approx" : ""}">${c.done ? "confirmed" : c.reason}</span>
+        <b>${c.name}</b><span class="tag${c.reason !== "likely" && !c.done ? " approx" : ""}">${c.done ? "confirmed" : c.reason}</span>
         <div class="meta">${c.country} · ${c.pos} · ${c.type} · rating ${Number(c.rating).toFixed(2)}</div>
-        <div class="meta">current: ${c.card_type || ""} · OVR ${c.ovr ?? "?"}/${c.max ?? "?"} · #${c.id}</div>
+        <div class="meta">${c.id ? `current: ${c.card_type || ""} · OVR ${c.ovr ?? "?"}/${c.max ?? "?"} · #${c.id}` : "no card matched"}</div>
       </div>
       <div class="actions">
-        <button class="ok">Confirm</button>
+        ${c.id ? '<button class="ok">Confirm</button>' : ""}
         <button class="change">Change...</button>
       </div>
     </div>
@@ -96,7 +96,7 @@ function row(c) {
   const picker = $(".picker", el), msg = $(".msg", el), grid = $(".grid", el);
   const finish = (patch) => { Object.assign(c, patch, { done: true }); render(); };
 
-  $(".ok", el).onclick = async () => {
+  if ($(".ok", el)) $(".ok", el).onclick = async () => {
     try {
       await post("/api/confirm", c);
       finish({});

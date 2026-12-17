@@ -3780,14 +3780,13 @@
    "t": "2026-12-02"
   },
   "belgium|leandro trossard|RMF|Highlight|94": {
-   "id": "105867454305172",
-   "type": "Highlight",
-   "ovr": 81,
-   "max": 94,
-   "rating": "94.02",
-   "status": "likely",
+   "id": "53988812772244",
+   "type": "Trending",
+   "ovr": 93,
+   "max": 93,
+   "status": "confirmed",
    "t": "2026-12-17",
-   "asof": "2026-12-16"
+   "rating": "94.02"
   },
   "belgium|lois openda|CF|Highlight|95": {
    "asof": "2026-10-22",
@@ -15909,14 +15908,13 @@
    "rating": "93.95"
   },
   "england|jack grealish|LWF|Highlight|93": {
-   "id": "105720888527611",
+   "id": "105880339188475",
    "type": "Highlight",
-   "ovr": 82,
-   "max": 95,
-   "rating": "93.16",
-   "status": "likely",
+   "ovr": 80,
+   "max": 93,
+   "status": "confirmed",
    "t": "2026-12-17",
-   "asof": "2026-12-16"
+   "rating": "93.16"
   },
   "england|jack wilshere|CMF|EpicBigTime|": {
    "asof": "2026-03-19",
@@ -17520,14 +17518,13 @@
    "rating": "93.81"
   },
   "france|florian thauvin|RWF|Highlight|94": {
-   "id": "105785312982423",
-   "type": "Highlight",
-   "ovr": 80,
-   "max": 94,
-   "rating": "94.99",
+   "id": "52913728697751",
+   "type": "Trending",
+   "ovr": 94,
+   "max": 96,
    "status": "confirmed",
    "t": "2026-12-17",
-   "asof": "2026-12-16"
+   "rating": "94.99"
   },
   "france|florian thauvin|SS|Highlight|93": {
    "asof": "2026-05-29",
@@ -17628,14 +17625,13 @@
    "t": "2026-12-13"
   },
   "france|jean-philippe mateta|CF|Highlight|94": {
-   "id": "105872286138257",
-   "type": "Highlight",
-   "ovr": 82,
-   "max": 95,
-   "rating": "94.99",
-   "status": "likely",
+   "id": "52906481008529",
+   "type": "Trending",
+   "ovr": 94,
+   "max": 96,
+   "status": "confirmed",
    "t": "2026-12-17",
-   "asof": "2026-12-16"
+   "rating": "94.99"
   },
   "france|jeremy jacquet|CB|Highlight|94": {
    "asof": "2026-09-25",
@@ -17835,13 +17831,12 @@
    "rating": "95.45"
   },
   "france|malo gusto|RB|Highlight|93": {
-   "asof": "2026-07-30",
-   "id": "105849469150860",
+   "id": "52895743616652",
+   "type": "Trending",
+   "ovr": 93,
    "max": 93,
-   "ovr": 80,
    "status": "confirmed",
-   "t": "2026-11-23",
-   "type": "Highlight",
+   "t": "2026-12-17",
    "rating": "93.99"
   },
   "france|manu kone|CMF|Highlight|93": {
@@ -19353,14 +19348,13 @@
    "rating": "94.34"
   },
   "germany|leon goretzka|CMF|Highlight|94": {
-   "id": "105849737505756",
-   "type": "Highlight",
-   "ovr": 82,
+   "id": "52913728711644",
+   "type": "Trending",
+   "ovr": 93,
    "max": 95,
-   "rating": "94.00",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-12-17",
-   "asof": "2026-12-16"
+   "rating": "94.00"
   },
   "germany|leroy sane|RWF|Highlight|94": {
    "asof": "2026-06-26",
@@ -25953,14 +25947,13 @@
    "rating": "94.03"
   },
   "japan|shuto nakano|CB|Highlight|92": {
-   "id": "105842489858046",
-   "type": "Highlight",
-   "ovr": 74,
+   "id": "53986396886323",
+   "type": "Trending",
+   "ovr": 92,
    "max": 92,
-   "rating": "92.99",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-12-17",
-   "asof": "2026-12-16"
+   "rating": "92.99"
   },
   "japan|shuto nakano|RMF|Standard|70": {
    "id": "152883",
@@ -36783,14 +36776,13 @@
    "t": "2026-12-02"
   },
   "portugal|fabio silva|CF|Highlight|93": {
-   "id": "105892687251310",
-   "type": "Highlight",
+   "id": "52913728784238",
+   "type": "Trending",
    "ovr": 93,
-   "max": 93,
-   "rating": "93.99",
+   "max": 95,
    "status": "confirmed",
    "t": "2026-12-17",
-   "asof": "2026-12-16"
+   "rating": "93.99"
   },
   "portugal|ferro|CB|Standard|72": {
    "id": "128434",
@@ -51912,18 +51904,25 @@
    "rating": "66.02",
    "status": "confirmed",
    "t": "2026-12-12"
-  }
- },
- "miss": {
+  },
   "cameroon|mahamadou nagida|LB|Highlight|92": {
-   "n": 1,
+   "id": "52906481059801",
+   "type": "Trending",
+   "ovr": 92,
+   "max": 94,
+   "status": "confirmed",
    "t": "2026-12-17",
-   "asof": "2026-12-16"
+   "rating": "92.99"
   },
   "japan|teruhito nakagawa|CF|Highlight|91": {
-   "n": 1,
+   "id": "53986396855045",
+   "type": "Trending",
+   "ovr": 91,
+   "max": 91,
+   "status": "confirmed",
    "t": "2026-12-17",
-   "asof": "2026-12-16"
+   "rating": "91.98"
   }
- }
+ },
+ "miss": {}
 }

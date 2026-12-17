@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import cardfetch
 from common import runlock
+from efootball_build import card_key
 
 DOCS = ROOT / "docs"
 REVIEW = Path(__file__).with_name("card_review.html")
@@ -41,12 +42,6 @@ def write_json(path, data, compact=False):
         else:
             json.dump(data, fh, ensure_ascii=False, indent=1)
     os.replace(tmp, path)
-
-
-def card_key(country, name, pos, card_type, rating):
-    group = cardfetch.card_group(card_type)
-    level = str(int(float(rating))) if group in cardfetch.RATED else ""
-    return f"{country}|{cardfetch.norm(name)}|{pos}|{group}|{level}"
 
 
 def search_names(country, name):
@@ -125,13 +120,20 @@ def patch_site(country, name, pos, card_type, rating, url):
 
 
 def likely_cards():
-    cards = read_json(CARD_CACHE, {}).get("cards", {})
+    cache = read_json(CARD_CACHE, {})
+    cards, misses = cache.get("cards", {}), cache.get("miss", {})
     wanted = {k for k, v in cards.items() if v.get("status") == "likely" or v.get("approx")}
     found = {}
 
     def offer(country, name, pos, card_type, rating):
         key = card_key(country, name, pos, card_type, rating)
-        if key in wanted and key not in found:
+        if key in found:
+            return
+        if key in misses and key not in cards:
+            found[key] = {"key": key, "reason": "missing", "country": country, "name": name, "pos": pos,
+                          "type": card_type, "rating": rating, "id": None, "card_type": None,
+                          "ovr": None, "max": None, "img": None}
+        elif key in wanted:
             entry = cards[key]
             found[key] = {"key": key, "reason": "likely" if entry.get("status") == "likely" else "approximate",
                           "country": country, "name": name, "pos": pos, "type": card_type,
