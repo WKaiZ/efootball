@@ -46,7 +46,7 @@ SEARCH_PATH = "/schnellsuche/ergebnis/schnellsuche?query={q}"
 
 
 def _reader_headers():
-    h = {"User-Agent": UA, "Accept": "text/plain", "X-Return-Format": "html"}
+    h = {"User-Agent": UA, "Accept": "text/plain"}
     key = os.environ.get("JINA_API_KEY")
     if key:
         h["Authorization"] = f"Bearer {key}"
@@ -59,6 +59,8 @@ STRATEGIES = [
     {"name": "de", "host": "https://www.transfermarkt.de", "headers": BROWSER},
     {"name": "reader", "host": "https://www.transfermarkt.com", "via": READER,
      "headers": _reader_headers()},
+    {"name": "reader-html", "host": "https://www.transfermarkt.com", "via": READER,
+     "headers": dict(_reader_headers(), **{"X-Return-Format": "html"})},
 ]
 
 SOCKS_PROXY = os.environ.get("TM_SOCKS_PROXY")
