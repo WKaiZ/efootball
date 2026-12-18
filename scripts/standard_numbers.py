@@ -992,7 +992,7 @@ async def find_tm_id(session, country, card, names=None, extra_names=(), skip_na
             return more[0], f"{more[1]}; the card's club breaks the tie over Transfermarkt {pid}", None, errors
         return pid, f"{how}; no same-name, same-age player found at {club}", None, errors
 
-    if is_national_card(card):
+    if is_national_card(card) and not card.get("foreign"):
         hit = national_card_hit(names, await national_roster(session, country), card)
         if hit:
             return hit[0], hit[1], None, errors

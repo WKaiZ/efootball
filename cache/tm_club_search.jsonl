@@ -55,6 +55,7 @@
 {"k": "casablanca rb|congo dr", "v": {"country": "Morocco", "id": "6603", "name": "Wydad Casablanca", "reserve": {"id": "37485", "name": "Wydad Athletic Club Casablanca Reserve"}, "t": "2026-12-09"}}
 {"k": "casablanca vb|senegal", "v": {"country": "Morocco", "id": "2068", "name": "Raja Club Athletic", "reserve": {"id": "38138", "name": "Raja Club Athletic Reserves"}, "t": "2026-12-09"}}
 {"k": "caxias do sul vb|brazil", "v": {"country": "Brazil", "id": "9141", "name": "SER Caxias do Sul (RS)", "reserve": {"id": "32826", "name": "SER Caxias do Sul (RS) U20"}, "t": "2026-12-13"}}
+{"k": "caykur rizespor|turkiye", "v": {"country": "Türkiye", "id": "126", "name": "Caykur Rizespor", "reserve": {"id": "73904", "name": "Caykur Rizespor U19"}, "t": "2026-12-17"}}
 {"k": "cd santa clara|portugal", "v": {"country": "Portugal", "id": "2423", "name": "CD Santa Clara", "reserve": {"id": "110983", "name": "CD Santa Clara U23"}, "t": "2026-12-09"}}
 {"k": "cf estrela da amadora|brazil", "v": {"country": "Portugal", "id": "2431", "name": "CF Estrela Amadora", "reserve": {"id": "59559", "name": "CF Estrela da Amadora  U17"}, "t": "2026-12-17"}}
 {"k": "chapecoense af|brazil", "v": {"country": "Brazil", "id": "17776", "name": "Associação Chapecoense de Futebol", "reserve": {"id": "123713", "name": "Chapecoense B"}, "t": "2026-12-17"}}
@@ -65,6 +66,7 @@
 {"k": "cordoba a|colombia", "v": {"country": "Colombia", "id": "39252", "name": "Jaguares de Córdoba", "reserve": {"id": "68370", "name": "Jaguares de Córdoba U20"}, "t": "2026-12-09"}}
 {"k": "cordoba vb|portugal", "v": {"country": "Spain", "id": "993", "name": "Córdoba CF", "reserve": {"id": "12834", "name": "Córdoba CF B"}, "t": "2026-12-09"}}
 {"k": "coritiba fbc|brazil", "v": {"country": "Brazil", "id": "776", "name": "Coritiba Foot Ball Club", "reserve": {"id": "15539", "name": "Coritiba FC U20"}, "t": "2026-12-17"}}
+{"k": "coritiba fbc|venezuela", "v": {"country": "Brazil", "id": "776", "name": "Coritiba Foot Ball Club", "reserve": {"id": "15539", "name": "Coritiba FC U20"}, "t": "2026-12-17"}}
 {"k": "cr vasco da gama|brazil", "v": {"country": "Brazil", "id": "978", "name": "Clube de Regatas Vasco da Gama", "reserve": {"id": "14724", "name": "CR Vasco da Gama U20"}, "t": "2026-12-13"}}
 {"k": "cucuta rn|colombia", "v": {"country": "Colombia", "id": "13379", "name": "Cúcuta Deportivo", "reserve": {"id": "24479", "name": "Cúcuta Deportivo U20"}, "t": "2026-12-04"}}
 {"k": "daejeon hana citizen fc|korea republic", "v": {"country": "Korea, South", "id": "6499", "name": "Daejeon Hana Citizen", "reserve": {"id": "88035", "name": "Daejeon Hana Citizen U18"}, "t": "2026-12-13"}}
@@ -85,6 +87,7 @@
 {"k": "gremio fbpa|brazil", "v": {"country": "Brazil", "id": "210", "name": "Grêmio Foot-Ball Porto Alegrense", "reserve": null, "t": "2026-12-17"}}
 {"k": "haderslev hb|denmark", "v": {"country": "Denmark", "id": "5817", "name": "Sönderjyske Fodbold", "reserve": {"id": "10445", "name": "Sönderjyske Fodbold U19"}, "t": "2026-12-13"}}
 {"k": "havre ac|senegal", "v": {"country": "France", "id": "738", "name": "Le Havre AC", "reserve": {"id": "12278", "name": "AC Le Havre U19"}, "t": "2026-12-09"}}
+{"k": "ikas eyupspor|turkiye", "v": {"country": "Türkiye", "id": "7160", "name": "Eyüpspor", "reserve": {"id": "89919", "name": "Eyüpspor U19"}, "t": "2026-12-17"}}
 {"k": "jef united chiba|brazil", "v": {"country": "Japan", "id": "672", "name": "JEF United Chiba", "reserve": {"id": "24113", "name": "JEF United Chiba U18"}, "t": "2026-12-13"}}
 {"k": "jeonbuk hyundai motors|korea republic", "v": {"country": "Korea, South", "id": "6502", "name": "Jeonbuk Hyundai Motors", "reserve": {"id": "40869", "name": "Jeonbuk Hyundai Motors Reserves"}, "t": "2026-12-13"}}
 {"k": "jeonju g|korea republic", "v": {"country": "Korea, South", "id": "6502", "name": "Jeonbuk Hyundai Motors", "reserve": {"id": "40869", "name": "Jeonbuk Hyundai Motors Reserves"}, "t": "2026-12-13"}}
@@ -97,6 +100,7 @@
 {"k": "medellin v|colombia", "v": {"country": "Colombia", "id": "8172", "name": "Atlético Nacional", "reserve": {"id": "24463", "name": "Atlético Nacional U20"}, "t": "2026-12-13"}}
 {"k": "mirassol fc|brazil", "v": {"country": "Brazil", "id": "3876", "name": "Mirassol Futebol Clube (SP)", "reserve": {"id": "88030", "name": "Mirassol FC U20"}, "t": "2026-12-17"}}
 {"k": "montpellier herault sc|cameroon", "v": {"country": "France", "id": "969", "name": "Montpellier HSC", "reserve": {"id": "6572", "name": "Montpellier HSC B"}, "t": "2026-12-13"}}
+{"k": "moreirense fc|venezuela", "v": {"country": "Portugal", "id": "979", "name": "Moreirense FC", "reserve": {"id": "142579", "name": "Moreirense FC Sub-23"}, "t": "2026-12-17"}}
 {"k": "new england bw|usa", "v": {"country": "United States", "id": "626", "name": "New England Revolution", "reserve": {"id": "77984", "name": "New England Revolution II"}, "t": "2026-12-09"}}
 {"k": "newcastle jets fc|australia", "v": {"country": "Australia", "id": "5551", "name": "Newcastle United Jets", "reserve": {"id": "26208", "name": "Newcastle United Jets U21"}, "t": "2026-12-13"}}
 {"k": "nordsjaelland rg|cote d'ivoire", "v": {"country": "Denmark", "id": "2778", "name": "FC Nordsjælland", "reserve": {"id": "14355", "name": "FC Nordsjaelland U19"}, "t": "2026-12-13"}}
@@ -107,10 +111,12 @@
 {"k": "phnom penh crown fc|cambodia", "v": {"country": "Cambodia", "id": "16043", "name": "Phnom Penh Crown", "reserve": {"id": "93805", "name": "Phnom Penh Crown Youth"}, "t": "2026-12-12"}}
 {"k": "rabat jn|cote d'ivoire", "v": {"country": "Morocco", "id": "79389", "name": "Union Touarga Sportif", "reserve": {"id": "120847", "name": "Union Touarga Sportif Reserve"}, "t": "2026-12-09"}}
 {"k": "rabat vnr|congo dr", "v": {"country": "Morocco", "id": "9099", "name": "AS FAR Rabat", "reserve": {"id": "37719", "name": "FAR Rabat Reserve"}, "t": "2026-12-09"}}
+{"k": "randers b|denmark", "v": {"country": "Denmark", "id": "5724", "name": "Randers FC", "reserve": {"id": "15709", "name": "Randers FC U19"}, "t": "2026-12-17"}}
 {"k": "rayong fc|thailand", "v": {"country": "Thailand", "id": "48190", "name": "Rayong FC", "reserve": {"id": "122707", "name": "Rayong FC U21"}, "t": "2026-12-09"}}
 {"k": "red bull bragantino|brazil", "v": {"country": "Brazil", "id": "8793", "name": "Red Bull Bragantino", "reserve": {"id": "19325", "name": "RB Bragantino U20"}, "t": "2026-12-17"}}
 {"k": "rionegro ra|colombia", "v": {"country": "Colombia", "id": "20590", "name": "Rionegro Águilas", "reserve": {"id": "57115", "name": "Rionegro Águilas U20"}, "t": "2026-12-13"}}
 {"k": "saint gilles bg|georgia", "v": {"country": "Belgium", "id": "3948", "name": "Union Saint-Gilloise", "reserve": {"id": "10666", "name": "Union Saint-Gilloise U23"}, "t": "2026-12-09"}}
+{"k": "samsunspor|turkiye", "v": {"country": "Türkiye", "id": "152", "name": "Samsunspor", "reserve": {"id": "83792", "name": "Samsunspor U19"}, "t": "2026-12-17"}}
 {"k": "santa fe de bogota r|colombia", "v": {"country": "Colombia", "id": "11648", "name": "Independiente Santa Fe", "reserve": {"id": "22896", "name": "Independiente Santa Fe U20"}, "t": "2026-12-09"}}
 {"k": "santiago a|chile", "v": {"country": "Chile", "id": "1037", "name": "Club Universidad de Chile", "reserve": {"id": "20062", "name": "Club Universidad de Chile U21"}, "t": "2026-12-12"}}
 {"k": "santiago del estero bn|argentina", "v": {"country": "Argentina", "id": "31284", "name": "CA Central Córdoba (SdE)", "reserve": null, "t": "2026-12-13"}}

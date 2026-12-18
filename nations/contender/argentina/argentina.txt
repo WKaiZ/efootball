@@ -90,7 +90,7 @@ Substitutes:
   AMF   Thiago Almada          AMF   77.06  #16
   CMF   Nicolás Domínguez      CMF   76.01  #13
   DMF   Equi Fernández         DMF   74.94  #5
-  LB    Gabriel Rojas          LMF   77.04  #3
+  LB    Valentín Barco         CMF   75.36  #8
   CB    Lisandro López         CB    75.42  #25
   CB    Walter Kannemann       CB    74.76  #6
   RB    Leonel Di Plácido      RB    72.88  #30
@@ -108,7 +108,7 @@ Starters:
   LWF   Eduardo Salvio         RMF   74.18  #18
   RWF   Matías Soulé           RMF   94.73  #28
   AMF   Franco Mastantuono     RMF   94.43  #30
-  CMF   Valentín Barco         CMF   75.36  #24
+  CMF   Éver Banega            CMF   74.17  #7
   DMF   Aníbal Moreno          DMF   75.13  #14
   LB    Julio Soler            LB    74.35  #21
   CB    Kevin Mac Allister     CB    76.31  #4
@@ -122,7 +122,7 @@ Substitutes:
   LWF   Maximiliano Meza       RMF   73.85  #13
   RWF   Gianluca Prestianni    RWF   73.62  #17
   AMF   Franco Vázquez         AMF   75.14  #25
-  CMF   Éver Banega            CMF   74.17  #7
+  CMF   José Sosa              CMF   72.96  #8
   DMF   Enzo Barrenechea       DMF   74.57  #5
   LB    Marcos Rojo            CB    74.19  #6
   CB    Lucas Martínez Quarta  CB    75.30  #2
@@ -132,5 +132,5 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
+  WILD  Joaquín Panichelli     CF    75.97  #24
   WILD  Santiago Castro        CF    75.35  #29
-  WILD  Giovanni Simeone       CF    74.80  #22

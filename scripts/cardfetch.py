@@ -359,6 +359,39 @@ def list_status(country, card_id):
     return "standard", card, None
 
 
+def cards_named(names, country):
+    names = {norm(n) for n in names if n}
+    if not names:
+        return []
+    own, latest, homes, nations = norm(country), {}, {}, {}
+    for key, hit in list_entries().items():
+        parts = key.split("|")
+        if not isinstance(hit, dict) or len(parts) < 3:
+            continue
+        if parts[0] in AVAILABILITY:
+            availability, nation = parts[0], parts[1]
+        elif parts[0] == "search" and parts[1] in AVAILABILITY:
+            availability, nation = parts[1], None
+        else:
+            continue
+        at = hit.get("fetched_at", 0)
+        for c in hit.get("cards") or []:
+            if norm(c["name"]) not in names or c.get("type", "Standard") != "Standard":
+                continue
+            cid = str(c["id"])
+            if availability == "standard" and nation:
+                homes.setdefault(cid, set()).add(nation)
+                nations[cid] = nation
+            if cid not in latest or at > latest[cid][0]:
+                latest[cid] = (at, availability, c)
+    out = []
+    for cid, (_at, availability, c) in latest.items():
+        if availability != "standard" or own in homes.get(cid, ()):
+            continue
+        out.append({**c, "nation": nations.get(cid)})
+    return sorted(out, key=lambda c: -c["ovr"])
+
+
 def known_cards(country, positions):
     nation, latest = norm(country), {}
     for cid, observations in _list_index()[0].items():

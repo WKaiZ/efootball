@@ -11,6 +11,7 @@ MANUAL_ID_OVERRIDES = {
     },
     "australia": {
         "mohamed toure": {"player_id": "742770", "preserve_name": True},
+        "luka blazevic": {"player_id": "1613439", "preserve_name": True},
     },
     "austria": {
         "hannes wolf": {"player_id": "321070", "preserve_name": True},
@@ -149,6 +150,8 @@ MANUAL_ID_OVERRIDES = {
         "cristhian gutierrez": {"player_id": "385104", "preserve_name": True},
     },
     "cote-divoire": {
+        "gnampa loco": {"player_id": None, "espn_id": "3140963"},
+        "yaya tape": {"player_id": None, "espn_id": "3140962"},
         "mohamed kone": {
             "GK": {"player_id": "911985", "preserve_name": True},
         },
@@ -168,6 +171,7 @@ MANUAL_ID_OVERRIDES = {
         "nicolas fernandez": {"player_id": "549597", "preserve_name": True},
         "matias fernandez": {"player_id": "402519", "preserve_name": True},
         "diego sanchez": {"player_id": "179532", "preserve_name": True},
+        "sergio rozas": {"player_id": None, "espn_id": "419739"},
     },
     "china-pr": {
         "serginho": {"player_id": "329013", "preserve_name": True},
@@ -257,6 +261,9 @@ MANUAL_ID_OVERRIDES = {
     },
     "united-arab-emirates": {
         "fabio lima": {"player_id": "179054", "preserve_name": True},
+        "khalid al hassani": {"player_id": "860791", "preserve_name": True},
+        "eid muhammad": {"player_id": None, "espn_id": "393362"},
+        "mohamed al zaabi": {"player_id": None, "espn_id": "3127997"},
     },
     "england": {
         "alex scott": {"player_id": "855256", "preserve_name": True},
@@ -281,9 +288,14 @@ MANUAL_ID_OVERRIDES = {
         "hussein ali": {"player_id": "535744", "preserve_name": True},
         "ali jasim": {"player_id": "877672", "preserve_name": True},
         "mujtaba muhsen": {"player_id": "1330985", "preserve_name": True},
+        "moamel nazar": {"player_id": None, "espn_id": "3140918"},
     },
     "oman": {
         "mohamed al habsi": {"player_id": "674068", "preserve_name": True},
+        "mohammed saif": {"player_id": None, "espn_id": "3141326"},
+        "ahmed al maqbali": {"player_id": None, "espn_id": "3141325"},
+        "momin musabah": {"player_id": None, "espn_id": "3127035"},
+        "abddullah al maharbi": {"player_id": None, "espn_id": "3141330"},
     },
     "bahrain": {
         "bader basheer": {"player_id": "1146830", "preserve_name": True},
@@ -291,6 +303,17 @@ MANUAL_ID_OVERRIDES = {
         "ibraheem sanad": {"player_id": None, "espn_id": "410932"},
         "ameer mahyoub": {"player_id": None, "espn_id": "3141430"},
         "sayed ahmed jaafar": {"player_id": "63346", "preserve_name": True},
+        "abdulla mubarak": {"player_id": None, "espn_id": "3141444"},
+    },
+    "benin": {
+        "warren huaisawi": {"player_id": None, "espn_id": "414395"},
+    },
+    "jordan": {
+        "sief darwish": {"player_id": "1059053", "preserve_name": True},
+    },
+    "uzbekistan": {
+        "behruz haydarov": {"player_id": "1549540", "preserve_name": True},
+        "a. nurmuhammadov": {"player_id": "1395268", "preserve_name": True},
     },
     "korea-republic": {
         "sim sang-min": {"player_id": "261407", "preserve_name": True},

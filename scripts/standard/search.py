@@ -156,6 +156,7 @@ class Search:
             profiles, keyed = self._recent_profiles()
             self.recent_alts = lineup.alt_names(country, list(profiles), keyed)
         self.sim = self.simulate()
+        self.foreign = self._foreign_cards()
 
     def _recent_profiles(self):
         profiles, keyed = {}, {}
@@ -169,6 +170,15 @@ class Search:
             if pid:
                 keyed.setdefault(key, set()).add(str(pid))
         return profiles, keyed
+
+    def _foreign_cards(self):
+        if not self.lineup:
+            return []
+        profiles, _keyed = self._recent_profiles()
+        unmatched = lineup.match_recent(profiles, self.lineup, self.recent_alts)["unmatched"]
+        names = {a for p in unmatched for a in [lineup.espn_name(p), *p["aliases"]]
+                 if len(a.split()) >= 2 and all(len(w.strip(".")) > 1 and not w.endswith(".") for w in a.split())}
+        return [{**c, "foreign": True} for c in cardfetch.cards_named(names, self.country)]
 
     def recent_for(self, pid, card, tm_name, prof, semi, numbers=()):
         mine = [p for p in self.planned if p["tm_id"] == pid]
@@ -289,7 +299,8 @@ class Search:
             cards = cardfetch.ranked_cards(self.country, None if everywhere else want,
                                            label="all positions" if everywhere else "/".join(want))
         known = cardfetch.known_cards(self.country, want)
-        return current_iter(self.country, heapq.merge(cards, known, key=lambda c: -c["ovr"]), want)
+        foreign = [c for c in self.foreign if c["pos"] in want]
+        return current_iter(self.country, heapq.merge(cards, known, foreign, key=lambda c: -c["ovr"]), want)
 
     def efhub_entry(self, card):
         cid = (str(card["id"]), card.get("pos"), card["ovr"])
@@ -937,6 +948,10 @@ class Search:
         if self.queue or self.verbose:
             self.out(f"  {'search':<10} {len(worse)} slot(s) worse than {self.country}.txt, {ups} upgrade target(s)"
                      + (f", {resumed} pending target(s) resumed" if pending else ""))
+        if self.foreign and self.queue:
+            listed = ", ".join(f"{c['name']} ({c['pos']} {c['ovr']}, {(c.get('nation') or '?').title()}) #{c['id']}"
+                               for c in self.foreign)
+            self.out(f"  {'search':<10} squad players with a Standard card of another nationality: {listed}")
         stopped = self.drop_targets_without_cards() or self.settle(base)
         left = self.queue + [t for t in self.incomplete if t not in self.queue]
         self.update_pending(left, pending)
