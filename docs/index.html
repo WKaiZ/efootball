@@ -147,12 +147,13 @@
 
     .ov-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem; align-items:start; margin-bottom:1rem; }
     .overview-activity { align-items:stretch; }
+    .overview-activity:has([data-xlist="less"]:not([hidden])) { align-items:start; }
     .overview-activity > .panel, .overview-activity .tab-view:not([hidden]),
     .overview-activity .xlist, .overview-activity #movers { display:flex; flex-direction:column; }
     .overview-activity .tab-view:not([hidden]), .overview-activity .xlist,
     .overview-activity #movers, .overview-activity .mover-row { flex:1; }
-    .overview-activity .xlist-toggle { margin-top:auto; }
-    .panel { background:var(--panel); border:1px solid var(--line); min-width:0; }
+    .overview-activity .xlist-actions { margin-top:auto; }
+    .panel { background:var(--panel); border:1px solid var(--line); min-width:0; scroll-margin-top:70px; }
     .panel-head { display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:.7rem 1rem;
                   border-bottom:1px solid var(--line); font-family:var(--mono); font-size:.7rem; letter-spacing:.1em;
                   text-transform:uppercase; color:var(--muted); }
@@ -215,6 +216,11 @@
                    color:var(--accent); font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase;
                    cursor:pointer; text-align:left; }
     .rank-toggle:hover { background:var(--panel-2); }
+    .xlist > .xlist-more:not(:last-child) > :last-child { border-bottom:1px solid var(--line); }
+    .xlist-actions { display:flex; }
+    .xlist-actions [data-xlist="less"] { width:auto; white-space:nowrap; border-left:1px solid var(--line); }
+    .xlist-actions [data-xlist="more"][hidden] + [data-xlist="less"] { width:100%; border-left:0; }
+    .xlist-actions [hidden] { display:none; }
 
     .layout.with-sidebar { display:grid; grid-template-columns:260px minmax(0,1fr); gap:1.5rem; align-items:start; }
     .content { min-width:0; }
@@ -875,15 +881,33 @@
   }
 
   const FEED_DAYS = 7, OV_PREVIEW = 9;
-  const expandList = (rows, preview = OV_PREVIEW) => `<div class="xlist">${rows.slice(0, preview).join("")}` + (rows.length > preview
-    ? `<div class="xlist-more" hidden>${rows.slice(preview).join("")}</div></div>
-       <button class="rank-toggle xlist-toggle" type="button" data-total="${rows.length}" data-preview="${preview}">show all ${rows.length}</button>` : "</div>");
+  const LIST_STEP = 10;
+  const moreLabel = (next, shown, total) => `show ${next} more · ${shown} of ${total}`;
+  function expandList(rows, preview = OV_PREVIEW) {
+    const steps = [];
+    for (let i = preview; i < rows.length; i += LIST_STEP) steps.push(rows.slice(i, i + LIST_STEP));
+    return `<div class="xlist">${rows.slice(0, preview).join("")}${steps.map(step =>
+      `<div class="xlist-more" hidden>${step.join("")}</div>`).join("")}</div>` + (steps.length
+      ? `<div class="xlist-actions" data-total="${rows.length}">
+           <button class="rank-toggle" type="button" data-xlist="more">${moreLabel(steps[0].length, preview, rows.length)}</button>
+           <button class="rank-toggle" type="button" data-xlist="less" hidden>show less</button></div>` : "");
+  }
+  function stepList(actions, open) {
+    const steps = [...actions.previousElementSibling.querySelectorAll(".xlist-more")];
+    if (open) steps.find(step => step.hidden).hidden = false;
+    else steps.forEach(step => { step.hidden = true; });
+    const left = steps.filter(step => step.hidden), total = Number(actions.dataset.total);
+    const more = actions.querySelector('[data-xlist="more"]');
+    more.hidden = !left.length;
+    if (left.length) more.textContent = moreLabel(left[0].childElementCount, total - left.reduce((n, step) => n + step.childElementCount, 0), total);
+    actions.querySelector('[data-xlist="less"]').hidden = left.length === steps.length;
+  }
   document.addEventListener("click", e => {
-    const toggle = e.target.closest(".xlist-toggle");
-    if (!toggle) return;
-    const more = toggle.previousElementSibling.querySelector(".xlist-more");
-    more.hidden = !more.hidden;
-    toggle.textContent = more.hidden ? `show all ${toggle.dataset.total}` : `show top ${toggle.dataset.preview}`;
+    const button = e.target.closest("[data-xlist]");
+    if (!button) return;
+    const open = button.dataset.xlist === "more", box = button.closest(".panel");
+    stepList(button.parentElement, open);
+    if (!open && box.getBoundingClientRect().top < 0) box.scrollIntoView();
   });
   function feedHTML(countries) {
     const byPlayer = new Map();
@@ -991,11 +1015,7 @@
       const active = button.dataset.activity;
       overviewActivity = active;
       writeTabState("overview-activity", active);
-      const activityPanel = button.closest(".panel");
-      activityPanel.querySelectorAll(".xlist-more").forEach(more => { more.hidden = true; });
-      activityPanel.querySelectorAll(".xlist-toggle").forEach(toggle => {
-        toggle.textContent = `show all ${toggle.dataset.total}`;
-      });
+      button.closest(".panel").querySelectorAll(".xlist-actions").forEach(actions => stepList(actions, false));
       document.querySelectorAll("#activity-tabs button").forEach(b => {
         b.classList.toggle("active", b === button);
         b.setAttribute("aria-selected", String(b === button));
@@ -1131,11 +1151,16 @@
 
   function renderPlayers(countries, cards, clubs, query) {
     const state = readSearch(query);
-    const byName = (a, b) => a.name.localeCompare(b.name);
-    const present = new Set(cards.map(x => x.e.c.id));
+    const playersIn = new Map();
+    for (const x of cards) for (const id of [x.club, x.e.c.id]) {
+      if (!playersIn.has(id)) playersIn.set(id, new Set());
+      playersIn.get(id).add(x.e.key);
+    }
+    const countIn = (o) => playersIn.has(o.id) ? playersIn.get(o.id).size : 0;
+    const byPlayers = (a, b) => countIn(b) - countIn(a) || a.name.localeCompare(b.name);
     const options = {
-      club: Object.entries(clubs).map(([id, name]) => ({ id, name, icon: crestHTML(id) })).sort(byName),
-      nation: countries.filter(c => present.has(c.id)).map(c => ({ id: c.id, name: c.name, icon: `<span>${c.flag || ""}</span>` })).sort(byName),
+      club: Object.entries(clubs).map(([id, name]) => ({ id, name, icon: crestHTML(id) })).sort(byPlayers),
+      nation: countries.filter(c => playersIn.has(c.id)).map(c => ({ id: c.id, name: c.name, icon: `<span>${c.flag || ""}</span>` })).sort(byPlayers),
     };
     const names = { club: clubs, nation: Object.fromEntries(options.nation.map(o => [o.id, o.name])) };
     SEARCH_LISTS.forEach(k => {
