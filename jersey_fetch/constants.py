@@ -123,6 +123,9 @@ MANUAL_ID_OVERRIDES = {
         "richard king": {"player_id": "909017", "preserve_name": True},
     },
     "portugal": {
+        "jose ribeiro": {
+            "GK": {"player_id": "1093809", "preserve_name": True},
+        },
         "otavio": {"player_id": "231289", "preserve_name": True},
         "alberto costa": {"player_id": "877139", "preserve_name": True},
         "pepe": {"player_id": "14132", "preserve_name": True},
@@ -204,6 +207,8 @@ MANUAL_ID_OVERRIDES = {
         "juan hurtado": {"player_id": None, "espn_id": "273387"},
     },
     "senegal": {
+        "pape sakho": {"player_id": "847308", "preserve_name": True},
+        "mouhamadou diop": {"player_id": None, "espn_id": "3132730"},
         "pape fall": {"player_id": "1176295", "preserve_name": True},
         "idrissa gueye": {
             "CF": {"player_id": "1178488", "preserve_name": True},
@@ -239,6 +244,7 @@ MANUAL_ID_OVERRIDES = {
         "guima": {"player_id": "305425", "preserve_name": True},
     },
     "uruguay": {
+        "s. sosa sanchez": {"player_id": "198851", "preserve_name": True},
         "luis suarez": {"player_id": "44352", "preserve_name": True},
         "sebastian caceres": {"player_id": "532389", "preserve_name": True},
         "jose luis rodriguez": {"player_id": "430339", "preserve_name": True},
@@ -310,6 +316,9 @@ MANUAL_ID_OVERRIDES = {
     },
     "jordan": {
         "sief darwish": {"player_id": "1059053", "preserve_name": True},
+    },
+    "morocco": {
+        "yahya safiri": {"player_id": None, "espn_id": "3141644"},
     },
     "uzbekistan": {
         "behruz haydarov": {"player_id": "1549540", "preserve_name": True},

@@ -1,3 +1,4 @@
+{"k": "1000029", "v": {"club": "Retired", "full_name": "Назим Мусаибович Гуссейнов (az. Nazim Musaib oğlu Hüseynov)", "history": [{"club": "", "club_id": "8031", "left": "1958-01-01", "type": "OTHER_TRANSFER"}, {"club": "", "club_id": "75", "left": "1955-01-01", "type": "OTHER_TRANSFER"}, {"club": "", "club_id": "8031", "left": "1954-01-01", "type": "OTHER_TRANSFER"}, {"club": "", "club_id": "75", "left": "1952-01-01", "type": "OTHER_TRANSFER"}], "history_t": "2026-12-18", "name": "Nazim Hüseynov", "pos": "Defender", "profile": true, "t": "2026-12-18"}}
 {"k": "1000273", "v": {"age": 18, "club": "Charlotte FC", "height": 172, "name": "Nimfasha Berchimas", "profile": true, "t": "2026-12-02"}}
 {"k": "1000274", "v": {"club": "Charlotte FC", "name": "Brian Romero", "t": "2026-12-13"}}
 {"k": "1000301", "v": {"club": "New England Revolution", "name": "Ethan Kohler", "t": "2026-12-09"}}
@@ -59,6 +60,7 @@
 {"k": "1004950", "v": {"club": "Modena FC", "name": "Joris Manquant", "t": "2026-12-13"}}
 {"k": "1005072", "v": {"club": "US Boulogne", "name": "Jonathan Kapenga", "t": "2026-12-13"}}
 {"k": "1005240", "v": {"club": "AS Monaco", "name": "Christian Mawissa", "t": "2026-12-13"}}
+{"k": "1005242", "v": {"club": "FC Sochaux-Montbéliard B", "name": "David Tebili", "t": "2026-12-17"}}
 {"k": "1005338", "v": {"club": "Melbourne Victory", "name": "Jack Warshawsky", "t": "2026-12-09"}}
 {"k": "1005510", "v": {"age": 21, "club": "Vancouver Whitecaps FC", "height": 170, "name": "Tate Johnson", "profile": true, "t": "2026-12-02"}}
 {"k": "1005766", "v": {"age": 19, "club": "Lincoln City", "loan_from": "Tottenham Hotspur U21", "name": "Mason Melia", "profile": true, "t": "2026-12-13"}}
@@ -127,6 +129,7 @@
 {"k": "1013474", "v": {"club": "Nashville SC", "name": "Malachi Molina", "t": "2026-12-03"}}
 {"k": "1013475", "v": {"club": "Columbus Crew", "name": "Stanislav Lapkes", "t": "2026-12-03"}}
 {"k": "1013713", "v": {"club": "CD Santa Clara U23", "name": "Tomé Sousa", "t": "2026-12-09"}}
+{"k": "1013774", "v": {"age": 22, "club": "UD Almería B", "height": 182, "name": "Marciano Sanca", "pos": "Centre-Forward", "profile": true, "t": "2026-12-18"}}
 {"k": "1013927", "v": {"club": "Ventforet Kofu", "name": "Min-ki Lee", "t": "2026-12-13"}}
 {"k": "1013931", "v": {"age": 23, "club": "FC Anyang", "full_name": "문성우", "height": 183, "name": "Seong-woo Moon", "profile": true, "t": "2026-12-13"}}
 {"k": "1014243", "v": {"club": "FC Alverca", "name": "Vivaldo Semedo", "t": "2026-12-09"}}
@@ -142,6 +145,7 @@
 {"k": "1015759", "v": {"club": "Servette FC U21", "name": "Eronis Haxhiu", "t": "2026-12-09"}}
 {"k": "1015760", "v": {"age": 19, "club": "FC Zürich U21", "height": 177, "name": "Melvin Hodza", "profile": true, "t": "2026-12-02"}}
 {"k": "1015763", "v": {"age": 19, "club": "BSC Young Boys U21", "history": [{"club": "BSC Young Boys U19", "club_id": "110606", "left": "2025-07-01", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "32283", "left": "2024-07-01", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "28009", "left": "2023-07-01", "type": "STANDARD"}], "history_t": "2026-12-02", "name": "Loris Macumi", "profile": true, "t": "2026-12-02"}}
+{"k": "1015769", "v": {"club": "FC Lausanne-Sport II", "name": "Eduardo Iezzi Penteado", "t": "2026-12-18"}}
 {"k": "1015770", "v": {"club": "FC Lugano", "name": "Christian Raffa", "t": "2026-12-04"}}
 {"k": "1015772", "v": {"club": "FC Luzern", "name": "Mio Zimmermann", "t": "2026-12-09"}}
 {"k": "1015809", "v": {"club": "FC Lugano", "name": "Gjan Ajdin", "t": "2026-12-09"}}
@@ -602,6 +606,7 @@
 {"k": "1074157", "v": {"club": "Hawarden Rangers", "name": "Josh Edwards", "t": "2026-12-09"}}
 {"k": "1074304", "v": {"club": "UD Messinense", "name": "Peixinho", "t": "2026-12-09"}}
 {"k": "1074482", "v": {"club": "Without Club", "name": "Wendell", "t": "2026-12-17"}}
+{"k": "1074496", "v": {"club": "LDU Quito", "history": [{"club": "CD Tondela", "club_id": "7179", "left": "2026-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "LDU Quito", "club_id": "9855", "left": "2025-07-23", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "21812", "left": "2024-07-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-18", "name": "Juanse Rodríguez", "t": "2026-12-18"}}
 {"k": "1074505", "v": {"club": "Al-Taawoun FC", "name": "Jair Collahuazo", "t": "2026-12-09"}}
 {"k": "1074628", "v": {"age": 21, "club": "FC Lorient", "full_name": "Arthur Avom Ebong", "height": 173, "name": "Arthur Avom", "profile": true, "t": "2026-12-03"}}
 {"k": "1074642", "v": {"club": "FC Madalena", "name": "Gonçalo Sousa", "t": "2026-12-09"}}
@@ -623,6 +628,7 @@
 {"k": "1075584", "v": {"club": "Pau FC", "name": "Luan Gadegbeku", "t": "2026-12-09"}}
 {"k": "1075588", "v": {"club": "AS Monaco", "name": "Pape Cabral", "t": "2026-12-09"}}
 {"k": "1075878", "v": {"club": "FC Porto B", "name": "Mateus Mide", "t": "2026-12-09"}}
+{"k": "1075884", "v": {"club": "SC Braga B", "name": "João Aragão", "t": "2026-12-17"}}
 {"k": "1075886", "v": {"age": 18, "club": "Girona FC", "full_name": "Mauro Landim Furtado", "height": 183, "name": "Mauro Furtado", "profile": true, "t": "2026-12-02"}}
 {"k": "1076082", "v": {"club": "Renaissance Zemamra", "name": "Anass El Ghannouj", "t": "2026-12-13"}}
 {"k": "107615", "v": {"club": "Kuwait SC", "name": "Khaled Al-Rashidi", "t": "2026-12-04"}}
@@ -744,6 +750,7 @@
 {"k": "1089958", "v": {"club": "Santos FC", "name": "Gabriel Bontempo", "t": "2026-12-17"}}
 {"k": "1089964", "v": {"club": "Campinense Clube (PB)", "name": "Gatito", "t": "2026-12-09"}}
 {"k": "1091002", "v": {"club": "Bristol City U21", "name": "Josh Campbell-Slowey", "t": "2026-12-09"}}
+{"k": "1091245", "v": {"club": "FC Lausanne-Sport II", "name": "David Saudan", "t": "2026-12-18"}}
 {"k": "1091329", "v": {"club": "Ansan Greeners", "name": "Jung-hyun Kim", "t": "2026-12-13"}}
 {"k": "1091353", "v": {"club": "AJ Auxerre", "name": "Telli Siwe", "t": "2026-12-13"}}
 {"k": "1091426", "v": {"club": "Moghreb Atlético Tétouan", "name": "Mouad Karmoun", "t": "2026-12-13"}}
@@ -758,6 +765,7 @@
 {"k": "1093277", "v": {"age": 20, "club": "Columbus Crew", "height": 182, "name": "Taha Habroune", "pos": "Central Midfield", "profile": true, "t": "2026-12-13"}}
 {"k": "1093482", "v": {"club": "Montpellier HSC", "name": "Nicolas Pays", "t": "2026-12-13"}}
 {"k": "1093626", "v": {"age": 24, "club": "CF Estrela Amadora", "full_name": "Robson Lucas Oliveira Botelho", "height": 180, "name": "Robinho", "pos": "Central Midfield", "profile": true, "t": "2026-12-17"}}
+{"k": "1093809", "v": {"age": 20, "club": "Vitória Guimarães SC B", "full_name": "José Guilherme Ribeiro", "height": 191, "name": "Gui", "pos": "Goalkeeper", "profile": true, "t": "2026-12-17"}}
 {"k": "1093811", "v": {"club": "Swansea City", "name": "Tiago Parente", "t": "2026-12-09"}}
 {"k": "1093930", "v": {"club": "Grêmio Novorizontino U20", "name": "Arthur Barbosa", "t": "2026-12-13"}}
 {"k": "1094135", "v": {"club": "KVC Westerlo", "name": "Reda Laalaoui", "t": "2026-12-13"}}
@@ -789,6 +797,7 @@
 {"k": "1097930", "v": {"club": "Red Bull New York", "name": "Julián Bazán", "t": "2026-12-13"}}
 {"k": "1098096", "v": {"age": 22, "club": "Bolívar La Paz", "height": 182, "name": "Ervin Vaca", "profile": true, "t": "2026-12-09"}}
 {"k": "1098098", "v": {"age": 21, "club": "Hapoel Petah Tikva", "height": 190, "loan_from": "Shakhtar Donetsk", "name": "Diego Arroyo", "profile": true, "t": "2026-12-09"}}
+{"k": "1098106", "v": {"club": "SC Vista Alegre", "name": "Tomás Rodrigues", "t": "2026-12-17"}}
 {"k": "1098415", "v": {"club": "Bolton Wanderers", "name": "Max Lott", "t": "2026-12-16"}}
 {"k": "1098513", "v": {"club": "AC Horsens", "name": "Seniko Doua", "t": "2026-12-03"}}
 {"k": "1098514", "v": {"club": "Lechia Gdansk", "history": [{"club": "Deportivo Pereira", "club_id": "9811", "left": "2026-09-07", "type": "STANDARD"}, {"club": "Deportivo Cali", "club_id": "9961", "left": "2026-08-01", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "Deportivo Pereira", "club_id": "9811", "left": "2026-01-21", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "Orsomarso SC", "club_id": "52845", "left": "2025-12-31", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "Deportivo Pereira", "club_id": "9811", "left": "2025-07-01", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "24483", "left": "2023-07-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-09", "name": "Javier Mena", "t": "2026-12-09"}}
@@ -847,7 +856,7 @@
 {"k": "1105188", "v": {"age": 23, "club": "FC Alverca", "height": 185, "name": "Julián Martínez", "profile": true, "t": "2026-12-09"}}
 {"k": "1105269", "v": {"club": "COD Meknès", "name": "Abdellatif Benkassou", "t": "2026-12-13"}}
 {"k": "1105280", "v": {"club": "Alianza FC", "name": "Juan Viveros", "t": "2026-12-13"}}
-{"k": "1105298", "v": {"club": "Al-Khaldiya SC", "name": "Mohamed El Garably", "t": "2026-12-13"}}
+{"k": "1105298", "v": {"age": 27, "club": "Al-Khaldiya SC", "height": 196, "name": "Mohamed El Garably", "pos": "Goalkeeper", "profile": true, "t": "2026-12-18"}}
 {"k": "110537", "v": {"club": "TVV Neu Wulmstorf", "history": [{"club": "", "club_id": "22868", "left": "2008-07-01", "type": "STANDARD"}], "history_t": "2026-12-13", "name": "Michael Martinez", "pos": "Midfield", "profile": true, "t": "2026-12-13"}}
 {"k": "1105433", "v": {"age": 19, "club": "CD Tapatío", "full_name": "Cristian Samir Inda Becerra", "height": 182, "name": "Samir Inda", "profile": true, "t": "2026-12-03"}}
 {"k": "1105464", "v": {"age": 19, "club": "FC Dallas", "height": 191, "name": "Nicholas Simmonds", "profile": true, "t": "2026-12-09"}}
@@ -1019,6 +1028,7 @@
 {"k": "1120655", "v": {"club": "Once Caldas", "name": "Juan Castaño", "t": "2026-12-13"}}
 {"k": "1120965", "v": {"club": "Retired", "name": "André François", "profile": true, "t": "2026-12-09"}}
 {"k": "1121219", "v": {"club": "", "name": "Seyed Mehdi Hosseini", "t": "2026-12-03"}}
+{"k": "1121244", "v": {"club": "FC Trapani 1905", "name": "Santiago Velásquez", "t": "2026-12-17"}}
 {"k": "1121269", "v": {"club": "Fagiano Okayama", "name": "Yota Fujii", "t": "2026-12-13"}}
 {"k": "1121313", "v": {"age": 26, "club": "Without Club", "full_name": "Carlos Alberto Hernández Chávez", "height": 169, "history": [{"club": "", "club_id": "25930", "left": "2020-07-01", "type": "STANDARD"}, {"club": "", "club_id": "104460", "left": "2018-07-01", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "81572", "left": "2016-07-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-02", "name": "Carlos Hernández", "profile": true, "t": "2026-12-02"}}
 {"k": "1121497", "v": {"club": "FC Felgueiras Sub-23", "name": "Martim Duarte", "t": "2026-12-09"}}
@@ -1125,6 +1135,7 @@
 {"k": "1133737", "v": {"club": "FC Nordsjælland", "name": "Lamine Sadio", "t": "2026-12-09"}}
 {"k": "1133751", "v": {"club": "AS Saint-Étienne", "t": "2026-12-02"}}
 {"k": "1133781", "v": {"club": "MAS Fès", "name": "Abdoul Kabir Ouédraogo", "t": "2026-12-12"}}
+{"k": "1133788", "v": {"club": "Red Bull Salzburg", "name": "Aboubacar Camara", "t": "2026-12-18"}}
 {"k": "1133835", "v": {"club": "FC Copenhagen U19", "t": "2026-12-02"}}
 {"k": "1133928", "v": {"age": 19, "club": "LOSC Lille B", "height": 177, "name": "Angel Yondjo", "profile": true, "t": "2026-12-09"}}
 {"k": "1133929", "v": {"age": 20, "club": "Angers SCO", "height": 175, "name": "Harouna Djibirin", "profile": true, "t": "2026-12-13"}}
@@ -1224,6 +1235,7 @@
 {"k": "1145004", "v": {"club": "Royal Charleroi SC", "name": "Isaac Cissé", "t": "2026-12-09"}}
 {"k": "1145050", "v": {"club": "Palermo Primavera", "name": "Nils Balaguss", "t": "2026-12-04"}}
 {"k": "1145064", "v": {"age": 21, "club": "SC Freiburg", "height": 185, "name": "Cyriaque Irié", "profile": true, "t": "2026-12-12"}}
+{"k": "1145235", "v": {"club": "FC Lausanne-Sport II", "name": "Teo Jashari", "t": "2026-12-18"}}
 {"k": "1145325", "v": {"age": 20, "club": "Al-Taawoun FC", "full_name": "Abdulrahman Ali A. Al-Ghamdi , عبدالرحمن علي الغامدي", "height": 184, "name": "Abdulrahman Al-Ghamdi", "profile": true, "t": "2026-12-09"}}
 {"k": "1145392", "v": {"club": "AA Estudiantes (Río Cuarto)", "name": "Valentín Fenoglio", "t": "2026-12-13"}}
 {"k": "1145508", "v": {"club": "Odense Boldklub", "name": "Lasse Legolas", "t": "2026-12-13"}}
@@ -1355,6 +1367,7 @@
 {"k": "1164972", "v": {"club": "CF Montréal", "name": "Josh Nteziryayo", "t": "2026-12-09"}}
 {"k": "1164982", "v": {"club": "Vancouver Whitecaps FC", "name": "Johnny Selemani", "t": "2026-12-09"}}
 {"k": "1165083", "v": {"age": 25, "club": "East Bengal FC", "height": 185, "name": "Jay Gupta", "profile": true, "t": "2026-12-12"}}
+{"k": "1165413", "v": {"club": "AC Le Havre B", "name": "Louis Moussier", "t": "2026-12-17"}}
 {"k": "1165739", "v": {"club": "Stranraer FC", "history": [{"club": "Hibernian FC U18", "club_id": "67292", "left": "2026-07-10", "type": "ACTIVE_LOAN_TRANSFER"}], "history_t": "2026-12-09", "name": "Zach Bruce", "t": "2026-12-09"}}
 {"k": "1165753", "v": {"club": "Stade Lavallois", "name": "Alessio Beaudouin", "t": "2026-12-09"}}
 {"k": "1165768", "v": {"club": "Vendée Foot Club La Roche-sur-Yon", "name": "Tom Renaudineau", "t": "2026-12-09"}}
@@ -1387,7 +1400,7 @@
 {"k": "1169557", "v": {"club": "Oman Club", "history": [{"club": "Al-Seeb Club", "club_id": "34836", "left": "2026-09-08", "type": "STANDARD"}], "history_t": "2026-12-09", "name": "Samer Al-Hatmi", "t": "2026-12-09"}}
 {"k": "116968", "v": {"club": "CA Lanús", "name": "Carlos Izquierdoz", "t": "2026-12-08"}}
 {"k": "1169721", "v": {"age": 20, "club": "Stade Rennais FC", "height": 198, "name": "Kilian Belazzoug", "profile": true, "t": "2026-12-13"}}
-{"k": "1170001", "v": {"age": 20, "club": "Stade Rennais FC", "height": 179, "name": "Henrick Do Marcolino", "pos": "Attacking Midfield", "profile": true, "t": "2026-12-17"}}
+{"k": "1170001", "v": {"age": 20, "club": "Stade Rennais FC", "height": 179, "name": "Henrick Do Marcolino", "pos": "Attacking Midfield", "profile": true, "t": "2026-12-18"}}
 {"k": "1170202", "v": {"club": "OFK Backa", "name": "Nemanja Matic", "t": "2026-12-03"}}
 {"k": "1170232", "v": {"club": "FC Lorient B", "name": "Samir Haribou", "t": "2026-12-13"}}
 {"k": "1170286", "v": {"club": "US Sassuolo", "name": "Darryl Bakola", "t": "2026-12-13"}}
@@ -1661,6 +1674,7 @@
 {"k": "1199053", "v": {"age": 21, "club": "CD Palestino", "height": 181, "name": "Ian Garguez", "profile": true, "t": "2026-12-09"}}
 {"k": "1199135", "v": {"club": "Sisaket United", "name": "Alex Mermoz", "t": "2026-12-13"}}
 {"k": "119923", "v": {"club": "", "name": "Gieljan Tissingh", "t": "2026-12-17"}}
+{"k": "1199782", "v": {"club": "Vitória Guimarães SC B", "name": "Tomás Rodrigues", "t": "2026-12-17"}}
 {"k": "1199953", "v": {"club": "", "name": "Lok-Pan Ma", "t": "2026-12-12"}}
 {"k": "120013", "v": {"club": "Alianza FC", "name": "Johan Wallens", "t": "2026-12-09"}}
 {"k": "1200240", "v": {"club": "KF Oriku", "name": "Lucas Oliveira", "t": "2026-12-17"}}
@@ -1671,6 +1685,7 @@
 {"k": "1200400", "v": {"age": 19, "club": "Oud-Heverlee Leuven", "height": 180, "name": "Davis Opoku", "profile": true, "t": "2026-12-02"}}
 {"k": "1200411", "v": {"club": "Milan Futuro", "name": "Léo Paul Bouyer", "t": "2026-12-13"}}
 {"k": "1200417", "v": {"club": "FC Toulouse", "name": "Ilyas Azizi", "t": "2026-12-13"}}
+{"k": "1200419", "v": {"club": "Stade Brestois 29", "name": "Djylian N'Guessan", "t": "2026-12-17"}}
 {"k": "1200423", "v": {"club": "Olympique Lyon", "name": "Rémi Himbert", "t": "2026-12-13"}}
 {"k": "1200424", "v": {"club": "RC Lens", "name": "Ilan Jourdren", "t": "2026-12-13"}}
 {"k": "1200427", "v": {"age": 18, "club": "FC Toulouse", "height": 181, "name": "Alexis Vossah", "profile": true, "t": "2026-12-09"}}
@@ -1836,6 +1851,7 @@
 {"k": "1227723", "v": {"age": 21, "club": "Red Bull Salzburg", "height": 182, "name": "Gaoussou Diakité", "pos": "Attacking Midfield", "profile": true, "t": "2026-12-13"}}
 {"k": "1228194", "v": {"club": "Botafogo de Futebol e Regatas", "name": "Álvaro Montoro", "t": "2026-12-08"}}
 {"k": "12282", "v": {"age": 36, "club": "Ajax Amsterdam", "height": 180, "name": "Daley Blind", "profile": true, "t": "2026-12-09"}}
+{"k": "1228231", "v": {"age": 21, "club": "Cagliari Calcio", "height": 190, "name": "Juan Rodríguez", "pos": "Centre-Back", "profile": true, "t": "2026-12-18"}}
 {"k": "1228317", "v": {"club": "Le Havre AC", "name": "Stephan Zagadou", "t": "2026-12-13"}}
 {"k": "1228318", "v": {"club": "Le Havre AC", "name": "Hakim Dongopandji", "t": "2026-12-13"}}
 {"k": "1228465", "v": {"club": "Stade Brestois 29", "name": "Noé Poillion", "t": "2026-12-13"}}
@@ -1887,6 +1903,7 @@
 {"k": "1235093", "v": {"club": "Lyngby Boldklub U19", "name": "Mads Emil Larsen", "t": "2026-12-13"}}
 {"k": "1235199", "v": {"club": "Excelsior Rotterdam", "name": "Yacqub Finey", "t": "2026-12-05"}}
 {"k": "123551", "v": {"age": 35, "club": "Blackburn Rovers", "height": 175, "name": "Sam Morsy", "profile": true, "t": "2026-12-09"}}
+{"k": "1235703", "v": {"club": "Atlético Levante UD", "name": "Aldiyar Nurgali", "t": "2026-12-18"}}
 {"k": "1235860", "v": {"club": "Club Atlético San Martín (Tucumán)", "name": "Bruno Cabrera", "t": "2026-12-13"}}
 {"k": "1236047", "v": {"club": "FC Lugano", "name": "Elias Pihlström", "t": "2026-12-13"}}
 {"k": "1236397", "v": {"club": "CD Nacional", "name": "Njoya Abdel", "t": "2026-12-13"}}
@@ -1975,6 +1992,7 @@
 {"k": "1248644", "v": {"club": "Club Almirante Brown", "name": "Julián López", "t": "2026-12-13"}}
 {"k": "1248796", "v": {"club": "Montpellier HSC", "name": "Kevin Kamdem", "t": "2026-12-13"}}
 {"k": "124884", "v": {"age": 35, "club": "Aston Villa", "height": 193, "name": "Marco Bizot", "profile": true, "t": "2026-12-09"}}
+{"k": "1248858", "v": {"club": "Ayacucho FC", "name": "Marcelo Díaz", "t": "2026-12-18"}}
 {"k": "1248995", "v": {"club": "Al-Najma SC", "history": [{"club": "Al-Hilal SFC U21", "club_id": "132482", "left": "2026-09-20", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "Al-Hilal SFC U18", "club_id": "133668", "left": "2025-08-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-09", "name": "Rayan Al-Ghamdi", "t": "2026-12-09"}}
 {"k": "124901", "v": {"club": "FC Lorient", "name": "Benjamin Leroy", "t": "2026-12-13"}}
 {"k": "1249078", "v": {"club": "Newcastle United Jets", "name": "Angus Reid", "t": "2026-12-13"}}
@@ -2045,6 +2063,7 @@
 {"k": "1259760", "v": {"club": "Napoli Primavera", "name": "Mykyta Melnyk", "t": "2026-12-09"}}
 {"k": "1259879", "v": {"club": "Retired", "name": "Martín Ojeda", "profile": true, "t": "2026-12-08"}}
 {"k": "1259986", "v": {"club": "Eintracht Frankfurt", "name": "Malik Pimpong", "t": "2026-12-13"}}
+{"k": "1259995", "v": {"club": "Vålerenga Fotball II", "history": [{"club": "Vålerenga Fotball Youth", "club_id": "51888", "left": "2026-01-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-18", "name": "Abdoulie Jatta", "t": "2026-12-18"}}
 {"k": "1260006", "v": {"club": "Without Club", "name": "Lamin Sarr", "t": "2026-12-09"}}
 {"k": "1260476", "v": {"age": 18, "club": "Olympique Lyon B", "name": "Cluver Sambi Mbungu", "profile": true, "t": "2026-12-09"}}
 {"k": "1260516", "v": {"club": "Unknown", "name": "Lucas Andersen", "t": "2026-12-09"}}
@@ -2093,6 +2112,7 @@
 {"k": "1267434", "v": {"age": 20, "club": "Lion City Sailors Reserves", "name": "Namsang Rai", "profile": true, "t": "2026-12-12"}}
 {"k": "1267453", "v": {"club": "Atlético FC U20", "name": "Luis Díaz", "t": "2026-12-13"}}
 {"k": "1267613", "v": {"club": "Servette FC U21", "name": "Ivan Izquierdo", "t": "2026-12-09"}}
+{"k": "1267621", "v": {"club": "FC Luzern U21", "name": "Aldin Smajic", "t": "2026-12-18"}}
 {"k": "1267968", "v": {"club": "FC Midtjylland U19", "name": "Frederik Vestergaard", "t": "2026-12-13"}}
 {"k": "1268048", "v": {"club": "Sociedade Esportiva Palmeiras", "name": "Luis Pacheco", "t": "2026-12-17"}}
 {"k": "1268078", "v": {"club": "FC Nordsjælland", "name": "Stephen Acquah", "t": "2026-12-12"}}
@@ -2148,6 +2168,7 @@
 {"k": "1275103", "v": {"club": "SC Heerenveen U21", "name": "Kirayno Schaken", "t": "2026-12-13"}}
 {"k": "1275274", "v": {"club": "Ittihad Tanger", "name": "Mohamed El Guartit", "t": "2026-12-13"}}
 {"k": "1275384", "v": {"club": "PERSIB Bandung", "name": "Nazriel Alfaro", "t": "2026-12-12"}}
+{"k": "1275490", "v": {"club": "Servette FC U21", "name": "Soel Benammar", "t": "2026-12-17"}}
 {"k": "1275566", "v": {"club": "Retired", "full_name": "حسین جمالی", "name": "Hossein Jamali", "profile": true, "t": "2026-12-09"}}
 {"k": "1275738", "v": {"club": "Without Club", "history": [{"club": "", "club_id": "5791", "left": "2023-01-01", "type": "STANDARD"}], "history_t": "2026-12-13", "name": "Mathias Jørgensen", "pos": "Midfield", "profile": true, "t": "2026-12-13"}}
 {"k": "1275747", "v": {"club": "Tampines Rovers Reserves", "name": "Jarec Ng", "t": "2026-12-12"}}
@@ -2270,6 +2291,7 @@
 {"k": "1297638", "v": {"club": "OGC Nice", "name": "Xavier Mandza", "t": "2026-12-09"}}
 {"k": "1297661", "v": {"club": "FC Nantes B", "name": "Loan Merrifield", "t": "2026-12-13"}}
 {"k": "1297664", "v": {"club": "Stade Reims", "name": "Arone Gadou", "t": "2026-12-13"}}
+{"k": "1297665", "v": {"club": "FC Nantes U19", "name": "Joshua Dago", "t": "2026-12-17"}}
 {"k": "1297670", "v": {"club": "FC Toulouse", "name": "Aymen Amaaouch", "t": "2026-12-09"}}
 {"k": "1297673", "v": {"club": "FC Metz", "name": "Believe Munongo", "t": "2026-12-09"}}
 {"k": "1297674", "v": {"club": "RC Lens", "name": "Mezian Mesloub", "t": "2026-12-09"}}
@@ -2442,6 +2464,7 @@
 {"k": "1317236", "v": {"club": "Gol Gohar Sirjan FC", "name": "Mohammadhossein Jamali", "t": "2026-12-09"}}
 {"k": "1317254", "v": {"club": "Sampdoria Primavera", "history": [{"club": "Sampdoria Under 17", "club_id": "49745", "left": "2025-07-01", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "116250", "left": "2024-08-14", "type": "STANDARD"}], "history_t": "2026-12-04", "name": "Ștefan Amarandei", "t": "2026-12-04"}}
 {"k": "1317548", "v": {"club": "MAS Fes Reserve", "name": "Akram Khlifi", "t": "2026-12-13"}}
+{"k": "1317554", "v": {"club": "Como Primavera", "name": "Ettore Broggian", "t": "2026-12-17"}}
 {"k": "1317572", "v": {"club": "FC Basel 1893", "name": "Asane Sow", "t": "2026-12-09"}}
 {"k": "1317612", "v": {"club": "Unknown", "name": "Anthony Belmonte", "t": "2026-12-09"}}
 {"k": "1317620", "v": {"age": 18, "club": "Inter Miami CF", "height": 195, "loan_from": "FC Moravia FCM", "name": "Fricio Caicedo", "profile": true, "t": "2026-12-09"}}
@@ -2574,6 +2597,7 @@
 {"k": "1337283", "v": {"club": "Irvine Meadow XI FC", "name": "Lewis Neilson", "profile": true, "t": "2026-12-09"}}
 {"k": "1337321", "v": {"club": "Hellas Verona", "name": "Salvatore Cerbone", "t": "2026-12-09"}}
 {"k": "1337458", "v": {"club": "Al-Ain FC", "name": "Baba Bello Ilou", "t": "2026-12-13"}}
+{"k": "1337459", "v": {"club": "Renaissance de Berkane Reserve", "name": "Mohammed Handouz", "t": "2026-12-17"}}
 {"k": "1337469", "v": {"club": "Difaâ El Jadida", "name": "Omar Hmamouch", "t": "2026-12-13"}}
 {"k": "1337517", "v": {"age": 19, "club": "SC Cambuur-Leeuwarden U21", "name": "Louka Vanderbruggen", "profile": true, "t": "2026-12-03"}}
 {"k": "1337536", "v": {"club": "Paris FC B", "name": "Mohamed Sylla", "t": "2026-12-13"}}
@@ -2606,6 +2630,7 @@
 {"k": "1342173", "v": {"club": "USL Dunkerque U19", "name": "Mohamed Sylla", "t": "2026-12-13"}}
 {"k": "1342657", "v": {"club": "FC Annecy B", "name": "Noa Borella", "t": "2026-12-13"}}
 {"k": "1343164", "v": {"age": 17, "club": "FC Basel 1893", "height": 177, "name": "Jean Doucouré", "profile": true, "t": "2026-12-02"}}
+{"k": "1343165", "v": {"club": "Servette FC U19", "name": "Matthew Wood", "t": "2026-12-17"}}
 {"k": "1343319", "v": {"club": "Al-Taawoun FC U18", "name": "Nawaf Al-Huwairi", "t": "2026-12-13"}}
 {"k": "1343439", "v": {"age": 20, "club": "Getafe CF B", "height": 187, "name": "Óscar López", "profile": true, "t": "2026-12-09"}}
 {"k": "1343638", "v": {"club": "Preston North End U21", "name": "Nathan Snowball", "t": "2026-12-13"}}
@@ -2618,6 +2643,7 @@
 {"k": "1344928", "v": {"club": "AA Argentinos Juniors II", "name": "Juan Velázquez", "t": "2026-12-13"}}
 {"k": "134497", "v": {"club": "", "name": "Ibrahima Balde", "t": "2026-12-13"}}
 {"k": "134573", "v": {"age": 37, "club": "Al Ahly FC", "full_name": "محمد الشناوي", "height": 191, "name": "Mohamed El Shenawy", "profile": true, "t": "2026-12-03"}}
+{"k": "1345738", "v": {"club": "FC Nantes U19", "name": "Jalen Foucan", "t": "2026-12-17"}}
 {"k": "1345830", "v": {"club": "", "name": "Sergio Herrera", "t": "2026-12-13"}}
 {"k": "1345855", "v": {"age": 18, "club": "Getafe CF B", "height": 178, "name": "Sebas Salazar", "profile": true, "t": "2026-12-02"}}
 {"k": "1346030", "v": {"club": "Torino Under 18", "name": "Mattia Salaroglio", "t": "2026-12-09"}}
@@ -2678,6 +2704,7 @@
 {"k": "135849", "v": {"age": 36, "club": "Scottland Football Club", "height": 170, "name": "Khama Billiat", "profile": true, "t": "2026-12-12"}}
 {"k": "135853", "v": {"age": 33, "club": "CA Vélez Sarsfield", "height": 170, "name": "Manuel Lanzini", "pos": "Attacking Midfield", "profile": true, "t": "2026-12-13"}}
 {"k": "1359594", "v": {"club": "Without Club", "name": "Lucas Ayala Cassal", "t": "2026-12-08"}}
+{"k": "135984", "v": {"club": "", "name": "João Paulo", "t": "2026-12-18"}}
 {"k": "136005", "v": {"age": 38, "club": "Asociación Deportivo Pasto", "full_name": "Fáiner Torijano Cano", "height": 182, "name": "Fáiner Torijano", "profile": true, "t": "2026-12-03"}}
 {"k": "1360096", "v": {"club": "Cuiabá EC U20", "name": "Thiago Mendes", "t": "2026-12-17"}}
 {"k": "1360186", "v": {"club": "West Bromwich Albion", "name": "Barney Stewart", "t": "2026-12-09"}}
@@ -2827,6 +2854,7 @@
 {"k": "1380311", "v": {"age": 19, "club": "FC Nordsjælland", "height": 178, "name": "Prince Amoako Junior", "profile": true, "t": "2026-12-09"}}
 {"k": "138055", "v": {"age": 32, "club": "Angers SCO", "height": 177, "name": "Haris Belkebla", "profile": true, "t": "2026-12-09"}}
 {"k": "1380811", "v": {"club": "Once Caldas U20", "name": "Hian Rincón", "t": "2026-12-09"}}
+{"k": "1381095", "v": {"age": 17, "club": "Independiente Santa Fe U20", "name": "Juan Rodríguez", "pos": "Attacking Midfield", "profile": true, "t": "2026-12-18"}}
 {"k": "1381205", "v": {"club": "Colorado Rapids", "name": "Mamadou Billo Diop", "t": "2026-12-13"}}
 {"k": "138142", "v": {"club": "", "name": "Thiago Maia", "t": "2026-12-13"}}
 {"k": "1381448", "v": {"age": 24, "club": "Toronto FC", "name": "Malik Henry", "profile": true, "t": "2026-12-09"}}
@@ -2894,6 +2922,7 @@
 {"k": "1392139", "v": {"club": "Milan Futuro", "name": "El Hadji Malick Cissé", "t": "2026-12-09"}}
 {"k": "1392157", "v": {"club": "FC Metz", "name": "Abdourahmane Mbodji", "t": "2026-12-13"}}
 {"k": "1392302", "v": {"club": "Beijing Life and Football", "name": "Xiaoyue Shi", "t": "2026-12-12"}}
+{"k": "1392370", "v": {"club": "Genclerbirligi Ankara U19", "name": "Ebrima Jatta", "t": "2026-12-18"}}
 {"k": "1392538", "v": {"club": "FF Jaro", "name": "Devin Laroussi", "t": "2026-12-13"}}
 {"k": "1392641", "v": {"club": "Yeelen Olympique", "name": "Mohamed Doumbia", "t": "2026-12-13"}}
 {"k": "1392645", "v": {"club": "Stade Reims", "name": "Seydou Dembélé", "t": "2026-12-09"}}
@@ -2959,6 +2988,7 @@
 {"k": "140437", "v": {"age": 37, "club": "Shanghai Port", "height": 185, "name": "Linpeng Zhang", "profile": true, "t": "2026-12-12"}}
 {"k": "140518", "v": {"age": 35, "club": "CD Palestino", "height": 185, "name": "Ronnie Fernández", "profile": true, "t": "2026-12-12"}}
 {"k": "140554", "v": {"age": 33, "club": "Hibernian FC", "height": 172, "name": "Martin Boyle", "profile": true, "t": "2026-12-03"}}
+{"k": "1405733", "v": {"club": "Atlético Bucaramanga U20", "name": "Santiago Velásquez", "t": "2026-12-17"}}
 {"k": "1406191", "v": {"club": "CA Banfield II", "name": "Jeremías Acosta", "t": "2026-12-13"}}
 {"k": "1406511", "v": {"club": "Independiente Medellín", "name": "Halam Loboa", "t": "2026-12-04"}}
 {"k": "1406767", "v": {"club": "AS Saint-Étienne B", "name": "Lucas Reynaud", "t": "2026-12-13"}}
@@ -2985,6 +3015,7 @@
 {"k": "1410203", "v": {"club": "Ucayali FC", "name": "Luciano Sanchez", "t": "2026-12-13"}}
 {"k": "1410428", "v": {"age": 24, "club": "Widad Témara", "full_name": "عثمان صبري", "height": 182, "name": "Othman Sabri", "profile": true, "t": "2026-12-02"}}
 {"k": "1410436", "v": {"club": "Widad Témara", "name": "Mohamed Belkaida", "t": "2026-12-13"}}
+{"k": "14110", "v": {"club": "", "name": "João Paulo", "t": "2026-12-18"}}
 {"k": "1411135", "v": {"club": "CCD Cruz de Chalpón", "name": "Jaime Diaz", "t": "2026-12-09"}}
 {"k": "1411169", "v": {"club": "Internacional de Bogotá U20", "name": "Mateo Santamaría", "t": "2026-12-08"}}
 {"k": "1411391", "v": {"club": "Atlético Nacional", "name": "Néider Parra", "t": "2026-12-13"}}
@@ -3069,6 +3100,7 @@
 {"k": "142924", "v": {"age": 34, "club": "SK Beveren", "full_name": "Bruno Fernand Godeau", "height": 190, "name": "Bruno Godeau", "profile": true, "t": "2026-12-03"}}
 {"k": "14293", "v": {"club": "", "name": "Pedro Franco", "t": "2026-12-13"}}
 {"k": "1429428", "v": {"club": "", "name": "Luccas", "t": "2026-12-17"}}
+{"k": "142946", "v": {"club": "", "full_name": "Juan Carlos Rodríguez Vega", "height": 170, "history": [{"club": "", "club_id": "14723", "left": "1981-01-01", "type": "OTHER_TRANSFER"}, {"club": "", "club_id": "11004", "left": "1980-01-01", "type": "UNKNOWN_FEE_TRANSFER"}, {"club": "", "club_id": "2433", "left": "1979-01-01", "type": "UNKNOWN_FEE_TRANSFER"}, {"club": "", "club_id": "1146", "left": "1978-01-01", "type": "STANDARD"}, {"club": "", "club_id": "4321", "left": "1971-07-01", "type": "STANDARD"}, {"club": "", "club_id": "1037", "left": "1970-07-01", "type": "UNKNOWN_FEE_TRANSFER"}, {"club": "", "club_id": "99867", "left": "1963-01-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-18", "name": "Juan Rodríguez Vega", "pos": "Defender", "profile": true, "t": "2026-12-18"}}
 {"k": "1429469", "v": {"club": "Club Atlético Tucumán II", "name": "Martín Ortega", "t": "2026-12-13"}}
 {"k": "1429611", "v": {"club": "UD Songo", "name": "Christian Gomis", "t": "2026-12-04"}}
 {"k": "1430148", "v": {"club": "Beijing Pengrui", "name": "Feifan Huang", "t": "2026-12-12"}}
@@ -3154,6 +3186,7 @@
 {"k": "1447337", "v": {"club": "29 de Setiembre F.B.C", "name": "Fabricio López", "t": "2026-12-13"}}
 {"k": "144737", "v": {"club": "", "full_name": "Carlos Pérez Álvarez", "height": 177, "history": [{"club": "", "club_id": "2725", "left": "2005-07-01", "type": "OTHER_TRANSFER"}, {"club": "", "club_id": "982", "left": "2004-07-01", "type": "UNKNOWN_FEE_TRANSFER"}, {"club": "", "club_id": "2420", "left": "2001-07-01", "type": "UNKNOWN_FEE_TRANSFER"}, {"club": "", "club_id": "3325", "left": "1999-07-01", "type": "UNKNOWN_FEE_TRANSFER"}, {"club": "", "club_id": "940", "left": "1998-07-01", "type": "UNKNOWN_FEE_TRANSFER"}, {"club": "", "club_id": "3302", "left": "1997-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "940", "left": "1996-07-01", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "8733", "left": "1993-07-01", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "15509", "left": "1989-07-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-17", "name": "Carlos Pérez", "pos": "Attacking Midfield", "profile": true, "t": "2026-12-17"}}
 {"k": "1447466", "v": {"club": "Lion City Sailors Reserves", "name": "Algirdas Karlonas", "t": "2026-12-04"}}
+{"k": "1447682", "v": {"club": "CD Santa Clara U23", "name": "Rodrigo Dias", "t": "2026-12-17"}}
 {"k": "1447704", "v": {"club": "FK Motorlet Prague B", "name": "Daniel Bares", "t": "2026-12-12"}}
 {"k": "1447960", "v": {"club": "MSV 1919 Neuruppin II", "history": [{"club": "MSV 1919 Neuruppin", "club_id": "580", "left": "2026-07-01", "type": "INTERNAL_TRANSFER"}, {"club": "Unknown", "club_id": "75", "left": "2025-07-01", "type": "STANDARD"}], "history_t": "2026-12-04", "name": "Kevin Mendez Jesus de Sousa", "profile": true, "t": "2026-12-04"}}
 {"k": "1448439", "v": {"club": "Stade Brest 29 B", "name": "Enzo Monchatre", "t": "2026-12-13"}}
@@ -3190,6 +3223,7 @@
 {"k": "1454724", "v": {"age": 20, "club": "CA Newell's Old Boys", "full_name": "Lautaro Thomas Rios", "height": 182, "name": "Thomas Rios", "profile": true, "t": "2026-12-02"}}
 {"k": "1454800", "v": {"age": 18, "club": "Brito SC U19", "full_name": "Rodrigo Sampaio Andrade", "height": 184, "name": "Rodrigo Andrade", "profile": true, "t": "2026-12-03"}}
 {"k": "145510", "v": {"club": "", "name": "Jairzinho", "t": "2026-12-13"}}
+{"k": "1455277", "v": {"club": "Retired", "name": "Marcelo Díaz", "pos": "Defender", "profile": true, "t": "2026-12-18"}}
 {"k": "1455312", "v": {"club": "Without Club", "name": "Ulises Sánchez", "t": "2026-12-13"}}
 {"k": "145538", "v": {"club": "", "name": "Edu", "t": "2026-12-13"}}
 {"k": "1455394", "v": {"club": "East Stirlingshire FC", "history": [{"club": "Falkirk FC U18", "club_id": "67302", "left": "2026-07-10", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "Falkirk FC U17", "club_id": "31027", "left": "2025-09-20", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-09", "name": "Joe Hastings", "t": "2026-12-09"}}
@@ -3286,6 +3320,7 @@
 {"k": "1475202", "v": {"club": "Deportivo Pereira U20", "name": "Samuel Atehortua", "t": "2026-12-13"}}
 {"k": "1475205", "v": {"club": "Deportivo Pereira U20", "name": "Jared Rodríguez", "t": "2026-12-09"}}
 {"k": "1475210", "v": {"club": "Deportivo Pereira U20", "name": "Jhon Alexander Montoya", "t": "2026-12-13"}}
+{"k": "1475250", "v": {"club": "Hellas Verona Primavera", "name": "Ebrima Jatta", "t": "2026-12-18"}}
 {"k": "1475310", "v": {"club": "Boyacá Chicó FC", "name": "Branndon Zapata", "t": "2026-12-13"}}
 {"k": "147559", "v": {"age": 37, "club": "Club Always Ready", "height": 183, "name": "Alain Baroja", "profile": true, "t": "2026-12-09"}}
 {"k": "1475830", "v": {"club": "HSK Posusje U17", "name": "Ivan Jukic", "t": "2026-12-09"}}
@@ -3300,6 +3335,7 @@
 {"k": "1478505", "v": {"club": "Beijing Guoan", "name": "Jiefu Deng", "t": "2026-12-12"}}
 {"k": "1478875", "v": {"club": "Levante UD U19", "name": "Igor Galdin", "t": "2026-12-09"}}
 {"k": "1479132", "v": {"club": "NK Osijek U17", "name": "Niko Kovacic", "t": "2026-12-09"}}
+{"k": "1479498", "v": {"club": "Kasimpasa U19", "name": "Ali Berr Durmuş", "t": "2026-12-17"}}
 {"k": "1479821", "v": {"club": "", "name": "Lucas Borges", "t": "2026-12-13"}}
 {"k": "1480003", "v": {"club": "Osterburger FC", "name": "Marius Müller", "t": "2026-12-13"}}
 {"k": "1480334", "v": {"club": "Retired", "history": [{"club": "", "club_id": "28210", "left": "2010-07-01", "type": "STANDARD"}, {"club": "", "club_id": "75", "left": "2009-07-01", "type": "STANDARD"}], "history_t": "2026-12-02", "name": "Ousmane Diop", "profile": true, "t": "2026-12-02"}}
@@ -3377,6 +3413,7 @@
 {"k": "1496489", "v": {"club": "MAS Fès", "t": "2026-12-02"}}
 {"k": "1496496", "v": {"age": 19, "club": "Difaâ El Jadida", "height": 190, "name": "Ibra Lo", "profile": true, "t": "2026-12-02"}}
 {"k": "1496545", "v": {"club": "Without Club", "name": "Ibrahima Dieng", "t": "2026-12-13"}}
+{"k": "1496572", "v": {"club": "Corum FK U19", "name": "Lamine Bodian", "t": "2026-12-17"}}
 {"k": "1496724", "v": {"club": "US Gorée", "name": "Ibrahima Dieng", "t": "2026-12-13"}}
 {"k": "1496796", "v": {"club": "", "full_name": "William Henry Kirkham", "history": [{"club": "", "club_id": "80844", "left": "1879-07-01", "type": "STANDARD"}, {"club": "", "club_id": "80843", "left": "1877-10-01", "type": "STANDARD"}, {"club": "", "club_id": "75", "left": "1875-10-01", "type": "STANDARD"}], "history_t": "2026-12-13", "name": "William Kirkham", "pos": "Centre-Forward", "profile": true, "t": "2026-12-13"}}
 {"k": "149721", "v": {"club": "FC Porto B", "name": "Tiago Ferreira", "t": "2026-12-09"}}
@@ -3400,7 +3437,7 @@
 {"k": "1503054", "v": {"age": 21, "club": "Orlando City SC", "height": 188, "name": "Harvey Sarajian", "profile": true, "t": "2026-12-02"}}
 {"k": "1503242", "v": {"club": "Without Club", "name": "Cristian Castro", "t": "2026-12-13"}}
 {"k": "1503318", "v": {"club": "Fermoy FC", "name": "Cathal McCarthy", "profile": true, "t": "2026-12-13"}}
-{"k": "1503412", "v": {"club": "Deportivo Pereira", "name": "Luis Jeiner Moreno", "t": "2026-12-04"}}
+{"k": "1503412", "v": {"age": 16, "club": "Deportivo Pereira", "full_name": "Luis Jeiner Moreno Palacios", "height": 176, "name": "Luis Jeiner Moreno", "pos": "Defensive Midfield", "profile": true, "t": "2026-12-17"}}
 {"k": "1503918", "v": {"club": "Deportivo Pasto U20", "name": "Luis Marquinez", "t": "2026-12-13"}}
 {"k": "1504236", "v": {"club": "FK Tukums 2000 II", "history": [{"club": "Unknown", "club_id": "75", "left": "2026-01-15", "type": "STANDARD"}], "history_t": "2026-12-13", "name": "Sora Masuda", "t": "2026-12-13"}}
 {"k": "1504738", "v": {"club": "Palmas FR", "name": "Felipe Campos", "t": "2026-12-12"}}
@@ -3448,6 +3485,7 @@
 {"k": "1515003", "v": {"club": "Once Caldas U20", "name": "Mathias González", "t": "2026-12-13"}}
 {"k": "151504", "v": {"club": "", "name": "Sebastián Gómez", "t": "2026-12-09"}}
 {"k": "1515146", "v": {"club": "", "name": "Pedro Augusto", "t": "2026-12-13"}}
+{"k": "1515269", "v": {"club": "Corum FK U19", "name": "Nazim Hüseynov", "t": "2026-12-18"}}
 {"k": "1515919", "v": {"club": "AS Saint-Étienne B", "name": "Nils Rised", "t": "2026-12-13"}}
 {"k": "1516486", "v": {"club": "Without Club", "history": [{"club": "CF Esperança d'Andorra", "club_id": "100967", "left": "2026-07-01", "type": "STANDARD"}, {"club": "CD Odiáxere", "club_id": "29080", "left": "2026-02-01", "type": "STANDARD"}, {"club": "CD Alcains", "club_id": "18481", "left": "2025-01-01", "type": "STANDARD"}, {"club": "", "club_id": "73924", "left": "2024-07-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-09", "name": "Gonçalo Sousa", "t": "2026-12-09"}}
 {"k": "151678", "v": {"age": 35, "club": "Orlando City SC", "height": 187, "name": "Robin Jansson", "profile": true, "t": "2026-12-03"}}
@@ -3477,6 +3515,7 @@
 {"k": "152137", "v": {"club": "SpVgg Mauern", "name": "Tiaguinho", "t": "2026-12-17"}}
 {"k": "1521696", "v": {"club": "Shanghai Port", "name": "Zhezhe Cao", "t": "2026-12-12"}}
 {"k": "1521947", "v": {"club": "Beijing IT", "name": "Xiaoyu Jiang", "t": "2026-12-12"}}
+{"k": "1522033", "v": {"club": "Sporting Bruxelles B", "name": "Sebastian Martinez Fresneda", "t": "2026-12-18"}}
 {"k": "152253", "v": {"club": "Gwangju FC", "name": "Sang-gi Min", "t": "2026-12-13"}}
 {"k": "1522688", "v": {"club": "Retired", "name": "Jan Gunnar Olsen", "profile": true, "t": "2026-12-09"}}
 {"k": "1523289", "v": {"club": "Los Angeles Galaxy", "name": "Troy Elgersma", "t": "2026-12-13"}}
@@ -3530,6 +3569,7 @@
 {"k": "1536114", "v": {"club": "Without Club", "name": "Hugo Vargas-Rios", "t": "2026-12-09"}}
 {"k": "153661", "v": {"age": 31, "club": "Standard Liège", "full_name": "Tobias Franz Mohr", "height": 182, "name": "Tobias Mohr", "profile": true, "t": "2026-12-03"}}
 {"k": "153678", "v": {"age": 33, "club": "Buriram United", "height": 183, "name": "Kingsley Schindler", "profile": true, "t": "2026-12-12"}}
+{"k": "1537072", "v": {"age": 18, "club": "Samsunspor U19", "height": 182, "name": "Daniel Mbaïtoloum", "pos": "Defensive Midfield", "profile": true, "t": "2026-12-18"}}
 {"k": "1537116", "v": {"club": "Al-Wasl SC Youth", "name": "Abou Konate", "t": "2026-12-13"}}
 {"k": "1537261", "v": {"club": "KRC Genk U18", "name": "Thierno Balde", "t": "2026-12-13"}}
 {"k": "1537666", "v": {"club": "Retired", "name": "Antonio Diaz", "profile": true, "t": "2026-12-09"}}
@@ -3538,6 +3578,7 @@
 {"k": "1539590", "v": {"age": 17, "club": "Granada CF", "height": 191, "name": "Owen Emeka", "profile": true, "t": "2026-12-02"}}
 {"k": "1539790", "v": {"club": "AD San Carlos II", "name": "Sebastián Gómez", "t": "2026-12-09"}}
 {"k": "1541205", "v": {"club": "Racing Club II", "name": "Alberto Campo", "t": "2026-12-03"}}
+{"k": "1541900", "v": {"age": 17, "club": "UD Las Palmas", "full_name": "Rafael Cruz Suárez", "height": 176, "name": "Rafa Cruz", "pos": "Right Winger", "profile": true, "t": "2026-12-18"}}
 {"k": "1542110", "v": {"club": "", "name": "Yunus Emre Erdem", "t": "2026-12-13"}}
 {"k": "1542314", "v": {"club": "CD Santa Clara B", "name": "Seydou Fofana", "t": "2026-12-12"}}
 {"k": "1542969", "v": {"club": "Unknown", "name": "Lukas Larsen", "t": "2026-12-13"}}
@@ -3545,6 +3586,7 @@
 {"k": "1543250", "v": {"club": "Peterhead FC", "history": [{"club": "St. Johnstone FC U18", "club_id": "67278", "left": "2026-09-18", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "87552", "left": "2024-07-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-09", "name": "Jack Robertson", "t": "2026-12-09"}}
 {"k": "1543404", "v": {"club": "Encarnacena FC", "name": "Federico Vera", "t": "2026-12-08"}}
 {"k": "154351", "v": {"age": 34, "club": "RSC Anderlecht", "full_name": "Colin Maurice Coosemans", "height": 186, "name": "Colin Coosemans", "profile": true, "t": "2026-12-03"}}
+{"k": "1543592", "v": {"club": "Getafe CF U19", "name": "Marcos Pachón", "t": "2026-12-17"}}
 {"k": "1543912", "v": {"club": "CD América de Cali U20", "name": "Alejandro Benítez", "t": "2026-12-13"}}
 {"k": "1544978", "v": {"club": "Nasaf Qarshi U21", "name": "Bekhruz Soatov", "t": "2026-12-13"}}
 {"k": "1545162", "v": {"club": "Tai Po", "name": "Juan Loaiza", "t": "2026-12-13"}}
@@ -3678,6 +3720,7 @@
 {"k": "1581584", "v": {"club": "AC Horsens", "name": "Ismaila Ceesay", "t": "2026-12-12"}}
 {"k": "1581585", "v": {"club": "UFV Thalgau", "name": "Daniel Bachmann", "t": "2026-12-09"}}
 {"k": "1581595", "v": {"club": "Gaziantep FK U19", "name": "Eren Sırma", "t": "2026-12-13"}}
+{"k": "1581653", "v": {"club": "Erzurumspor FK U19", "name": "Almamy Traoré", "t": "2026-12-17"}}
 {"k": "1582195", "v": {"age": 18, "club": "CD Nacional U19", "height": 179, "name": "Matias Silva", "profile": true, "t": "2026-12-02"}}
 {"k": "1582293", "v": {"club": "FC Arouca U19", "name": "Costinha", "t": "2026-12-09"}}
 {"k": "1582359", "v": {"club": "Instituto ACC II", "full_name": "Ignacio Fernández Migotti", "history": [{"club": "Instituto AC Córdoba U19", "club_id": "19965", "left": "2026-07-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-13", "name": "Ignacio Fernández", "pos": "Midfield", "profile": true, "t": "2026-12-13"}}
@@ -3725,6 +3768,7 @@
 {"k": "1595442", "v": {"club": "Retired", "name": "Mohammad Haddadi", "profile": true, "t": "2026-12-09"}}
 {"k": "1595586", "v": {"age": 18, "club": "Girona FC B", "name": "Alex Cantarell", "profile": true, "t": "2026-12-02"}}
 {"k": "1595631", "v": {"club": "Hilleröd Fodbold", "name": "Lucas Lundgren", "t": "2026-12-13"}}
+{"k": "1595708", "v": {"age": 18, "club": "Genclerbirligi Ankara U19", "name": "Abdoulie Jatta", "pos": "Midfield", "profile": true, "t": "2026-12-18"}}
 {"k": "1595797", "v": {"club": "Gil Vicente U23", "t": "2026-12-02"}}
 {"k": "1596005", "v": {"club": "SKC Barbaros Mainz", "name": "Lucas Ferreira", "t": "2026-12-09"}}
 {"k": "1596641", "v": {"club": "RCD Mallorca B", "name": "Abdourahamane Diallo", "t": "2026-12-04"}}
@@ -3735,6 +3779,9 @@
 {"k": "1597495", "v": {"club": "Oud-Heverlee Leuven U18", "name": "Tibo Peys", "t": "2026-12-08"}}
 {"k": "1597615", "v": {"club": "Salerm Puente Genil B", "name": "Fernando Romero", "t": "2026-12-09"}}
 {"k": "1598082", "v": {"club": "Corum FK U19", "name": "Uthman Shina Olayanju", "t": "2026-12-17"}}
+{"k": "15983", "v": {"club": "", "name": "Juan Rodríguez", "t": "2026-12-18"}}
+{"k": "1598662", "v": {"club": "SC Telstar U21", "name": "Amine Mahdar", "t": "2026-12-17"}}
+{"k": "1598664", "v": {"age": 20, "club": "SC Telstar U21", "name": "Justin Peterson", "pos": "Defender", "profile": true, "t": "2026-12-18"}}
 {"k": "1600239", "v": {"club": "Orense SC U19", "history": [{"club": "Orense SC U17", "club_id": "145717", "left": "2026-01-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-09", "name": "Santiago Morales", "t": "2026-12-09"}}
 {"k": "1600649", "v": {"club": "Al-Ahli SFC U21", "name": "Faisal Fallatah", "t": "2026-12-09"}}
 {"k": "1600698", "v": {"club": "FK Velez Nevesinje U19", "name": "Stefan Kapor", "t": "2026-12-09"}}
@@ -3848,6 +3895,7 @@
 {"k": "1636586", "v": {"club": "Zabbar St. Patrick FC U19", "name": "João Guilherme", "t": "2026-12-17"}}
 {"k": "163798", "v": {"club": "Without Club", "history": [{"club": "", "club_id": "8927", "left": "2012-07-01", "type": "STANDARD"}], "history_t": "2026-12-13", "name": "Thomas Williams", "pos": "Defender", "profile": true, "t": "2026-12-13"}}
 {"k": "163800", "v": {"club": "Whitburn FC", "name": "Scott Wright", "t": "2026-12-09"}}
+{"k": "1638817", "v": {"age": 18, "club": "ASCE La Linguère U20", "name": "Mouhamadou Diop", "pos": "Goalkeeper", "profile": true, "t": "2026-12-17"}}
 {"k": "163909", "v": {"club": "Without Club", "name": "Mamadou Camara", "t": "2026-12-09"}}
 {"k": "163990", "v": {"age": 36, "club": "Bucheon FC 1995", "height": 178, "name": "Bit-garam Yoon", "profile": true, "t": "2026-12-13"}}
 {"k": "164277", "v": {"age": 33, "club": "Machida Zelvia", "height": 182, "name": "Gen Shoji", "profile": true, "t": "2026-12-09"}}
@@ -3902,7 +3950,7 @@
 {"k": "172130", "v": {"club": "", "name": "Antonio David", "t": "2026-12-13"}}
 {"k": "172142", "v": {"club": "Without Club", "name": "Hernâni", "t": "2026-12-17"}}
 {"k": "172192", "v": {"club": "FC Thun", "name": "Marco Bürki", "t": "2026-12-09"}}
-{"k": "172300", "v": {"age": 34, "club": "Independiente Medellín", "height": 187, "name": "Baldomero Perlaza", "profile": true, "t": "2026-12-04"}}
+{"k": "172300", "v": {"age": 34, "club": "Independiente Medellín", "height": 187, "name": "Baldomero Perlaza", "pos": "Central Midfield", "profile": true, "t": "2026-12-17"}}
 {"k": "172382", "v": {"club": "", "name": "Sergio Núñez", "t": "2026-12-04"}}
 {"k": "172594", "v": {"club": "", "name": "Leonardo Ruiz", "t": "2026-12-09"}}
 {"k": "172623", "v": {"age": 33, "club": "Al-Ain FC", "full_name": "Ramy Hisham Abdel Aziz Mostafa Rabia, رامي هشام عبد العزيز مصطفى ربيعة", "height": 183, "name": "Ramy Rabia", "profile": true, "t": "2026-12-03"}}
@@ -3999,6 +4047,7 @@
 {"k": "185373", "v": {"age": 37, "club": "Neftchi Fergana", "height": 190, "name": "Akbar Turaev", "profile": true, "t": "2026-12-13"}}
 {"k": "185665", "v": {"age": 33, "club": "CD Universidad Católica", "height": 184, "name": "Branco Ampuero", "profile": true, "t": "2026-12-12"}}
 {"k": "185817", "v": {"club": "AZ Alkmaar", "name": "Jizz Hornkamp", "t": "2026-12-13"}}
+{"k": "185930", "v": {"club": "Unknown", "name": "Ebrima Jatta", "t": "2026-12-18"}}
 {"k": "186337", "v": {"age": 34, "club": "Motherwell FC", "height": 184, "name": "Stephen O'Donnell", "profile": true, "t": "2026-12-09"}}
 {"k": "186704", "v": {"age": 32, "club": "Fortuna Sittard", "height": 185, "name": "Kristoffer Peterson", "profile": true, "t": "2026-12-09"}}
 {"k": "186862", "v": {"age": 34, "club": "CD Palestino", "height": 192, "name": "Enzo Roco", "profile": true, "t": "2026-12-12"}}
@@ -4028,6 +4077,7 @@
 {"k": "188915", "v": {"age": 32, "club": "Kashima Antlers", "height": 186, "name": "Naomichi Ueda", "profile": true, "t": "2026-12-09"}}
 {"k": "189390", "v": {"club": "Boyacá Chicó FC", "name": "Jefferson Mena", "t": "2026-12-04"}}
 {"k": "189393", "v": {"club": "Once Caldas", "name": "Andrés Correa", "t": "2026-12-09"}}
+{"k": "189448", "v": {"age": 32, "club": "Club Atlético Tucumán", "height": 188, "name": "Juan Gabriel Rodríguez", "pos": "Centre-Back", "profile": true, "t": "2026-12-18"}}
 {"k": "189453", "v": {"age": 32, "club": "Johor Darul Ta'zim", "full_name": "Jonathan Cristian Silva", "height": 178, "name": "Jonathan Silva", "profile": true, "t": "2026-12-03"}}
 {"k": "189556", "v": {"age": 50, "club": "Retired", "full_name": "Vieux Ousmane Diop", "height": 191, "name": "Ousmane Diop", "profile": true, "t": "2026-12-02"}}
 {"k": "189641", "v": {"club": "Neftchi Fergana", "name": "Mukhsin Ubaydullaev", "t": "2026-12-12"}}
@@ -4099,6 +4149,7 @@
 {"k": "198638", "v": {"club": "FC Porto", "name": "João Costa", "t": "2026-12-09"}}
 {"k": "198690", "v": {"age": 35, "club": "True Bangkok United", "height": 180, "name": "Pokklaw Anan", "profile": true, "t": "2026-12-13"}}
 {"k": "198738", "v": {"age": 34, "club": "Sliema Wanderers", "height": 182, "name": "Stephen Pisani", "profile": true, "t": "2026-12-12"}}
+{"k": "198851", "v": {"age": 32, "club": "Without Club", "full_name": "Sebastián Sosa Sánchez", "height": 187, "history": [{"club": "CD Everton", "club_id": "7020", "left": "2026-07-14", "type": "OTHER_TRANSFER"}, {"club": "Racing Club de Montevideo", "club_id": "14758", "left": "2026-01-01", "type": "UNKNOWN_FEE_TRANSFER"}, {"club": "CD Everton", "club_id": "7020", "left": "2025-12-31", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "Racing Club de Montevideo", "club_id": "14758", "left": "2025-07-10", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "Cerro Largo FC", "club_id": "20189", "left": "2025-02-06", "type": "STANDARD"}, {"club": "", "club_id": "830", "left": "2024-01-02", "type": "STANDARD"}, {"club": "", "club_id": "1029", "left": "2023-01-23", "type": "STANDARD"}, {"club": "CD Everton", "club_id": "7020", "left": "2022-12-31", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "1029", "left": "2022-06-28", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "18074", "left": "2022-01-20", "type": "STANDARD"}, {"club": "", "club_id": "19806", "left": "2022-01-01", "type": "STANDARD"}, {"club": "", "club_id": "4961", "left": "2021-02-12", "type": "STANDARD"}, {"club": "", "club_id": "6709", "left": "2020-07-01", "type": "STANDARD"}, {"club": "Cerro Largo FC", "club_id": "20189", "left": "2019-07-01", "type": "STANDARD"}, {"club": "", "club_id": "515", "left": "2019-01-31", "type": "OTHER_TRANSFER"}, {"club": "", "club_id": "1826", "left": "2018-10-11", "type": "OTHER_TRANSFER"}, {"club": "", "club_id": "866", "left": "2018-07-06", "type": "STANDARD"}, {"club": "", "club_id": "26299", "left": "2018-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "866", "left": "2017-08-31", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "18074", "left": "2017-08-29", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "866", "left": "2017-01-19", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "2790", "left": "2016-01-31", "type": "UNKNOWN_FEE_TRANSFER"}, {"club": "", "club_id": "8671", "left": "2016-01-04", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "2790", "left": "2015-01-15", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "749", "left": "2015-01-14", "type": "UNKNOWN_FEE_TRANSFER"}, {"club": "", "club_id": "8671", "left": "2015-01-13", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "749", "left": "2014-09-01", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "458", "left": "2014-08-31", "type": "STANDARD"}, {"club": "", "club_id": "6163", "left": "2014-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "11493", "left": "2014-02-18", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "10960", "left": "2013-12-31", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "11493", "left": "2013-01-31", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "Cerro Largo FC", "club_id": "20189", "left": "2012-08-29", "type": "STANDARD"}, {"club": "", "club_id": "27780", "left": "2011-07-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-18", "name": "Sebastián Sosa", "pos": "Centre-Forward", "profile": true, "t": "2026-12-18"}}
 {"k": "198859", "v": {"club": "Santos FC", "name": "João Schmidt", "t": "2026-12-13"}}
 {"k": "199369", "v": {"age": 31, "club": "UD Las Palmas", "height": 175, "name": "Sandro Ramírez", "profile": true, "t": "2026-12-02"}}
 {"k": "199527", "v": {"club": "Newcastle United", "name": "Jacob Murphy", "t": "2026-12-16"}}
@@ -4149,6 +4200,7 @@
 {"k": "206895", "v": {"age": 36, "club": "FK Arkadag", "height": 185, "name": "Ahmet Atayev", "profile": true, "t": "2026-12-12"}}
 {"k": "207061", "v": {"age": 32, "club": "Auckland FC", "height": 181, "name": "Francis de Vries", "profile": true, "t": "2026-12-12"}}
 {"k": "207222", "v": {"club": "", "name": "Benjamin Rey", "t": "2026-12-13"}}
+{"k": "207393", "v": {"age": 33, "club": "Deportes Concepción", "height": 177, "name": "Sebastián Martínez", "pos": "Defensive Midfield", "profile": true, "t": "2026-12-18"}}
 {"k": "20740", "v": {"club": "", "name": "Diego López", "t": "2026-12-13"}}
 {"k": "207446", "v": {"club": "Houston Dynamo FC", "name": "Antônio Carlos", "t": "2026-12-17"}}
 {"k": "207561", "v": {"age": 30, "club": "CS Marítimo", "height": 173, "name": "Maxime Dominguez", "profile": true, "t": "2026-12-02"}}
@@ -4333,6 +4385,7 @@
 {"k": "234137", "v": {"club": "US Avellino 1912", "name": "Dimitrios Sounas", "t": "2026-12-03"}}
 {"k": "234189", "v": {"age": 32, "club": "Al-Riyadh SC", "full_name": "محمود حسن Mahmoud Ahmed Ibrahim Hassan", "height": 181, "name": "Trezeguet", "profile": true, "t": "2026-12-03"}}
 {"k": "234206", "v": {"club": "Without Club", "name": "Jacob Andersen", "t": "2026-12-13"}}
+{"k": "234351", "v": {"club": "Unknown", "name": "Kevin Pérez", "t": "2026-12-18"}}
 {"k": "234523", "v": {"age": 30, "club": "Sport Club Internacional", "height": 180, "name": "Antonio Sanabria", "profile": true, "t": "2026-12-09"}}
 {"k": "234781", "v": {"age": 30, "club": "West Ham United", "height": 179, "name": "Maxwel Cornet", "profile": true, "t": "2026-12-09"}}
 {"k": "234802", "v": {"club": "ESTAC Troyes", "name": "Renaud Ripart", "t": "2026-12-13"}}
@@ -4514,7 +4567,7 @@
 {"k": "255749", "v": {"age": 35, "club": "Wydad Casablanca", "height": 187, "name": "Yahya Jabrane", "profile": true, "t": "2026-12-09"}}
 {"k": "255788", "v": {"age": 31, "club": "Swansea City", "height": 194, "name": "Cameron Burgess", "profile": true, "t": "2026-12-09"}}
 {"k": "255838", "v": {"club": "AC Monza", "name": "Patrick Ciurria", "t": "2026-12-09"}}
-{"k": "255944", "v": {"age": 33, "club": "Junior FC", "height": 178, "name": "Guillermo Celis", "profile": true, "t": "2026-12-04"}}
+{"k": "255944", "v": {"age": 33, "club": "Junior FC", "height": 178, "name": "Guillermo Celis", "pos": "Defensive Midfield", "profile": true, "t": "2026-12-17"}}
 {"k": "255969", "v": {"club": "Without Club", "name": "Jhon Quiñónes", "t": "2026-12-13"}}
 {"k": "255979", "v": {"age": 30, "club": "Pattani FC", "height": 180, "name": "Ignacio Abeledo", "profile": true, "t": "2026-12-02"}}
 {"k": "256000", "v": {"age": 33, "club": "Konyaspor", "height": 194, "name": "Marko Jevtović", "profile": true, "t": "2026-12-09"}}
@@ -4576,6 +4629,7 @@
 {"k": "261543", "v": {"club": "BG Pathum United", "name": "Tanasith Siripala", "t": "2026-12-13"}}
 {"k": "261855", "v": {"age": 33, "club": "Al-Faisaly SC", "height": 190, "name": "Mohannad Khairullah", "profile": true, "t": "2026-12-09"}}
 {"k": "261905", "v": {"age": 29, "club": "Hellas Verona", "height": 184, "name": "Suat Serdar", "profile": true, "t": "2026-12-10"}}
+{"k": "261988", "v": {"club": "Grêmio Foot-Ball Porto Alegrense", "name": "Filip Krovinovic", "t": "2026-12-17"}}
 {"k": "262022", "v": {"age": 33, "club": "Columbus Crew", "height": 183, "name": "Jamal Thiaré", "profile": true, "t": "2026-12-03"}}
 {"k": "262179", "v": {"club": "", "name": "Sergio Vázquez", "t": "2026-12-09"}}
 {"k": "262262", "v": {"age": 34, "club": "CA Boca Juniors", "full_name": "Ángel Rodrigo Romero Villamayor", "height": 176, "name": "Ángel Romero", "profile": true, "t": "2026-12-03"}}
@@ -4652,6 +4706,7 @@
 {"k": "271566", "v": {"club": "", "history": [{"club": "", "club_id": "2502", "left": "1991-07-01", "type": "STANDARD"}, {"club": "", "club_id": "368", "left": "1989-07-01", "type": "STANDARD"}], "history_t": "2026-12-02", "t": ""}}
 {"k": "271787", "v": {"club": "Gamba Osaka", "name": "Deniz Hümmet", "t": "2026-12-13"}}
 {"k": "271880", "v": {"age": 31, "club": "CSD Colo-Colo", "height": 179, "history": [{"club": "CD Everton", "club_id": "7020", "left": "2026-02-04", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "20514", "left": "2017-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "CD Everton", "club_id": "7020", "left": "2016-07-01", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "24422", "left": "2014-07-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-08", "loan_from": "CD Everton", "name": "Álvaro Madrid", "profile": true, "t": "2026-12-03"}}
+{"k": "271966", "v": {"age": 35, "club": "Without Club", "height": 191, "name": "Mbaye Diagne", "pos": "Centre-Forward", "profile": true, "t": "2026-12-17"}}
 {"k": "271997", "v": {"age": 31, "club": "Lincoln City", "height": 180, "name": "Callum Elder", "profile": true, "t": "2026-12-09"}}
 {"k": "27203", "v": {"club": "", "name": "Rodrigão", "t": "2026-12-09"}}
 {"k": "272206", "v": {"age": 29, "club": "UC Sampdoria", "height": 196, "history": [{"club": "Sparta Rotterdam", "club_id": "468", "left": "2026-07-17", "type": "STANDARD"}, {"club": "", "club_id": "1058", "left": "2022-08-01", "type": "STANDARD"}, {"club": "", "club_id": "6037", "left": "2018-01-18", "type": "STANDARD"}, {"club": "", "club_id": "35023", "left": "2016-09-09", "type": "STANDARD"}, {"club": "", "club_id": "36253", "left": "2015-01-01", "type": "STANDARD"}, {"club": "", "club_id": "17451", "left": "2013-08-01", "type": "STANDARD"}], "history_t": "2026-12-03", "name": "Tobias Lauritsen", "profile": true, "t": "2026-12-03"}}
@@ -4683,6 +4738,7 @@
 {"k": "275249", "v": {"club": "FC Toulouse", "name": "Niklas Schmidt", "t": "2026-12-13"}}
 {"k": "275303", "v": {"age": 32, "club": "FC Groningen", "height": 187, "name": "Hans Hateboer", "pos": "Right-Back", "profile": true, "t": "2026-12-13"}}
 {"k": "275381", "v": {"age": 30, "club": "Coritiba Foot Ball Club", "height": 167, "name": "Fabricio Bustos", "pos": "Right-Back", "profile": true, "t": "2026-12-17"}}
+{"k": "275412", "v": {"club": "Santos FC", "name": "João Paulo", "t": "2026-12-18"}}
 {"k": "275512", "v": {"age": 30, "club": "CA Vélez Sarsfield", "height": 184, "name": "Emanuel Mammana", "profile": true, "t": "2026-12-08"}}
 {"k": "275532", "v": {"age": 30, "club": "Gamba Osaka", "height": 182, "name": "Shinnosuke Nakatani", "profile": true, "t": "2026-12-09"}}
 {"k": "275614", "v": {"club": "CA San Lorenzo de Almagro", "name": "Nicolás Tripichio", "t": "2026-12-13"}}
@@ -5016,6 +5072,7 @@
 {"k": "318520", "v": {"club": "FC Basel 1893", "name": "Clément Michelin", "t": "2026-12-13"}}
 {"k": "318521", "v": {"club": "Atlanta United FC", "name": "Tristan Muyumba", "t": "2026-12-09"}}
 {"k": "318523", "v": {"club": "LOSC Lille", "name": "Romain Perraud", "t": "2026-12-13"}}
+{"k": "318904", "v": {"age": 30, "club": "KACM Marrakech", "height": 174, "name": "Sabir Bougrine", "pos": "Attacking Midfield", "profile": true, "t": "2026-12-17"}}
 {"k": "319282", "v": {"club": "Gwangju FC", "name": "Chang-moo Shin", "t": "2026-12-13"}}
 {"k": "319306", "v": {"club": "Bristol City", "name": "Lewis Thomas", "t": "2026-12-09"}}
 {"k": "3194", "v": {"club": "", "name": "Gilberto Silva", "t": "2026-12-17"}}
@@ -5354,6 +5411,7 @@
 {"k": "352840", "v": {"club": "Naft Missan", "name": "Ahmed Isaiah", "t": "2026-12-03"}}
 {"k": "352848", "v": {"club": "", "name": "Bruno Gomes", "t": "2026-12-13"}}
 {"k": "352851", "v": {"club": "Without Club", "name": "Pedro Mendes", "t": "2026-12-09"}}
+{"k": "352868", "v": {"club": "Without Club", "name": "João Aragão", "t": "2026-12-17"}}
 {"k": "353035", "v": {"age": 29, "club": "CA Newell's Old Boys", "height": 183, "name": "Saúl Salcedo", "profile": true, "t": "2026-12-09"}}
 {"k": "353303", "v": {"age": 31, "club": "FK Arkadag", "name": "Berdimurad Rezhebov", "profile": true, "t": "2026-12-12"}}
 {"k": "353306", "v": {"age": 28, "club": "FK Arkadag", "name": "Begench Akmammedov", "profile": true, "t": "2026-12-12"}}
@@ -5470,6 +5528,7 @@
 {"k": "364135", "v": {"age": 26, "club": "Como 1907", "height": 183, "loan_from": "ACF Fiorentina", "name": "Moise Kean", "profile": true, "t": "2026-12-09"}}
 {"k": "364206", "v": {"club": "Venezia FC", "name": "Andrea Adorante", "t": "2026-12-09"}}
 {"k": "364237", "v": {"age": 29, "club": "Sporting Gijón", "height": 188, "name": "Mamadou Loum", "profile": true, "t": "2026-12-09"}}
+{"k": "364244", "v": {"club": "Kasimpasa", "name": "Godfried Frimpong", "t": "2026-12-17"}}
 {"k": "364261", "v": {"club": "Clube de Regatas Vasco da Gama", "name": "Tchê Tchê", "t": "2026-12-17"}}
 {"k": "364278", "v": {"age": 28, "club": "FC Empoli", "height": 184, "name": "Joseph Ceesay", "profile": true, "t": "2026-12-12"}}
 {"k": "364299", "v": {"club": "FC Cincinnati", "name": "Obinna Nwobodo", "t": "2026-12-03"}}
@@ -5494,6 +5553,7 @@
 {"k": "365394", "v": {"age": 30, "club": "FC Porto", "full_name": "황인범", "height": 177, "name": "In-beom Hwang", "profile": true, "t": "2026-12-03"}}
 {"k": "365756", "v": {"club": "Deportes Tolima", "name": "Cristian Arrieta", "t": "2026-12-04"}}
 {"k": "365764", "v": {"club": "Jaguares de Córdoba", "name": "Yan Mosquera", "t": "2026-12-13"}}
+{"k": "365819", "v": {"club": "", "name": "Kevin Pérez", "t": "2026-12-18"}}
 {"k": "365823", "v": {"club": "Club Deportes Iquique", "name": "Joaquín Pereyra", "t": "2026-12-08"}}
 {"k": "365947", "v": {"age": 29, "club": "Sporting Gijón", "height": 189, "loan_from": "Puebla FC", "name": "Emanuel Gularte", "profile": true, "t": "2026-12-09"}}
 {"k": "366045", "v": {"age": 28, "club": "Servette FC", "height": 166, "name": "Ablie Jallow", "profile": true, "t": "2026-12-12"}}
@@ -5568,6 +5628,7 @@
 {"k": "374282", "v": {"club": "FC Cincinnati", "name": "Tah Anunga", "t": "2026-12-09"}}
 {"k": "374326", "v": {"age": 27, "club": "Ajax Amsterdam", "full_name": "Oliver Valaker Edvardsen", "height": 175, "name": "Oliver Edvardsen", "profile": true, "t": "2026-12-03"}}
 {"k": "374554", "v": {"club": "St. Louis CITY SC", "name": "Joshua Yaro", "t": "2026-12-09"}}
+{"k": "375016", "v": {"age": 30, "club": "Yokohama FC", "full_name": "João Paulo Queiroz de Moraes", "height": 179, "name": "João Paulo", "pos": "Left Winger", "profile": true, "t": "2026-12-18"}}
 {"k": "375137", "v": {"age": 27, "club": "Galatasaray", "full_name": "Ismail Joshua Jakobs", "height": 184, "name": "Ismail Jakobs", "profile": true, "t": "2026-12-02"}}
 {"k": "375369", "v": {"club": "Shafa Baku", "name": "Tiago Silva", "t": "2026-12-09"}}
 {"k": "375373", "v": {"club": "FC Shamakhi", "history": [{"club": "SC São João de Ver", "club_id": "15268", "left": "2026-07-14", "type": "STANDARD"}, {"club": "Lusitânia FC Lourosa", "club_id": "8189", "left": "2025-07-01", "type": "STANDARD"}, {"club": "", "club_id": "6023", "left": "2024-07-01", "type": "STANDARD"}, {"club": "", "club_id": "39854", "left": "2023-07-29", "type": "STANDARD"}, {"club": "", "club_id": "3323", "left": "2022-07-11", "type": "STANDARD"}, {"club": "", "club_id": "6023", "left": "2021-07-01", "type": "STANDARD"}, {"club": "", "club_id": "8105", "left": "2019-07-01", "type": "STANDARD"}, {"club": "", "club_id": "9844", "left": "2018-07-01", "type": "STANDARD"}, {"club": "", "club_id": "47962", "left": "2017-07-01", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "51637", "left": "2016-07-01", "type": "STANDARD"}, {"club": "", "club_id": "57922", "left": "2015-07-01", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "54531", "left": "2014-07-01", "type": "STANDARD"}, {"club": "", "club_id": "54532", "left": "2013-07-01", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "93061", "left": "2011-07-01", "type": "STANDARD"}], "history_t": "2026-12-09", "name": "Jota", "t": "2026-12-09"}}
@@ -5924,6 +5985,7 @@
 {"k": "413843", "v": {"club": "Southampton FC", "name": "Keven Schlotterbeck", "t": "2026-12-09"}}
 {"k": "413942", "v": {"club": "Randers FC", "name": "John Björkengren", "t": "2026-12-05"}}
 {"k": "413989", "v": {"club": "Cúcuta Deportivo B", "name": "Óscar Caicedo", "t": "2026-12-08"}}
+{"k": "4142", "v": {"club": "", "name": "Sebastián Martínez", "t": "2026-12-18"}}
 {"k": "414569", "v": {"club": "Royston Town", "name": "Dylan Williams", "t": "2026-12-13"}}
 {"k": "414732", "v": {"club": "", "name": "Pedro Jose Gomez Vadillo", "t": "2026-12-13"}}
 {"k": "414746", "v": {"age": 34, "club": "Millonarios FC", "height": 180, "name": "Leonardo Castro", "profile": true, "t": "2026-12-08"}}
@@ -5965,6 +6027,7 @@
 {"k": "418747", "v": {"age": 34, "club": "Port FC", "height": 173, "name": "Peeradol Chamrasamee", "profile": true, "t": "2026-12-09"}}
 {"k": "418859", "v": {"club": "CA Barracas Central", "name": "Rodrigo Bogarín", "t": "2026-12-09"}}
 {"k": "419025", "v": {"age": 26, "club": "Charlton Athletic", "height": 177, "name": "Conor Coventry", "profile": true, "t": "2026-12-13"}}
+{"k": "419247", "v": {"club": "Slovan Bratislava", "name": "Cristian Martínez", "t": "2026-12-18"}}
 {"k": "419375", "v": {"club": "Sakaryaspor", "name": "Gökhan Akkan", "t": "2026-12-13"}}
 {"k": "419914", "v": {"club": "TuS Makkabi Berlin II", "name": "Papa Alpha Diallo Diop", "t": "2026-12-13"}}
 {"k": "419929", "v": {"club": "Swansea City", "name": "Josh Tymon", "t": "2026-12-13"}}
@@ -6538,7 +6601,7 @@
 {"k": "485731", "v": {"age": 30, "club": "CD América de Cali", "full_name": "Marlon Aldair Torres Obeso", "height": 181, "name": "Marlon Torres", "profile": true, "t": "2026-12-03"}}
 {"k": "485849", "v": {"club": "Club Deportivo Mineros Potosí", "name": "Javier Rojas", "t": "2026-12-12"}}
 {"k": "485863", "v": {"age": 29, "club": "Al-Jazira Club", "height": 179, "name": "Mohamed Omar Al-Attas", "profile": true, "t": "2026-12-10"}}
-{"k": "485960", "v": {"club": "Eintracht Frankfurt", "name": "Lilian Brassier", "t": "2026-12-13"}}
+{"k": "485960", "v": {"age": 27, "club": "Eintracht Frankfurt", "height": 186, "name": "Lilian Brassier", "pos": "Centre-Back", "profile": true, "t": "2026-12-18"}}
 {"k": "485965", "v": {"club": "FC Lausanne-Sport", "name": "Nicolas Cozza", "t": "2026-12-13"}}
 {"k": "486031", "v": {"age": 28, "club": "Juventus FC", "height": 180, "history": [{"club": "Atlético de Madrid", "club_id": "13", "left": "2026-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "Juventus FC", "club_id": "506", "left": "2025-09-01", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "ACF Fiorentina", "club_id": "430", "left": "2025-07-01", "type": "STANDARD"}, {"club": "Juventus FC", "club_id": "506", "left": "2025-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "ACF Fiorentina", "club_id": "430", "left": "2024-08-25", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "79", "left": "2021-07-01", "type": "STANDARD"}, {"club": "", "club_id": "1030", "left": "2018-07-10", "type": "STANDARD"}, {"club": "", "club_id": "15100", "left": "2016-07-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-08", "name": "Nico González", "profile": true, "t": "2026-12-08"}}
 {"k": "486039", "v": {"club": "Union Saint-Gilloise", "name": "Anouar Ait El Hadj", "t": "2026-12-04"}}
@@ -7001,6 +7064,7 @@
 {"k": "535469", "v": {"age": 26, "club": "Caykur Rizespor", "height": 180, "name": "Valentin Mihăilă", "profile": true, "t": "2026-12-09"}}
 {"k": "535820", "v": {"club": "OGC Nice", "name": "Isak Jansson", "t": "2026-12-03"}}
 {"k": "535834", "v": {"club": "Hull City", "name": "Eliot Matazo", "t": "2026-12-04"}}
+{"k": "53587", "v": {"club": "", "name": "Christian Martínez", "t": "2026-12-18"}}
 {"k": "535927", "v": {"club": "Bristol City", "name": "Luke McNally", "t": "2026-12-09"}}
 {"k": "536081", "v": {"club": "Casa Pia AC", "name": "Lawrence Ofori", "t": "2026-12-09"}}
 {"k": "53622", "v": {"age": 36, "club": "Galatasaray", "height": 180, "name": "İlkay Gündoğan", "profile": true, "t": "2026-12-10"}}
@@ -7316,7 +7380,7 @@
 {"k": "563340", "v": {"age": 29, "club": "True Bangkok United", "height": 179, "name": "Felipe Santos", "profile": true, "t": "2026-12-03"}}
 {"k": "563419", "v": {"age": 27, "club": "Beijing Guoan", "height": 188, "name": "Jiaqi Han", "profile": true, "t": "2026-12-03"}}
 {"k": "563692", "v": {"club": "Sociedade Esportiva Palmeiras", "name": "Bruno Fuchs", "t": "2026-12-08"}}
-{"k": "563734", "v": {"age": 26, "club": "AS Nancy-Lorraine", "height": 177, "name": "Mamadou Fofana", "profile": true, "t": "2026-12-12"}}
+{"k": "563734", "v": {"age": 26, "club": "AS Nancy-Lorraine", "height": 177, "name": "Mamadou Fofana", "pos": "Central Midfield", "profile": true, "t": "2026-12-18"}}
 {"k": "563749", "v": {"age": 26, "club": "Fenerbahce", "height": 183, "name": "Oğuz Aydın", "profile": true, "t": "2026-12-09"}}
 {"k": "563812", "v": {"club": "Santos FC", "name": "Christian Oliva", "t": "2026-12-09"}}
 {"k": "563833", "v": {"age": 29, "club": "Uthai Thani FC", "height": 180, "name": "Thitathorn Auksornsri", "profile": true, "t": "2026-12-13"}}
@@ -7325,6 +7389,7 @@
 {"k": "564167", "v": {"age": 26, "club": "Sliema Wanderers", "height": 178, "name": "Adam Magri Overend", "profile": true, "t": "2026-12-12"}}
 {"k": "564216", "v": {"age": 28, "club": "Club de Gimnasia y Esgrima La Plata", "full_name": "Matías Germán Melluso", "height": 170, "name": "Matías Melluso", "profile": true, "t": "2026-12-02"}}
 {"k": "564305", "v": {"club": "Cagliari Calcio", "name": "Michel Adopo", "t": "2026-12-09"}}
+{"k": "564327", "v": {"club": "Real Apodaca FC", "name": "Jorge Cruz", "t": "2026-12-18"}}
 {"k": "564383", "v": {"club": "Sukhothai FC", "name": "Murilo Souza", "t": "2026-12-13"}}
 {"k": "564449", "v": {"club": "Stoke City", "name": "Million Manhoef", "t": "2026-12-09"}}
 {"k": "564530", "v": {"club": "Lyngby Boldklub", "name": "Jonathan Ægidius", "t": "2026-12-13"}}
@@ -7342,6 +7407,7 @@
 {"k": "565429", "v": {"club": "Union Saint-Gilloise", "name": "Vic Chambaere", "t": "2026-12-08"}}
 {"k": "565434", "v": {"club": "Fortuna Sittard", "name": "Anthony Descotte", "t": "2026-12-08"}}
 {"k": "565436", "v": {"club": "FC Utrecht", "name": "Alonzo Engwanda", "t": "2026-12-08"}}
+{"k": "565675", "v": {"age": 26, "club": "St. Mirren FC", "height": 184, "name": "Jayden Richardson", "pos": "Right-Back", "profile": true, "t": "2026-12-18"}}
 {"k": "565766", "v": {"club": "AA Argentinos Juniors", "name": "Francisco Álvarez", "t": "2026-12-08"}}
 {"k": "565818", "v": {"club": "Atlético Bucaramanga", "name": "Martín Rea", "t": "2026-12-09"}}
 {"k": "565846", "v": {"club": "Dundee FC", "name": "Imari Samuels", "t": "2026-12-13"}}
@@ -7416,6 +7482,7 @@
 {"k": "570531", "v": {"age": 30, "club": "Deportes Tolima", "full_name": "Anderson Darley Angulo Tenorio", "height": 187, "name": "Anderson Angulo", "profile": true, "t": "2026-12-03"}}
 {"k": "570582", "v": {"club": "Buriram United", "name": "Darlan", "t": "2026-12-17"}}
 {"k": "570597", "v": {"club": "FC Utrecht", "name": "Matisse Didden", "t": "2026-12-08"}}
+{"k": "570656", "v": {"club": "Unknown", "history": [{"club": "", "club_id": "1142", "left": "2019-07-01", "type": "OTHER_TRANSFER"}, {"club": "", "club_id": "5516", "left": "2019-01-27", "type": "STANDARD"}, {"club": "", "club_id": "1313", "left": "2018-07-06", "type": "STANDARD"}], "history_t": "2026-12-18", "name": "Kevin Perez", "t": "2026-12-18"}}
 {"k": "570721", "v": {"age": 25, "club": "GD Estoril Praia", "height": 173, "name": "Roko Jurišić", "profile": true, "t": "2026-12-02"}}
 {"k": "570817", "v": {"club": "Royal Antwerp FC", "t": "2026-12-02"}}
 {"k": "571082", "v": {"club": "CA Boca Unidos", "history": [{"club": "Club Olimpo", "club_id": "7468", "left": "2026-01-18", "type": "STANDARD"}, {"club": "Atletico San Jorge", "club_id": "28017", "left": "2025-01-07", "type": "STANDARD"}, {"club": "", "club_id": "13549", "left": "2024-10-10", "type": "STANDARD"}, {"club": "", "club_id": "36471", "left": "2024-01-31", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "13549", "left": "2023-11-01", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "78685", "left": "2022-01-31", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "13549", "left": "2021-11-01", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "30838", "left": "2021-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "13549", "left": "2021-03-04", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "24421", "left": "2016-01-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-08", "name": "Martín Ojeda", "t": "2026-12-08"}}
@@ -7454,6 +7521,7 @@
 {"k": "573833", "v": {"club": "Deportes Limache", "name": "Daniel Castro", "t": "2026-12-12"}}
 {"k": "573981", "v": {"club": "Corum FK", "name": "Cemali Sertel", "t": "2026-12-13"}}
 {"k": "574188", "v": {"age": 30, "club": "Gwangju FC", "full_name": "두현석", "height": 169, "name": "Hyeon-seok Doo", "profile": true, "t": "2026-12-13"}}
+{"k": "574328", "v": {"club": "Hamburg Hurricanes II", "full_name": "Matthew Mamu Woods", "name": "Matthew Woods", "pos": "Goalkeeper", "profile": true, "t": "2026-12-17"}}
 {"k": "574345", "v": {"age": 28, "club": "FK Dordoi Bishkek", "full_name": "Мамыралиев Суйунтбек", "height": 172, "name": "Suyuntbek Mamyraliev", "profile": true, "t": "2026-12-04"}}
 {"k": "574348", "v": {"club": "Unknown", "name": "Josh Edwards", "t": "2026-12-09"}}
 {"k": "574352", "v": {"age": 27, "club": "Zamalek SC", "height": 182, "name": "Chico Banza", "profile": true, "t": "2026-12-12"}}
@@ -7678,6 +7746,7 @@
 {"k": "597201", "v": {"age": 28, "club": "Académico Viseu FC", "full_name": "Rúben Filipe Gomes Pereira", "height": 193, "name": "Rúben Pereira", "profile": true, "t": "2026-12-02"}}
 {"k": "597289", "v": {"age": 28, "club": "Zulte Waregem", "height": 190, "name": "Serxho Ujka", "profile": true, "t": "2026-12-09"}}
 {"k": "598486", "v": {"age": 29, "club": "CA Petróleos Luanda", "height": 174, "name": "Mário Balbúrdia", "profile": true, "t": "2026-12-09"}}
+{"k": "598765", "v": {"age": 27, "club": "Coritiba Foot Ball Club", "height": 172, "name": "Brian Ocampo", "pos": "Left Winger", "profile": true, "t": "2026-12-18"}}
 {"k": "598769", "v": {"club": "Racing Club", "name": "Adrián Martínez", "t": "2026-12-13"}}
 {"k": "598838", "v": {"club": "Atlas Guadalajara", "history": [{"club": "Santos FC", "club_id": "221", "left": "2026-08-26", "type": "STANDARD"}, {"club": "Club León FC", "club_id": "4941", "left": "2025-09-02", "type": "STANDARD"}, {"club": "", "club_id": "2402", "left": "2023-01-01", "type": "STANDARD"}, {"club": "", "club_id": "5208", "left": "2019-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "2402", "left": "2018-08-03", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "25358", "left": "2016-01-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-08", "name": "Adonis Frías", "t": "2026-12-08"}}
 {"k": "598973", "v": {"club": "Bandeirante EC (SP)", "history": [{"club": "Esporte Clube Laranja Mecânica", "club_id": "98861", "left": "2026-08-27", "type": "STANDARD"}, {"club": "Atlético Monte Azul (SP)", "club_id": "25671", "left": "2026-04-09", "type": "STANDARD"}, {"club": "União Frederiquense", "club_id": "32608", "left": "2026-01-08", "type": "STANDARD"}, {"club": "Sertãozinho Futebol Clube (SP)", "club_id": "3296", "left": "2025-05-13", "type": "STANDARD"}, {"club": "Hamrun Spartans", "club_id": "17149", "left": "2025-01-10", "type": "STANDARD"}, {"club": "", "club_id": "515", "left": "2024-07-08", "type": "STANDARD"}, {"club": "", "club_id": "27642", "left": "2024-05-15", "type": "STANDARD"}, {"club": "", "club_id": "11086", "left": "2024-04-24", "type": "STANDARD"}, {"club": "", "club_id": "87001", "left": "2023-11-07", "type": "STANDARD"}, {"club": "", "club_id": "17568", "left": "2023-09-08", "type": "STANDARD"}, {"club": "", "club_id": "11086", "left": "2023-05-02", "type": "STANDARD"}, {"club": "Sertãozinho Futebol Clube (SP)", "club_id": "3296", "left": "2023-01-01", "type": "STANDARD"}, {"club": "", "club_id": "32037", "left": "2022-01-20", "type": "STANDARD"}, {"club": "", "club_id": "49123", "left": "2021-01-25", "type": "STANDARD"}, {"club": "", "club_id": "1442", "left": "2018-07-19", "type": "STANDARD"}], "history_t": "2026-12-08", "name": "Vitão", "t": "2026-12-08"}}
@@ -7880,6 +7949,7 @@
 {"k": "623772", "v": {"age": 23, "club": "FC Midtjylland", "height": 186, "name": "Victor Bak", "profile": true, "t": "2026-12-09"}}
 {"k": "62388", "v": {"club": "", "name": "Thomas Jari Jørgensen", "t": "2026-12-09"}}
 {"k": "623947", "v": {"age": 26, "club": "Huachipato FC", "height": 185, "name": "Maximiliano Rodríguez", "profile": true, "t": "2026-12-12"}}
+{"k": "623965", "v": {"age": 28, "club": "FCSB", "full_name": "João Paulo Moreira Fernandes", "height": 180, "history": [{"club": "SC Otelul Galati", "club_id": "4959", "left": "2026-02-03", "type": "STANDARD"}, {"club": "FC Sheriff Tiraspol", "club_id": "2481", "left": "2025-07-01", "type": "STANDARD"}, {"club": "", "club_id": "3349", "left": "2023-07-01", "type": "STANDARD"}, {"club": "", "club_id": "3267", "left": "2021-07-09", "type": "STANDARD"}, {"club": "", "club_id": "10043", "left": "2019-07-01", "type": "STANDARD"}, {"club": "", "club_id": "14657", "left": "2018-07-01", "type": "STANDARD"}], "history_t": "2026-12-18", "name": "João Paulo", "pos": "Defensive Midfield", "profile": true, "t": "2026-12-18"}}
 {"k": "624037", "v": {"club": "Stade Brestois 29", "name": "Joris Chotard", "t": "2026-12-09"}}
 {"k": "624291", "v": {"age": 30, "club": "Fluminense Football Club", "full_name": "Ignácio da Silva Oliveira", "height": 190, "name": "Ignácio", "profile": true, "t": "2026-12-08"}}
 {"k": "624342", "v": {"age": 23, "club": "Lommel SK", "height": 190, "name": "Nikola Ivezic", "profile": true, "t": "2026-12-09"}}
@@ -7941,6 +8011,7 @@
 {"k": "628971", "v": {"club": "Concón National", "name": "Gabriel Rojas", "t": "2026-12-08"}}
 {"k": "629039", "v": {"club": "ADO Den Haag", "name": "Luka Reischl", "t": "2026-12-09"}}
 {"k": "629295", "v": {"club": "Unknown", "name": "Hugo Martínez", "t": "2026-12-09"}}
+{"k": "629301", "v": {"club": "CD FAS", "name": "Jorge Cruz", "t": "2026-12-18"}}
 {"k": "629587", "v": {"club": "EA Guingamp", "name": "Teddy Bartouche-Selbonne", "t": "2026-12-13"}}
 {"k": "629588", "v": {"age": 26, "club": "OGC Nice", "height": 185, "name": "Nathan Ngoumou", "profile": true, "t": "2026-12-09"}}
 {"k": "629637", "v": {"age": 26, "club": "Kasimpasa", "height": 191, "name": "Kévin Mouanga", "profile": true, "t": "2026-12-04"}}
@@ -7976,6 +8047,7 @@
 {"k": "63308", "v": {"club": "", "name": "João Gonçalves", "t": "2026-12-09"}}
 {"k": "633101", "v": {"club": "Rönin FC", "name": "David Soriano", "t": "2026-12-13"}}
 {"k": "633111", "v": {"age": 26, "club": "RCD Espanyol Barcelona", "height": 175, "history": [{"club": "CD Castellón", "club_id": "2502", "left": "2026-07-02", "type": "STANDARD"}, {"club": "", "club_id": "3679", "left": "2024-07-11", "type": "STANDARD"}, {"club": "", "club_id": "26132", "left": "2022-01-31", "type": "STANDARD"}, {"club": "", "club_id": "25235", "left": "2021-07-01", "type": "STANDARD"}, {"club": "", "club_id": "61119", "left": "2020-07-01", "type": "STANDARD"}, {"club": "", "club_id": "70618", "left": "2019-07-01", "type": "STANDARD"}, {"club": "", "club_id": "106694", "left": "2018-07-01", "type": "STANDARD"}], "history_t": "2026-12-02", "name": "Álex Calatrava", "profile": true, "t": "2026-12-02"}}
+{"k": "633428", "v": {"club": "Grêmio Foot-Ball Porto Alegrense", "name": "José Enamorado", "t": "2026-12-17"}}
 {"k": "633454", "v": {"age": 28, "club": "VfL Wolfsburg", "height": 184, "name": "Alexander Bernhardsson", "profile": true, "t": "2026-12-05"}}
 {"k": "633492", "v": {"club": "Charlton Athletic", "name": "Charlie Kelman", "t": "2026-12-13"}}
 {"k": "63364", "v": {"club": "Sporting Clube de Bissau", "name": "Juvenal Correia", "t": "2026-12-12"}}
@@ -8003,7 +8075,7 @@
 {"k": "635673", "v": {"age": 28, "club": "Seattle Sounders FC", "height": 188, "name": "Andrew Thomas", "pos": "Goalkeeper", "profile": true, "t": "2026-12-13"}}
 {"k": "635864", "v": {"club": "Chicago Fire FC", "name": "Jonathan Dean", "t": "2026-12-13"}}
 {"k": "635904", "v": {"club": "Córdoba CF", "name": "Kevin Medina", "t": "2026-12-04"}}
-{"k": "635927", "v": {"club": "AS FAR Rabat", "name": "Fallou Mendy", "t": "2026-12-09"}}
+{"k": "635927", "v": {"age": 26, "club": "AS FAR Rabat", "height": 185, "name": "Fallou Mendy", "pos": "Centre-Back", "profile": true, "t": "2026-12-18"}}
 {"k": "635939", "v": {"age": 24, "club": "Málaga CF", "height": 172, "name": "David Larrubia", "profile": true, "t": "2026-12-02"}}
 {"k": "636066", "v": {"club": "Deportivo Guadalajara", "name": "Daniel Aguirre", "t": "2026-12-13"}}
 {"k": "636185", "v": {"club": "Sporting Kansas City", "name": "Ethan Bartlow", "t": "2026-12-09"}}
@@ -8028,8 +8100,9 @@
 {"k": "637900", "v": {"club": "GD Alcochetense", "name": "Diogo Ferreira", "t": "2026-12-09"}}
 {"k": "637931", "v": {"age": 29, "club": "UD Songo", "height": 181, "name": "Shaquille", "profile": true, "t": "2026-12-09"}}
 {"k": "638124", "v": {"club": "Cádiz CF", "name": "Manu Fernández", "t": "2026-12-09"}}
+{"k": "638171", "v": {"club": "Without Club", "name": "Matthew Wood", "t": "2026-12-17"}}
 {"k": "638187", "v": {"club": "Boyacá Chicó FC", "name": "Cristian Blanco", "t": "2026-12-09"}}
-{"k": "638188", "v": {"age": 27, "club": "Independiente Santa Fe", "height": 184, "name": "Yilmar Velásquez", "profile": true, "t": "2026-12-04"}}
+{"k": "638188", "v": {"age": 27, "club": "Independiente Santa Fe", "height": 184, "name": "Yilmar Velásquez", "pos": "Defensive Midfield", "profile": true, "t": "2026-12-17"}}
 {"k": "638217", "v": {"club": "Independiente Santa Fe", "name": "Ewil Murillo", "t": "2026-12-04"}}
 {"k": "638236", "v": {"club": "", "name": "Víctor Vidal", "t": "2026-12-13"}}
 {"k": "638262", "v": {"club": "Coritiba Foot Ball Club", "name": "Rodrigo Rodrigues", "t": "2026-12-09"}}
@@ -8138,7 +8211,7 @@
 {"k": "648046", "v": {"age": 22, "club": "Brighton & Hove Albion", "height": 188, "name": "Evan Ferguson", "profile": true, "t": "2026-12-04"}}
 {"k": "648080", "v": {"age": 23, "club": "AS FAR Rabat", "height": 190, "name": "Jephte Kitambala", "profile": true, "t": "2026-12-13"}}
 {"k": "648128", "v": {"age": 30, "club": "Dewa United Banten FC", "height": 174, "name": "Ricky Kambuaya", "profile": true, "t": "2026-12-12"}}
-{"k": "648309", "v": {"age": 28, "club": "Once Caldas", "height": 193, "name": "Andrés Colorado", "profile": true, "t": "2026-12-04"}}
+{"k": "648309", "v": {"age": 28, "club": "Once Caldas", "height": 193, "name": "Andrés Colorado", "pos": "Defensive Midfield", "profile": true, "t": "2026-12-17"}}
 {"k": "648330", "v": {"club": "FV Haltingen", "name": "Sergio Nunez-Azevedo", "t": "2026-12-04"}}
 {"k": "648520", "v": {"club": "CS Independiente Rivadavia", "name": "Alex Vigo", "t": "2026-12-08"}}
 {"k": "648812", "v": {"club": "FC Alverca", "name": "Sabit Abdulai", "t": "2026-12-12"}}
@@ -8210,7 +8283,7 @@
 {"k": "653779", "v": {"club": "CD América de Cali", "name": "Daniel Valencia", "t": "2026-12-09"}}
 {"k": "654012", "v": {"club": "Naples United FC", "name": "Pablo Marisi", "t": "2026-12-13"}}
 {"k": "654099", "v": {"club": "Rio Ave FC", "name": "Diogo Nascimento", "t": "2026-12-09"}}
-{"k": "654257", "v": {"age": 23, "club": "Rangers FC", "height": 194, "name": "Ryan Naderi", "pos": "Centre-Forward", "profile": true, "t": "2026-12-17"}}
+{"k": "654257", "v": {"age": 23, "club": "Rangers FC", "height": 194, "name": "Ryan Naderi", "pos": "Centre-Forward", "profile": true, "t": "2026-12-18"}}
 {"k": "654312", "v": {"club": "Jeonbuk Hyundai Motors", "name": "Seong-ung Maeng", "t": "2026-12-13"}}
 {"k": "654352", "v": {"club": "Penang FC", "name": "Enzo Célestine", "t": "2026-12-13"}}
 {"k": "654408", "v": {"club": "AS Saint-Étienne", "name": "Lucas Lavallée", "t": "2026-12-13"}}
@@ -8272,7 +8345,7 @@
 {"k": "658053", "v": {"club": "Sporting Kansas City", "name": "Jake Davis", "t": "2026-12-13"}}
 {"k": "658107", "v": {"club": "SC Buochs", "name": "Diogo Pinto", "t": "2026-12-09"}}
 {"k": "658111", "v": {"age": 24, "club": "Gaziantep FK", "height": 191, "name": "Kacper Tobiasz", "profile": true, "t": "2026-12-09"}}
-{"k": "6584", "v": {"club": "", "history": [{"club": "", "club_id": "1955", "left": "2007-07-01", "type": "STANDARD"}, {"club": "", "club_id": "2238", "left": "2006-07-01", "type": "STANDARD"}, {"club": "", "club_id": "15824", "left": "2005-07-01", "type": "STANDARD"}, {"club": "", "club_id": "801", "left": "2005-01-01", "type": "STANDARD"}, {"club": "", "club_id": "18487", "left": "2003-04-01", "type": "STANDARD"}, {"club": "", "club_id": "623", "left": "2002-10-01", "type": "STANDARD"}, {"club": "", "club_id": "626", "left": "2002-05-24", "type": "STANDARD"}, {"club": "", "club_id": "646", "left": "2002-01-01", "type": "STANDARD"}, {"club": "", "club_id": "353", "left": "2000-01-01", "type": "STANDARD"}, {"club": "", "club_id": "76", "left": "1999-12-31", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "353", "left": "1999-08-06", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "52", "left": "1999-05-31", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "353", "left": "1999-01-01", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "5745", "left": "1997-07-01", "type": "STANDARD"}, {"club": "", "club_id": "4697", "left": "1996-07-01", "type": "STANDARD"}, {"club": "", "club_id": "257", "left": "1996-06-01", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "4697", "left": "1995-07-01", "type": "ACTIVE_LOAN_TRANSFER"}], "history_t": "2026-12-02", "t": ""}}
+{"k": "6584", "v": {"club": "", "history": [{"club": "", "club_id": "1955", "left": "2007-07-01", "type": "STANDARD"}, {"club": "", "club_id": "2238", "left": "2006-07-01", "type": "STANDARD"}, {"club": "", "club_id": "15824", "left": "2005-07-01", "type": "STANDARD"}, {"club": "", "club_id": "801", "left": "2005-01-01", "type": "STANDARD"}, {"club": "", "club_id": "18487", "left": "2003-04-01", "type": "STANDARD"}, {"club": "", "club_id": "623", "left": "2002-10-01", "type": "STANDARD"}, {"club": "", "club_id": "626", "left": "2002-05-24", "type": "STANDARD"}, {"club": "", "club_id": "646", "left": "2002-01-01", "type": "STANDARD"}, {"club": "", "club_id": "353", "left": "2000-01-01", "type": "STANDARD"}, {"club": "", "club_id": "76", "left": "1999-12-31", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "353", "left": "1999-08-06", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "52", "left": "1999-05-31", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "353", "left": "1999-01-01", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "5745", "left": "1997-07-01", "type": "STANDARD"}, {"club": "", "club_id": "4697", "left": "1996-07-01", "type": "STANDARD"}, {"club": "", "club_id": "257", "left": "1996-06-01", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "4697", "left": "1995-07-01", "type": "ACTIVE_LOAN_TRANSFER"}], "history_t": "2026-12-02", "name": "Mamadou Diallo", "t": "2026-12-18"}}
 {"k": "658529", "v": {"club": "Nashville SC", "name": "Maxwell Woledzi", "t": "2026-12-03"}}
 {"k": "658530", "v": {"club": "ADO Den Haag", "name": "Jonas Jensen-Abbew", "t": "2026-12-13"}}
 {"k": "658531", "v": {"age": 25, "club": "Corum FK", "height": 183, "name": "Mohamed Diomandé", "profile": true, "t": "2026-12-09"}}
@@ -8582,7 +8655,7 @@
 {"k": "684212", "v": {"club": "Associação Tupy de Esportes", "name": "Ewerton Ageu", "t": "2026-12-17"}}
 {"k": "684318", "v": {"age": 22, "club": "CS Marítimo", "height": 179, "name": "Samuel Bamba", "profile": true, "t": "2026-12-02"}}
 {"k": "684348", "v": {"age": 26, "club": "Vitória Guimarães SC", "full_name": "João Miguel Teixeira Mendes", "height": 179, "name": "João Mendes", "profile": true, "t": "2026-12-02"}}
-{"k": "684544", "v": {"age": 23, "club": "Rionegro Águilas", "full_name": "Luis Fernando Vásquez Díaz", "height": 192, "name": "Lucho Vásquez", "pos": "Centre-Back", "profile": true, "t": "2026-12-17"}}
+{"k": "684544", "v": {"age": 23, "club": "Rionegro Águilas", "full_name": "Luis Fernando Vásquez Díaz", "height": 192, "history": [{"club": "Without Club", "club_id": "515", "left": "2026-07-07", "type": "OTHER_TRANSFER"}, {"club": "KF Skënderbeu", "club_id": "12469", "left": "2026-01-01", "type": "OTHER_TRANSFER"}, {"club": "", "club_id": "409", "left": "2024-07-10", "type": "STANDARD"}, {"club": "", "club_id": "2394", "left": "2024-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "409", "left": "2022-08-31", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "37024", "left": "2022-08-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "409", "left": "2021-07-01", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "10044", "left": "2021-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "409", "left": "2021-01-21", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "75415", "left": "2021-01-20", "type": "UNKNOWN_FEE_TRANSFER"}], "history_t": "2026-12-17", "name": "Lucho Vásquez", "pos": "Centre-Back", "profile": true, "t": "2026-12-17"}}
 {"k": "684606", "v": {"club": "FC Luzern", "name": "Levin Winkler", "t": "2026-12-09"}}
 {"k": "684848", "v": {"club": "Juventude de Pedras Salgadas", "name": "Fábio Carvalho", "t": "2026-12-05"}}
 {"k": "685122", "v": {"club": "", "history": [{"club": "", "club_id": "2685", "left": "2024-01-15", "type": "STANDARD"}, {"club": "", "club_id": "515", "left": "2023-02-09", "type": "STANDARD"}, {"club": "", "club_id": "24515", "left": "2022-07-01", "type": "STANDARD"}, {"club": "", "club_id": "26748", "left": "2020-01-31", "type": "STANDARD"}, {"club": "", "club_id": "20213", "left": "2019-07-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-13", "name": "Ben Kone", "t": "2026-12-13"}}
@@ -8735,6 +8808,7 @@
 {"k": "703660", "v": {"club": "Adelaide United", "name": "Luke Duzel", "t": "2026-12-13"}}
 {"k": "703720", "v": {"club": "Caykur Rizespor", "name": "Mithat Pala", "t": "2026-12-13"}}
 {"k": "70385", "v": {"club": "", "name": "Christian Jørgensen", "t": "2026-12-13"}}
+{"k": "704013", "v": {"club": "AD Lousada", "name": "Tomás Rodrigues", "t": "2026-12-17"}}
 {"k": "704072", "v": {"club": "Gangwon FC", "name": "Abdallah Hleihel", "t": "2026-12-09"}}
 {"k": "704156", "v": {"age": 26, "club": "CE Sabadell FC", "height": 183, "name": "Nicholas Gioacchini", "pos": "Centre-Forward", "profile": true, "t": "2026-12-13"}}
 {"k": "704270", "v": {"age": 25, "club": "Stade Reims", "height": 182, "name": "Sambou Soumano", "profile": true, "t": "2026-12-03"}}
@@ -8811,6 +8885,7 @@
 {"k": "709895", "v": {"club": "", "name": "Gustavo Caraballo", "t": "2026-12-09"}}
 {"k": "709969", "v": {"age": 22, "club": "Villarreal CF", "full_name": "Ilias Akhomach Chakkour, إلياس أخوماش", "height": 175, "name": "Ilias Akhomach", "profile": true, "t": "2026-12-03"}}
 {"k": "709971", "v": {"age": 22, "club": "CE Sabadell FC", "height": 175, "name": "Xavi Moreno", "profile": true, "t": "2026-12-02"}}
+{"k": "709999", "v": {"age": 24, "club": "FC Famalicão", "height": 185, "name": "Víctor Rofino", "pos": "Centre-Back", "profile": true, "t": "2026-12-18"}}
 {"k": "710051", "v": {"club": "Alanyaspor", "name": "Bedirhan Özyurt", "t": "2026-12-13"}}
 {"k": "710076", "v": {"age": 22, "club": "Dundee United FC", "height": 184, "name": "Kevin Ciubotaru", "profile": true, "t": "2026-12-13"}}
 {"k": "710125", "v": {"club": "CF Gavà", "name": "Pau López", "t": "2026-12-13"}}
@@ -8889,6 +8964,7 @@
 {"k": "719442", "v": {"club": "Portland Timbers", "name": "David Da Costa", "t": "2026-12-09"}}
 {"k": "719456", "v": {"club": "Royal Antwerp FC", "t": "2026-12-02"}}
 {"k": "719575", "v": {"club": "Santiago City", "name": "Diego Muñoz H.", "t": "2026-12-13"}}
+{"k": "719621", "v": {"club": "Oratory Youths FC", "name": "Sebastián Martínez", "t": "2026-12-18"}}
 {"k": "719635", "v": {"age": 26, "club": "Sport Club Internacional", "full_name": "Alexandro Ezequiel Bernabei", "height": 169, "name": "Alexandro Bernabei", "profile": true, "t": "2026-12-02"}}
 {"k": "719670", "v": {"club": "KV Kortrijk", "name": "Matthew Anderson", "t": "2026-12-13"}}
 {"k": "719672", "v": {"club": "Caykur Rizespor", "name": "Adedire Mebude", "t": "2026-12-09"}}
@@ -9181,6 +9257,7 @@
 {"k": "74650", "v": {"club": "Without Club", "name": "Jhon Córdoba", "t": "2026-12-08"}}
 {"k": "746554", "v": {"club": "Preston North End", "name": "Thierry Small", "t": "2026-12-13"}}
 {"k": "74656", "v": {"club": "Unknown", "name": "Mauricio González", "t": "2026-12-08"}}
+{"k": "746582", "v": {"club": "Junior FC", "name": "Kevin Pérez", "t": "2026-12-18"}}
 {"k": "746583", "v": {"club": "Without Club", "history": [{"club": "Deportes Tolima", "club_id": "10503", "left": "2026-01-01", "type": "STANDARD"}, {"club": "Internacional de Bogotá", "club_id": "17425", "left": "2025-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "Deportes Tolima", "club_id": "10503", "left": "2024-07-16", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "24467", "left": "2020-01-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-09", "name": "Léider Riascos", "t": "2026-12-09"}}
 {"k": "746584", "v": {"club": "Deportes Tolima", "name": "Cristian Trujillo", "t": "2026-12-04"}}
 {"k": "746642", "v": {"age": 22, "club": "FC Alverca", "height": 175, "name": "Isaac James", "profile": true, "t": "2026-12-04"}}
@@ -9199,6 +9276,7 @@
 {"k": "747487", "v": {"club": "AZ Alkmaar", "name": "Valdemar Byskov", "t": "2026-12-13"}}
 {"k": "747560", "v": {"club": "Billericay Town", "name": "Joe Wright", "t": "2026-12-09"}}
 {"k": "747583", "v": {"age": 28, "club": "CD Motagua Tegucigalpa", "height": 185, "name": "Luis Ortiz", "profile": true, "t": "2026-12-12"}}
+{"k": "747605", "v": {"club": "CD Águila", "name": "Marcelo Díaz", "t": "2026-12-18"}}
 {"k": "747685", "v": {"club": "FK Bratstvo 2019 Prigrevica", "name": "Marko Dmitrovic", "t": "2026-12-03"}}
 {"k": "747716", "v": {"age": 25, "club": "CSD Colo-Colo", "height": 185, "name": "Jonathan Villagra", "profile": true, "t": "2026-12-12"}}
 {"k": "747720", "v": {"club": "Como 1907", "name": "Jayden Addai", "t": "2026-12-13"}}
@@ -9254,6 +9332,7 @@
 {"k": "75504", "v": {"club": "Unknown", "name": "Sebastián Ramírez", "t": "2026-12-13"}}
 {"k": "755314", "v": {"club": "CA Jorge Newbery (Comodoro Rivadavia)", "name": "Lucas Villalba", "t": "2026-12-08"}}
 {"k": "755355", "v": {"age": 26, "club": "Gimcheon Sangmu", "full_name": "김진호", "height": 178, "loan_from": "Gwangju FC", "name": "Jin-ho Kim", "profile": true, "t": "2026-12-13"}}
+{"k": "755412", "v": {"club": "", "name": "Jorge Cruz", "t": "2026-12-18"}}
 {"k": "755669", "v": {"age": 28, "club": "Club Sportivo Barracas", "full_name": "Santiago Tomás Sosa", "height": 174, "history": [{"club": "CS Deportivo Merlo", "club_id": "19529", "left": "2026-01-20", "type": "STANDARD"}, {"club": "", "club_id": "14681", "left": "2024-06-13", "type": "STANDARD"}, {"club": "", "club_id": "14391", "left": "2024-01-07", "type": "STANDARD"}, {"club": "", "club_id": "73588", "left": "2018-07-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-02", "name": "Santiago Sosa", "profile": true, "t": "2026-12-02"}}
 {"k": "756171", "v": {"club": "Red Star FC", "name": "Dylan Durivaux", "t": "2026-12-13"}}
 {"k": "756591", "v": {"age": 23, "club": "Dijon FCO", "height": 180, "name": "Samy Chouchane", "profile": true, "t": "2026-12-13"}}
@@ -9305,6 +9384,7 @@
 {"k": "76674", "v": {"club": "", "name": "Juan Cabrera", "t": "2026-12-04"}}
 {"k": "766839", "v": {"club": "Angers SCO", "name": "Usman Simbakoli", "t": "2026-12-12"}}
 {"k": "766931", "v": {"club": "Unknown", "name": "Bakary Diawara", "t": "2026-12-13"}}
+{"k": "76736", "v": {"club": "", "name": "Juan Pablo Rodríguez", "t": "2026-12-18"}}
 {"k": "7679", "v": {"club": "", "name": "Vicente", "t": "2026-12-09"}}
 {"k": "768105", "v": {"club": "", "name": "Lazar Stefanovic", "t": "2026-12-09"}}
 {"k": "76833", "v": {"age": 40, "club": "Without Club", "full_name": "Jonathan Alexis Pérez Fernández", "height": 175, "name": "Jonathan Pérez", "profile": true, "t": "2026-12-02"}}
@@ -9326,6 +9406,7 @@
 {"k": "77066", "v": {"age": 41, "club": "Junior FC", "height": 177, "name": "Teófilo Gutiérrez", "pos": "Centre-Forward", "profile": true, "t": "2026-12-13"}}
 {"k": "770799", "v": {"club": "Dijon FCO", "name": "Adel Lembezat", "t": "2026-12-13"}}
 {"k": "77091", "v": {"club": "", "name": "Gabriel Paulino", "t": "2026-12-17"}}
+{"k": "77098", "v": {"club": "Without Club", "name": "João Paulo", "t": "2026-12-18"}}
 {"k": "771834", "v": {"club": "Sporting Clube da Madeira", "name": "Tiago Freitas", "t": "2026-12-09"}}
 {"k": "772000", "v": {"club": "Neftchi Fergana", "name": "Bilolkhon Toshmirzaev", "t": "2026-12-12"}}
 {"k": "772140", "v": {"club": "Unknown", "name": "Chang-min Lee", "t": "2026-12-09"}}
@@ -9370,6 +9451,7 @@
 {"k": "78047", "v": {"club": "Pau FC", "name": "Brice Maubleu", "t": "2026-12-13"}}
 {"k": "780548", "v": {"age": 26, "club": "US Lecce", "height": 188, "name": "Omri Gandelman", "profile": true, "t": "2026-12-09"}}
 {"k": "780584", "v": {"age": 30, "club": "Botswana Defence Force XI", "name": "Godiraone Modingwane", "profile": true, "t": "2026-12-12"}}
+{"k": "780938", "v": {"club": "Without Club", "name": "Daniel Carrasco", "t": "2026-12-17"}}
 {"k": "780941", "v": {"club": "Cong An Ha Noi FC", "name": "Leygley Adou", "t": "2026-12-13"}}
 {"k": "781142", "v": {"club": "", "name": "Souleymane Keita", "t": "2026-12-09"}}
 {"k": "781754", "v": {"club": "", "name": "Masayuki Okuyama", "t": "2026-12-13"}}
@@ -9571,7 +9653,7 @@
 {"k": "808477", "v": {"club": "Vitória Guimarães SC", "name": "Ahmed Sidibé", "t": "2026-12-13"}}
 {"k": "808509", "v": {"club": "Botafogo de Futebol e Regatas", "name": "Danilo", "t": "2026-12-13"}}
 {"k": "808578", "v": {"club": "FC Twente Enschede", "name": "Daouda Weidmann", "t": "2026-12-09"}}
-{"k": "808846", "v": {"club": "FC Annecy", "name": "Julien Kouadio", "t": "2026-12-13"}}
+{"k": "808846", "v": {"age": 27, "club": "FC Annecy", "height": 175, "name": "Julien Kouadio", "pos": "Centre-Back", "profile": true, "t": "2026-12-18"}}
 {"k": "809180", "v": {"age": 27, "club": "EA Guingamp", "height": 180, "name": "Teddy Averlant", "profile": true, "t": "2026-12-09"}}
 {"k": "809682", "v": {"age": 25, "club": "Odense Boldklub", "height": 188, "name": "Jona Niemiec", "profile": true, "t": "2026-12-02"}}
 {"k": "809970", "v": {"club": "US Darfo Boario", "name": "Diop Thiam", "t": "2026-12-04"}}
@@ -9750,6 +9832,7 @@
 {"k": "838562", "v": {"club": "FC Metz", "name": "Morgan Bokele", "t": "2026-12-09"}}
 {"k": "838811", "v": {"club": "Without Club", "name": "Laurent Mendy", "t": "2026-12-09"}}
 {"k": "838837", "v": {"club": "Huachipato FC", "name": "Harold Antiñirre", "t": "2026-12-12"}}
+{"k": "83895", "v": {"club": "Club Universidad de Chile", "name": "Marcelo Díaz", "t": "2026-12-18"}}
 {"k": "839029", "v": {"club": "Racing Club", "name": "Marco Di Césare", "t": "2026-12-08"}}
 {"k": "839460", "v": {"age": 23, "club": "Gangwon FC", "height": 174, "name": "Seung-won Lee", "profile": true, "t": "2026-12-13"}}
 {"k": "839551", "v": {"age": 22, "club": "Union Saint-Gilloise", "height": 195, "name": "Ondrej Kricfalusi", "profile": true, "t": "2026-12-12"}}
@@ -9820,6 +9903,7 @@
 {"k": "847247", "v": {"club": "", "name": "Babacar Seck", "t": "2026-12-04"}}
 {"k": "847262", "v": {"club": "FC Lausanne-Sport", "name": "Seydou Traoré", "t": "2026-12-13"}}
 {"k": "847279", "v": {"age": 22, "club": "SK Sturm Graz", "height": 182, "loan_from": "Stade Reims", "name": "Oumar Diakité", "profile": true, "t": "2026-12-09"}}
+{"k": "847308", "v": {"age": 29, "club": "Without Club", "height": 173, "history": [{"club": "Raja Club Athletic", "club_id": "2068", "left": "2026-09-17", "type": "OTHER_TRANSFER"}, {"club": "", "club_id": "7124", "left": "2024-08-25", "type": "STANDARD"}, {"club": "", "club_id": "14191", "left": "2023-07-24", "type": "UNKNOWN_FEE_TRANSFER"}, {"club": "", "club_id": "68479", "left": "2021-08-14", "type": "UNKNOWN_FEE_TRANSFER"}, {"club": "", "club_id": "71042", "left": "2020-10-07", "type": "STANDARD"}, {"club": "", "club_id": "46322", "left": "2019-07-01", "type": "STANDARD"}, {"club": "", "club_id": "28578", "left": "2017-07-01", "type": "STANDARD"}], "history_t": "2026-12-17", "name": "Pape Ousmane Sakho", "pos": "Left Winger", "profile": true, "t": "2026-12-18"}}
 {"k": "847395", "v": {"club": "Paraguari Atlético Club", "name": "Alcides Benítez", "t": "2026-12-03"}}
 {"k": "847432", "v": {"club": "Ittihad Tanger", "name": "Babacar Sarr", "t": "2026-12-09"}}
 {"k": "847484", "v": {"age": 22, "club": "FC Famalicão", "height": 172, "name": "Pedro Bondo", "profile": true, "t": "2026-12-12"}}
@@ -9882,7 +9966,7 @@
 {"k": "856068", "v": {"age": 22, "club": "RC Strasbourg Alsace", "height": 187, "name": "Jeyland Mitchell", "profile": true, "t": "2026-12-03"}}
 {"k": "856087", "v": {"age": 25, "club": "Al-Wahda FC", "height": 185, "name": "Mohammad Ghorbani", "profile": true, "t": "2026-12-09"}}
 {"k": "856102", "v": {"club": "Unknown", "name": "Dong-jun Kim", "t": "2026-12-13"}}
-{"k": "856143", "v": {"age": 23, "club": "Cruzeiro Esporte Clube", "height": 179, "loan_from": "NEOM SC", "name": "Luciano Rodríguez", "profile": true, "t": "2026-12-09"}}
+{"k": "856143", "v": {"age": 23, "club": "Cruzeiro Esporte Clube", "height": 179, "history": [{"club": "NEOM SC", "club_id": "34911", "left": "2026-08-06", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "Esporte Clube Bahia", "club_id": "10010", "left": "2025-09-10", "type": "STANDARD"}, {"club": "", "club_id": "10663", "left": "2024-07-26", "type": "STANDARD"}, {"club": "", "club_id": "17595", "left": "2023-01-02", "type": "STANDARD"}, {"club": "", "club_id": "46476", "left": "2021-01-01", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "22632", "left": "2020-02-17", "type": "STANDARD"}], "history_t": "2026-12-18", "loan_from": "NEOM SC", "name": "Luciano Rodríguez", "profile": true, "t": "2026-12-09"}}
 {"k": "856168", "v": {"club": "Unknown", "name": "Moussa Baradji", "t": "2026-12-09"}}
 {"k": "856274", "v": {"club": "Deportivo A Coruña", "name": "Jonathan Asp Jensen", "t": "2026-12-09"}}
 {"k": "856406", "v": {"club": "Holstein Kiel", "name": "Noah Madsen", "t": "2026-12-13"}}
@@ -10089,6 +10173,7 @@
 {"k": "878150", "v": {"club": "Middlesbrough FC", "name": "Amario Cozier-Duberry", "t": "2026-12-16"}}
 {"k": "878164", "v": {"club": "Silkeborg IF", "name": "Villads Westh", "t": "2026-12-13"}}
 {"k": "878247", "v": {"age": 27, "club": "Odense Boldklub", "full_name": "Wandepanga Ismahila Ouédraogo", "height": 169, "name": "Ismahila Ouédraogo", "profile": true, "t": "2026-12-03"}}
+{"k": "87847", "v": {"club": "Despertar SC", "name": "João Aragão", "t": "2026-12-17"}}
 {"k": "87854", "v": {"age": 36, "club": "Corum FK", "full_name": "Alfredo Kulembe Ribeiro", "height": 170, "name": "Fredy", "profile": true, "t": "2026-12-03"}}
 {"k": "878596", "v": {"club": "Gwangju FC", "name": "Jin-woo Bae", "t": "2026-12-13"}}
 {"k": "879224", "v": {"club": "Without Club", "name": "Patricio Romero Leiva", "t": "2026-12-12"}}
@@ -10166,6 +10251,7 @@
 {"k": "889014", "v": {"club": "CA Victoriano Arenas", "history": [{"club": "", "club_id": "100959", "left": "2023-07-01", "type": "STANDARD"}, {"club": "", "club_id": "14675", "left": "2023-01-01", "type": "STANDARD"}, {"club": "", "club_id": "20021", "left": "2021-01-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-09", "name": "Gonzalo Pérez", "t": "2026-12-09"}}
 {"k": "889093", "v": {"age": 24, "club": "Fortaleza CEIF", "full_name": "David Esteban Ramírez Pïsciotti", "height": 190, "loan_from": "Independiente Santa Fe", "name": "David Ramírez", "pos": "Centre-Back", "profile": true, "t": "2026-12-13"}}
 {"k": "889136", "v": {"club": "Fenerbahce", "history": [{"club": "Fatih Karagümrük", "club_id": "6646", "left": "2025-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "36", "left": "2024-07-26", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "820", "left": "2024-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "36", "left": "2023-08-25", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "41854", "left": "2023-07-01", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "43426", "left": "2021-04-26", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "73501", "left": "2020-01-16", "type": "STANDARD"}, {"club": "", "club_id": "43473", "left": "2019-07-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-13", "name": "Yiğit Efe Demir", "t": "2026-12-13"}}
+{"k": "889187", "v": {"club": "Retired", "name": "Mamadou Lamine Bodian", "pos": "Goalkeeper", "profile": true, "t": "2026-12-17"}}
 {"k": "889193", "v": {"age": 25, "club": "Minnesota United FC", "height": 175, "loan_from": "Jagiellonia Bialystok", "name": "AZ Jackson", "profile": true, "t": "2026-12-09"}}
 {"k": "889403", "v": {"age": 23, "club": "Bolívar La Paz", "height": 170, "name": "Lucas Chávez", "profile": true, "t": "2026-12-09"}}
 {"k": "889618", "v": {"club": "Heart of Midlothian FC", "name": "Amadou Ba-Sy", "t": "2026-12-13"}}
@@ -10357,6 +10443,7 @@
 {"k": "911328", "v": {"age": 25, "club": "US Lecce", "height": 185, "history": [{"club": "FC Nantes", "club_id": "995", "left": "2026-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "US Lecce", "club_id": "1005", "left": "2026-01-29", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "1423", "left": "2023-08-14", "type": "STANDARD"}, {"club": "", "club_id": "16663", "left": "2021-07-01", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "12744", "left": "2020-07-01", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "106120", "left": "2019-07-01", "type": "STANDARD"}], "history_t": "2026-12-09", "name": "Mohamed Kaba", "profile": true, "t": "2026-12-03"}}
 {"k": "911337", "v": {"club": "Deportivo Cali", "name": "Fernando Álvarez", "t": "2026-12-04"}}
 {"k": "91158", "v": {"age": 37, "club": "FC Anyang", "full_name": "정준연", "height": 178, "name": "Jun-yeon Jeong", "profile": true, "t": "2026-12-13"}}
+{"k": "911812", "v": {"club": "KF Dinamo Ferizaj", "name": "Ebrima Jatta", "t": "2026-12-18"}}
 {"k": "911900", "v": {"club": "FC Atlético Cearense", "name": "Daniel Castro", "t": "2026-12-12"}}
 {"k": "911985", "v": {"age": 24, "club": "Royal Charleroi SC", "height": 186, "name": "Mohamed Koné", "profile": true, "t": "2026-12-09"}}
 {"k": "911990", "v": {"club": "SC Cambuur Leeuwarden", "name": "Ilyes Hamache", "t": "2026-12-13"}}
@@ -10551,6 +10638,7 @@
 {"k": "933533", "v": {"club": "Tractor FC", "name": "Saeed Karimazar", "t": "2026-12-09"}}
 {"k": "933746", "v": {"club": "Pevidém SC", "name": "Jota Rego", "t": "2026-12-09"}}
 {"k": "933795", "v": {"club": "Racing Santander", "name": "Maguette Gueye", "t": "2026-12-09"}}
+{"k": "933796", "v": {"club": "FK Bylis", "history": [{"club": "", "club_id": "4040", "left": "2022-01-15", "type": "STANDARD"}, {"club": "", "club_id": "31950", "left": "2021-09-04", "type": "STANDARD"}], "history_t": "2026-12-18", "name": "Aboubacar Camara", "t": "2026-12-18"}}
 {"k": "933816", "v": {"club": "Al-Rayyan SC", "name": "Mostafa Osama Abouelela", "t": "2026-12-09"}}
 {"k": "933828", "v": {"age": 23, "club": "Al-Gharafa SC", "height": 188, "name": "Saifeldeen Fadlalla", "profile": true, "t": "2026-12-09"}}
 {"k": "933850", "v": {"club": "Albirex Niigata", "name": "Mihiro Sato", "t": "2026-12-13"}}
@@ -10596,6 +10684,7 @@
 {"k": "937676", "v": {"club": "Vildbjerg SF", "name": "Magnus Jensen", "t": "2026-12-13"}}
 {"k": "937680", "v": {"club": "FC Midtjylland", "name": "Mikel Gogorza", "t": "2026-12-09"}}
 {"k": "937720", "v": {"club": "SL Benfica B", "name": "Tiago Freitas", "t": "2026-12-09"}}
+{"k": "937722", "v": {"club": "Académico Viseu FC U23", "name": "Daniel Carrasco", "t": "2026-12-17"}}
 {"k": "937727", "v": {"club": "Gil Vicente FC", "name": "Gil Martins", "t": "2026-12-09"}}
 {"k": "937729", "v": {"club": "RC Strasbourg Alsace", "name": "Diogo Sousa", "t": "2026-12-09"}}
 {"k": "937941", "v": {"club": "Everton FC", "name": "Thierno Barry", "t": "2026-12-13"}}
@@ -10606,7 +10695,7 @@
 {"k": "938159", "v": {"age": 20, "club": "Al-Wahda FC", "height": 180, "name": "Arnau Pradas", "profile": true, "t": "2026-12-02"}}
 {"k": "938509", "v": {"age": 26, "club": "ACSC FC Arges", "height": 195, "name": "Igor Nikic", "profile": true, "t": "2026-12-09"}}
 {"k": "938534", "v": {"age": 27, "club": "Al-Merrikh SC", "name": "Obino Chisala", "profile": true, "t": "2026-12-13"}}
-{"k": "938734", "v": {"club": "Rayo Cantabria", "name": "Junior Bita", "t": "2026-12-13"}}
+{"k": "938734", "v": {"age": 21, "club": "Rayo Cantabria", "height": 182, "name": "Junior Bita", "pos": "Central Midfield", "profile": true, "t": "2026-12-18"}}
 {"k": "938801", "v": {"age": 30, "club": "CD Marathón", "height": 168, "name": "Alexy Vega", "profile": true, "t": "2026-12-12"}}
 {"k": "939433", "v": {"club": "", "name": "Juan Leiva", "t": "2026-12-09"}}
 {"k": "939647", "v": {"age": 23, "club": "Vancouver Whitecaps FC", "height": 191, "name": "Kwasi Poku", "profile": true, "t": "2026-12-09"}}
@@ -10745,6 +10834,7 @@
 {"k": "957277", "v": {"club": "RFC Warsage", "history": [{"club": "", "club_id": "69264", "left": "2024-07-01", "type": "STANDARD"}, {"club": "", "club_id": "81335", "left": "2022-07-01", "type": "STANDARD"}], "history_t": "2026-12-13", "name": "Noah Marechal", "t": "2026-12-13"}}
 {"k": "95732", "v": {"age": 35, "club": "Grêmio Foot-Ball Porto Alegrense", "height": 177, "history": [{"club": "", "club_id": "714", "left": "2024-07-31", "type": "STANDARD"}, {"club": "", "club_id": "131", "left": "2022-09-01", "type": "STANDARD"}, {"club": "", "club_id": "1244", "left": "2020-02-20", "type": "STANDARD"}, {"club": "", "club_id": "641", "left": "2019-07-25", "type": "STANDARD"}, {"club": "", "club_id": "1244", "left": "2019-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "641", "left": "2019-01-03", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "40", "left": "2018-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "641", "left": "2018-01-31", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "415", "left": "2017-07-13", "type": "STANDARD"}, {"club": "", "club_id": "3426", "left": "2013-08-16", "type": "STANDARD"}, {"club": "", "club_id": "14349", "left": "2009-07-01", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "52879", "left": "2008-01-01", "type": "STANDARD"}, {"club": "", "club_id": "11253", "left": "2007-07-01", "type": "STANDARD"}], "history_t": "2026-12-09", "name": "Martin Braithwaite", "profile": true, "t": "2026-12-09"}}
 {"k": "957461", "v": {"age": 24, "club": "Clube de Regatas Vasco da Gama", "height": 170, "name": "Andrés Gómez", "profile": true, "t": "2026-12-04"}}
+{"k": "95749", "v": {"club": "", "name": "Carrasco", "t": "2026-12-17"}}
 {"k": "957540", "v": {"club": "CD Hernán Cortés", "name": "Mohamed Bamba", "t": "2026-12-13"}}
 {"k": "957740", "v": {"club": "Moreirense FC", "name": "Tiago Andrade", "t": "2026-12-09"}}
 {"k": "95810", "v": {"age": 36, "club": "Wolverhampton Wanderers", "height": 173, "name": "Kieran Trippier", "profile": true, "t": "2026-12-09"}}
@@ -10786,7 +10876,7 @@
 {"k": "962226", "v": {"club": "Without Club", "name": "Leandro Díaz", "t": "2026-12-13"}}
 {"k": "962555", "v": {"age": 23, "club": "Gaziantep FK", "height": 188, "name": "Abakar Sylla", "profile": true, "t": "2026-12-09"}}
 {"k": "963040", "v": {"club": "Tigres FC", "name": "Marcelo Flores", "t": "2026-12-12"}}
-{"k": "963699", "v": {"age": 22, "club": "Without Club", "full_name": "Willian Felipe Ordóñez Landazury", "height": 168, "name": "Willian Ordóñez", "pos": "Attacking Midfield", "profile": true, "t": "2026-12-17"}}
+{"k": "963699", "v": {"age": 22, "club": "Without Club", "full_name": "Willian Felipe Ordóñez Landazury", "height": 168, "history": [{"club": "Asociación Deportivo Pasto", "club_id": "10090", "left": "2026-09-01", "type": "OTHER_TRANSFER"}, {"club": "", "club_id": "14583", "left": "2024-06-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "Asociación Deportivo Pasto", "club_id": "10090", "left": "2023-07-01", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "22633", "left": "2022-01-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-17", "name": "Willian Ordóñez", "pos": "Attacking Midfield", "profile": true, "t": "2026-12-17"}}
 {"k": "963797", "v": {"club": "Stormers SC", "name": "Moises Flores", "t": "2026-12-17"}}
 {"k": "964087", "v": {"age": 20, "club": "AC Milan", "height": 178, "name": "Alphadjo Cisse", "profile": true, "t": "2026-12-02"}}
 {"k": "964116", "v": {"age": 25, "club": "Phnom Penh Crown", "height": 170, "name": "Ty Sa", "profile": true, "t": "2026-12-12"}}
@@ -10855,6 +10945,7 @@
 {"k": "973278", "v": {"club": "Phnom Penh Crown", "name": "Ratana Eam", "t": "2026-12-04"}}
 {"k": "973420", "v": {"age": 21, "club": "San Jose Earthquakes", "height": 178, "name": "Niko Tsakiris", "profile": true, "t": "2026-12-09"}}
 {"k": "973461", "v": {"age": 21, "club": "CS Sfaxien", "height": 159, "name": "Travis Mutyaba", "profile": true, "t": "2026-12-10"}}
+{"k": "973571", "v": {"club": "Unknown", "name": "Christian Martínez", "t": "2026-12-18"}}
 {"k": "973707", "v": {"club": "Kaysar Kyzylorda", "history": [{"club": "Esporte Clube Bahia", "club_id": "10010", "left": "2026-04-03", "type": "STANDARD"}, {"club": "América Futebol Clube (MG)", "club_id": "2863", "left": "2025-12-31", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "Esporte Clube Bahia", "club_id": "10010", "left": "2025-01-03", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "4773", "left": "2024-11-30", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "Esporte Clube Bahia", "club_id": "10010", "left": "2024-01-01", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "7178", "left": "2023-12-31", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "Esporte Clube Bahia", "club_id": "10010", "left": "2023-04-03", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "17817", "left": "2022-02-01", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "15882", "left": "2021-01-01", "type": "STANDARD"}, {"club": "", "club_id": "97141", "left": "2020-12-06", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "14807", "left": "2020-08-27", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "97141", "left": "2019-09-01", "type": "ACTIVE_LOAN_TRANSFER"}], "history_t": "2026-12-13", "name": "Miqueias", "t": "2026-12-13"}}
 {"k": "973805", "v": {"club": "Sporting Gijón", "name": "Andrés Ferrari", "t": "2026-12-09"}}
 {"k": "973949", "v": {"age": 30, "club": "Paris FC", "height": 180, "name": "Adama Camara", "profile": true, "t": "2026-12-09"}}
@@ -11018,6 +11109,7 @@
 {"k": "988248", "v": {"club": "Rodez AF", "name": "Mohamed Sylla", "t": "2026-12-13"}}
 {"k": "988272", "v": {"club": "SK Beveren", "name": "Yoni Gomis", "t": "2026-12-13"}}
 {"k": "988346", "v": {"club": "FK Lovcen Cetinje", "history": [{"club": "FK Bokelj", "club_id": "4949", "left": "2026-07-16", "type": "STANDARD"}, {"club": "Rudar Pljevlja", "club_id": "5972", "left": "2025-07-01", "type": "STANDARD"}], "history_t": "2026-12-09", "name": "Stefan Golubovic", "t": "2026-12-09"}}
+{"k": "988408", "v": {"club": "Internacional de Bogotá", "name": "Kevin Cataño", "t": "2026-12-17"}}
 {"k": "988468", "v": {"club": "FC Alverca", "name": "Steven Baseya", "t": "2026-12-13"}}
 {"k": "98849", "v": {"club": "Atarfe Industrial CF", "name": "Álvaro García", "t": "2026-12-13"}}
 {"k": "98853", "v": {"age": 37, "club": "Marsaxlokk FC", "height": 185, "name": "Enrico Pepe", "profile": true, "t": "2026-12-12"}}
@@ -11041,6 +11133,7 @@
 {"k": "989968", "v": {"club": "New York City FC", "name": "Máximo Carrizo", "t": "2026-12-09"}}
 {"k": "989980", "v": {"age": 23, "club": "Nashville SC", "height": 195, "name": "Xavier Valdez", "profile": true, "t": "2026-12-12"}}
 {"k": "990008", "v": {"club": "AZ Alkmaar", "name": "Wassim Bouziane", "t": "2026-12-13"}}
+{"k": "990009", "v": {"club": "AZ Alkmaar U21", "name": "Jasper Hartog", "t": "2026-12-17"}}
 {"k": "990106", "v": {"club": "Phnom Penh Crown", "name": "Pich Koeut", "t": "2026-12-12"}}
 {"k": "990132", "v": {"club": "Al-Kholood Club", "name": "Mohammed Al-Rashidi", "t": "2026-12-04"}}
 {"k": "990484", "v": {"age": 21, "club": "FC Sion U21", "full_name": "Jason Da Conceição Almeida", "height": 176, "name": "Jason Almeida", "profile": true, "t": "2026-12-02"}}
@@ -11090,6 +11183,7 @@
 {"k": "996907", "v": {"club": "CA General Paz Juniors", "name": "Maximiliano Villa", "t": "2026-12-09"}}
 {"k": "996976", "v": {"club": "Shabab Al-Ahli Club", "name": "Oumar Keita", "t": "2026-12-03"}}
 {"k": "997337", "v": {"club": "", "history": [{"club": "Club Gimnasia y Esgrima (Conc. del Uruguay)", "club_id": "14561", "left": "2026-08-14", "type": "STANDARD"}, {"club": "Club Lanús CdU", "club_id": "135183", "left": "2025-12-31", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "Club Gimnasia y Esgrima (Conc. del Uruguay)", "club_id": "14561", "left": "2025-10-01", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "22622", "left": "2018-01-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-02", "t": ""}}
+{"k": "997346", "v": {"club": "Club Deportivo Rincón", "name": "Daniel Carrasco", "t": "2026-12-17"}}
 {"k": "997374", "v": {"club": "CA Banfield", "name": "Juan Luis Alfaro", "t": "2026-12-13"}}
 {"k": "997474", "v": {"club": "KRC Genk", "name": "Josué Kongolo", "t": "2026-12-09"}}
 {"k": "99760", "v": {"club": "Lamphun Warriors", "name": "Arnold Suew", "t": "2026-12-09"}}

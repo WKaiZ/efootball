@@ -343,6 +343,16 @@ class NationWithoutPlayersTest(SearchCase):
         result = self.start().run()
         self.assertEqual([p["tm_name"] for p in result["planned"]], ["Star Nine"])
 
+    def test_card_of_another_nationality_is_searched_without_cards_of_its_own(self):
+        self.person("star", "Star Nine", [9])
+        card = self.world.card(9010, "Star Nine", "CF", 70.0, "star", [9])
+        self.world.lists.clear()
+        foreign = [{**card, "nation": "elsewhere", "foreign": True}]
+        with mock.patch.object(Search, "_foreign_cards", lambda search: foreign):
+            result = self.start().run()
+        self.assertEqual([p["tm_name"] for p in result["planned"]], ["Star Nine"])
+        self.assertFalse(any("no Standard cards on pesdb" in line for line in self.output))
+
     def test_unreachable_pesdb_keeps_the_targets_for_the_next_run(self):
         search = self.start()
         with mock.patch.object(cardfetch, "ranked_cards", side_effect=cardfetch.Unavailable("pesdb is down")):

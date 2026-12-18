@@ -51,11 +51,11 @@ Starters:
 Substitutes:
   SLOT  PLAYER                   POS  RATING  NO.
   CF    Jhon Córdoba             CF    77.21  #9
-  LWF   Luis Sinisterra          LWF   74.35  #19
+  LWF   Sebastián Villa          LWF   74.26  #21
   RWF   Luis Quiñónes            RWF   73.05  #22
   AMF   Jorge Carrascal          AMF   73.89  #8
   CMF   Richard Rios             CMF   72.80  #6
-  DMF   Jorman Campuzano         DMF   72.69  #21
+  DMF   Baldomero Perlaza        CMF   70.66  #25
   LB    Junior Hernández         LB    73.22  #13
   CB    Felipe Aguilar           CB    72.23  #14
   CB    Juan Cabal               CB    71.05  #4
@@ -64,15 +64,15 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER                   POS  RATING  NO.
-  WILD  Daniel Muñoz             RMF   76.23  #23
+  WILD  Duván Zapata             CF    76.29  #19
 
 Third Squad
 
 Starters:
   SLOT  PLAYER                   POS  RATING  NO.
-  CF    Duván Zapata             CF    76.29  #7
+  CF    Kevin Viveros            CF    75.58  #20
   LWF   Jhon Arias               LWF   75.27  #10
-  RWF   Santiago Moreno          RWF   72.78  #20
+  RWF   Marino Hinestroza        RWF   71.92  #14
   AMF   Juan Manuel Rengifo      AMF   73.66  #19
   CMF   Sebastián Gómez          CMF   72.97  #5
   DMF   Matheus Uribe            DMF   73.99  #15
@@ -85,15 +85,15 @@ Starters:
 Substitutes:
   SLOT  PLAYER                   POS  RATING  NO.
   CF    Alfredo Morelos          CF    74.60  #27
-  LWF   Sebastián Villa          LWF   74.26  #21
-  RWF   Marino Hinestroza        RWF   71.92  #14
+  LWF   Johan Carbonero          LWF   74.21  #18
+  RWF   Felipe Pardo             RWF   71.53  #11
   AMF   Edwin Cardona            AMF   73.31  #8
   CMF   Nelson Palacio           CMF   71.96  #25
-  DMF   Didier Moreno            DMF   72.11  #6
+  DMF   Jorman Campuzano         DMF   72.69  #21
   LB    Samuel Velásquez         LB    69.44  #17
-  CB    Willer Ditta             CB    73.30  #18
+  CB    Willer Ditta             CB    73.30  #6
   CB    Brayan Vera              CB    72.18  #16
-  RB    Juan Guillermo Cuadrado  RMF   72.22  #11
+  RB    Daniel Muñoz             RMF   76.23  #13
   GK    Alejandro Rodríguez      GK    68.73  #12
 
 Wildcard:
@@ -104,29 +104,29 @@ Fourth Squad
 
 Starters:
   SLOT  PLAYER                   POS  RATING  NO.
-  CF    Kevin Viveros            CF    75.58  #20
-  LWF   Johan Carbonero          LWF   74.21  #18
-  RWF   Felipe Pardo             RWF   71.53  #11
+  CF    Hugo Rodallega           CF    74.34  #11
+  LWF   Óscar Cortés             LWF   73.36  #21
+  RWF   Santiago Moreno          RWF   72.78  #20
   AMF   Yáser Asprilla           AMF   72.97  #22
   CMF   Víctor Cantillo          CMF   72.10  #3
-  DMF   Dani Torres              DMF   72.05  #16
+  DMF   Daniel Giraldo           DMF   72.13  #18
   LB    Jimer Fory               LMF   71.60  #13
+  CB    Francisco Meza           CB    71.68  #16
   CB    Kevin Balanta            CB    71.31  #24
-  CB    Nicolás Hernández        CB    70.33  #2
-  RB    VACANT
+  RB    Juan Guillermo Cuadrado  RMF   72.22  #4
   GK    Andres Mosquera          GK    73.14  #1
 
 Substitutes:
   SLOT  PLAYER                   POS  RATING  NO.
   CF    Rafael Santos Borré      CF    74.27  #19
-  LWF   Óscar Cortés             LWF   73.36  #21
+  LWF   Avilés Hurtado           LWF   72.58  #26
   RWF   Teófilo Gutiérrez        SS    73.97  #9
   AMF   David Silva              AMF   72.80  #14
   CMF   Rafael Carrascal         CMF   71.90  #8
-  DMF   Kevin Castaño            DMF   72.04  #5
-  LB    Freddy Hinestroza        LMF   71.07  #4
+  DMF   Didier Moreno            DMF   72.11  #6
+  LB    VACANT
+  CB    Nicolás Hernández        CB    70.33  #2
   CB    Royer Caicedo            CB    64.77  #15
-  CB    VACANT
   RB    VACANT
   GK    VACANT
 
@@ -135,5 +135,4 @@ Wildcard:
   WILD  Dayro Moreno             CF    73.28  #17
   WILD  Miguel Borja             CF    73.26  #23
   WILD  Yimmi Chará              RMF   72.88  #28
-  WILD  Avilés Hurtado           LWF   72.58  #26
   WILD  Carlos Bacca             CF    72.24  #7

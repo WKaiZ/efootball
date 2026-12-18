@@ -7,8 +7,8 @@ Starters:
   CMF   Dermane Karim    CMF   69.53  #17
   DMF   Sadik Fofana     DMF   68.81  #20
   LB    VACANT
+  CB    Lilian Brassier  CB    74.97  #25
   CB    Dakonam Djené    CB    74.21  #21
-  CB    Josué Homawoo    CB    70.01  #13
   RB    VACANT
   GK    Malcolm Barcola  GK    65.61  #16
 
@@ -21,11 +21,11 @@ Substitutes:
   CMF   Jean Claude      CMF   69.50  #29
   DMF   VACANT
   LB    VACANT
+  CB    Josué Homawoo    CB    70.01  #13
   CB    Steven Nador     CB    68.05  #5
-  CB    Koffi Holete     CB    64.35  #2
   RB    VACANT
   GK    VACANT
 
 Wildcard:
   SLOT  PLAYER           POS  RATING  NO.
-  WILD  VACANT
+  WILD  Koffi Holete     CB    64.35  #2

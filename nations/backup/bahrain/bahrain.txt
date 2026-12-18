@@ -26,11 +26,11 @@ Substitutes:
   CB    Ahmed Bughammar       CB    66.26  #17
   CB    Abdulla Al-Khulasi    LB    64.31  #23
   RB    Mohamed Al-Banna      RB    64.87  #5
-  GK    Ashraf Waheed         GK    62.31  #21
+  GK    Mohamed El Garably    GK    65.59  #24
 
 Wildcard:
   SLOT  PLAYER                POS  RATING  NO.
-  WILD  VACANT
+  WILD  Ashraf Waheed         GK    62.31  #21
 
 Second Squad
 

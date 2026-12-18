@@ -9,6 +9,7 @@ Iban Salvador, AMF, 68.50, False, Standard, [AMF, LWF, RWF], [CF, SS, CMF, LMF, 
 Santiago Eneme, AMF, 67.45, True, Standard, [AMF], [LWF, SS, RWF, LMF, RMF, CMF]
 Pepín Machín, CMF, 72.28, False, Standard, [AMF, CMF], [SS, DMF]
 Pedro Obiang, CMF, 72.10, False, Standard, [CMF, DMF], [AMF, RMF]
+Junior Bita, CMF, 70.18, True, Standard, [CMF, DMF], [AMF]
 Álex Balboa, CMF, 69.23, True, Standard, [CMF], [AMF, DMF]
 Jannick Buyla, CMF, 69.14, True, Standard, [CMF, DMF], [LMF, AMF, RMF]
 Pablo Ganet, CMF, 66.96, True, Standard, [CMF], [AMF, DMF]

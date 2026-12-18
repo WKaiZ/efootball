@@ -1,6 +1,6 @@
 Starters:
-  SLOT  PLAYER        POS  RATING  NO.
-  CF    Tyrese Shade  CF    70.14  #9
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    Tyrese Shade       CF    70.14  #9
   LWF   VACANT
   RWF   VACANT
   AMF   VACANT
@@ -9,11 +9,11 @@ Starters:
   LB    VACANT
   CB    VACANT
   CB    VACANT
-  RB    VACANT
+  RB    Jayden Richardson  RB    67.62  #13
   GK    VACANT
 
 Substitutes:
-  SLOT  PLAYER        POS  RATING  NO.
+  SLOT  PLAYER             POS  RATING  NO.
   CF    VACANT
   LWF   VACANT
   RWF   VACANT
@@ -27,5 +27,5 @@ Substitutes:
   GK    VACANT
 
 Wildcard:
-  SLOT  PLAYER        POS  RATING  NO.
+  SLOT  PLAYER             POS  RATING  NO.
   WILD  VACANT

@@ -961,8 +961,8 @@ class Search:
                 "unresolved": self.unresolved, "relinked": self.relinked}
 
     def drop_targets_without_cards(self):
-        if not self.queue or any(s["occupant"] for sq in self.sim["squads"]
-                                 for s in sq["starters"] + (sq["substitutes"] or [])):
+        if not self.queue or self.foreign or any(s["occupant"] for sq in self.sim["squads"]
+                                                 for s in sq["starters"] + (sq["substitutes"] or [])):
             return None
         try:
             if next(cardfetch.ranked_cards(self.country), None) is not None:

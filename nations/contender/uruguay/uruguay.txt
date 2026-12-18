@@ -51,9 +51,9 @@ Starters:
 Substitutes:
   SLOT  PLAYER                   POS  RATING  NO.
   CF    Federico Viñas           CF    74.11  #21
-  LWF   Christhian Stuani        CF    73.16  #11
+  LWF   Brian Ocampo             LWF   70.47  #26
   RWF   Matías Abaldo            RWF   73.49  #22
-  AMF   VACANT
+  AMF   Christhian Stuani        CF    73.16  #11
   CMF   Gabriel Neves            CMF   74.04  #18
   DMF   Mauro Arambarri          DMF   76.15  #5
   LB    Juan Manuel Sanabria     LB    73.70  #25
@@ -65,7 +65,6 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER                   POS  RATING  NO.
   WILD  Cristopher Fiermarín     GK    74.03  #23
-  WILD  Jose Luis Rodriguez      RB    72.94  #4
 
 Third Squad
 
@@ -94,16 +93,15 @@ Substitutes:
   LB    VACANT
   CB    Hugo Magallanes          CB    70.04  #2
   CB    VACANT
-  RB    Mateo Ponte              RB    71.83  #28
+  RB    Jose Luis Rodriguez      RB    72.94  #4
   GK    Ignacio de Arruabarrena  GK    72.67  #12
 
 Wildcard:
   SLOT  PLAYER                   POS  RATING  NO.
   WILD  Agustin Alvarez          CF    72.33  #9
+  WILD  Mateo Ponte              RB    71.83  #28
   WILD  Facundo Pellistri        RWF   71.48  #11
-  WILD  Gastón Guruceaga         GK    71.01  #23
-  WILD  Luciano Rodríguez        CF    70.69  #25
-  WILD  Kevin Amaro              RB    70.56  #4
+  WILD  Kevin Amaro              RB    70.56  #16
 
 Fourth Squad
 

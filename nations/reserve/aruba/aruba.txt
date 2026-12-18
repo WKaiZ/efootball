@@ -1,5 +1,5 @@
 Starters:
-  SLOT  PLAYER  POS  RATING  NO.
+  SLOT  PLAYER           POS  RATING  NO.
   CF    VACANT
   LWF   VACANT
   RWF   VACANT
@@ -7,13 +7,13 @@ Starters:
   CMF   VACANT
   DMF   VACANT
   LB    VACANT
-  CB    VACANT
+  CB    Justin Peterson  CB    62.99  #12
   CB    VACANT
   RB    VACANT
   GK    VACANT
 
 Substitutes:
-  SLOT  PLAYER  POS  RATING  NO.
+  SLOT  PLAYER           POS  RATING  NO.
   CF    VACANT
   LWF   VACANT
   RWF   VACANT
@@ -27,5 +27,5 @@ Substitutes:
   GK    VACANT
 
 Wildcard:
-  SLOT  PLAYER  POS  RATING  NO.
+  SLOT  PLAYER           POS  RATING  NO.
   WILD  VACANT

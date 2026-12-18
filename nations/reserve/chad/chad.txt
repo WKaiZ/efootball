@@ -1,11 +1,11 @@
 Starters:
-  SLOT  PLAYER           POS  RATING  NO.
-  CF    Franck Tchaouna  CF    63.25  #23
+  SLOT  PLAYER             POS  RATING  NO.
+  CF    Franck Tchaouna    CF    63.25  #23
   LWF   VACANT
   RWF   VACANT
   AMF   VACANT
-  CMF   Franky Tchaouna  CMF   63.12  #5
-  DMF   VACANT
+  CMF   Franky Tchaouna    CMF   63.12  #5
+  DMF   Daniel Mbaïtoloum  DMF   60.31  #21
   LB    VACANT
   CB    VACANT
   CB    VACANT
@@ -13,7 +13,7 @@ Starters:
   GK    VACANT
 
 Substitutes:
-  SLOT  PLAYER           POS  RATING  NO.
+  SLOT  PLAYER             POS  RATING  NO.
   CF    VACANT
   LWF   VACANT
   RWF   VACANT
@@ -27,5 +27,5 @@ Substitutes:
   GK    VACANT
 
 Wildcard:
-  SLOT  PLAYER           POS  RATING  NO.
+  SLOT  PLAYER             POS  RATING  NO.
   WILD  VACANT

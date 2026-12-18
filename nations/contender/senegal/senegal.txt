@@ -70,8 +70,8 @@ Third Squad
 
 Starters:
   SLOT  PLAYER                 POS  RATING  NO.
-  CF    Mbaye Diagne           CF    73.53  #9
-  LWF   Cheikh Sabaly          LWF   72.41  #12
+  CF    Cherif Ndiaye          CF    72.39  #12
+  LWF   Cheikh Sabaly          LWF   72.41  #9
   RWF   Ismaïla Sarr           RMF   93.52  #18
   AMF   VACANT
   CMF   Habib Diarra           CMF   74.24  #21
@@ -84,7 +84,7 @@ Starters:
 
 Substitutes:
   SLOT  PLAYER                 POS  RATING  NO.
-  CF    Cherif Ndiaye          CF    72.39  #15
+  CF    Mame Thiam             CF    72.32  #27
   LWF   Ousseynou Niang        LWF   71.76  #22
   RWF   Keita Baldé            CF    72.03  #7
   AMF   Samba Diba             CMF   66.50  #8
@@ -98,7 +98,6 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
-  WILD  Mame Thiam             CF    72.32  #27
   WILD  M'Baye Niang           CF    71.40  #19
   WILD  Pape Sy                GK    68.63  #23
   WILD  Mamadou Lamine Camara  DMF   67.49  #28
@@ -123,7 +122,7 @@ Substitutes:
   SLOT  PLAYER                 POS  RATING  NO.
   CF    Idrissa Gueye          CF    68.76  #18
   LWF   Papa Amadou Diallo     LWF   68.62  #10
-  RWF   Paul Mendy             CF    64.28  #14
+  RWF   Pape Ousmane Sakho     LWF   66.67  #13
   AMF   VACANT
   CMF   VACANT
   DMF   VACANT
@@ -135,4 +134,4 @@ Substitutes:
 
 Wildcard:
   SLOT  PLAYER                 POS  RATING  NO.
-  WILD  VACANT
+  WILD  Paul Mendy             CF    64.28  #14
