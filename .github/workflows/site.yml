@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tm_limit:
-        description: "Photos to resolve this run (blank = the standard default). Raise it to drain a backlog in one go."
+        description: "Profile pages to read for photos when the Transfermarkt API does not answer (blank = the standard default)"
         required: false
 
 permissions:

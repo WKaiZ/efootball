@@ -40,12 +40,13 @@ BROWSER = dict(BASIC, **{
 
 READER = "https://r.jina.ai/"
 API = "https://tmapi.transfermarkt.technology"
+API_BATCH = 100
 PROFILE_PATH = "/x/profil/spieler/{id}"
 SEARCH_PATH = "/schnellsuche/ergebnis/schnellsuche?query={q}"
 
 
 def _reader_headers():
-    h = {"User-Agent": UA, "Accept": "text/plain"}
+    h = {"User-Agent": UA, "Accept": "text/plain", "X-Return-Format": "html"}
     key = os.environ.get("JINA_API_KEY")
     if key:
         h["Authorization"] = f"Bearer {key}"
@@ -153,6 +154,11 @@ def api_json(path):
     return payload.get("data") or []
 
 
+def api_by_id(path, ids):
+    rows = api_json(f"/{path}?" + "&".join(f"ids%5B%5D={i}" for i in ids))
+    return {str(row["id"]): row for row in rows if row and row.get("id")}
+
+
 def _portrait(html, tid):
     m = re.search(rf"portrait/(?:big|header|medium)/{tid}-(\d+)\.(jpe?g|png)", html, re.I)
     if m:
@@ -162,6 +168,16 @@ def _portrait(html, tid):
         return ("https://img.a.transfermarkt.technology/portrait/big/"
                 f"{m.group(1)}.{m.group(2)}")
     return None
+
+
+def api_portraits(tids):
+    found = {}
+    for tid, row in api_by_id("players", tids).items():
+        shown = row.get("portraitUrl")
+        url = _portrait(shown, tid) if shown else None
+        if url or not shown or NO_PHOTO_RE.search(shown):
+            found[tid] = url
+    return found
 
 
 NO_PHOTO_RE = re.compile(r"portrait/(?:big|header|medium)/default\.jpg", re.I)

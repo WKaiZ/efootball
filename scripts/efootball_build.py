@@ -594,6 +594,20 @@ def card_history(squad_texts, pool_texts, squad_now, pool_now, today):
         out.setdefault(names[n], {})[pos] = snaps
     return out
 
+def published_cards(squads):
+    return {(c["id"], norm(p["name"]), p["pos"], f"{p['rating']:.2f}"): p["card"]
+            for c in squads.get("countries", []) for p in c["players"] + (c.get("dropouts") or []) if p.get("card")}
+
+def add_dropped_cards(country, dropouts, history, art, cached=lambda *card: None):
+    by_name = {norm(name): cards for name, cards in history.items()}
+    for d in dropouts:
+        name = norm(d["name"])
+        held = [s for pos, snaps in by_name.get(name, {}).items() for s in snaps
+                if s["p"] and s["d"] < d["dropped"] and s.get("pos", pos) == d["pos"]]
+        d["card_type"] = max(held, key=lambda s: s["d"])["p"][1] if held else "Standard"
+        d["card"] = (cached(country, d["name"], d["pos"], d["card_type"], d["rating"])
+                     or art.get((country, name, d["pos"], f"{d['rating']:.2f}")))
+
 def squad_history(texts, current, today):
     chrono = [(d, squad_members(t)) for d, t in reversed(texts)]
     chrono.append((today.isoformat(), {norm(p["name"]): p for p in current}))
@@ -857,7 +871,7 @@ def refresh_history():
     pool_data = json.load(open(PLAYERS_PATH))["countries"]
     group_dirs = {group: group_dir for group_dir, group in GROUPS}
     today = datetime.fromisoformat(squads["updated"][:10]).date()
-    histories = {}
+    histories, art = {}, published_cards(squads)
     for country in countries:
         c, group_dir = country["id"], group_dirs[country["group"]]
         rel = f"{NATIONS_DIR}/{group_dir}/{c}/{c}.txt"
@@ -884,6 +898,7 @@ def refresh_history():
             drop["img"], drop["tm"] = source.get("img"), source.get("tm")
         country["dropouts"] = dropouts
         histories[c] = card_history(texts, pool_texts, squad_now, pool_now, today)
+        add_dropped_cards(c, dropouts, histories[c], art)
     json.dump(squads, open(SQUADS_PATH, "w"), ensure_ascii=False, indent=1)
     json.dump({"updated": squads["updated"],
                "countries": histories}, open(HISTORY_PATH, "w"),
@@ -898,10 +913,12 @@ def build():
     fm_cache, tm_cache = cache["fotmob"], cache["transfermarkt"]
     overrides = json.load(open(OVERRIDES_PATH)) if os.path.exists(OVERRIDES_PATH) else {}
 
-    prev_ids = set()
+    prev_ids, art = set(), {}
     if os.path.exists(SQUADS_PATH):
         try:
-            prev_ids = {c["id"] for c in json.load(open(SQUADS_PATH)).get("countries", [])}
+            previous = json.load(open(SQUADS_PATH))
+            prev_ids = {c["id"] for c in previous.get("countries", [])}
+            art = published_cards(previous)
         except Exception:
             pass
 
@@ -1011,6 +1028,7 @@ def build():
         for d in c["dropouts"]:
             d["img"] = photo(c["id"], d["name"], d["tm_id"])
             d["tm"] = tm_link(d.pop("tm_id"))
+        add_dropped_cards(c["id"], c["dropouts"], histories[c["id"]], art, card_img)
 
     out = {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -1248,6 +1266,35 @@ def _resolve_fotmob(all_players, cache):
         time.sleep(0.15)
     save_cache(cache)
 
+def _record_photo(cache, tid, name, days, url):
+    if url:
+        cache["transfermarkt"][tid] = url
+        cache["tm_null"].pop(tid, None)
+        cache["tm_err"].pop(tid, None)
+        log(f"  ok   {name} (#{tid}, {days}d)")
+        return
+    n = cache["tm_null"].get(tid, 0) + 1
+    cache["tm_null"][tid] = n
+    if n >= TM_NULL_LIMIT:
+        log(f"  null {name} (#{tid}) — giving up after {n} null result(s)")
+    else:
+        log(f"  null {name} (#{tid}) — attempt {n}/{TM_NULL_LIMIT}, will retry")
+
+def _photos_from_api(queue, cache):
+    answered = set()
+    for i in range(0, len(queue), tmfetch.API_BATCH):
+        batch = queue[i:i + tmfetch.API_BATCH]
+        try:
+            found = tmfetch.api_portraits([tid for tid, _ in batch])
+        except tmfetch.Blocked as e:
+            log(f"Transfermarkt: the JSON API did not answer ({e}). Reading profile pages instead.")
+            break
+        for tid, (days, name) in batch:
+            if tid in found:
+                _record_photo(cache, tid, name, days, found[tid])
+        answered.update(found)
+    return [item for item in queue if item[0] not in answered]
+
 def _backfill_transfermarkt(all_players, cache):
     tm_cache = cache["transfermarkt"]
     tm_null = cache.setdefault("tm_null", {})
@@ -1261,11 +1308,16 @@ def _backfill_transfermarkt(all_players, cache):
             continue
         if tid not in pending or p["days"] > pending[tid][0]:
             pending[tid] = (p["days"], p["name"])
-    queue = sorted(pending.items(), key=lambda kv: -kv[1][0])[:TM_DAILY_LIMIT]
+    queue = sorted(pending.items(), key=lambda kv: -kv[1][0])
     if not queue:
         log("Transfermarkt: nothing to backfill.")
         return
-    log(f"Transfermarkt: resolving {len(queue)} photo(s) (limit {TM_DAILY_LIMIT}).")
+    log(f"Transfermarkt: resolving {len(queue)} photo(s).")
+    queue = _photos_from_api(queue, cache)[:TM_DAILY_LIMIT]
+    if not queue:
+        save_cache(cache)
+        return
+    log(f"Transfermarkt: reading {len(queue)} profile page(s) (limit {TM_DAILY_LIMIT}).")
     blocked = 0
     for tid, (days, name) in queue:
         url = None
@@ -1304,18 +1356,7 @@ def _backfill_transfermarkt(all_players, cache):
             continue
         if url == "error":
             continue
-        if url:
-            tm_cache[tid] = url
-            tm_null.pop(tid, None)
-            tm_err.pop(tid, None)
-            log(f"  ok   {name} (#{tid}, {days}d)")
-        else:
-            n = tm_null.get(tid, 0) + 1
-            tm_null[tid] = n
-            if n >= TM_NULL_LIMIT:
-                log(f"  null {name} (#{tid}) — giving up after {n} null result(s)")
-            else:
-                log(f"  null {name} (#{tid}) — attempt {n}/{TM_NULL_LIMIT}, will retry")
+        _record_photo(cache, tid, name, days, url)
     if tmfetch.strategy_used():
         log(f"Transfermarkt: reachable via the '{tmfetch.strategy_used()}' strategy.")
     save_cache(cache)

@@ -11,7 +11,6 @@ import efhub
 import tmfetch
 
 CACHE_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "site_clubs.json")
-BATCH = 100
 CLUB_LIMIT = int(os.environ.get("EFOOTBALL_SITE_CLUB_LIMIT") or "1500")
 CLUB_TTL_DAYS = int(os.environ.get("EFOOTBALL_SITE_CLUB_TTL_DAYS") or "14")
 CARD_LIMIT = int(os.environ.get("EFOOTBALL_SITE_CARD_LIMIT") or "20")
@@ -67,11 +66,6 @@ def due(pids, players, today, limit=CLUB_LIMIT):
     return (missing + stale)[:limit]
 
 
-def _by_id(path, ids):
-    rows = tmfetch.api_json(f"/{path}?" + "&".join(f"ids%5B%5D={i}" for i in ids))
-    return {str(row["id"]): row for row in rows if row and row.get("id")}
-
-
 def refresh(pids, today, log, limit=CLUB_LIMIT, path=CACHE_PATH):
     cache = load(path)
     queue = due(list(dict.fromkeys(str(pid) for pid in pids if pid)), cache["players"], today, limit)
@@ -81,12 +75,12 @@ def refresh(pids, today, log, limit=CLUB_LIMIT, path=CACHE_PATH):
     log(f"Clubs: looking up {len(queue)} player(s).")
     done = 0
     try:
-        for i in range(0, len(queue), BATCH):
-            batch = queue[i:i + BATCH]
-            found = _by_id("players", batch)
+        for i in range(0, len(queue), tmfetch.API_BATCH):
+            batch = queue[i:i + tmfetch.API_BATCH]
+            found = tmfetch.api_by_id("players", batch)
             current = {pid: current_club(found[pid]) if pid in found else "" for pid in batch}
             new = sorted({c for c in current.values() if c and c not in cache["clubs"]}, key=int)
-            named = _by_id("clubs", new) if new else {}
+            named = tmfetch.api_by_id("clubs", new) if new else {}
             cache["clubs"].update({k: v.get("name") or "" for k, v in named.items()})
             for pid, club in current.items():
                 if club and club not in cache["clubs"]:
@@ -198,7 +192,7 @@ def refresh_past(wanted, today, log, cache, limit=CARD_LIMIT, path=CACHE_PATH):
                     histories[pid] = tmfetch.api_json(f"/transfer/history/player/{pid}")
                 club = club_at(histories[pid], day)
             if club and club not in cache["clubs"]:
-                cache["clubs"].update({k: v.get("name") or "" for k, v in _by_id("clubs", [club]).items()})
+                cache["clubs"].update({k: v.get("name") or "" for k, v in tmfetch.api_by_id("clubs", [club]).items()})
             cache["past"][card] = [pack, club if club in cache["clubs"] else ""]
             done += 1
             log(f"  {pack or 'no pack'}: {cache['clubs'].get(club) or 'no club found'} (TM {pid}, card #{card})")

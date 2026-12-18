@@ -911,7 +911,7 @@
 
   const allDropouts = (countries) => countries.flatMap(c => (c.dropouts || []).map(d => ({ c, d })));
   const dropRow = ({ c, d }, showNation = true) => `
-      <a class="feed-row" href="${esc(playerHref(c, d))}" title="${esc(`${d.name} left ${c.name} on ${d.dropped} after ${d.days} days`)}">
+      <a class="feed-row" href="${esc(`${playerHref(c, d)}/dropped`)}" title="${esc(`${d.name} left ${c.name} on ${d.dropped} after ${d.days} days`)}">
         <span class="feed-date">${esc(d.dropped.slice(5))}</span>
         <span class="feed-who"><b>${esc(d.name)}</b><span>${showNation ? `${c.flag||""} ${esc(c.name)} · ` : ""}${squadLabel(d)} · lasted ${d.days}d</span></span>
         <span class="ef-pos" data-line="${lineOf(d.pos)}">${esc(d.pos)}</span>
@@ -1329,6 +1329,9 @@
   const ordinalMedal = (r) => r ? `${MEDAL[r]} ${["", "1st", "2nd", "3rd"][r]}` : "—";
 
   const STATUS_ORDER = { squad: 0, dropped: 1, pool: 2 };
+  const RERATING_LIMIT = 1;
+  const isDroppedCard = (row, drop) => row[2] === (drop.card_type || "Standard")
+    && (row[2] === "Standard" || Math.abs(row[1] - drop.rating) <= RERATING_LIMIT);
   function buildIndex(countries, pools) {
     const byKey = new Map();
     const get = (c, name, status) => {
@@ -1351,7 +1354,8 @@
         e.p = e.apps[0];
       } else if (e.status === "dropped") {
         const row = e.pool && e.pool.rows.find(r => r[0] === e.drop.pos);
-        e.p = { ...e.drop, card_type: row ? row[2] : "Standard", card: row ? row[6] : null,
+        e.dropRow = row && isDroppedCard(row, e.drop) ? row : null;
+        e.p = { ...e.drop, card_type: e.drop.card_type || "Standard", card: e.drop.card || (e.dropRow && e.dropRow[6]) || null,
                 img: e.drop.img || (e.pool && e.pool.img), tm: e.drop.tm || (e.pool && e.pool.tm) };
       } else {
         e.p = { name: e.pool.name, pos: best[0], rating: best[1], card_type: best[2], card: best[6],
@@ -1385,8 +1389,8 @@
       ...e.apps.map(a => [a.pos, a.rating]),
       ...(e.pool ? e.pool.rows.map(r => [r[0], r[1]]) : []),
     ];
-    return (current.length ? current : e.drop ? [[e.drop.pos, e.drop.rating]] : [])
-      .sort((a, b) => b[1] - a[1]);
+    if (e.drop && !current.some(([pos]) => pos === e.drop.pos)) current.push([e.drop.pos, e.drop.rating]);
+    return current.sort((a, b) => b[1] - a[1]);
   };
 
   const POSITIONS = new Set(POSITION_ORDER.map(p => p.toLowerCase()));
@@ -1889,12 +1893,20 @@
   function cardInfo(entry, pos) {
     const listings = entry.apps.filter(a => a.pos === pos);
     const row = entry.pool && entry.pool.rows.find(r => r[0] === pos);
-    const drop = entry.drop && entry.drop.pos === pos ? entry.drop : null;
-    const rating = listings.length ? Math.max(...listings.map(a => a.rating))
-      : row ? row[1] : drop ? drop.rating : entry.p.rating;
-    const type = (listings[0] && listings[0].card_type) || (row && row[2]) || entry.p.card_type || "Standard";
+    if (!listings.length && !row) return droppedCard(entry, pos);
+    const rating = listings.length ? Math.max(...listings.map(a => a.rating)) : row[1];
+    const type = (listings[0] && listings[0].card_type) || (row && row[2]) || "Standard";
     const card = (listings[0] && listings[0].card) || (row && row[6]) || null;
-    return { pos, rating, type, card, recent: !!(row && row[5]), listing: listings[0] || null, drop };
+    return { key: pos, pos, rating, type, card, recent: !!(row && row[5]), listing: listings[0] || null, drop: null };
+  }
+
+  const droppedCard = (entry, key) => ({ key, pos: entry.drop.pos, rating: entry.drop.rating, type: entry.p.card_type,
+    card: entry.p.card, recent: false, listing: null, drop: entry.drop });
+
+  function playerCards(entry) {
+    const cards = [...new Set(cardsOf(entry).map(([pos]) => pos))].map(pos => cardInfo(entry, pos));
+    if (entry.drop && !entry.dropRow && !cards.some(x => x.drop)) cards.push(droppedCard(entry, `${entry.drop.pos}/dropped`));
+    return cards.sort((a, b) => b.rating - a.rating);
   }
 
   function cardLadder(index, entry, card) {
@@ -1915,17 +1927,13 @@
     return { rows, at, rank: rows[at].rank, listed: rows.filter(x => !x.extra).length };
   }
 
-  function renderPlayer(entry, index, wantPos) {
+  function renderPlayer(entry, index, wantCard) {
     const { c, p, status } = entry;
     const inSquad = status === "squad";
-    const positions = [...new Set(cardsOf(entry).map(([pos]) => pos))];
-    const pos = positions.includes(wantPos) ? wantPos :
-      positions.includes(p.pos) ? p.pos : positions[0];
-    const cards = positions.map(k => {
-      const info = cardInfo(entry, k);
-      return { ...info, ladder: cardLadder(index, entry, info) };
-    });
-    const cur = cards.find(x => x.pos === pos);
+    const cards = playerCards(entry).map(info => ({ ...info, ladder: cardLadder(index, entry, info) }));
+    const pick = (key) => cards.find(x => x.key === key) || cards.find(x => x.key === String(key).split("/")[0]);
+    const cur = (wantCard && pick(wantCard)) || pick(status === "dropped" ? `${p.pos}/dropped` : p.pos) || cards[0];
+    const { pos } = cur;
     const { listing } = cur;
     const lad = cur.ladder, at = lad.at, ladderAll = lad.rows;
     const rankLabel = (x) => x.listing ? `#${x.ladder.rank}` : `~#${x.ladder.rank}`;
@@ -1935,7 +1943,7 @@
     const w = (v) => maxR === minR ? 100 : 8 + 92 * (v - minR) / (maxR - minR);
     const ladderRows = ladderAll.slice(lo, lo + 7).map(({ e, r, rank }) => {
       const shown = e === entry && !listing ? "→" : rank;
-      return `<a class="rank-row${e === entry ? " me" : ""}" href="#/player/${esc(e.key)}/${esc(pos)}">
+      return `<a class="rank-row${e === entry ? " me" : ""}" href="#/player/${esc(e.key)}/${esc(e === entry ? cur.key : pos)}">
         <span class="rank-n">${typeof shown === "number" ? String(shown).padStart(2, "0") : shown}</span>
         <span class="rank-nation"><span>${e.c.flag||""}</span><span class="nm">${esc(e.p.name)}</span></span>
         <span class="bar"><i style="width:${w(r).toFixed(1)}%"></i></span>
@@ -1943,7 +1951,7 @@
       </a>`;
     }).join("");
     const ladderTabs = cards.length > 1 ? `<div class="card-tabs" role="tablist">${cards.map(x =>
-      `<button role="tab" class="card-tab ladder-tab${x.pos === pos ? " active" : ""}" data-pos="${esc(x.pos)}" aria-selected="${x.pos === pos}">${esc(x.pos)} <span class="tab-rank">${rankLabel(x)}</span></button>`).join("")}</div>` : "";
+      `<button role="tab" class="card-tab ladder-tab${x === cur ? " active" : ""}" data-pos="${esc(x.key)}" aria-selected="${x === cur}">${esc(x.pos)} <span class="tab-rank">${rankLabel(x)}</span></button>`).join("")}</div>` : "";
 
     const nationAtPos = c.players.filter(x => x.pos === pos && !entry.apps.includes(x))
       .sort((a, b) => b.rating - a.rating);
@@ -1996,8 +2004,8 @@
         statHTML(cur.recent ? "yes" : "no", "Recent card");
     }
     const posPanel = panel("Cards", `${cards.length} card${cards.length === 1 ? "" : "s"} · pick one for its ladder and history`,
-      cards.map(x => `<div class="card-row"><button class="appear card-pick${x.pos === pos ? " active" : ""}" data-pos="${esc(x.pos)}">
-        <div><span class="ef-pos" data-line="${lineOf(x.pos)}">${esc(x.pos)}</span> ${esc(x.type)}${x.listing ? ` <span class="chip in">in squad</span>` : ""}</div>
+      cards.map(x => `<div class="card-row"><button class="appear card-pick${x === cur ? " active" : ""}" data-pos="${esc(x.key)}">
+        <div><span class="ef-pos" data-line="${lineOf(x.pos)}">${esc(x.pos)}</span> ${esc(x.type)}${x.listing ? ` <span class="chip in">in squad</span>` : x.drop ? ` <span class="chip warn">dropped</span>` : ""}</div>
         <span class="card-side">${x.recent ? `<span class="chip">recent</span>` : ""}<span class="card-rank" title="${x.listing ? "position rank" : "would rank"}">${rankLabel(x)}</span><span class="card-rating">${x.rating.toFixed(2)}</span></span></button>${efhubURL(x.card)
         ? `<a class="card-link" href="${esc(efhubURL(x.card))}" target="_blank" rel="noopener" title="${esc(x.pos)} ${esc(x.type)} card on efHUB">efHUB ↗</a>` : ""}</div>`).join(""));
 
@@ -2124,7 +2132,7 @@
         const hash = decodeURIComponent(path);
         const nation = countries.find(c => c.id === hash);
         const key = hash.replace(/^\//, "");
-        const [pid, pslug, cardPos] = key.startsWith("player/") ? key.slice(7).split("/") : [];
+        const [pid, pslug, ...cardKey] = key.startsWith("player/") ? key.slice(7).split("/") : [];
         const player = pid ? index.get(`${pid}/${pslug}`) : null;
         const view = nation ? "nations" : player ? "player" : (VIEWS[key] ? key : "overview");
         nav.querySelectorAll("a[data-view]").forEach(a =>
@@ -2146,7 +2154,7 @@
             if (top < list.scrollTop + 30 || top > list.scrollTop + h - 40) list.scrollTop = top - h / 3;
           }
           renderSquad(lastNation);
-        } else if (view === "player") renderPlayer(player, index, cardPos);
+        } else if (view === "player") renderPlayer(player, index, cardKey.join("/"));
         else if (view === "records") renderRecords(countries);
         else if (view === "players") renderPlayers(countries, cards, clubNames, query);
         else renderOverview(countries);

@@ -4006,7 +4006,9 @@
      "days": 33,
      "callups": 3,
      "img": "https://img.a.transfermarkt.technology/portrait/big/89297-1739889334.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/89297"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/89297",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/60687_l.png"
     },
     {
      "name": "Kevin Lomónaco",
@@ -4020,7 +4022,9 @@
      "days": 5,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/661136-1763040799.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/661136"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/661136",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/141112_l.png"
     }
    ],
    "vacant": {}
@@ -8032,7 +8036,9 @@
      "days": 3,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/655012-1789578159.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/655012"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/655012",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/146944_l.png"
     }
    ],
    "vacant": {
@@ -11859,21 +11865,9 @@
      "days": 4,
      "callups": 2,
      "img": "https://img.a.transfermarkt.technology/portrait/big/225693-1703282636.png",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/225693"
-    },
-    {
-     "name": "Gabriel Martinelli",
-     "pos": "LWF",
-     "rating": 77.27,
-     "number": 26,
-     "squad": "third",
-     "section": "substitutes",
-     "since": "2026-12-08",
-     "dropped": "2026-12-17",
-     "days": 9,
-     "callups": 3,
-     "img": "https://img.a.transfermarkt.technology/portrait/big/655488-1682689091.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/655488"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/225693",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/63607_l.png"
     },
     {
      "name": "Lucas Veríssimo",
@@ -11887,7 +11881,9 @@
      "days": 4,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/411662-1762278206.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/411662"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/411662",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/110681_l.png"
     },
     {
      "name": "Antony",
@@ -11901,7 +11897,9 @@
      "days": 28,
      "callups": 3,
      "img": "https://img.a.transfermarkt.technology/portrait/big/602105-1758783018.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/602105"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/602105",
+     "card_type": "Highlight",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/52890911764664_l.png"
     },
     {
      "name": "Paulo Henrique",
@@ -11915,7 +11913,9 @@
      "days": 7,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/412594-1759761629.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/412594"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/412594",
+     "card_type": "Standard",
+     "card": null
     },
     {
      "name": "Pepe",
@@ -11929,7 +11929,9 @@
      "days": 2,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/520662-1758830033.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/520662"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/520662",
+     "card_type": "Highlight",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/105780212782594_l.png"
     },
     {
      "name": "Caio Henrique",
@@ -11943,7 +11945,9 @@
      "days": 39,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/420064-1614091193.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/420064"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/420064",
+     "card_type": "Highlight",
+     "card": null
     }
    ],
    "vacant": {}
@@ -13882,7 +13886,9 @@
      "days": 4,
      "callups": 2,
      "img": "https://images.fotmob.com/image_resources/playerimages/1665413.png",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/1021770"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/1021770",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/184779_l.png"
     }
    ],
    "vacant": {
@@ -15444,7 +15450,9 @@
      "days": 3,
      "callups": 1,
      "img": "https://images.fotmob.com/image_resources/playerimages/1583144.png",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/950789"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/950789",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/16957182_l.png"
     }
    ],
    "vacant": {
@@ -17550,7 +17558,9 @@
      "days": 44,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/461608-1742329306.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/461608"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/461608",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/114325_l.png"
     },
     {
      "name": "Rodrigo Echeverría",
@@ -17564,7 +17574,9 @@
      "days": 27,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/265726-1718987073.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/265726"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/265726",
+     "card_type": "Standard",
+     "card": null
     }
    ],
    "vacant": {}
@@ -19930,7 +19942,9 @@
      "days": 5,
      "callups": 1,
      "img": "https://images.fotmob.com/image_resources/playerimages/1749262.png",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/93142"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/93142",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/47999_l.png"
     },
     {
      "name": "Kevin Castaño",
@@ -19944,7 +19958,9 @@
      "days": 5,
      "callups": 3,
      "img": "https://img.a.transfermarkt.technology/portrait/big/857948-1721724428.png",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/857948"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/857948",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/141420_l.png"
     },
     {
      "name": "Freddy Hinestroza",
@@ -19958,7 +19974,9 @@
      "days": 1,
      "callups": 1,
      "img": "https://images.fotmob.com/image_resources/playerimages/323438.png",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/208715"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/208715",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/65068_l.png"
     },
     {
      "name": "Camilo Durán",
@@ -19972,7 +19990,9 @@
      "days": 8,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/997867-1769020852.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/997867"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/997867",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/184733_l.png"
     },
     {
      "name": "Seba Pérez",
@@ -19986,7 +20006,9 @@
      "days": 4,
      "callups": 1,
      "img": "https://images.fotmob.com/image_resources/playerimages/309353.png",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/182108"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/182108",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/45678_l.png"
     },
     {
      "name": "Jeison Murillo",
@@ -20000,7 +20022,9 @@
      "days": 21,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/131102-1739290856.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/131102"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/131102",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/16837767_l.png"
     },
     {
      "name": "Steven Alzate",
@@ -20014,7 +20038,9 @@
      "days": 19,
      "callups": 4,
      "img": "https://img.a.transfermarkt.technology/portrait/big/476237-1771526824.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/476237"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/476237",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/133281_l.png"
     },
     {
      "name": "Diego Chará",
@@ -20028,7 +20054,9 @@
      "days": 25,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/77163-1771714955.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/77163"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/77163",
+     "card_type": "Standard",
+     "card": null
     },
     {
      "name": "Marlos Moreno",
@@ -20042,7 +20070,9 @@
      "days": 2,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/345654-1788920522.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/345654"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/345654",
+     "card_type": "Standard",
+     "card": null
     },
     {
      "name": "Darwin Quintero",
@@ -20056,7 +20086,9 @@
      "days": 3,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/55666-1647680041.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/55666"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/55666",
+     "card_type": "Standard",
+     "card": null
     }
    ],
    "vacant": {}
@@ -30492,7 +30524,9 @@
      "days": 25,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/110864-1672915792.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/110864"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/110864",
+     "card_type": "Highlight",
+     "card": null
     }
    ],
    "vacant": {}
@@ -36050,7 +36084,9 @@
      "days": 3,
      "callups": 1,
      "img": "https://images.fotmob.com/image_resources/playerimages/521421.png",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/196792"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/196792",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/16890512_l.png"
     }
    ],
    "vacant": {
@@ -38896,7 +38932,9 @@
      "days": 6,
      "callups": 1,
      "img": "https://images.fotmob.com/image_resources/playerimages/1668300.png",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/602549"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/602549",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/136270_l.png"
     }
    ],
    "vacant": {
@@ -45697,7 +45735,9 @@
      "days": 11,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/1077175-1725265871.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/1077175"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/1077175",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/172021_l.png"
     }
    ],
    "vacant": {}
@@ -47814,7 +47854,9 @@
      "days": 3,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/415033-1773586091.JPG",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/415033"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/415033",
+     "card_type": "Highlight",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/105903424658357_l.png"
     },
     {
      "name": "Tsukasa Shiotani",
@@ -47828,7 +47870,9 @@
      "days": 7,
      "callups": 3,
      "img": "https://img.a.transfermarkt.technology/portrait/big/177521-1770310530.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/177521"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/177521",
+     "card_type": "Highlight",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/53985054572591_l.png"
     },
     {
      "name": "Daiki Sugioka",
@@ -47842,7 +47886,9 @@
      "days": 7,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/489408-1773586344.JPG",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/489408"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/489408",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/16898939_l.png"
     },
     {
      "name": "Taisei Miyashiro",
@@ -47856,7 +47902,9 @@
      "days": 3,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/405395-1752324901.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/405395"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/405395",
+     "card_type": "Highlight",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/105847590087017_l.png"
     }
    ],
    "vacant": {}
@@ -50914,7 +50962,9 @@
      "days": 40,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/261655-1696864701.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/261655"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/261655",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/16900613_l.png"
     }
    ],
    "vacant": {
@@ -57272,7 +57322,9 @@
      "days": 3,
      "callups": 2,
      "img": "https://img.a.transfermarkt.technology/portrait/big/799993-1773653073.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/799993"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/799993",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/181562_l.png"
     },
     {
      "name": "Rayane Bounida",
@@ -57286,7 +57338,9 @@
      "days": 3,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/598491-1745075528.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/598491"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/598491",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/174966_l.png"
     },
     {
      "name": "Reda Belahyane",
@@ -57300,7 +57354,9 @@
      "days": 1,
      "callups": 2,
      "img": "https://img.a.transfermarkt.technology/portrait/big/982855-1757602905.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/982855"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/982855",
+     "card_type": "Standard",
+     "card": null
     }
    ],
    "vacant": {}
@@ -68693,7 +68749,9 @@
      "days": 3,
      "callups": 3,
      "img": "https://img.a.transfermarkt.technology/portrait/big/206947-1727695143.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/206947"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/206947",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/104434_l.png"
     }
    ],
    "vacant": {
@@ -70152,7 +70210,9 @@
      "days": 1,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/437874-1771711190.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/437874"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/437874",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/152870_l.png"
     }
    ],
    "vacant": {}
@@ -71910,7 +71970,9 @@
      "days": 46,
      "callups": 2,
      "img": "https://img.a.transfermarkt.technology/portrait/big/164593-1685034069.PNG",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/164593"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/164593",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/16899797_l.png"
     }
    ],
    "vacant": {}
@@ -79449,7 +79511,9 @@
      "days": 11,
      "callups": 2,
      "img": "https://img.a.transfermarkt.technology/portrait/big/461617-1701212385.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/461617"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/461617",
+     "card_type": "Highlight",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/105816720015622_l.png"
     },
     {
      "name": "Cristhian Mosquera",
@@ -79463,7 +79527,9 @@
      "days": 43,
      "callups": 2,
      "img": "https://img.a.transfermarkt.technology/portrait/big/646750-1749739359.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/646750"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/646750",
+     "card_type": "Highlight",
+     "card": null
     },
     {
      "name": "Adama Traore",
@@ -79477,7 +79543,9 @@
      "days": 3,
      "callups": 4,
      "img": "https://img.a.transfermarkt.technology/portrait/big/204103-1736153427.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/204103"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/204103",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/61050_l.png"
     },
     {
      "name": "Ayoze Pérez",
@@ -79491,7 +79559,9 @@
      "days": 3,
      "callups": 2,
      "img": "https://img.a.transfermarkt.technology/portrait/big/246968-1716803546.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/246968"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/246968",
+     "card_type": "Highlight",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/52877221530057_l.png"
     }
    ],
    "vacant": {}
@@ -83525,7 +83595,9 @@
      "days": 50,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/182201-1727967720.png",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/182201"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/182201",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/84005774_l.png"
     }
    ],
    "vacant": {}
@@ -89221,7 +89293,9 @@
      "days": 4,
      "callups": 1,
      "img": null,
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/873152"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/873152",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/16932854_l.png"
     }
    ],
    "vacant": {
@@ -92323,7 +92397,9 @@
      "days": 9,
      "callups": 4,
      "img": "https://img.a.transfermarkt.technology/portrait/big/880626-1771718507.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/880626"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/880626",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/148737_l.png"
     },
     {
      "name": "Paxten Aaronson",
@@ -92337,7 +92413,9 @@
      "days": 78,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/795738-1771612805.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/795738"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/795738",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/144406_l.png"
     },
     {
      "name": "Emeka Eneli",
@@ -92351,7 +92429,9 @@
      "days": 4,
      "callups": 3,
      "img": "https://img.a.transfermarkt.technology/portrait/big/670168-1771753469.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/670168"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/670168",
+     "card_type": "Standard",
+     "card": null
     },
     {
      "name": "Matt Polster",
@@ -92365,7 +92445,9 @@
      "days": 35,
      "callups": 1,
      "img": "https://img.a.transfermarkt.technology/portrait/big/354613-1771708468.jpg",
-     "tm": "https://www.transfermarkt.com/x/profil/spieler/354613"
+     "tm": "https://www.transfermarkt.com/x/profil/spieler/354613",
+     "card_type": "Standard",
+     "card": "https://efimg.com/efootballhub22/images/player_cards/128459_l.png"
     }
    ],
    "vacant": {}
