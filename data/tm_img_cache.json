@@ -5680,7 +5680,13 @@
   "513273": "https://img.a.transfermarkt.technology/portrait/big/513273-1727340005.jpg",
   "661585": "https://img.a.transfermarkt.technology/portrait/big/661585-1767556989.jpg",
   "1175279": "https://img.a.transfermarkt.technology/portrait/big/1175279-1767556395.png",
-  "1021809": "https://img.a.transfermarkt.technology/portrait/big/1021809-1727340147.jpg"
+  "1021809": "https://img.a.transfermarkt.technology/portrait/big/1021809-1727340147.jpg",
+  "213040": "https://img.a.transfermarkt.technology/portrait/big/213040-1767555265.jpeg",
+  "780584": "https://img.a.transfermarkt.technology/portrait/big/780584-1767554144.jpg",
+  "432588": "https://img.a.transfermarkt.technology/portrait/big/432588-1727177625.png",
+  "964116": "https://img.a.transfermarkt.technology/portrait/big/964116-1693144398.jpg",
+  "945364": "https://img.a.transfermarkt.technology/portrait/big/945364-1720006985.png",
+  "744510": "https://img.a.transfermarkt.technology/portrait/big/744510-1720006496.png"
  },
  "tm_null": {
   "1146046": 3,
@@ -5789,15 +5795,21 @@
   "1061431": 3,
   "1010659": 3,
   "980226": 3,
-  "901129": 2,
-  "857159": 2,
-  "718649": 2,
-  "485863": 2,
-  "1240269": 1,
-  "1253030": 1,
-  "513277": 1,
-  "1300239": 1,
-  "383540": 1
+  "901129": 3,
+  "857159": 3,
+  "718649": 3,
+  "485863": 3,
+  "1240269": 2,
+  "1253030": 2,
+  "513277": 2,
+  "1300239": 2,
+  "383540": 2,
+  "1076536": 1,
+  "677787": 1,
+  "992402": 1,
+  "538522": 1,
+  "191098": 1,
+  "1119906": 1
  },
  "tm_err": {}
 }

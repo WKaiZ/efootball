@@ -1370,15 +1370,6 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
-  "argentina|franco armani|GK|Standard|74": {
-   "id": "45674",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 74,
-   "rating": "74.82",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
   "argentina|franco mastantuono|RMF|Highlight|94": {
    "asof": "2026-10-08",
    "id": "105874433675325",
@@ -1454,15 +1445,6 @@
    "type": "Trending",
    "rating": "92.93"
   },
-  "argentina|giovanni simeone|CF|Standard|74": {
-   "id": "60694",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 87,
-   "rating": "74.80",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
   "argentina|giuliano simeone|RMF|Showtime|": {
    "id": "106798388494170",
    "type": "Showtime",
@@ -1518,15 +1500,6 @@
    "t": "2026-11-23",
    "type": "Standard",
    "rating": "75.60"
-  },
-  "argentina|ignacio fernandez|AMF|Standard|74": {
-   "id": "60299",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 86,
-   "rating": "74.15",
-   "status": "confirmed",
-   "t": "2026-12-13"
   },
   "argentina|javier saviola|CF|EpicBigTime|": {
    "asof": "2026-04-16",
@@ -1775,15 +1748,6 @@
    "rating": "75.30",
    "status": "confirmed",
    "t": "2026-12-08"
-  },
-  "argentina|manuel lanzini|AMF|Standard|74": {
-   "id": "42697",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 74,
-   "rating": "74.59",
-   "status": "confirmed",
-   "t": "2026-12-13"
   },
   "argentina|marcos acuna|LB|Highlight|92": {
    "asof": "2026-03-20",
@@ -6002,7 +5966,8 @@
    "max": 93,
    "status": "confirmed",
    "t": "2026-12-17",
-   "rating": "93.99"
+   "rating": "93.99",
+   "asof": "2026-12-09"
   },
   "brazil|neymar|AMF|Showtime|": {
    "asof": "2026-03-22",
@@ -29235,15 +29200,6 @@
    "ovr": 68,
    "max": 68,
    "rating": "68.42",
-   "status": "confirmed",
-   "t": "2026-12-09"
-  },
-  "mali|mahamadou doumbia|DMF|Standard|66": {
-   "id": "84044590",
-   "type": "Standard",
-   "ovr": 66,
-   "max": 66,
-   "rating": "66.28",
    "status": "confirmed",
    "t": "2026-12-09"
   },
