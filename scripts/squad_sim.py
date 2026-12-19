@@ -5,56 +5,31 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from common.country_locator import resolve_country_dir
+from common import nations, playerfile, squadfile
 from gameplan.compare import format_worse, worse_slots
 from gameplan.data import load_roles
-from gameplan.snapshot import parse_squad_text, snapshot_from_squads
+from gameplan.snapshot import snapshot_from_rows, snapshot_from_squads
 from gameplan.squads import draft_squads
-from scripts.fetch_game_data import parse_line, resolve_players_file
-
-
-def country_group(country):
-    folder = resolve_country_dir(country)
-    return os.path.basename(os.path.dirname(os.path.abspath(folder)))
-
-
-def country_name(country):
-    return os.path.basename(os.path.normpath(country.strip()))
 
 
 def simulate(conn, country, roles_by_pos=None, group=None):
-    name = country_name(country)
+    name = nations.slug(country)
     if group is None:
-        group = country_group(country)
+        group = nations.group_of(country)
     if roles_by_pos is None:
         roles_by_pos = load_roles(conn, name)
     return snapshot_from_squads(name, group, draft_squads(conn, roles_by_pos, group))
 
 
-def load_players_rows(country):
-    rows = []
-    with open(resolve_players_file(country), encoding="utf-8") as fh:
-        for n, line in enumerate(fh, start=1):
-            stripped = line.strip()
-            if not stripped or stripped.startswith("#"):
-                continue
-            ok, data = parse_line(stripped, n)
-            if not ok:
-                raise ValueError(data["error"])
-            rows.append(data)
-    return rows
-
-
-def read_squad_file(country, group, strict=True):
-    name = country_name(country)
-    with open(os.path.join(resolve_country_dir(country), f"{name}.txt"), encoding="utf-8") as fh:
-        text = fh.read()
-    return parse_squad_text(text, load_players_rows(country), country=name, group=group, strict=strict)
+def read_squad(country, group, strict=True):
+    rows = squadfile.parse(nations.squad_path(country).read_text(encoding="utf-8"))
+    return snapshot_from_rows(rows, playerfile.read(nations.players_path(country)), country=nations.slug(country),
+                              group=group, strict=strict)
 
 
 def check_country(conn, country):
     sim = simulate(conn, country)
-    before = read_squad_file(country, sim["group"])
+    before = read_squad(country, sim["group"])
     return worse_slots(before, sim), before, sim
 
 

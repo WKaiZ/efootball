@@ -1,0 +1,23 @@
+name, position, rating, recent, card, proficient, semiproficient
+Thanh Binh Dinh, CF, 65.90, false, Standard, CF, SS
+Dinh Bac Nguyen, LWF, 69.43, false, Standard, LWF LMF CF CMF, AMF SS RWF RMF
+Quang Hai Nguyen, AMF, 69.28, false, Standard, RWF RMF AMF CMF, SS
+Van Khang Khuat, LMF, 68.12, false, Standard, LWF LMF, RWF RMF
+Viet Hung Trieu, LMF, 65.20, false, Standard, LMF LB, LWF CMF
+Van Do Le, LMF, 63.02, false, Standard, LWF LMF, RMF
+Pham Thanh Long Le, CMF, 69.29, false, Standard, CMF DMF, AMF
+Ngoc Tan Doan, CMF, 65.69, false, Standard, CMF, AMF DMF
+Quoc Nhat Nam Le, CMF, 63.75, false, Standard, CMF, AMF DMF
+Van Toan Hoang, DMF, 63.14, false, Standard, DMF, CMF LB
+Hoang Viet Anh Bui, CB, 68.74, false, Standard, CB DMF,
+Dinh Trong Tran, CB, 66.90, false, Standard, CB, RB
+Van Nam Dao, CB, 66.18, false, Standard, CB LB, LMF
+Kyle Colonna, CB, 65.50, false, Standard, CB,
+Jason Pendant, LB, 70.37, false, Standard, LB LMF, CB
+Van Hau Doan, LB, 68.06, false, Standard, LB, LMF CB
+Tuan Tai Phan, LB, 66.87, false, Standard, LB RB, LMF RMF CB
+Van Thanh Vu, RB, 67.63, false, Standard, LB RB RMF, LMF CB
+Trung Hieu Pham, RB, 65.53, false, Standard, RB, RMF
+Filip Nguyen, GK, 70.34, false, Standard, GK,
+Van Viet Nguyen, GK, 64.48, false, Standard, GK,
+Minh Long Phi, GK, 59.86, false, Standard, GK,

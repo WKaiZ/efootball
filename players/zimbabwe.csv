@@ -1,0 +1,30 @@
+name, position, rating, recent, card, proficient, semiproficient
+Tawanda Maswanhise, CF, 72.30, true, Standard, LWF CF SS RWF LMF RMF, AMF
+Tino Kadewere, CF, 71.66, true, Standard, CF RWF, LWF SS LMF AMF RMF
+Macauley Bonne, CF, 69.60, false, Standard, CF, LWF SS RWF
+Prince Dube, CF, 67.39, false, Standard, CF RWF, LWF SS
+Junior Zindoga, CF, 64.73, false, Standard, CF, SS
+Khama Billiat, SS, 67.71, false, Standard, SS AMF CMF, LWF CF RWF LMF RMF DMF
+Walter Musona, LWF, 66.76, false, Standard, LWF CF, SS RWF LMF RMF
+Bill Antonio, RWF, 69.43, true, Standard, RWF RMF,
+Daniel Msendami, RWF, 66.66, true, Standard, RWF CF, LWF SS LMF RMF
+Ishmael Wadi, RWF, 64.66, false, Standard, RWF, RMF
+Knowledge Musona, AMF, 72.69, false, Standard, AMF SS CF LWF RWF, LMF CMF
+Tawanda Chirewa, AMF, 68.26, true, Standard, AMF LWF LMF CMF, CF SS
+Marshall Munetsi, CMF, 74.17, true, Standard, AMF CMF DMF CB, CF SS
+Andy Rinomhota, CMF, 69.73, true, Standard, CMF DMF, AMF RMF RB
+Jonah Fabisch, CMF, 67.23, false, Standard, CMF, AMF DMF
+Marvelous Nakamba, DMF, 73.67, true, Standard, CMF DMF,
+Prosper Padera, DMF, 60.99, false, Standard, DMF, AMF CMF RB
+Teenage Hadebe, CB, 72.82, false, Standard, CB, LB
+Brendan Galloway, CB, 69.53, false, Standard, LB CB, LMF
+Munashe Garananga, CB, 69.40, false, Standard, CB, RB
+Gerald Takwara, CB, 66.58, false, Standard, CB, DMF
+Jordan Zemura, LB, 72.53, true, Standard, LB LMF, LWF RB
+Divine Lunga, LB, 67.88, false, Standard, LB CB, LMF
+Tendayi Darikwa, RB, 69.85, false, Standard, RB, RMF
+Sean Fusire, RB, 64.67, true, Standard, RB CMF, RMF
+Emmanuel Jalai, RB, 64.26, true, Standard, RB CB, RMF
+Elvis Chipezeze, GK, 67.69, false, Standard, GK,
+Washington Arubi, GK, 66.02, false, Standard, GK,
+Martin Mapisa, GK, 64.54, true, Standard, GK,

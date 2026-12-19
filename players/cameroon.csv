@@ -1,0 +1,72 @@
+name, position, rating, recent, card, proficient, semiproficient
+Samuel Eto'o, CF, 99.80, false, Epic, LWF CF RWF LMF RMF, SS AMF
+Bryan Mbeumo, CF, 95.20, true, Highlight, CF SS RWF, LWF LMF AMF RMF
+Bryan Mbeumo, RWF, 98.62, true, Showtime, CF SS AMF RWF RMF, LWF LMF
+Bryan Mbeumo, AMF, 95.01, true, Highlight, CF SS AMF RWF RMF, LWF LMF CMF
+Samuel Eto'o, RMF, 96.09, false, Epic, LWF CF RWF LMF RMF SS, AMF
+Frank Anguissa, CMF, 93.93, false, Highlight, CMF DMF, AMF
+Enzo Boyomo, CB, 94.56, false, Highlight, CB, RB
+Mahamadou Nagida, LB, 92.99, true, Highlight, LB, LMF RB
+Eric-Maxim Choupo-Moting, CF, 75.44, false, Standard, CF, LWF RWF SS
+Vincent Aboubakar, CF, 75.27, false, Standard, CF, LWF SS RWF RMF
+Danny Namaso, CF, 73.24, false, Standard, CF, SS AMF
+Frank Magri, CF, 72.73, false, Standard, CF, LWF SS RWF LMF
+Faris Moumbagna, CF, 70.84, false, Standard, CF, SS
+Ignatius Ganago, CF, 70.76, false, Standard, CF LWF RWF, SS LMF RMF
+Christian Kofane, CF, 70.55, false, Standard, CF, SS
+Iván Cédric, CF, 70.48, true, Standard, CF, SS
+Bil Nsongo, CF, 70.38, true, Standard, CF, SS
+Karl Etta Eyong, CF, 70.33, false, Standard, CF SS AMF CMF, DMF
+Leonel Ateba, CF, 70.20, false, Standard, CF LWF, SS LMF
+Ronald Ngah, CF, 68.89, false, Standard, CF, SS
+Geovanni Vianney Ndjee, CF, 62.69, false, Standard, CF, SS
+Angel Yondjo, CF, 62.29, true, Standard, CF, SS AMF
+Nicolas Moumi Ngamaleu, LWF, 73.85, false, Standard, LWF LMF RWF RMF, CF SS AMF
+Georges-Kevin N'Koudou, LWF, 73.43, false, Standard, LWF RWF LMF RMF, CF SS AMF
+Danny Namaso, LWF, 72.53, false, Standard, LWF CF, SS RWF LMF AMF
+Christian Bassogog, RWF, 73.25, false, Standard, RWF RMF, LWF LMF CF
+Patrick Soko, RWF, 72.24, false, Standard, RWF CF RMF,
+Nathan Ngoumou, RWF, 71.64, false, Standard, RWF LWF, CF SS LMF RMF
+Clinton N'Jie, RWF, 70.58, false, Standard, RWF LWF, CF SS LMF AMF RMF
+Harouna Djibirin, RWF, 64.68, true, Standard, RWF RMF,
+Jackson Tchatchoua, RMF, 73.61, false, Standard, RWF RMF RB, LWF LMF LB
+Junior Dina Ebimbe, RMF, 72.98, false, Standard, RMF RWF, LWF SS LMF AMF CMF DMF
+Arthur Avom, CMF, 73.35, true, Standard, CMF RMF, RWF LMF AMF DMF
+Olivier Ntcham, CMF, 73.00, false, Standard, AMF CMF, DMF
+Olivier Kemen, CMF, 72.14, false, Standard, AMF CMF DMF, RMF RB
+Jean Onana, CMF, 71.91, false, Standard, CMF DMF, AMF CB
+Pierre Kunde, CMF, 70.30, false, Standard, CMF DMF, AMF
+Wilitty Younoussa, CMF, 69.42, false, Standard, CMF DMF, AMF RMF
+Ryan Fosso, CMF, 68.62, true, Standard, CMF DMF, LMF AMF RMF CB
+Carlos Baleba, DMF, 78.08, false, Standard, CMF DMF,
+Boris Enow, DMF, 72.59, false, Standard, CMF DMF,
+Petrus Boumal, DMF, 72.43, false, Standard, DMF LB, LMF CMF
+Martin Hongla, DMF, 70.98, false, Standard, DMF CMF CB,
+Martin Ndzie, DMF, 69.40, false, Standard, DMF CMF,
+Arnold Kamdem, DMF, 67.40, false, Standard, DMF CMF,
+Enzo Ebosse, CB, 74.47, true, Standard, LB CB, LMF
+Christopher Wooh, CB, 74.38, false, Standard, CB,
+Gerzino Nyamsi, CB, 73.75, false, Standard, CB, RB
+Oumar Gonzalez, CB, 73.07, false, Standard, CB,
+Harold Moukoudi, CB, 73.03, false, Standard, CB,
+Jean-Charles Castelletto, CB, 72.85, false, Standard, CB RB, CMF DMF LB
+Malcom Bokele, CB, 72.44, false, Standard, CB RB, RMF
+Michael Ngadeu, CB, 72.14, false, Standard, CB,
+Guy-Marcelin Kilama, CB, 71.59, false, Standard, CB,
+Che Malone, CB, 71.44, true, Standard, CB, RB
+Stephane Keller, CB, 70.18, false, Standard, CB,
+Kévin Keben, CB, 69.68, true, Standard, CB, RB
+James Ndjeungoue, CB, 69.41, false, Standard, CB, LB
+Samuel Kotto, CB, 69.39, true, Standard, CB,
+Ngweni Ndasi, CB, 67.25, false, Standard, CB,
+Nouhou, LB, 74.68, false, Standard, LB, LWF LMF CB
+Darlin Yongwa, LB, 73.18, false, Standard, LB LMF, CB
+Lilian Njoh, LB, 70.88, true, Standard, LB LMF CB, LWF
+Enzo Tchato, RB, 69.97, false, Standard, CB RB, LB RMF
+Junior Tchamadeu, RB, 69.90, true, Standard, RMF RB, RWF LWF LMF LB
+André Onana, GK, 77.27, false, Standard, GK,
+Devis Epassy, GK, 71.55, false, Standard, GK,
+Simon Omossola, GK, 70.43, false, Standard, GK,
+Simon Ngapandouetnbu, GK, 69.92, true, Standard, GK,
+Blondy Nna Noukeu, GK, 68.63, true, Standard, GK,
+Edouard Sombang, GK, 63.59, true, Standard, GK,

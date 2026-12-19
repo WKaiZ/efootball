@@ -1,0 +1,25 @@
+name, position, rating, recent, card, proficient, semiproficient
+Edon Zhegrova, AMF, 93.10, false, Highlight, AMF RWF RMF, LWF SS CMF
+Amir Rrahmani, CB, 93.05, false, Highlight, CB, LB RB
+Arijanet Murić, GK, 92.28, true, Highlight, GK,
+Vedat Muriqi, CF, 77.62, true, Standard, CF, SS
+Albion Rrahmani, CF, 68.69, true, Standard, CF, SS
+Edon Zhegrova, RWF, 76.18, false, Standard, RWF AMF RMF, LWF SS
+Milot Rashica, RWF, 73.16, true, Standard, RWF LWF SS LMF RMF, CF AMF
+Ermal Krasniqi, RWF, 69.33, false, Standard, RWF LWF LMF RMF, RB
+Bledian Krasniqi, AMF, 70.30, false, Standard, AMF CMF DMF, CF SS LMF
+Donat Rrudhani, LMF, 69.16, false, Standard, LWF LMF LB RMF, AMF CMF RWF
+Benjamin Kololli, LMF, 67.18, false, Standard, LWF LMF CF SS RMF, AMF CMF RWF LB
+Alban Ajdini, LMF, 66.04, false, Standard, LMF RWF, LWF CF SS AMF RMF
+Valon Berisha, CMF, 71.18, false, Standard, LWF LMF AMF CMF, DMF
+Betim Fazliji, DMF, 67.44, true, Standard, CB CMF DMF, AMF
+Kreshnik Hajrizi, CB, 71.41, true, Standard, CB, DMF RB
+Fidan Aliti, CB, 71.40, false, Standard, CB, LB
+Lindrit Kamberi, CB, 71.30, true, Standard, CB, RB DMF RMF
+Ibrahim Dresevic, CB, 70.92, false, Standard, CB, DMF
+Lumbardh Dellova, CB, 69.29, false, Standard, CB,
+Arbenit Xhemajli, CB, 69.01, false, Standard, CB, DMF
+Amar Gerxhaliu, CB, 67.87, false, Standard, CB, DMF
+Mërgim Vojvoda, RB, 74.38, true, Standard, RMF RB, LMF LB CB
+Florent Hadergjonaj, RB, 73.00, false, Standard, RMF RB, LMF LB CMF DMF CB
+Amir Saipi, GK, 72.13, true, Standard, GK,

@@ -1,0 +1,115 @@
+name, position, rating, recent, card, proficient, semiproficient
+Francesco Totti, CF, 99.49, false, Epic, AMF SS CF, LWF RWF CMF
+Alessandro Del Piero, CF, 99.36, false, Epic, CF SS AMF,
+Filippo Inzaghi, CF, 98.35, false, Epic, CF, SS
+Christian Vieri, CF, 98.01, false, Epic, CF, SS
+Roberto Baggio, CF, 96.94, false, Epic, CF SS AMF,
+Gianluca Scamacca, CF, 95.43, true, Highlight, CF, SS
+Pio Esposito, CF, 95.22, true, Highlight, CF, LWF SS
+Mateo Retegui, CF, 94.99, false, Highlight, CF, SS
+Lorenzo Lucca, CF, 94.35, false, Highlight, CF, SS
+Gianfranco Zola, SS, 99.85, false, Epic, CF SS AMF, LWF LMF CMF
+Roberto Baggio, SS, 99.61, false, Epic, CF SS AMF,
+Giacomo Raspadori, SS, 94.07, false, Highlight, SS CF LWF, RWF AMF
+Samuele Inácio, SS, 93.21, false, Highlight, CF SS AMF, CMF
+Alphadjo Cisse, SS, 92.99, true, Highlight, LWF LMF SS AMF, CF
+Lorenzo Insigne, LWF, 97.73, false, BigTime, LWF LMF SS, CF AMF RWF
+Mattia Zaccagni, LWF, 95.99, false, Highlight, LWF LMF AMF, SS CMF
+Federico Chiesa, LWF, 94.39, false, Highlight, LWF CF RWF SS LMF RMF, AMF
+Stephan El Shaarawy, LWF, 93.27, false, Highlight, LWF RWF LMF RMF SS, CF AMF
+Riccardo Orsolini, RWF, 95.09, false, Highlight, RMF RWF SS, CF AMF LMF LWF
+Matteo Politano, RWF, 94.89, false, Highlight, RWF LWF SS RMF, CF AMF LMF
+Federico Bernardeschi, RWF, 93.35, false, Highlight, RWF RMF, LWF LMF CF SS AMF
+Domenico Berardi, RWF, 93.34, false, Highlight, RWF SS RMF, LWF CF
+Francesco Totti, AMF, 99.59, false, Epic, AMF SS CF, LWF RWF CMF
+Roberto Baggio, AMF, 97.83, false, Epic, CF SS AMF LWF, RWF CMF
+Nicolò Zaniolo, AMF, 95.92, false, Highlight, LWF SS RWF AMF LMF RMF CF, CMF
+Nicolò Barella, AMF, 95.26, true, Highlight, CMF AMF DMF, LMF RMF SS
+Lorenzo Pellegrini, AMF, 93.99, false, Highlight, AMF CMF, SS LWF LMF DMF
+Daniel Maldini, AMF, 93.33, false, Highlight, AMF LWF RWF, CF SS CMF LMF
+Federico Dimarco, LMF, 98.01, true, BigTime, LB LMF, LWF CB
+Andrea Cambiaso, LMF, 94.42, false, Highlight, LB LMF RB RMF, LWF
+Riccardo Orsolini, RMF, 95.01, false, Highlight, RMF RWF LWF SS, CF AMF LMF
+Marco Palestra, RMF, 94.50, true, Highlight, RMF RB, RWF LMF LB
+Davide Zappacosta, RMF, 93.99, false, Highlight, RMF RB LMF, RWF LB
+Roberto Donadoni, CMF, 97.54, false, Epic, LMF LWF RWF RMF CMF AMF, SS DMF
+Nicolò Barella, CMF, 96.03, true, Highlight, CMF AMF DMF, LMF RMF
+Davide Frattesi, CMF, 94.09, false, Highlight, CMF, AMF DMF RMF
+Tommaso Pobega, CMF, 93.26, false, Highlight, CMF, SS AMF RWF DMF
+Fabio Miretti, CMF, 92.86, false, Highlight, CMF AMF, SS LMF DMF
+Niccolò Pisilli, CMF, 92.12, true, Highlight, CMF, AMF DMF
+Andrea Pirlo, DMF, 99.04, false, Epic, DMF CMF,
+Gennaro Gattuso, DMF, 98.45, false, Epic, DMF CMF, AMF RMF
+Daniele De Rossi, DMF, 98.15, false, Epic, DMF CMF, CB
+Massimo Ambrosini, DMF, 97.01, false, Epic, DMF CMF, AMF LMF RMF
+Sandro Tonali, DMF, 96.44, true, Highlight, CMF DMF,
+Demetrio Albertini, DMF, 96.16, false, Epic, AMF CMF DMF,
+Manuel Locatelli, DMF, 94.96, false, Highlight, DMF CMF, AMF
+Bryan Cristante, DMF, 94.34, false, Highlight, DMF CMF AMF CB,
+Nicolò Rovella, DMF, 94.24, false, Highlight, CMF DMF, AMF
+Danilo Cataldi, DMF, 94.18, false, Highlight, CMF DMF, AMF
+Nicolò Fagioli, DMF, 94.12, true, Highlight, DMF CMF AMF, SS
+Jorginho, DMF, 93.05, false, Highlight, DMF CMF,
+Tommaso Pobega, DMF, 92.99, false, Highlight, CMF DMF, SS AMF RWF
+Paolo Maldini, CB, 100.18, false, Epic, CB LB LMF, RB RMF
+Fabio Cannavaro, CB, 99.64, false, Epic, CB, RB
+Alessandro Nesta, CB, 98.91, false, Epic, CB,
+Franco Baresi, CB, 98.40, false, Epic, CB,
+Marco Materazzi, CB, 97.86, false, Epic, CB,
+Riccardo Ferri, CB, 97.48, false, Epic, CB,
+Leonardo Bonucci, CB, 97.17, false, Epic, CB,
+Giorgio Chiellini, CB, 96.79, false, Epic, LB CB,
+Riccardo Calafiori, CB, 96.40, true, Highlight, LMF CB LB,
+Alessandro Buongiorno, CB, 95.28, false, Highlight, CB, LMF LB
+Alessandro Bastoni, CB, 95.00, true, Highlight, CB,
+Giorgio Scalvini, CB, 94.78, true, Highlight, CB, DMF CMF
+Gianluca Mancini, CB, 94.01, false, Highlight, CB,
+Diego Coppola, CB, 93.96, false, Highlight, CB,
+Federico Gatti, CB, 93.82, false, Highlight, CB,
+Giovanni Di Lorenzo, CB, 93.39, false, Highlight, CB RB RMF, LB
+Matteo Gabbia, CB, 91.77, false, Highlight, CB, CMF DMF
+Luca Reggiani, CB, 90.73, false, Highlight, CB,
+Paolo Maldini, LB, 99.05, false, Epic, CB LB LMF, RB RMF
+Alessandro Costacurta, LB, 97.17, false, Epic, LB RB CB, DMF LMF
+Riccardo Calafiori, LB, 96.53, true, Highlight, LMF CB LB,
+Federico Dimarco, LB, 94.23, true, Highlight, LB LMF CB, LWF
+Destiny Udogie, LB, 94.21, false, Highlight, LB LMF,
+Leonardo Spinazzola, LB, 94.17, false, Highlight, LB RB LMF, LWF RWF RMF
+Cristiano Biraghi, LB, 94.11, false, Highlight, LMF LB, CB
+Andrea Cambiaso, LB, 93.50, false, Highlight, LB LMF RB RMF,
+Luca Pellegrini, LB, 93.13, false, Highlight, LB LMF,
+Davide Bartesaghi, LB, 92.09, false, Highlight, LB, CB LMF
+Gianluca Zambrotta, RB, 98.41, false, Epic, LB RB LMF RMF,
+Massimo Oddo, RB, 98.21, false, Epic, RB, RMF CB
+Alessandro Costacurta, RB, 97.15, false, Epic, LB RB CB, DMF RMF
+Christian Panucci, RB, 96.96, false, Epic, RB LB, CB RMF
+Giuseppe Bergomi, RB, 96.57, false, Epic, RB CB, RMF LB
+Giovanni Di Lorenzo, RB, 95.14, false, Highlight, CB RB RMF, LB
+Raoul Bellanova, RB, 94.20, false, Highlight, RB RMF, LB
+Michael Kayode, RB, 94.13, true, Highlight, RMF RB, LB
+Davide Zappacosta, RB, 94.02, false, Highlight, RMF RB LMF, LB
+Gianluigi Buffon, GK, 100.22, false, Epic, GK,
+Gianluigi Donnarumma, GK, 99.04, true, Showtime, GK,
+Christian Abbiati, GK, 97.74, false, Epic, GK,
+Marco Carnesecchi, GK, 96.73, true, Highlight, GK,
+Guglielmo Vicario, GK, 95.28, true, Highlight, GK,
+Alex Meret, GK, 95.11, false, Highlight, GK,
+Wladimiro Falcone, GK, 93.97, false, Highlight, GK,
+Mattia Liberali, SS, 67.69, true, Standard, SS CF RWF AMF,
+Luca Koleosho, LWF, 73.23, true, Standard, LWF RWF LMF RMF, SS
+Nicolò Cambiaghi, LWF, 73.18, false, Standard, LWF SS RWF LMF, CF AMF RMF
+Alphadjo Cisse, LWF, 70.42, true, Standard, LWF LMF, SS
+Matteo Cancellieri, RWF, 73.17, false, Standard, RWF LWF SS, CF LMF RMF
+Alessio Zerbin, RWF, 72.74, false, Standard, RWF LWF SS RMF, LMF
+Seydou Fini, RWF, 63.57, false, Standard, RWF SS RMF, CF AMF
+Simone Verdi, AMF, 73.23, false, Standard, AMF LWF SS RWF RMF, CF LMF CMF
+Simone Pafundi, AMF, 70.70, false, Standard, AMF, LWF SS RWF LMF RMF CMF
+Antonio Vergara, AMF, 70.43, true, Standard, AMF RWF RMF, LWF SS CMF
+Nicolò Fagioli, CMF, 76.40, true, Standard, CMF AMF, SS DMF
+Jorginho, CMF, 76.35, false, Standard, CMF DMF, AMF
+Issa Doumbia, CMF, 68.27, true, Standard, CMF, AMF DMF
+Alessandro Romano, DMF, 71.05, true, Standard, CMF DMF, AMF
+Daniele Ghilardi, CB, 72.75, true, Standard, CB,
+Honest Ahanor, CB, 70.65, true, Standard, CB, LB
+Ivan Provedel, GK, 78.48, false, Standard, GK,
+Michele Di Gregorio, GK, 78.40, false, Standard, GK,

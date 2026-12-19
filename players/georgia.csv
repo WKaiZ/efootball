@@ -1,0 +1,23 @@
+name, position, rating, recent, card, proficient, semiproficient
+Georges Mikautadze, CF, 96.00, true, Highlight, CF SS, LWF AMF RWF LMF
+Khvicha Kvaratskhelia, LWF, 99.65, false, BigTime, LWF CF SS RWF, LMF AMF RMF
+Khvicha Kvaratskhelia, RWF, 96.98, false, Highlight, LWF CF SS RWF, LMF RMF
+Giorgi Mamardashvili, GK, 95.25, true, Highlight, GK,
+Giorgi Guliashvili, CF, 70.34, false, Standard, CF RWF RMF, SS
+Zuriko Davitashvili, LWF, 73.22, true, Standard, LWF RWF AMF, CF SS CMF LMF RMF
+Giorgi Tsitaishvili, LWF, 72.16, false, Standard, LWF LMF RWF RMF, AMF LB
+Giorgi Kvernadze, LWF, 71.68, true, Standard, LWF, CF SS LMF
+Iuri Tabatadze, LWF, 68.73, false, Standard, LWF CF LMF, SS RWF RMF
+Giorgi Abuashvili, LWF, 68.36, false, Standard, LWF CF, SS LMF AMF
+Saba Lobjanidze, RWF, 73.60, false, Standard, LWF LMF RWF RMF,
+Giorgi Chakvetadze, AMF, 74.79, true, Standard, LWF LMF AMF CMF, CF SS RWF
+Irakli Yegoian, AMF, 69.34, true, Standard, AMF CMF, SS DMF
+Gabriel Sigua, AMF, 68.32, false, Standard, AMF CMF, LWF CF SS LMF DMF
+Giorgi Kochorashvili, CMF, 70.27, true, Standard, AMF CMF DMF,
+Anzor Mekvabishvili, DMF, 69.12, true, Standard, CMF DMF,
+Saba Sazonov, CB, 70.46, true, Standard, CB,
+Saba Goglichidze, CB, 69.72, true, Standard, CB RB, LB
+Saba Kharebashvili, LB, 69.80, false, Standard, LB, LMF DMF RB
+Guram Giorbelidze, LB, 69.20, false, Standard, LMF LB,
+Giorgi Gocholeishvili, RB, 70.36, false, Standard, RMF RB, RWF
+Luka Gugeshashvili, GK, 70.67, true, Standard, GK,

@@ -1,0 +1,49 @@
+name, position, rating, recent, card, proficient, semiproficient
+Yoane Wissa, CF, 94.87, true, Highlight, CF LWF LMF RWF RMF, SS AMF
+Simon Banza, CF, 94.11, false, Highlight, CF, SS
+Noah Sadiki, CMF, 94.31, true, Highlight, CMF DMF, AMF RMF RB
+Noah Mbamba, DMF, 93.12, false, Highlight, CMF DMF CB, AMF
+Samuel Essende, CF, 74.38, false, Standard, CF, SS
+Cédric Bakambu, CF, 74.13, true, Standard, LWF CF RWF, SS LMF RMF
+Fiston Mayele, CF, 72.52, true, Standard, CF, SS
+Chadrac Akolo, CF, 72.42, false, Standard, CF LWF SS RWF, LMF AMF RMF
+Jackson Muleka, CF, 72.37, false, Standard, CF LWF RWF, SS LMF AMF RMF
+Yannick Bolasie, CF, 72.07, false, Standard, CF LWF RWF LMF, SS RMF
+Joel Beya, CF, 66.63, false, Standard, CF, SS
+Jephte Kitambala, CF, 65.31, false, Standard, CF, SS
+Meschack Elia, SS, 72.70, true, Standard, CF SS RWF RMF, LWF LMF AMF
+Michel-Ange Balikwisha, LWF, 72.17, false, Standard, LWF LMF, CF SS AMF RWF RMF
+Brian Cipenga, LWF, 71.44, true, Standard, LWF LMF, RWF RMF
+Junior Kadile, LWF, 69.16, true, Standard, LWF RWF LMF, CF SS AMF RMF
+Théo Bongonda, RWF, 75.15, false, Standard, LWF LMF RWF RMF, CF SS AMF
+Gaël Kakuta, AMF, 72.46, false, Standard, AMF, LWF RWF CF SS CMF LMF RMF
+Mario Stroeykens, AMF, 71.26, false, Standard, AMF CMF SS RWF RMF, LWF CF LMF DMF
+William Balikwisha, AMF, 69.25, false, Standard, AMF LWF, SS RWF LMF RMF CMF
+Grady Diangana, LMF, 71.41, false, Standard, LMF LWF RWF AMF RMF, CF SS
+Nathanaël Mbuku, RMF, 71.05, true, Standard, RMF LWF SS RWF, CF LMF AMF CMF
+Oscar Kabwit, RMF, 67.22, false, Standard, RMF LWF RWF LMF,
+Edo Kayembe, CMF, 72.68, true, Standard, SS AMF CMF DMF, CF RWF
+Samuel Moutoussamy, CMF, 72.15, true, Standard, CMF DMF, AMF LMF
+Aaron Tshibola, CMF, 68.94, false, Standard, CMF DMF, AMF
+Charles Pickel, DMF, 73.21, false, Standard, AMF CMF DMF, RMF RB CB
+Ngal'ayel Mukau, DMF, 72.80, true, Standard, DMF RMF, RWF AMF CMF
+Boaz Ngalamulume, DMF, 64.78, false, Standard, DMF CMF,
+Chancel Mbemba, CB, 74.54, true, Standard, CB,
+Steve Kapuadi, CB, 74.49, true, Standard, CB,
+Axel Tuanzebe, CB, 73.99, true, Standard, CB RB, RMF
+Willy Kambwala, CB, 73.02, false, Standard, CB RB,
+Rocky Bushiri, CB, 71.74, false, Standard, CB,
+Dylan Batubinsika, CB, 71.51, false, Standard, CB,
+Arsène Zola, CB, 67.13, false, Standard, CB,
+Arthur Masuaku, LB, 74.29, true, Standard, LB LMF,
+Joris Kayembe, LB, 73.23, true, Standard, LWF LMF LB, CB RWF RMF
+Vital Nsimba, LB, 67.85, false, Standard, LB, LWF LMF RB
+Aaron Wan-Bissaka, RB, 76.78, false, Standard, RB RMF, LMF LB
+Axel Tuanzebe, RB, 73.44, true, Standard, RB CB, RMF
+Gédéon Kalulu, RB, 71.74, true, Standard, RB, CB LB RMF
+Jeremy Ngakia, RB, 70.40, false, Standard, RB, LMF RMF LB
+Kévin Pedro, RB, 68.44, true, Standard, RB CB, RMF
+Matthieu Epolo, GK, 72.86, true, Standard, GK,
+Lionel Mpasi-Nzau, GK, 72.81, false, Standard, GK,
+Timothy Fayulu, GK, 71.35, true, Standard, GK,
+Dimitry Bertaud, GK, 71.13, true, Standard, GK,

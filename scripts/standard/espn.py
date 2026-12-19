@@ -3,11 +3,12 @@ from datetime import date
 import cardfetch
 import efhub
 from common import runlock
+from common.files import read_bytes, write_atomic
 from jersey_fetch.names import player_name_alias_variants
 from jersey_fetch.players_file import local_position_role
 from standard.cards import cached_data_only, current_cards, efhub_entry
 from standard.data import CARD_CACHE_PATH, CARD_NAMES_PATH
-from standard.write import atomic_bytes, json_bytes, read_bytes, update_card_cache, update_card_names
+from standard.write import json_bytes, update_card_cache, update_card_names
 
 
 ESPN_TIERS = (
@@ -129,11 +130,6 @@ def espn_lookup(country, espn_player, existing_names, nation_cards):
     return {**base, "outcome": "none", "reason": "no Standard card on pesdb (" + ", ".join(searched) + ")"}
 
 
-def espn_row(p):
-    return (f"{p['name']}, {p['pos']}, {p['rating']:.2f}, True, Standard, "
-            f"{efhub.format_positions(p['prof'])}, {efhub.format_positions(p['semi'])}")
-
-
 def seed_espn_caches(country, added, out=print):
     if not added:
         return
@@ -145,9 +141,9 @@ def _seed_espn_caches(country, added, out=print):
     raw_cache, raw_names = read_bytes(CARD_CACHE_PATH), read_bytes(CARD_NAMES_PATH)
     cache, stats, seeded = update_card_cache(country, [], added, raw_cache, date.today().isoformat())
     names, alias_added, notes = update_card_names(country, added, raw_names)
-    atomic_bytes(CARD_CACHE_PATH, json_bytes(cache, bool(raw_cache) and raw_cache.endswith(b"\n")))
+    write_atomic(CARD_CACHE_PATH, json_bytes(cache, bool(raw_cache) and raw_cache.endswith(b"\n")))
     if alias_added:
-        atomic_bytes(CARD_NAMES_PATH, json_bytes(names, raw_names is None or raw_names.endswith(b"\n")))
+        write_atomic(CARD_NAMES_PATH, json_bytes(names, raw_names is None or raw_names.endswith(b"\n")))
     for key, entry, how in seeded:
         out(f"  {'cache':<10} {how} {key} #{entry['id']} {entry['rating']}")
     for a in alias_added:

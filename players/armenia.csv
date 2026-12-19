@@ -1,0 +1,9 @@
+name, position, rating, recent, card, proficient, semiproficient
+Henrikh Mkhitaryan, AMF, 93.17, false, Highlight, LWF SS RWF LMF RMF AMF CMF,
+Henrikh Mkhitaryan, CMF, 93.78, false, Highlight, LWF SS RWF LMF RMF AMF CMF, DMF
+Grant-Leon Ranos, CF, 67.57, true, Standard, CF, LWF SS RWF
+Norberto Briasco, LWF, 70.74, false, Standard, LWF CF RWF, SS AMF LMF RMF
+Lucas Zelarayán, AMF, 76.10, false, Standard, AMF CMF LMF RMF, DMF SS CF LWF RWF
+Eduard Spertsyan, AMF, 72.14, false, Standard, AMF, LWF SS RWF LMF CMF
+Tomás Adoryán, RMF, 71.51, false, Standard, RMF CMF, LWF RWF LMF AMF
+Jordy Monroy, RB, 71.28, false, Standard, RB, RWF RMF CB

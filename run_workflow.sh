@@ -26,9 +26,7 @@ REFETCH_FLAG=""
 RESCRAPE_FLAG=""
 LINEUP_ONLY_FLAG=""
 GAME_INDEX_VALUE=""
-countries=()
-groups=()
-selection_given=0
+selection=()
 args=("$@")
 i=0
 while [ $i -lt ${#args[@]} ]; do
@@ -53,14 +51,7 @@ while [ $i -lt ${#args[@]} ]; do
     fi
     GAME_INDEX_VALUE="$game_index"
   else
-    selection_given=1
-    case "$arg" in
-      contender|contenders) groups+=("contender") ;;
-      challenger|challengers) groups+=("challenger") ;;
-      backup) groups+=("backup") ;;
-      reserve) groups+=("reserve") ;;
-      *) countries+=("$arg") ;;
-    esac
+    selection+=("$arg")
   fi
   i=$((i + 1))
 done
@@ -80,55 +71,6 @@ fetch_args=()
 [ -n "$LINEUP_ONLY_FLAG" ] && fetch_args+=("$LINEUP_ONLY_FLAG")
 [ -n "$GAME_INDEX_VALUE" ] && fetch_args+=(--game-index "$GAME_INDEX_VALUE")
 
-for group in "${groups[@]:-}"; do
-  for players_file in "$ROOT_DIR"/nations/"$group"/*/*_players.txt; do
-    if [ ! -f "$players_file" ]; then
-      continue
-    fi
-    country="$(basename "$(dirname "$players_file")")"
-    duplicate=0
-    for existing in "${countries[@]:-}"; do
-      if [ "$existing" = "$country" ]; then
-        duplicate=1
-        break
-      fi
-    done
-    if [ "$duplicate" -eq 0 ]; then
-      countries+=("$country")
-    fi
-  done
-done
-
-if [ "${#countries[@]}" -eq 0 ] && [ "$selection_given" -eq 0 ]; then
-  seen=()
-  for players_file in "$ROOT_DIR"/nations/*/*/*_players.txt; do
-    if [ ! -f "$players_file" ]; then
-      continue
-    fi
-    country="$(basename "$(dirname "$players_file")")"
-    duplicate=0
-    for existing in "${seen[@]:-}"; do
-      if [ "$existing" = "$country" ]; then
-        duplicate=1
-        break
-      fi
-    done
-    if [ "$duplicate" -eq 0 ]; then
-      seen+=("$country")
-      countries+=("$country")
-    fi
-  done
-  if [ "${#countries[@]}" -eq 0 ]; then
-    echo "Error: no country folders with *_players.txt were found." >&2
-    exit 1
-  fi
-fi
-
-if [ "${#countries[@]}" -eq 0 ]; then
-  echo "Error: no nations with *_players.txt files matched the selection." >&2
-  exit 1
-fi
-
 if ! command -v conda >/dev/null 2>&1; then
   echo "Error: conda is not available in PATH." >&2
   exit 1
@@ -138,6 +80,12 @@ source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate "$ENV_NAME"
 
 cd "$ROOT_DIR"
+
+selected="$(python common/nations.py ${selection[@]+"${selection[@]}"})"
+if [ -z "$selected" ]; then
+  echo "Error: no players files matched the selection." >&2
+  exit 1
+fi
 
 export EFOOTBALL_WORKFLOW_LOCK_HELD=1
 LOG_DIR="$ROOT_DIR/logs"
@@ -151,7 +99,7 @@ run_country() {
   exec 8>>"$ROOT_DIR/.workflow.active"
   python common/runlock.py shared 8
   if [ -z "$LINEUP_ONLY_FLAG" ]; then
-    python scripts/prune_moved_highlights.py "$country" --report "$removed_cards"
+    python scripts/prune_moved_highlights.py "$country"
   fi
   python scripts/fetch_number.py ${fetch_args[@]+"${fetch_args[@]}"} "$country"
   python scripts/fetch_game_data.py "$country"
@@ -169,27 +117,38 @@ run_country() {
   fi
 }
 
+exec 4>&2
+old_squad=""
+running=""
+finish() {
+  local code=$?
+  rm -f "$old_squad" "${EFOOTBALL_WORKFLOW_REPORT:-}"
+  if [ "$code" -ne 0 ] && [ -n "$running" ]; then
+    printf '%s stopped before it was finished. End of %s:\n' "$running" "$WORKFLOW_LOG" >&4
+    tail -n 6 "$WORKFLOW_LOG" | sed 's/^/  /' >&4
+  fi
+}
+trap finish EXIT
+
 first_country=1
-for country in "${countries[@]}"; do
-  group="$(find "$ROOT_DIR/nations" -mindepth 2 -maxdepth 2 -type d -name "$country" 2>/dev/null | head -n 1 | xargs -n 1 dirname | xargs -n 1 basename)" || group=""
+while read -r country group <&3; do
   old_squad="$(mktemp)"
-  removed_cards="$(mktemp)"
-  trap 'rm -f "$old_squad" "$removed_cards"' EXIT
-  squad_path="$ROOT_DIR/nations/$group/$country/$country.txt"
+  EFOOTBALL_WORKFLOW_REPORT="$(mktemp)"
+  export EFOOTBALL_WORKFLOW_REPORT
+  squad_path="$ROOT_DIR/squads/$country.txt"
   if [ -f "$squad_path" ]; then
     cp "$squad_path" "$old_squad"
   fi
-  printf '\n%s · %s\n' "$country" "${group:-unknown}" >> "$WORKFLOW_LOG"
-  run_country "$country" >> "$WORKFLOW_LOG" 2>&1
+  printf '\n%s · %s\n' "$country" "$group" >> "$WORKFLOW_LOG"
+  running="$country"
+  run_country "$country" 3<&- >> "$WORKFLOW_LOG" 2>&1
+  running=""
   if [ "$first_country" -eq 0 ]; then
     printf '\n'
   fi
-  printf '%s · %s\n' "$country" "${group:-unknown}"
+  printf '%s · %s\n' "$country" "$group"
   first_country=0
-  cat "$removed_cards"
+  cat "$EFOOTBALL_WORKFLOW_REPORT"
   python scripts/print_squad_changes.py "$old_squad" "$squad_path"
-  rm -f "$old_squad" "$removed_cards"
-  old_squad=""
-  removed_cards=""
-done
-
+  rm -f "$old_squad" "$EFOOTBALL_WORKFLOW_REPORT"
+done 3<<< "$selected"

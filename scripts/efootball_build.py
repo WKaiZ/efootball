@@ -15,19 +15,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
+from common.nations import GROUPS, groups, players_path, squad_path as squad_file
 from jersey_fetch.storage import get_manual_override
 
 import cachedb
 import cardfetch
 import clubs
+import history_files
 import imgcache
 import siteclubs
 import tmfetch
 
 REPO_URL = "https://github.com/WKaiZ/efootball"
-NATIONS_DIR = "nations"
-GROUPS = [("contender", "contender"), ("challenger", "challenger"),
-          ("backup", "backup"), ("reserve", "reserve")]
 
 FOTMOB_SUGGEST = "https://apigw.fotmob.com/searchapi/suggest"
 FOTMOB_IMG = "https://images.fotmob.com/image_resources/playerimages/{id}.png"
@@ -59,25 +58,6 @@ UA = (
     "(KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 )
 
-LINE_RES = (
-    re.compile(
-        r"^\s*\[(?P<slot>[A-Z]+)\]\s+(?P<name>.+?)\s+\((?P<pos>[A-Z]+)\)\s+"
-        r"rating\s+(?P<rating>[\d.]+)\s+#(?P<num>\d+)\s*$"),
-    re.compile(
-        r"^\s*(?P<slot>[A-Z]{2,4})\s+(?P<name>\S.*?)\s+(?P<pos>[A-Z]{2,3})\s+"
-        r"(?P<rating>\d+(?:\.\d+)?)\s+#(?P<num>\d+)\s*$"),
-)
-
-def match_row(line):
-    for rx in LINE_RES:
-        m = rx.match(line)
-        if m:
-            return m
-    return None
-
-def squad_sig(m):
-    name = re.sub(r"\s+", " ", m["name"].strip())
-    return f"[{m['slot']}] {name} ({m['pos']}) rating {m['rating']} #{m['num']}"
 _SCOT = "\U0001F3F4\U000E0067\U000E0062\U000E0073\U000E0063\U000E0074\U000E007F"
 _WALES = "\U0001F3F4\U000E0067\U000E0062\U000E0077\U000E006C\U000E0073\U000E007F"
 _ENG = "\U0001F3F4\U000E0067\U000E0062\U000E0065\U000E006E\U000E0067\U000E007F"
@@ -328,91 +308,48 @@ def display_name(country):
     return DISPLAY.get(country, country.replace("-", " ").replace("_", " ").title())
 
 SQUAD_KEYS = ("first", "second", "third", "fourth")
-SQUAD_HEADERS = {f"{k} squad": k for k in SQUAD_KEYS}
 
 def git(repo, *args):
     return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True).stdout
 
-def row_sig(line):
-    return re.sub(r"\s+", " ", line.strip())
+def squad_players(rows):
+    return [dict(row) for row in rows if row["name"]]
 
-def squad_row_sig(line):
-    return re.sub(r"^\[[A-Z]+\]\s+", "", row_sig(line))
+def squad_cards(rows):
+    cards = {}
+    for p in squad_players(rows):
+        cards.setdefault((p["squad"], p["name"], p["pos"], p["number"]), []).append(p["rating"])
+    return cards
 
-def parse_squad_sigs(text):
-    sigs, squad = set(), "first"
-    for line in text.splitlines():
-        low = line.strip().lower()
-        if low in SQUAD_HEADERS:
-            squad = SQUAD_HEADERS[low]
-            continue
-        m = match_row(line)
-        if m:
-            sigs.add((squad, squad_row_sig(squad_sig(m))))
-    return sigs
+def pool_key(row):
+    return row["name"], row["pos"], row["card"], row["prof"], row["semi"]
 
-POOL_ROW_RE = re.compile(r"^\s*(?P<name>[^,\[\]]+?),\s*(?P<pos>[A-Z]+),")
-POOL_BOOL_RE = re.compile(r",\s*(?:True|False),")
-
-def pool_sig(line):
-    return row_sig(POOL_BOOL_RE.sub(",", line, count=1))
-
-def parse_pool_sigs(text):
-    return {pool_sig(ln) for ln in text.splitlines() if POOL_ROW_RE.match(ln)}
-
-def parse_pool_rows(text):
-    rows = {}
-    for ln in text.splitlines():
-        m = POOL_ROW_RE.match(ln)
-        if m:
-            rows[(norm(m["name"]), m["pos"])] = pool_sig(ln)
-    return rows
-
-POOL_FULL_RE = re.compile(
-    r"^\s*(?P<name>[^,\[\]]+?),\s*(?P<pos>[A-Z]+),\s*(?P<rating>[\d.]+),\s*"
-    r"(?:(?P<recent>True|False),\s*)?(?P<card>[A-Za-z]+),\s*"
-    r"\[(?P<prof>[^\]]*)\],\s*\[(?P<semi>[^\]]*)\]")
-
-CARD_TYPES = ("Standard", "Highlight", "Showtime", "Epic", "BigTime")
-POOL_CARD_RE = re.compile(
-    r"(?m)^(\s*[^,\[\]]+?,\s*[A-Z]+,\s*[\d.]+,\s*(?:(?:True|False),\s*)?)([A-Za-z]+)(?=,\s*\[)")
-
-def canon_card(card):
-    for name in CARD_TYPES:
-        if card.lower() == name.lower():
-            return name
-    close = difflib.get_close_matches(card, CARD_TYPES, n=1, cutoff=0.75)
-    return close[0] if close else card
-
-def clean_pool_text(text):
-    return POOL_CARD_RE.sub(lambda m: m[1] + canon_card(m[2]), text)
+def pool_cards(rows):
+    cards = {}
+    for row in rows:
+        cards.setdefault(pool_key(row), []).append(row["rating"])
+    return cards
 
 def backfill_card_fixes(pool_texts, pool_now):
-    def rows(text):
-        return {(norm(m["name"]), m["pos"]): (float(m["rating"]), m["card"])
-                for m in map(POOL_FULL_RE.match, (text or "").splitlines()) if m}
+    def latest(rows):
+        return {(norm(row["name"]), row["pos"]): row for row in rows}
 
-    ref = rows(pool_now)
+    ref = latest(pool_now or [])
     out, fixed = [], set()
-    for d, text in pool_texts:
-        lines = []
-        for ln in text.splitlines(keepends=True):
-            m = POOL_FULL_RE.match(ln)
-            if m:
-                newer = ref.get((norm(m["name"]), m["pos"]))
-                if newer and newer[1] != m["card"] and abs(newer[0] - float(m["rating"])) <= 0.025:
-                    ln = ln[:m.start("card")] + newer[1] + ln[m.end("card"):]
-                    fixed.add(f"{m['name'].strip()} {m['pos']}")
-            lines.append(ln)
-        text = "".join(lines)
-        ref.update(rows(text))
-        out.append((d, text))
+    for d, rows in pool_texts:
+        changed = []
+        for row in rows:
+            newer = ref.get((norm(row["name"]), row["pos"]))
+            if newer and newer["card"] != row["card"] and abs(newer["rating"] - row["rating"]) <= 0.025:
+                row = {**row, "card": newer["card"]}
+                fixed.add(f"{row['name']} {row['pos']}")
+            changed.append(row)
+        ref.update(latest(changed))
+        out.append((d, changed))
     return out, sorted(fixed)
 
-def _names_in(squad_text, pool_text):
-    names = {p["name"] for p in _parse_players(squad_text or "")}
-    names |= {m["name"].strip() for m in map(POOL_ROW_RE.match, (pool_text or "").splitlines()) if m}
-    return names
+def _names_in(squad, pool):
+    return {row["name"] for row in [*(squad or []), *(pool or [])] if row["name"]}
 
 def detect_renames(squad_texts, pool_texts, squad_now, pool_now, today):
     def similar(a, b):
@@ -447,24 +384,14 @@ def detect_renames(squad_texts, pool_texts, squad_now, pool_now, today):
             renames[old] = renames[renames[old]]
     return renames
 
-def apply_renames(text, renames):
-    for old, new in renames.items():
-        text = re.sub(rf"(?m)^(\s*(?:\[[A-Z]+\]\s+|[A-Z]{{2,4}}\s+)?){re.escape(old)}"
-                      r"(?=\s+\(|\s*,|\s+[A-Z]{2,3}\s+\d)",
-                      lambda m: m[1] + new, text)
-    return text
+def apply_renames(rows, renames):
+    return [{**row, "name": renames.get(row["name"], row["name"])} for row in rows]
 
-def parse_pool(text):
+def parse_pool(rows):
     pool = {}
-    for ln in text.splitlines():
-        m = POOL_FULL_RE.match(ln)
-        if not m:
-            continue
-        entry = pool.setdefault(norm(m["name"]), {
-            "name": m["name"].strip(), "recent": m["recent"] == "True", "rows": []})
-        entry["rows"].append([m["pos"], float(m["rating"]), m["card"],
-                              re.sub(r"\s+", "", m["prof"]), re.sub(r"\s+", "", m["semi"]),
-                              m["recent"] == "True"])
+    for row in rows:
+        entry = pool.setdefault(norm(row["name"]), {"name": row["name"], "recent": row["recent"], "rows": []})
+        entry["rows"].append([row["pos"], row["rating"], row["card"], row["prof"], row["semi"], row["recent"]])
     for entry in pool.values():
         entry["rows"].sort(key=lambda r: -r[1])
     return pool
@@ -499,28 +426,25 @@ def history_texts(repo, rel_path, related_paths=()):
     return [(d, git(repo, "show", f"{h}:{path}") if path else "")
             for d, (_, h, path) in sorted(latest.items(), reverse=True)]
 
-def nation_file_paths(country, suffix):
-    return [
-        f"{NATIONS_DIR}/{group_dir}/{country}/{country}{suffix}"
-        for group_dir, _ in GROUPS
-    ]
+def old_paths(country, suffix):
+    return [f"nations/{group}/{country}/{country}{suffix}" for group in GROUPS]
 
-def squad_members(text):
+def squad_members(rows):
     members = {}
-    for p in _parse_players(text):
+    for p in squad_players(rows):
         members.setdefault(norm(p["name"]), p)
     return members
 
-def _squad_states(text):
+def _squad_states(rows):
     states = {}
-    for p in _parse_players(text):
+    for p in squad_players(rows):
         entry = states.setdefault((norm(p["name"]), p["pos"]), [p["name"], []])
         entry[1].append([p["squad"], p["section"], p["slot"], p["number"], p["rating"]])
     return states
 
-def _pool_states(text):
+def _pool_states(rows):
     return {(key, row[0]): [e["name"], [row[1], row[2], row[5]]]
-            for key, e in parse_pool(text).items() for row in e["rows"]}
+            for key, e in parse_pool(rows).items() for row in e["rows"]}
 
 def _join_position_changes(hist):
     events = {}
@@ -637,29 +561,9 @@ def squad_history(texts, current, today):
     return callups, joined, dropouts
 
 RATING_TOLERANCE = 1.0
-_SIG_RATING_RES = (re.compile(r"^(.*? rating )(\d+(?:\.\d+)?)(.*)$"),
-                   re.compile(r"^([^,\[\]]+,\s*[A-Z]+,\s*)(\d+(?:\.\d+)?)(.*)$"))
 
-def _split_rating(sig):
-    text = sig[1] if isinstance(sig, tuple) else sig
-    for rx in _SIG_RATING_RES:
-        m = rx.match(text)
-        if m:
-            base = m[1] + "#" + m[3]
-            return ((sig[0], base) if isinstance(sig, tuple) else base), float(m[2])
-    return sig, None
-
-def sig_in(sig, sigs):
-    if sig in sigs:
-        return True
-    base, rating = _split_rating(sig)
-    if rating is None:
-        return False
-    for other in sigs:
-        ob, orating = _split_rating(other)
-        if orating is not None and ob == base and abs(orating - rating) <= RATING_TOLERANCE:
-            return True
-    return False
+def was_there(key, rating, cards):
+    return any(abs(other - rating) <= RATING_TOLERANCE for other in cards.get(key, ()))
 
 def snaps_close(a, b):
     if a is None or b is None:
@@ -674,10 +578,10 @@ def snaps_close(a, b):
             return False
     return True
 
-def compute_since(versions, sig):
+def compute_since(versions, key, rating):
     since = None
-    for date, sigs in versions:
-        if sig_in(sig, sigs):
+    for date, cards in versions:
+        if was_there(key, rating, cards):
             since = date
         else:
             break
@@ -770,46 +674,11 @@ def save_cache(cache):
               ensure_ascii=False, indent=1)
     imgcache.save(cache)
 
-def _parse_players(text):
-    players, section, squad = [], None, "first"
-    for line in text.splitlines():
-        low = line.strip().lower()
-        if low in SQUAD_HEADERS:
-            squad = SQUAD_HEADERS[low]
-            section = None
-            continue
-        if low.startswith("starters"):
-            section = "starters"; continue
-        if low.startswith("substitutes"):
-            section = "substitutes"; continue
-        if low.startswith("wildcard"):
-            section = "wildcard"; continue
-        m = match_row(line)
-        if m:
-            players.append({
-                "squad": squad, "section": section, "slot": m["slot"],
-                "name": m["name"].strip(),
-                "pos": m["pos"], "rating": float(m["rating"]), "number": int(m["num"]),
-                "row": squad_sig(m),
-            })
-    return players
-
-VACANT_RE = re.compile(r"^\s*\[?(?P<slot>[A-Z]{2,4})\]?\s+VACANT\s*$")
-
-def _parse_vacant(text):
-    vacant, squad, section = {}, "first", None
-    for line in text.splitlines():
-        low = line.strip().lower()
-        if low in SQUAD_HEADERS:
-            squad, section = SQUAD_HEADERS[low], None
-        elif low.startswith("starters"):
-            section = "starters"
-        elif low.startswith(("substitutes", "wildcard")):
-            section = None
-        elif section == "starters":
-            m = VACANT_RE.match(line)
-            if m:
-                vacant.setdefault(squad, []).append(m["slot"])
+def vacant_starters(rows):
+    vacant = {}
+    for row in rows:
+        if row["section"] == "starters" and not row["name"]:
+            vacant.setdefault(row["squad"], []).append(row["slot"])
     return vacant
 
 def _assign_medals(players):
@@ -820,15 +689,14 @@ def _assign_medals(players):
         p["tenureRank"] = i + 1
 
 def apply_player_history(country, players, texts, pool_texts, pool_now, today):
-    versions = [(d, parse_squad_sigs(t)) for d, t in texts]
-    pool_rows = parse_pool_rows(pool_now) if pool_now is not None else {}
-    pool_versions = ([(d, parse_pool_sigs(t)) for d, t in pool_texts]
-                     if pool_rows else [])
+    versions = [(d, squad_cards(t)) for d, t in texts]
+    pool_rows_now = {(norm(row["name"]), row["pos"]): row for row in pool_now or []}
+    pool_versions = [(d, pool_cards(t)) for d, t in pool_texts] if pool_rows_now else []
     for p in players:
-        dates = [compute_since(versions, (p["squad"], squad_row_sig(p["row"])))]
-        pool_row = pool_rows.get((norm(p["name"]), p["pos"]))
+        dates = [compute_since(versions, (p["squad"], p["name"], p["pos"], p["number"]), p["rating"])]
+        pool_row = pool_rows_now.get((norm(p["name"]), p["pos"]))
         if pool_row:
-            dates.append(compute_since(pool_versions, pool_row))
+            dates.append(compute_since(pool_versions, pool_key(pool_row), pool_row["rating"]))
         since = (today.isoformat() if any(d is None for d in dates)
                  else max(dates))
         p["since"] = since
@@ -847,12 +715,17 @@ def apply_player_history(country, players, texts, pool_texts, pool_now, today):
             log(f"  {country}: hiding {len(gone)} player(s) no longer in the pool")
     return dropouts
 
-def nation_history_inputs(country, group_dir, squad_now, pool_now, today):
-    rel = f"{NATIONS_DIR}/{group_dir}/{country}/{country}.txt"
-    texts = history_texts(ROOT, rel, nation_file_paths(country, ".txt"))
-    pool_rel = f"{NATIONS_DIR}/{group_dir}/{country}/{country}_players.txt"
-    pool_texts = ([(d, clean_pool_text(t)) for d, t in history_texts(
-        ROOT, pool_rel, nation_file_paths(country, "_players.txt"))]
+def nation_now(country):
+    squad_path, pool_path = squad_file(country), players_path(country)
+    squad = history_files.squad_rows(squad_path.read_text(encoding="utf-8")) if squad_path.is_file() else []
+    pool = history_files.pool_rows(pool_path.read_text(encoding="utf-8")) if pool_path.is_file() else None
+    return squad, pool
+
+def nation_history_inputs(country, squad_now, pool_now, today):
+    texts = [(d, history_files.squad_rows(t)) for d, t in history_texts(
+        ROOT, f"squads/{country}.txt", old_paths(country, ".txt"))]
+    pool_texts = ([(d, history_files.pool_rows(t)) for d, t in history_texts(
+        ROOT, f"players/{country}.csv", old_paths(country, "_players.txt"))]
                   if pool_now is not None else [])
     renames = detect_renames(texts, pool_texts, squad_now, pool_now, today)
     if renames:
@@ -869,19 +742,13 @@ def refresh_history():
     squads = json.load(open(SQUADS_PATH))
     countries = squads["countries"]
     pool_data = json.load(open(PLAYERS_PATH))["countries"]
-    group_dirs = {group: group_dir for group_dir, group in GROUPS}
     today = datetime.fromisoformat(squads["updated"][:10]).date()
     histories, art = {}, published_cards(squads)
     for country in countries:
-        c, group_dir = country["id"], group_dirs[country["group"]]
-        rel = f"{NATIONS_DIR}/{group_dir}/{c}/{c}.txt"
-        pool_rel = f"{NATIONS_DIR}/{group_dir}/{c}/{c}_players.txt"
-        squad_path = os.path.join(ROOT, rel)
-        squad_now = open(squad_path).read() if os.path.exists(squad_path) else ""
-        pool_path = os.path.join(ROOT, pool_rel)
-        pool_now = clean_pool_text(open(pool_path).read()) if os.path.exists(pool_path) else None
-        texts, pool_texts = nation_history_inputs(c, group_dir, squad_now, pool_now, today)
-        raw_players = _parse_players(squad_now)
+        c = country["id"]
+        squad_now, pool_now = nation_now(c)
+        texts, pool_texts = nation_history_inputs(c, squad_now, pool_now, today)
+        raw_players = squad_players(squad_now)
         published = country["players"]
         identity = lambda p: (p["name"], p["pos"], p["squad"], p["section"],
                               p["slot"], p["number"], p["rating"])
@@ -926,21 +793,14 @@ def build():
     today = datetime.now(timezone.utc).date()
 
     out_countries, all_players, extras, pools, histories, card_since = [], [], [], {}, {}, {}
-    for group_dir, group in GROUPS:
-        base = os.path.join(ROOT, NATIONS_DIR, group_dir)
-        if not os.path.isdir(base):
-            continue
-        for c in sorted(d for d in os.listdir(base) if os.path.isdir(os.path.join(base, d))):
-            rel = f"{NATIONS_DIR}/{group_dir}/{c}/{c}.txt"
-            path = os.path.join(ROOT, rel)
-            pool_rel = f"{NATIONS_DIR}/{group_dir}/{c}/{c}_players.txt"
-            pool_path = os.path.join(ROOT, pool_rel)
-            if not os.path.exists(path) and not (group_dir == "reserve" and os.path.isfile(pool_path)):
+    nation_groups = groups()
+    for group in GROUPS:
+        for c in sorted(nation for nation, its_group in nation_groups.items() if its_group == group):
+            squad_now, pool_now = nation_now(c)
+            if not squad_now and pool_now is None:
                 continue
-            squad_now = open(path).read() if os.path.exists(path) else ""
-            players = _parse_players(squad_now)
-            pool_now = clean_pool_text(open(pool_path).read()) if os.path.exists(pool_path) else None
-            texts, pool_texts = nation_history_inputs(c, group_dir, squad_now, pool_now, today)
+            players = squad_players(squad_now)
+            texts, pool_texts = nation_history_inputs(c, squad_now, pool_now, today)
             card_since[c] = card_rows_since(pool_texts, today)
             ov = {norm(k): v for k, v in (overrides.get(c) or {}).items()
                   if not str(k).startswith("_")}
@@ -967,13 +827,13 @@ def build():
             out_countries.append({
         "id": c, "name": display_name(c), "flag": flag, "group": group,
                 "players": players, "dropouts": dropouts,
-                "vacant": _parse_vacant(squad_now),
+                "vacant": vacant_starters(squad_now),
             })
             all_players.extend((c, p) for p in players)
             extras.extend((c, {**d, "days": -1}) for d in dropouts)
             extras.extend((c, {"name": e["name"], "tm_id": e["tm_id"], "days": -1})
                           for e in pools[c])
-            log(f"  {group_dir}/{c}: {len(players)} players")
+            log(f"  {group}/{c}: {len(players)} players")
 
     out_countries.sort(key=lambda c: c["name"].lower())
 
@@ -1024,7 +884,7 @@ def build():
             if p["tm_id"]:
                 p["tm"] = TM_LINK.format(id=p["tm_id"])
             p["card"] = card_img(c["id"], p["name"], p["pos"], p["card_type"], p["rating"])
-            p.pop("fm_id", None); p.pop("tm_id", None); p.pop("row", None)
+            p.pop("fm_id", None); p.pop("tm_id", None)
         for d in c["dropouts"]:
             d["img"] = photo(c["id"], d["name"], d["tm_id"])
             d["tm"] = tm_link(d.pop("tm_id"))
@@ -1089,12 +949,9 @@ def card_key(country, name, pos, card_type, rating):
 
 def card_rows_since(pool_texts, today):
     since, alive = {}, None
-    for d, text in pool_texts:
-        rows = set()
-        for m in map(POOL_FULL_RE.match, text.splitlines()):
-            if m:
-                rows.add((norm(m["name"]), m["pos"], cardfetch.card_group(canon_card(m["card"])),
-                          f"{float(m['rating']):.2f}"))
+    for d, pool in pool_texts:
+        rows = {(norm(row["name"]), row["pos"], cardfetch.card_group(row["card"]), f"{row['rating']:.2f}")
+                for row in pool}
         alive = rows if alive is None else alive & rows
         for row in alive:
             since[row] = d

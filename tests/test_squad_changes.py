@@ -1,29 +1,30 @@
 import unittest
 
+from common import squadfile
 from scripts.print_squad_changes import format_changes, squad_changes
 
-HEAD = "  SLOT  PLAYER  POS  RATING  NO."
 VACANT = "VACANT"
 
 
-def row(slot, name=None, pos=None, rating=70.0, number=1, width=12):
+def row(slot, name=None, pos=None, rating=70.0, number=1):
     if name is None:
-        return f"  {slot:<6}VACANT"
-    return f"  {slot:<6}{name:<{width}}{pos or slot:<5}{rating:>6.2f}  #{number}"
+        return {"slot": slot, "player": None, "position": None, "rating": None, "number": None}
+    return {"slot": slot, "player": name, "position": pos or slot, "rating": float(rating), "number": number}
 
 
-def squad(starters, substitutes=(), wildcards=(), title=None):
-    lines = [f"{title} Squad", ""] if title else []
-    for heading, rows in (("Starters:", starters), ("Substitutes:", substitutes), ("Wildcard:", wildcards)):
-        lines += [heading, HEAD, *rows, ""]
-    return "\n".join(lines) + "\n"
+def squad(starters, substitutes=(), wildcards=(), title="First"):
+    sections = (("starters", starters), ("substitutes", substitutes), ("wildcard", wildcards))
+    return [{"squad": title.lower(), "section": section, **place} for section, rows in sections for place in rows]
+
+
+def changes(before, after):
+    return squad_changes(*(squadfile.dump(rows) if rows else "" for rows in (before, after)))
 
 
 class SquadChangesTest(unittest.TestCase):
-    def test_wider_columns_are_not_a_change(self):
-        before = squad([row("CF", "Nine"), row("GK", "Keeper")])
-        after = squad([row("CF", "Nine", width=30), row("GK", "Keeper", width=30)])
-        self.assertEqual(squad_changes(before, after), [])
+    def test_the_same_squad_has_no_changes(self):
+        rows = squad([row("CF", "Nine"), row("GK", "Keeper")], [row("CF")], [row("WILD")])
+        self.assertEqual(changes(rows, rows), [])
 
     def test_name_rating_and_number_changes_are_one_row_each(self):
         before = squad([row("CF", "Nine"), row("GK", "Keeper", rating=72)])
@@ -31,13 +32,13 @@ class SquadChangesTest(unittest.TestCase):
                                (row("GK", "Keeper", rating=73), "Keeper (GK 73.00) #1"),
                                (row("GK", "Keeper", rating=72, number=12), "Keeper (GK 72.00) #12")):
             with self.subTest(now=now):
-                self.assertEqual(squad_changes(before, squad([row("CF", "Nine"), after_row])),
+                self.assertEqual(changes(before, squad([row("CF", "Nine"), after_row])),
                                  [("Starters", [("GK", "Keeper (GK 72.00) #1", now)])])
 
     def test_a_new_centre_back_does_not_repeat_the_one_who_stayed(self):
         before = squad([row("CB", "Stays", rating=70), row("CB", "Leaves", rating=68)])
         after = squad([row("CB", "Arrives", rating=75), row("CB", "Stays", rating=70)])
-        self.assertEqual(squad_changes(before, after),
+        self.assertEqual(changes(before, after),
                          [("Starters", [("CB", "Leaves (CB 68.00) #1", "Arrives (CB 75.00) #1")])])
 
     def test_changes_are_grouped_by_squad_and_section(self):
@@ -45,7 +46,7 @@ class SquadChangesTest(unittest.TestCase):
             squad([row("CF")], [row("CF")], [row("WILD")], "Second")
         after = squad([row("CF", "Nine")], [row("CF", "Sub")], [row("WILD")], "First") + \
             squad([row("CF", "Extra", "GK")], [row("CF")], [row("WILD")], "Second")
-        self.assertEqual(squad_changes(before, after), [
+        self.assertEqual(changes(before, after), [
             ("First Squad · Substitutes", [("CF", VACANT, "Sub (CF 70.00) #1")]),
             ("First Squad · Wildcard", [("WILD", "Extra (GK 70.00) #1", VACANT)]),
             ("Second Squad · Starters", [("CF", VACANT, "Extra (GK 70.00) #1")]),
@@ -53,10 +54,10 @@ class SquadChangesTest(unittest.TestCase):
 
     def test_new_squad_new_file_and_switched_slot(self):
         one, two = squad([row("LWF", "Wing")]), squad([row("LMF", "Wide")], title="Second")
-        self.assertEqual(squad_changes("", one), [("Starters", [("LWF", VACANT, "Wing (LWF 70.00) #1")])])
-        self.assertEqual(squad_changes(one, squad([row("LMF", "Wide")])),
+        self.assertEqual(changes([], one), [("Starters", [("LWF", VACANT, "Wing (LWF 70.00) #1")])])
+        self.assertEqual(changes(one, squad([row("LMF", "Wide")])),
                          [("Starters", [("LWF→LMF", "Wing (LWF 70.00) #1", "Wide (LMF 70.00) #1")])])
-        self.assertEqual(squad_changes(one, squad([row("LWF", "Wing")], title="First") + two),
+        self.assertEqual(changes(one, squad([row("LWF", "Wing")]) + two),
                          [("Second Squad · Starters", [("LMF", VACANT, "Wide (LMF 70.00) #1")])])
 
     def test_arrows_line_up(self):

@@ -1,0 +1,77 @@
+name, position, rating, recent, card, proficient, semiproficient
+Erick Pulgar, DMF, 95.61, false, Showtime, CMF DMF, AMF CB
+Gabriel Suazo, LB, 93.22, true, Highlight, LMF LB CMF DMF, LWF AMF CB
+Alexis Sánchez, CF, 73.76, false, Standard, CF LWF RWF SS, LMF AMF
+Fernando Zampedri, CF, 73.39, false, Standard, CF, SS
+Felipe Mora, CF, 73.08, false, Standard, CF, LWF SS LMF
+Diego Rubio, CF, 73.00, false, Standard, CF, SS AMF CMF RWF
+Iván Morales, CF, 71.17, false, Standard, CF SS, RWF LMF RMF
+Steffan Pino, CF, 70.98, false, Standard, CF, SS
+Diego Valencia, CF, 70.85, false, Standard, CF LWF RWF, SS RMF
+Ignacio Jeraldino, CF, 70.74, false, Standard, CF SS, LWF RWF AMF
+Ronnie Fernández, CF, 70.72, false, Standard, CF SS, LWF LMF AMF
+Maximiliano Rodríguez, CF, 70.66, false, Standard, CF SS, AMF
+Nicolás Guerra, CF, 70.59, false, Standard, CF, LWF SS RWF AMF
+Eduardo Vargas, SS, 72.92, false, Standard, SS LWF CF AMF, RWF LMF RMF
+Bruno Barticciotto, LWF, 74.28, false, Standard, LWF CF, SS RWF LMF
+Jean Meneses, LWF, 73.25, false, Standard, LWF LMF RWF RMF AMF, CF SS CMF
+Ben Brereton Díaz, LWF, 72.45, true, Standard, LWF CF LMF, SS RWF RMF
+Bastián Yáñez, LWF, 72.39, false, Standard, LWF LMF AMF, RWF RMF
+Darío Osorio, RWF, 73.26, true, Standard, LWF LMF RWF RMF, AMF
+Alexander Aravena, RWF, 72.94, false, Standard, RWF LWF SS LMF RMF, CF AMF
+Joaquín Montecinos, RWF, 72.24, false, Standard, RWF SS RMF, LWF CF LMF AMF RB
+Maximiliano Gutiérrez, RWF, 72.06, true, Standard, RWF, LWF CF RMF RB
+Diego Valdés, AMF, 74.49, false, Standard, CF SS AMF, LWF RWF LMF RMF CMF
+Carlos Palacios, AMF, 73.14, false, Standard, LMF AMF RMF, LWF CF SS RWF CMF
+Leonardo Valencia, AMF, 72.76, false, Standard, AMF, LWF CF SS LMF RMF CMF
+Lautaro Millán, AMF, 72.50, false, Standard, AMF, SS RMF CMF
+Luciano Cabral, AMF, 72.35, false, Standard, AMF SS LMF, LWF CF RMF CMF DMF
+Jeisson Vargas, AMF, 72.30, false, Standard, AMF LWF SS LMF, CF RMF CMF
+Williams Alarcón, CMF, 74.16, true, Standard, CMF DMF, AMF CB RMF
+Charles Aránguiz, CMF, 74.14, false, Standard, CMF DMF, LMF AMF RMF
+Felipe Loyola, CMF, 73.83, true, Standard, CMF RB, AMF RMF DMF LB CB
+Marcelino Núñez, CMF, 73.79, false, Standard, CMF, AMF RMF DMF
+César Pérez, CMF, 73.39, true, Standard, CMF AMF DMF, SS LMF RMF
+Álvaro Madrid, CMF, 73.01, false, Standard, CMF, LMF AMF RMF DMF
+Arturo Vidal, CMF, 72.98, false, Standard, CMF AMF DMF CB, LMF RMF
+Misael Dávila, CMF, 72.48, false, Standard, CMF LMF AMF DMF LB, LWF SS
+Vicente Pizarro, DMF, 73.64, true, Standard, DMF CMF, AMF
+Claudio Baeza, DMF, 73.54, false, Standard, DMF CMF CB, AMF RMF
+Ulises Ortegoza, DMF, 73.25, false, Standard, DMF AMF CMF, SS
+Rodrigo Echeverría, DMF, 73.07, true, Standard, DMF CMF CB, AMF RB
+Guillermo Maripán, CB, 75.81, true, Standard, CB, DMF
+Matías Catalán, CB, 73.39, false, Standard, CB RB RMF,
+Paulo Díaz, CB, 73.37, false, Standard, CB RB, DMF LB
+Benjamín Kuscevic, CB, 73.29, false, Standard, CB,
+Igor Lichnovsky, CB, 72.50, false, Standard, CB,
+Gary Medel, CB, 72.46, false, Standard, CB CMF DMF, RB
+Matías Zaldivia, CB, 71.48, false, Standard, CB,
+Branco Ampuero, CB, 71.47, false, Standard, CB, DMF RB
+Rafael Caroca, CB, 71.46, false, Standard, CB CMF DMF, RB
+Daniel González, CB, 71.42, false, Standard, CB, DMF RB
+Felipe Campos, CB, 71.38, false, Standard, CB RB, RMF LB
+Enzo Roco, CB, 71.29, false, Standard, CB,
+Jonathan Villagra, CB, 71.16, true, Standard, CB,
+Eugenio Mena, LB, 71.61, false, Standard, LB LMF, RMF CB
+Erick Wiemberg, LB, 71.51, false, Standard, LB CB, LMF CMF DMF
+Juan Cornejo, LB, 70.64, false, Standard, LB LMF DMF, CF CMF CB
+Marcelo Morales, LB, 70.36, false, Standard, LB, LMF
+Diego Ulloa, LB, 69.82, false, Standard, LB, LMF
+Fabián Hormazábal, RB, 71.85, false, Standard, RWF RMF RB, CB
+Guillermo Soto, RB, 71.62, false, Standard, CB RB, LMF RMF
+Óscar Opazo, RB, 70.78, false, Standard, RB LMF LB, RMF
+Jeyson Rojas, RB, 70.77, false, Standard, RB, RMF CB
+Francisco Salinas, RB, 70.66, false, Standard, RB, RMF CB
+Matías Fernández, RB, 70.50, false, Standard, RB RMF, RWF
+Yonathan Andía, RB, 70.31, false, Standard, RB RMF, LB
+Ian Garguez, RB, 70.15, false, Standard, RB CB, RMF
+Nicolás Fernández, RB, 70.13, false, Standard, RB, RWF RMF
+Gabriel Castellón, GK, 74.08, false, Standard, GK,
+Lawrence Vigouroux, GK, 73.58, true, Standard, GK,
+Gabriel Arias, GK, 73.57, false, Standard, GK,
+Brayan Cortés, GK, 73.46, true, Standard, GK,
+Diego Sanchez, GK, 73.01, false, Standard, GK,
+Fernando de Paul, GK, 72.76, false, Standard, GK,
+Sebastián Pérez, GK, 72.47, false, Standard, GK,
+Omar Carabalí, GK, 72.22, false, Standard, GK,
+Thomas Gillier, GK, 72.08, false, Standard, GK,

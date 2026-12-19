@@ -1,0 +1,49 @@
+name, position, rating, recent, card, proficient, semiproficient
+Ramón Sosa, CF, 92.99, false, Highlight, LMF LWF CF, SS RWF RMF
+Diego Gómez, CMF, 93.21, true, Highlight, LWF LMF CMF, AMF DMF
+Gustavo Gómez, CB, 94.51, true, Highlight, CB, LB RB
+Omar Alderete, CB, 94.43, true, Highlight, CB, LB
+Gabriel Ávalos, CF, 74.53, false, Standard, CF SS RWF, LWF LMF RMF
+Álex Arce, CF, 74.30, false, Standard, CF, SS
+Ronaldo Martínez, CF, 74.29, false, Standard, CF SS AMF RWF LMF, LWF RMF
+Isidro Pitta, CF, 74.25, false, Standard, CF, LWF SS
+Antonio Sanabria, CF, 73.40, false, Standard, CF, LWF SS
+Adam Bareiro, CF, 73.38, false, Standard, CF, SS
+Alfio Oviedo, CF, 70.29, false, Standard, CF, SS
+Julio Enciso, SS, 74.45, true, Standard, CF SS AMF LWF LMF RWF RMF,
+Enso González, LWF, 69.56, false, Standard, LWF LMF AMF, RWF RMF
+Miguel Almirón, RWF, 76.21, true, Standard, LWF RWF RMF AMF LMF, CF SS
+Ángel Romero, RWF, 72.90, false, Standard, RWF LWF CF SS LMF RMF, AMF
+Gustavo Caballero, RWF, 69.22, true, Standard, LWF RWF RMF, LMF
+Kaku, AMF, 74.76, false, Standard, LWF LMF AMF RWF, CF SS CMF RMF
+Mauricio, AMF, 74.48, true, Standard, LWF LMF RWF RMF AMF, CF SS CMF
+Óscar Romero, AMF, 72.30, false, Standard, AMF LMF RWF RMF, LWF CF SS CMF DMF
+Hugo Cuenca, AMF, 66.33, true, Standard, AMF RMF, SS RWF CMF
+Ramón Sosa, LMF, 74.44, false, Standard, LMF LWF, CF SS RWF RMF
+José Florentín, CMF, 75.17, false, Standard, CMF, AMF DMF
+Braian Ojeda, CMF, 74.34, true, Standard, CMF DMF RB, AMF
+Mathías Villasanti, CMF, 74.11, true, Standard, CMF, AMF DMF RWF RMF
+Damián Bobadilla, CMF, 73.21, true, Standard, CMF, AMF DMF
+Matías Galarza, CMF, 72.31, true, Standard, CMF, LMF AMF RMF DMF
+Wílder Viera, CMF, 68.74, false, Standard, CMF, AMF DMF
+Hugo Martínez, CMF, 68.73, false, Standard, CMF, AMF DMF
+Ramón Martínez, CMF, 68.64, false, Standard, CMF DMF, AMF
+Andrés Cubas, DMF, 74.47, false, Standard, CMF DMF, AMF
+José Canale, CB, 74.40, false, Standard, CB, LB DMF
+Júnior Alonso, CB, 74.10, true, Standard, LB CB,
+Gustavo Velázquez, CB, 73.51, false, Standard, CB, RB
+Ronaldo Dejesús, CB, 72.88, false, Standard, CB,
+Fabián Balbuena, CB, 72.87, false, Standard, CB,
+Saúl Salcedo, CB, 72.77, false, Standard, CB,
+Clever Ferreira, CB, 71.50, true, Standard, CB,
+Danilo Ortiz, CB, 69.44, false, Standard, CB, LB
+Santiago Arzamendia, LB, 75.23, false, Standard, LWF LMF LB, RB
+Agustín Sández, LB, 73.40, false, Standard, LB CB, LMF
+Alexandro Maidana, LB, 69.66, true, Standard, LB CF, SS LMF
+Juan Cáceres, RB, 73.01, true, Standard, CB RB, RMF
+Orlando Gill, GK, 74.47, true, Standard, GK,
+Gastón Olveira, GK, 74.07, true, Standard, GK,
+Juan Espínola, GK, 73.56, false, Standard, GK,
+Carlos Coronel, GK, 72.97, false, Standard, GK,
+Gatito Fernández, GK, 72.19, false, Standard, GK,
+Marino Arzamendia, GK, 64.86, false, Standard, GK,

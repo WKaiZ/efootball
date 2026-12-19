@@ -1,5 +1,3 @@
-import unicodedata
-
 from gameplan.squads import SQUAD_NAMES
 
 
@@ -15,58 +13,22 @@ def order_cb_pairs_by_rating(pairs):
     return pairs
 
 
-def _row(slot, assignment):
+def _row(squad, section, slot, assignment):
+    row = {"squad": squad, "section": section, "slot": slot, "player": None, "position": None, "rating": None,
+           "number": None}
     if assignment is None:
-        return (slot, None, None, None, None)
+        return row
     p = assignment.player
-    return (assignment.slot, p.name, p.position, p.rating, assignment.jersey)
+    return {**row, "slot": assignment.slot, "player": p.name, "position": p.position, "rating": p.rating,
+            "number": assignment.jersey}
 
 
-def format_squad(starter_asg, sub_asg, wildcard_asgs, slots):
-    lines = ["Starters:"]
-    lines += [_row(slot, a) for slot, a in order_cb_pairs_by_rating(list(zip(slots, starter_asg)))]
-    lines += ["", "Substitutes:"]
-    lines += [_row(slot, a) for slot, a in order_cb_pairs_by_rating(list(zip(slots, sub_asg)))]
-    lines += ["", "Wildcard:"]
-    lines += [_row(a.slot, a) for a in wildcard_asgs] or [_row("WILD", None)]
-    return lines
-
-
-def squad_lines(squads, group):
-    if len(squads) > 1:
-        lines = []
-        for i, (slots, st, sb, wc) in enumerate(squads):
-            if i:
-                lines.append("")
-            lines.extend([f"{SQUAD_NAMES[i]} Squad", ""])
-            lines.extend(format_squad(st, sb, wc, slots))
-        return lines
-    slots, st, sb, wc = squads[0]
-    return format_squad(st, sb, wc, slots)
-
-
-def display_width(text):
-    return sum(0 if unicodedata.combining(ch) else 2 if unicodedata.east_asian_width(ch) in "WF" else 1 for ch in text)
-
-
-def render_lines(lines):
-    width = max((display_width(x[1]) for x in lines if isinstance(x, tuple) and x[1]), default=0)
-    width = max(width, len("PLAYER"))
-    out = []
-    for line in lines:
-        if not isinstance(line, tuple):
-            out.append(line)
-            if line.endswith(":"):
-                out.append(f"  {'SLOT':<6}{'PLAYER':<{width + 2}}{'POS':<5}{'RATING':>6}  NO.")
-            continue
-        slot, name, pos, rating, number = line
-        if name is None:
-            out.append(f"  {slot:<6}VACANT")
-        else:
-            pad = " " * (width + 2 - display_width(name))
-            out.append(f"  {slot:<6}{name}{pad}{pos:<5}{rating:>6.2f}  #{number}")
-    return out
-
-
-def render_squads(squads, group):
-    return "\n".join(render_lines(squad_lines(squads, group))) + "\n"
+def squad_rows(squads):
+    rows = []
+    for name, (slots, starters, substitutes, wildcards) in zip(SQUAD_NAMES, squads):
+        squad = name.lower()
+        for section, assignments in (("starters", starters), ("substitutes", substitutes)):
+            pairs = order_cb_pairs_by_rating(list(zip(slots, assignments)))
+            rows += [_row(squad, section, slot, assignment) for slot, assignment in pairs]
+        rows += [_row(squad, "wildcard", a.slot, a) for a in wildcards] or [_row(squad, "wildcard", "WILD", None)]
+    return rows

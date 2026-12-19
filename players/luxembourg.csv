@@ -1,0 +1,10 @@
+name, position, rating, recent, card, proficient, semiproficient
+Danel Sinani, SS, 70.28, false, Standard, LWF SS RWF AMF, CF CMF LMF RMF
+Hamza Kadamani, LMF, 62.82, true, Standard, LMF LWF, RWF AMF RMF CMF
+Diego Duarte, RMF, 63.05, false, Standard, AMF CMF RMF, LWF CF SS RWF DMF
+Leandro Barreiro, CMF, 73.30, false, Standard, AMF CMF DMF,
+Enzo dos Santos, CMF, 63.92, true, Standard, CMF, AMF DMF
+Mathias Olesen, DMF, 69.46, true, Standard, CMF DMF, AMF CB
+Seid Korac, CB, 67.19, false, Standard, CB, RB
+Laurent Jans, RB, 67.38, true, Standard, RB, LB CB RMF
+Tiago Pereira Cardoso, GK, 64.93, true, Standard, GK,

@@ -1,6 +1,3 @@
-import math
-import os
-import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -8,17 +5,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from common import nations, playerfile
 from common.db import create_game_data_table
 from common.paths import DB_PATH
 from jersey_fetch.names import nation_labels_equivalent, normalize_name
-from jersey_fetch.players_file import country_display_name, resolve_players_file
+from jersey_fetch.players_file import country_display_name
 from jersey_fetch.storage import get_manual_override as jersey_override
 from jersey_fetch.text_utils import levenshtein
-
-VALID_POSITIONS = frozenset(
-    {"GK", "CB", "LB", "RB", "LWB", "RWB", "DMF", "CMF", "AMF",
-     "LMF", "RMF", "LWF", "RWF", "SS", "CF"}
-)
 
 def init_db(conn):
     cur = conn.cursor()
@@ -102,92 +95,10 @@ def resolve_row_id(conn, country, row, name_map, ambiguous_names, line_number):
         if len(ids) != 1:
             raise ValueError(f"Line {line_number}: no unique player_id for '{name}'")
         player_id = ids.pop()
-    matches, nations = jersey_history_matches_country(conn, player_id, country_display_name(country))
+    matches, countries = jersey_history_matches_country(conn, player_id, country_display_name(country))
     if not matches:
-        raise ValueError(f"Line {line_number}: '{name}' has jersey history for {', '.join(nations)} only")
+        raise ValueError(f"Line {line_number}: '{name}' has jersey history for {', '.join(countries)} only")
     return str(player_id)
-
-
-def parse_positions_list(raw):
-    m = re.search(r"\[(.*)\]", raw)
-    if not m:
-        return ""
-    inside = m.group(1).strip()
-    if not inside:
-        return ""
-    parts = [p.strip() for p in inside.split(",") if p.strip()]
-    return ",".join(position.upper() for position in parts)
-
-
-def parse_line(line, line_no):
-    original = line
-    parts = [p.strip() for p in line.split(",")]
-    if len(parts) < 5:
-        return False, {"error": f"Line {line_no}: too few comma-separated fields ({len(parts)}): {original}"}
-
-    name = parts[0]
-    main_pos = parts[1]
-    if not name:
-        return False, {"error": f"Line {line_no}: player name is empty: {original}"}
-    if main_pos.upper() not in VALID_POSITIONS:
-        return False, {"error": f"Line {line_no}: invalid main position '{main_pos}': {original}"}
-
-    try:
-        rating = float(parts[2])
-    except ValueError:
-        return False, {"error": f"Line {line_no}: invalid rating '{parts[2]}': {original}"}
-    if not math.isfinite(rating) or rating < 0:
-        return False, {"error": f"Line {line_no}: rating must be a finite non-negative value: {original}"}
-
-    tail = ",".join(parts[3:]).strip()
-
-    bracket_matches = list(re.finditer(r"\[[^\]]*\]", tail))
-    if len(bracket_matches) != 2:
-        return False, {"error": f"Line {line_no}: expected two bracketed position lists: {original}"}
-
-    prof_span = bracket_matches[0].span()
-    semi_span = bracket_matches[1].span()
-
-    flags_part = tail[: prof_span[0]].strip().strip(",")
-    prof_raw = tail[prof_span[0] : prof_span[1]]
-    semi_raw = tail[semi_span[0] : semi_span[1]]
-
-    prof_positions = parse_positions_list(prof_raw)
-    semi_positions = parse_positions_list(semi_raw)
-    for label, positions in (("proficient", prof_positions), ("semiproficient", semi_positions)):
-        invalid = [pos for pos in positions.split(",") if pos and pos not in VALID_POSITIONS]
-        if invalid:
-            return False, {
-                "error": f"Line {line_no}: invalid {label} position(s) {', '.join(invalid)}: {original}"
-            }
-
-    flag_tokens = [t.strip() for t in flags_part.split(",") if t.strip()]
-    recent = None
-    card_type = ""
-    for tok in flag_tokens:
-        low = tok.lower()
-        if low == "true":
-            recent = True
-        elif low == "false":
-            recent = False
-        else:
-            if not card_type:
-                card_type = tok
-
-    if recent is None:
-        return False, {"error": f"Line {line_no}: could not determine recent flag (True/False): {original}"}
-    if not card_type:
-        card_type = "Unknown"
-
-    return True, {
-        "name": name,
-        "position": main_pos.upper(),
-        "rating": rating,
-        "recent": recent,
-        "card_type": card_type,
-        "proficient_positions": prof_positions,
-        "semiproficient_positions": semi_positions,
-    }
 
 
 def replace_country_game_data(conn, country_name, rows):
@@ -211,74 +122,48 @@ def replace_country_game_data(conn, country_name, rows):
         raise
 
 
-def main():
-    country_folder = sys.argv[1] if len(sys.argv) > 1 else "belgium"
-    txt_path = resolve_players_file(country_folder)
-    country_name = os.path.basename(os.path.normpath(country_folder.strip()))
-    if not os.path.exists(txt_path):
-        print(f"Players file not found: {txt_path}")
-        sys.exit(1)
+def prepare_rows(conn, country, rows):
+    name_map, ambiguous_names = load_player_id_map(conn)
+    if not name_map:
+        print("Warning: 'players' table is empty; cannot map names to player_ids.")
+    prepared, errors, first_line = [], [], {}
+    for row in rows:
+        try:
+            player_id = resolve_row_id(conn, country, row, name_map, ambiguous_names, row["line"])
+        except ValueError as exc:
+            errors.append(str(exc))
+            continue
+        key = (player_id, row["position"])
+        if key in first_line:
+            errors.append(f"Lines {first_line[key]} and {row['line']} resolve to player {player_id} at {key[1]}")
+            continue
+        first_line[key] = row["line"]
+        prepared.append((country, player_id, row["position"], row["rating"], 1 if row["recent"] else 0,
+                         row["card_type"], row["proficient_positions"], row["semiproficient_positions"]))
+    return prepared, errors
 
+
+def load_country(country):
+    country = nations.slug(country)
+    try:
+        rows, errors = playerfile.read(nations.players_path(country)), []
+    except FileNotFoundError as exc:
+        raise SystemExit(str(exc)) from exc
+    except playerfile.FormatError as exc:
+        rows, errors = [], str(exc).splitlines()
     conn = sqlite3.connect(DB_PATH, timeout=600)
     try:
         init_db(conn)
-        name_map, ambiguous_names = load_player_id_map(conn)
-        if not name_map:
-            print("Warning: 'players' table is empty; cannot map names to player_ids.")
-
-        weird_lines = []
-
-        with open(txt_path, "r", encoding="utf-8") as f:
-            lines = [ln.rstrip("\n") for ln in f]
-
-        prepared_rows = []
-        first_line = {}
-
-        for idx, line in enumerate(lines, start=1):
-            stripped = line.strip()
-            if not stripped or stripped.startswith("#"):
-                continue
-
-            ok, data = parse_line(stripped, idx)
-            if not ok:
-                weird_lines.append(data["error"])
-                continue
-
-            try:
-                player_id = resolve_row_id(conn, country_name, data, name_map, ambiguous_names, idx)
-            except ValueError as exc:
-                weird_lines.append(str(exc))
-                continue
-
-            key = (player_id, data["position"])
-            if key in first_line:
-                weird_lines.append(f"Lines {first_line[key]} and {idx} resolve to player {player_id} at {key[1]}")
-                continue
-            first_line[key] = idx
-            prepared_rows.append((
-                country_name,
-                player_id,
-                data["position"],
-                data["rating"],
-                1 if data["recent"] else 0,
-                data["card_type"],
-                data["proficient_positions"],
-                data["semiproficient_positions"],
-            ))
-
-        has_player_lines = any(ln.strip() and not ln.strip().startswith("#") for ln in lines)
-        if not prepared_rows and has_player_lines:
-            weird_lines.append("No valid player rows were found; refusing to replace existing database rows.")
-
-        if weird_lines:
+        prepared = []
+        if not errors:
+            prepared, errors = prepare_rows(conn, country, rows)
+        if errors:
             print(f"  {'game data':<10} validation failed; existing rows left unchanged")
-            for msg in weird_lines:
-                print(f"  {'':<10} ! {msg}")
+            for message in errors:
+                print(f"  {'':<10} ! {message}")
             raise SystemExit(1)
-
-        replace_country_game_data(conn, country_name, prepared_rows)
-        print(f"  {'game data':<10} {len(prepared_rows)} rows")
-
+        replace_country_game_data(conn, country, prepared)
+        print(f"  {'game data':<10} {len(prepared)} rows")
     finally:
         conn.close()
 
@@ -286,4 +171,4 @@ def main():
 if __name__ == "__main__":
     from common import runlock
     runlock.hold()
-    main()
+    load_country(sys.argv[1] if len(sys.argv) > 1 else "belgium")

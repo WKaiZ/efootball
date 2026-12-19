@@ -1,0 +1,41 @@
+name, position, rating, recent, card, proficient, semiproficient
+Issam Jebali, CF, 70.67, false, Standard, CF SS, LWF AMF
+Taha Yassine Khenissi, CF, 70.36, false, Standard, CF, SS
+Haythem Jouini, CF, 70.26, false, Standard, CF, SS
+Seifeddine Jaziri, CF, 70.02, false, Standard, CF, LWF SS
+Hazem Mastouri, CF, 69.49, false, Standard, CF, SS
+Firas Chaouat, CF, 67.63, true, Standard, CF, LWF SS RWF
+Rayan Elloumi, CF, 67.01, false, Standard, CF, SS RWF
+Naïm Sliti, LWF, 73.59, false, Standard, LWF LMF RWF SS AMF, CF CMF RMF
+Elias Achouri, LWF, 72.18, false, Standard, LWF LMF, AMF RWF RMF
+Sebastian Tounekti, LWF, 72.07, false, Standard, LWF LMF, RWF RMF
+Ismaël Gharbi, LWF, 71.88, true, Standard, LWF LMF AMF, SS RWF RMF CMF
+Elias Saad, LWF, 71.03, true, Standard, LWF LMF, CF SS
+Khalil Ayari, RWF, 69.38, true, Standard, LWF RWF LMF RMF,
+Hannibal, AMF, 73.94, false, Standard, AMF CMF, CF SS DMF LMF
+Ismaël Gharbi, AMF, 70.39, true, Standard, AMF LWF LMF, SS CMF
+Jeremy Dudziak, AMF, 69.71, false, Standard, AMF LMF, LWF SS RMF CMF DMF LB
+Saîf-Eddine Khaoui, AMF, 68.58, false, Standard, AMF RWF CMF, LWF SS LMF RMF LB
+Ferjani Sassi, CMF, 72.64, true, Standard, AMF CMF DMF, LMF RMF
+Mohamed Ali Ben Romdhane, CMF, 71.79, true, Standard, CMF, AMF DMF
+Mohamed Belhadj Mahmoud, CMF, 70.44, true, Standard, CMF DMF, AMF RMF
+Anis Ben Slimane, CMF, 70.34, true, Standard, CMF SS AMF, CF RWF RMF DMF
+Houssem Tka, CMF, 68.35, false, Standard, CMF, AMF DMF
+Samy Chouchane, CMF, 66.32, true, Standard, CMF DMF, AMF
+Ellyes Skhiri, DMF, 77.24, false, Standard, DMF CMF, AMF CB
+Montassar Talbi, CB, 73.72, true, Standard, CB, RB
+Yassine Meriah, CB, 71.71, false, Standard, CB, DMF RB
+Oussama Haddadi, CB, 71.34, false, Standard, LB CB, RB LMF
+Dylan Bronn, CB, 70.62, false, Standard, CB, DMF RB
+Nader Ghandri, CB, 70.31, false, Standard, CB DMF, CMF
+Adem Arous, CB, 69.66, true, Standard, CB,
+Ali Abdi, LB, 73.21, false, Standard, LMF LB RB, RMF LWF
+Ali Maâloul, LB, 72.47, true, Standard, LB, LMF
+Mortadha Ben Ouanes, LB, 72.06, false, Standard, LB, LWF LMF AMF CMF RMF RB
+Amin Cherni, LB, 69.02, false, Standard, LB LMF,
+Yan Valery, RB, 70.95, false, Standard, RB RMF, CB
+Mohamed Ben Ali, RB, 68.51, false, Standard, RB, RMF
+Aymen Dahmen, GK, 71.51, true, Standard, GK,
+Bechir Ben Said, GK, 70.60, true, Standard, GK,
+Sabri Ben Hessen, GK, 68.76, false, Standard, GK,
+Noureddine Farhati, GK, 68.24, false, Standard, GK,

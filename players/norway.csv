@@ -1,0 +1,52 @@
+name, position, rating, recent, card, proficient, semiproficient
+Erling Haaland, CF, 99.85, true, BigTime, CF, SS
+Alexander Sørloth, CF, 96.18, true, Showtime, CF, LWF RWF SS
+Jørgen Strand Larsen, CF, 94.28, false, Highlight, CF, LWF RWF SS
+Andreas Schjelderup, LWF, 94.39, true, Highlight, LWF LMF SS AMF, CF CMF DMF
+Antonio Nusa, LWF, 93.96, true, Highlight, LWF RWF LMF RMF, CF LB
+Oscar Bobb, RWF, 94.31, true, Highlight, RWF RMF LWF LMF CF SS AMF, CMF
+Martin Ødegaard, AMF, 95.99, true, Highlight, CMF AMF, SS RMF
+Kristian Thorstvedt, AMF, 93.18, false, Highlight, AMF CMF, SS DMF
+Julian Ryerson, RMF, 93.98, true, Highlight, RMF RB LB, LMF RWF
+Martin Ødegaard, CMF, 97.57, true, Showtime, CMF AMF DMF SS,
+Fredrik Aursnes, CMF, 94.20, false, Highlight, CMF DMF LMF RMF LB RB, AMF
+Sander Berge, DMF, 94.44, true, Highlight, CMF DMF,
+Julian Ryerson, RB, 95.20, true, Highlight, RMF RB LB, LMF
+Aune Heggebø, CF, 71.23, false, Standard, CF SS, AMF
+Mohamed Elyounoussi, SS, 74.75, false, Standard, LWF LMF RWF RMF SS AMF, CF CMF
+Jens Petter Hauge, LWF, 72.39, false, Standard, LMF LWF RWF, CF
+Dennis Johnsen, LWF, 72.20, false, Standard, LWF CF RWF, SS AMF CMF LMF RMF
+Tokmac Chol Nguen, LWF, 69.52, false, Standard, LWF LMF, CF SS AMF RWF RMF
+Ola Solbakken, RWF, 71.53, false, Standard, RWF RMF, LWF LMF SS
+Sindre Walle Egeli, RWF, 69.42, false, Standard, RWF RMF, LWF CF SS AMF
+Kristian Arnstad, AMF, 73.21, false, Standard, AMF LWF LMF CMF, SS DMF
+Thelo Aasgaard, AMF, 70.64, true, Standard, AMF SS CMF LMF LWF, RWF RMF CF
+Kristoffer Velde, LMF, 73.41, false, Standard, LMF LWF, AMF RWF RMF
+Aron Dønnum, RMF, 73.25, false, Standard, LWF LMF RWF RMF, CF SS AMF LB RB
+Hugo Vetlesen, CMF, 72.21, true, Standard, CMF, AMF DMF LWF LMF RWF RMF
+Morten Thorsby, CMF, 72.13, false, Standard, CMF AMF, LMF DMF RB
+Felix Horn Myhre, CMF, 71.15, true, Standard, CMF DMF, AMF RMF RB
+Fredrik Ulvestad, CMF, 70.99, false, Standard, AMF CMF DMF,
+Sverre Nypan, CMF, 70.49, false, Standard, CMF, AMF DMF
+Markus Solbakken, CMF, 68.51, false, Standard, CMF DMF, AMF
+Patrik Berg, DMF, 74.74, true, Standard, CMF DMF,
+Lasse Berg Johnsen, DMF, 69.05, false, Standard, DMF, CMF
+Kristoffer Ajer, CB, 75.93, true, Standard, CB RB,
+Leo Østigård, CB, 74.50, true, Standard, CB,
+Jakob Glesnes, CB, 73.84, false, Standard, CB, DMF
+Torbjørn Heggem, CB, 73.09, true, Standard, LB CB, LMF
+Andreas Hanche-Olsen, CB, 72.64, false, Standard, CB, RB
+Sondre Langås, CB, 71.50, false, Standard, CB,
+Henrik Falchener, CB, 71.06, false, Standard, CB,
+Ulrik Yttergård Jenssen, CB, 69.72, false, Standard, CB LB, DMF
+Colin Rösler, CB, 69.34, false, Standard, CB, RB
+Eivind Helland, CB, 67.52, true, Standard, CB, RB
+Fredrik Bjørkan, LB, 73.17, false, Standard, LB, LMF
+David Møller Wolfe, LB, 72.28, true, Standard, LB, LMF LWF
+Birger Meling, LB, 72.28, false, Standard, LMF LB,
+Marcus Pedersen, RB, 74.11, true, Standard, RB RMF, LB RWF
+Egil Selvik, GK, 72.64, true, Standard, GK,
+Ørjan Nyland, GK, 72.52, true, Standard, GK,
+Sander Tangvik, GK, 71.31, true, Standard, GK,
+Mads Hedenstad, GK, 69.78, false, Standard, GK,
+Viljar Myhra, GK, 69.74, false, Standard, GK,

@@ -1,7 +1,3 @@
-import os
-import re
-
-from common.country_locator import resolve_country_dir
 from jersey_fetch.constants import COUNTRY_DISPLAY_NAMES, POSITION_SEARCH_PHRASES
 from jersey_fetch.names import normalize_name
 
@@ -70,64 +66,14 @@ def parse_args(argv):
         raise SystemExit("Cannot combine --gameid with --game-index. Use one or the other.")
     return (country_folder, force_refetch, game_id, game_index, lineup_only, rescrape)
 
-def rewrite_players_txt(raw_lines, name_changes=None, recent_flags=None):
-    name_changes = name_changes or {}
-    recent_flags = recent_flags or {}
-    changed = False
+def rewrite_rows(rows, name_changes=None, recent_flags=None):
+    name_changes, recent_flags = name_changes or {}, recent_flags or {}
     out = []
-    for line in raw_lines:
-        original = line
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            out.append(original)
-            continue
-        comma_idx = line.find(",")
-        if comma_idx == -1:
-            first = line.strip()
-            rest = ""
-        else:
-            first = line[:comma_idx].strip()
-            rest = line[comma_idx:]
-        if not first:
-            out.append(original)
-            continue
-        key = normalize_name(first)
-        new_first = name_changes.get(key, first)
-        new_line = f"{new_first}{rest}"
-        if key in recent_flags:
-            parts = [p.strip() for p in new_line.split(",")]
-            for idx in range(2, len(parts)):
-                parsed = parse_recent_flag(parts[idx])
-                if parsed is None:
-                    continue
-                parts[idx] = "True" if recent_flags[key] else "False"
-                candidate = ", ".join(parts)
-                if candidate != original:
-                    changed = True
-                out.append(candidate)
-                break
-            else:
-                out.append(new_line)
-                if new_line != original:
-                    changed = True
-        else:
-            out.append(new_line)
-            if new_line != original:
-                changed = True
-    return (out, changed)
-
-def resolve_players_file(country_folder):
-    folder = resolve_country_dir(country_folder)
-    country_name = os.path.basename(os.path.normpath(folder))
-    return os.path.join(folder, f"{country_name}_players.txt")
-
-def parse_recent_flag(token):
-    t = token.strip().lower()
-    if t == "true":
-        return True
-    if t == "false":
-        return False
-    return None
+    for row in rows:
+        key = normalize_name(row["name"])
+        out.append({**row, "name": name_changes.get(key, row["name"]),
+                    "recent": bool(recent_flags.get(key, row["recent"]))})
+    return out, out != rows
 
 def local_position_role(position):
     pos = (position or "").strip().upper()
@@ -146,52 +92,20 @@ def position_search_phrase(position):
         return ""
     return POSITION_SEARCH_PHRASES.get(position.strip().upper(), "")
 
-def build_local_player_profiles(raw_lines):
+def row_positions(row):
+    return [row["position"], *row["proficient_positions"].split(","), *row["semiproficient_positions"].split(",")]
+
+def build_player_profiles(rows):
     profiles = {}
-    for line in raw_lines:
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            continue
-        parts = [p.strip() for p in line.split(",")]
-        if len(parts) < 2:
-            continue
-        name = parts[0]
-        key = normalize_name(name)
-        profile = profiles.setdefault(key, {"name": name, "roles": set()})
-        role = local_position_role(parts[1])
-        if role:
-            profile["roles"].add(role)
-        for match in re.findall(r"\[([^\]]*)\]", stripped):
-            for token in match.split(","):
-                role = local_position_role(token.strip())
-                if role:
-                    profile["roles"].add(role)
+    for row in rows:
+        profile = profiles.setdefault(normalize_name(row["name"]), {"name": row["name"], "roles": set()})
+        profile["roles"] |= {role for role in map(local_position_role, row_positions(row)) if role}
     return profiles
 
-def build_player_position_rows(raw_lines):
-    rows = []
-    for line in raw_lines:
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            continue
-        parts = [p.strip() for p in line.split(",")]
-        if len(parts) < 2:
-            continue
-        rows.append({"name": parts[0], "position": parts[1]})
-    return rows
-
-def build_local_player_search_hints(raw_lines):
+def build_player_search_hints(rows):
     hints = {}
-    for line in raw_lines:
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            continue
-        parts = [p.strip() for p in line.split(",")]
-        if len(parts) < 2:
-            continue
-        name = parts[0]
-        main_pos = parts[1]
-        phrase = position_search_phrase(main_pos)
+    for row in rows:
+        phrase = position_search_phrase(row["position"])
         if phrase:
-            hints[normalize_name(name)] = phrase
+            hints[normalize_name(row["name"])] = phrase
     return hints

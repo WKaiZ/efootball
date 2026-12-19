@@ -1,0 +1,18 @@
+name, position, rating, recent, card, proficient, semiproficient
+Matt Orr, CF, 70.40, false, Standard, CF LWF LMF, SS
+Juninho, LWF, 70.71, false, Standard, LWF LMF CF RWF RMF, SS AMF CMF
+Hei-Yin Chang, LWF, 67.52, false, Standard, LWF RWF LMF RMF,
+Everton Camargo, RWF, 71.10, false, Standard, CF RWF RMF, LWF LMF
+Siu-Kwan Philip Chan, AMF, 70.31, false, Standard, AMF CMF, SS LWF LMF
+Chin-Lung Cheng, AMF, 65.43, false, Standard, AMF CMF, SS
+Fernando, CMF, 68.24, false, Standard, AMF CMF DMF LWF LMF LB, RWF RMF
+Chun-Lok Tan, DMF, 69.64, false, Standard, DMF CMF, AMF
+Dudu, CB, 70.60, false, Standard, CB DMF,
+Chi-Kin Jason Kam, CB, 63.05, false, Standard, CB, CMF DMF
+Shinichi Chan, LB, 69.70, false, Standard, LWF LMF LB,
+Lok-Kan Jordan Lam, LB, 66.88, false, Standard, LB LWF LMF,
+Tze-Nam Yue, RB, 70.43, false, Standard, RB, RMF
+Ka-Ho Lee, RB, 69.30, false, Standard, RB, RMF CB
+Jay Haddow, RB, 66.44, false, Standard, RB DMF CB, RMF
+Ka-Wing Tse, GK, 68.69, false, Standard, GK,
+Cheuk-Hei Pong, GK, 67.76, false, Standard, GK,

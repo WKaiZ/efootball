@@ -20,17 +20,17 @@ import clubs
 import efhub
 import siteclubs
 import tmfetch
-from common import runlock
+from common import playerfile, runlock
+from common.nations import load_ranking, players_path, slug
 from common.paths import DB_PATH
+from common.report import announce
 from efootball_build import card_key, norm
-from fetch_game_data import load_player_id_map, parse_line, resolve_players_file, resolve_row_id
+from fetch_game_data import load_player_id_map, resolve_row_id
 from standard.data import load_aliases, load_card_cache
-from standard.write import atomic_bytes
 from update_ranking import USER_AGENT
 
 STORE = "highlight_club"
 CODES_PATH = ROOT / "data" / "fifa_codes.json"
-RANKING_PATH = ROOT / "nations" / "ranking.json"
 CALENDAR_URL = "https://inside.fifa.com/associations/{code}/snapshot?gender=men"
 WINDOW_TTL_DAYS = int(os.environ.get("EFOOTBALL_WINDOW_TTL_DAYS") or "14")
 UNDATED_RETRY_DAYS = int(os.environ.get("EFOOTBALL_UNDATED_RETRY_DAYS") or "14")
@@ -328,34 +328,32 @@ def judge(row, team, current_id, sources, nations):
     return "remove", f"{card}, {how} {here} since {arrival['date']}"
 
 
-def highlight_rows(country, lines):
+def highlight_rows(country, rows):
     cards, aliases = load_card_cache(), load_aliases(country)
     conn = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
-    rows = []
+    out = []
     try:
         name_map, ambiguous = load_player_id_map(conn)
         known = {str(pid) for pid, in conn.execute("SELECT player_id FROM game_data WHERE country = ?", (country,))}
-        for n, line in enumerate(lines, start=1):
-            text = line.strip()
-            ok, data = parse_line(text, n) if text and not text.startswith("#") else (False, None)
-            if not ok or data["card_type"].lower() != "highlight":
+        for row in rows:
+            if row["card_type"] != "Highlight":
                 continue
             try:
-                pid = resolve_row_id(conn, country, data, name_map, ambiguous, n)
+                pid = resolve_row_id(conn, country, row, name_map, ambiguous, row["line"])
             except ValueError:
                 pid = None
-            hit = cards.get(card_key(country, data["name"], data["position"], "Highlight", data["rating"])) or {}
-            rows.append({"line": n, "country": country, "name": data["name"], "pos": data["position"],
-                         "rating": data["rating"], "pid": pid if pid in known else None,
-                         "card": str(hit["id"]) if hit.get("id") else None, "ovr": hit.get("ovr"),
-                         "asof": hit.get("asof"), "query": aliases.get(norm(data["name"]), data["name"])})
+            hit = cards.get(card_key(country, row["name"], row["position"], "Highlight", row["rating"])) or {}
+            out.append({"line": row["line"], "country": country, "name": row["name"], "pos": row["position"],
+                        "rating": row["rating"], "pid": pid if pid in known else None,
+                        "card": str(hit["id"]) if hit.get("id") else None, "ovr": hit.get("ovr"),
+                        "asof": hit.get("asof"), "query": aliases.get(norm(row["name"]), row["name"])})
     finally:
         conn.close()
-    return rows
+    return out
 
 
 def nation_names():
-    countries = json.loads(RANKING_PATH.read_text(encoding="utf-8"))["countries"]
+    countries = load_ranking()["countries"]
     names = {c["name"] for c in countries} | {c["id"].replace("-", " ") for c in countries}
     return {clubs.fold(name) for name in names | set(cardfetch.NATION_LABELS.values())}
 
@@ -397,11 +395,10 @@ def label(row, why):
     return f"{row['name']} ({row['pos']} {row['rating']:.2f}): {why}"
 
 
-def prune_country(country, dry_run=False, report=None, today=None, out=print):
-    path = resolve_players_file(country)
-    text = Path(path).read_text(encoding="utf-8")
-    lines = text.splitlines(keepends=True)
-    rows = highlight_rows(country, lines)
+def prune_country(country, dry_run=False, today=None, out=print):
+    path = players_path(country)
+    file_rows = playerfile.read(path)
+    rows = highlight_rows(country, file_rows)
     sources = Sources(today or date.today().isoformat())
     count = sources.to_fetch(rows)
     if count:
@@ -424,11 +421,8 @@ def prune_country(country, dry_run=False, report=None, today=None, out=print):
                 out(f"  {'':<10} {sign} {label(row, why)}")
     if groups["remove"] and not dry_run:
         gone = {row["line"] for row, _why in groups["remove"]}
-        kept = "".join(line for n, line in enumerate(lines, start=1) if n not in gone)
-        atomic_bytes(path, kept.encode("utf-8"))
-        if report:
-            shown = ["  Highlight cards removed"] + [f"    {label(row, why)}" for row, why in groups["remove"]]
-            Path(report).write_text("\n".join(shown) + "\n", encoding="utf-8")
+        playerfile.write(path, [row for row in file_rows if row["line"] not in gone])
+        announce("Highlight cards removed", [label(row, why) for row, why in groups["remove"]])
     return groups
 
 
@@ -436,9 +430,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Remove Highlight rows of players who left the club on the card.")
     parser.add_argument("country")
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--report")
     args = parser.parse_args(argv)
-    prune_country(os.path.basename(os.path.normpath(args.country.strip())), args.dry_run, args.report)
+    try:
+        prune_country(slug(args.country), args.dry_run)
+    except (OSError, playerfile.FormatError) as exc:
+        raise SystemExit(str(exc)) from exc
 
 
 if __name__ == "__main__":

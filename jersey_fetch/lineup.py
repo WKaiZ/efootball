@@ -26,7 +26,7 @@ from jersey_fetch.matching import (
     espn_roster_role_compatible,
 )
 from jersey_fetch.names import nation_labels_equivalent, normalize_name
-from jersey_fetch.players_file import country_display_name, local_position_role, parse_recent_flag
+from jersey_fetch.players_file import country_display_name, local_position_role
 
 RESULT_DELAY = timedelta(hours=float(os.environ.get("EFOOTBALL_ESPN_RESULT_DELAY_HOURS", "3")))
 CARD_NAMES_PATH = ROOT / "data" / "card_names.json"
@@ -382,16 +382,10 @@ def match_recent(profiles, match, alts=None, confirm=None):
     return result
 
 
-def file_flags(raw_lines):
+def file_flags(rows):
     out = {}
-    for line in raw_lines:
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            continue
-        parts = [p.strip() for p in stripped.split(",")]
-        flag = next((f for f in (parse_recent_flag(p) for p in parts[2:]) if f is not None), None)
-        if parts[0] and flag is not None:
-            out.setdefault(normalize_name(parts[0]), set()).add(flag)
+    for row in rows:
+        out.setdefault(normalize_name(row["name"]), set()).add(row["recent"])
     return out
 
 

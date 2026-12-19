@@ -1,0 +1,32 @@
+name, position, rating, recent, card, proficient, semiproficient
+Steve Mounié, CF, 73.38, false, Standard, CF, LWF RWF SS
+Aiyegun Tosin, CF, 71.83, true, Standard, LWF CF RWF RMF, SS LMF
+Andréas Hountondji, CF, 69.82, false, Standard, CF, LWF RWF SS AMF LMF RMF CMF
+Rodolfo Aloko, SS, 63.83, true, Standard, SS, CF AMF
+Adam Akimey, LWF, 65.77, false, Standard, LWF, LMF
+Romaric Amoussou, LWF, 65.71, true, Standard, LWF, LMF
+Yamirou Ouorou, RWF, 65.76, true, Standard, RWF AMF, LWF RMF
+Rodolfo Aloko, RWF, 65.39, true, Standard, SS RWF, LWF CF AMF RMF
+Razack Rachidou, RWF, 64.71, false, Standard, RWF, SS RMF
+Olatoundji Tessilimi, RWF, 62.72, false, Standard, RWF, RMF
+Junior Olaitan, AMF, 71.71, true, Standard, LWF LMF AMF CMF, SS
+Jodel Dossou, RMF, 70.58, true, Standard, AMF RMF RWF, LWF CF SS CMF LMF
+Mattéo Ahlinvi, CMF, 68.22, true, Standard, CMF DMF, AMF LB
+Dokou Dodo, CMF, 66.82, true, Standard, CMF, AMF DMF
+Mariano Ahouangbo, CMF, 65.67, true, Standard, CMF, AMF DMF
+Sessi D'Almeida, DMF, 69.90, true, Standard, DMF, LB CMF
+Imourane Hassane, DMF, 67.43, true, Standard, DMF CMF, AMF CB
+Gislain Ahoudo, DMF, 65.75, false, Standard, DMF, CMF
+Rodrigue Kossi Fiogbé, DMF, 64.55, false, Standard, DMF, CMF
+Attidjikou Samadou, DMF, 64.12, true, Standard, DMF, CMF
+Olivier Verdon, CB, 71.40, false, Standard, CB, DMF
+Mohamed Tijani, CB, 69.23, true, Standard, CB,
+Yohan Roche, CB, 66.68, true, Standard, CB, LB RB
+Charlemagne Azongnitode, CB, 64.55, true, Standard, CB,
+David Kiki, LB, 67.88, false, Standard, LB, LMF
+Tamimou Ouorou, RB, 66.33, true, Standard, RB, CB RMF
+Abdoul Rachid Moumini, RB, 65.84, true, Standard, RB, RMF
+Rodrigue Fassinou, RB, 64.46, false, Standard, RB CMF, AMF RMF DMF
+Marcel Dandjinou, GK, 67.81, true, Standard, GK,
+Saturnin Allagbé, GK, 67.71, true, Standard, GK,
+Serge Obassa, GK, 64.75, true, Standard, GK,

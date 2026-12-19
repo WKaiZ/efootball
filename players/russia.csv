@@ -1,0 +1,6 @@
+name, position, rating, recent, card, proficient, semiproficient
+Aleksandr Golovin, AMF, 76.72, false, Standard, LWF LMF AMF CMF, CF SS DMF RWF RMF
+Aleksey Miranchuk, AMF, 74.48, true, Standard, AMF SS RWF, LWF LMF RMF CF CMF
+Aleksey Batrakov, AMF, 74.33, true, Standard, AMF, LWF SS RWF LMF RMF CMF
+Arsen Zakharyan, AMF, 71.85, false, Standard, AMF CMF LWF RWF LMF RMF, SS DMF
+Matvey Safonov, GK, 78.87, true, Standard, GK,

@@ -5,8 +5,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from gameplan.render import display_width
-from gameplan.snapshot import parse_squad_text
+from common import squadfile
+from common.squadfile import display_width
+from gameplan.snapshot import snapshot_from_rows
 
 SECTIONS = (("starters", "Starters"), ("substitutes", "Substitutes"), ("wildcards", "Wildcard"))
 RED, GREEN, RESET = "\033[1;31m", "\033[1;32m", "\033[0m"
@@ -55,8 +56,8 @@ def slot_label(old, new):
 
 
 def squad_changes(previous, current):
-    old_squads = parse_squad_text(previous, [], strict=False)["squads"]
-    new_squads = parse_squad_text(current, [], strict=False)["squads"]
+    old_squads, new_squads = (snapshot_from_rows(squadfile.parse(text), [], strict=False)["squads"]
+                              for text in (previous, current))
     several = max(len(old_squads), len(new_squads)) > 1
     changes = []
     for old_squad, new_squad in zip_longest(old_squads, new_squads, fillvalue={}):

@@ -2,7 +2,6 @@ import re
 import unicodedata
 
 from gameplan.models import Assignment, PlayerRole
-from gameplan.render import render_squads
 from gameplan.squads import SQUAD_NAMES, SQUADS_PER_GROUP
 
 
@@ -51,7 +50,7 @@ def assignment_from_occupant(slot, occ):
     return Assignment(slot=slot, player=role, jersey=occ["jersey"])
 
 
-def render_snapshot(sim):
+def snapshot_squads(sim):
     squads = []
     for sq in sim["squads"]:
         st = [assignment_from_occupant(s["slot"], s["occupant"]) for s in sq["starters"]]
@@ -61,19 +60,7 @@ def render_snapshot(sim):
             sb = [assignment_from_occupant(s["slot"], s["occupant"]) for s in sq["substitutes"]]
         wc = [assignment_from_occupant("WILD", o) for o in (sq["wildcards"] or [])]
         squads.append((sq["formation"], st, sb, wc))
-    return render_squads(squads, sim["group"])
-
-
-_ROW_RES = (
-    re.compile(
-        r"^\s*\[(?P<slot>[A-Z]+)\]\s+(?P<name>.+?)\s+\((?P<pos>[A-Z]+)\)\s+"
-        r"rating\s+(?P<rating>[\d.]+)\s+#(?P<num>\d+)\s*$"),
-    re.compile(
-        r"^\s*(?P<slot>[A-Z]{2,4})\s+(?P<name>\S.*?)\s+(?P<pos>[A-Z]{2,3})\s+"
-        r"(?P<rating>\d+(?:\.\d+)?)\s+#(?P<num>\d+)\s*$"),
-)
-_VACANT_RE = re.compile(r"^\s*\[?(?P<slot>[A-Z]{2,4})\]?\s+VACANT\s*$")
-_SQUAD_HEADER_RE = re.compile(rf"^\s*({'|'.join(SQUAD_NAMES)})\s+squad\s*$", re.I)
+    return squads
 
 
 def fold_name(s):
@@ -107,79 +94,41 @@ def match_player_row(name, pos, rating, players_rows):
     return None
 
 
-def _parse_row(line):
-    for rx in _ROW_RES:
-        match = rx.match(line)
-        if match:
-            return match
-    return None
+def _occupant_of_row(squad_row, players_rows, strict):
+    if squad_row["player"] is None:
+        return None
+    name, pos, rating = squad_row["player"], squad_row["position"], round(float(squad_row["rating"]), 2)
+    row = match_player_row(name, pos, rating, players_rows)
+    if row is None and strict:
+        raise ValueError(f"squad row not in players file: {name}, {pos}, {rating:.2f}")
+    row = row or {}
+    return {
+        "player_id": None,
+        "name": name,
+        "position": pos,
+        "rating": rating,
+        "card_type": row.get("card_type", ""),
+        "recent": bool(row.get("recent", False)),
+        "proficient_positions": split_positions(row.get("proficient_positions")),
+        "semiproficient_positions": split_positions(row.get("semiproficient_positions")),
+        "jersey": squad_row["number"],
+    }
 
 
-def parse_squad_text(text, players_rows, country=None, group=None, strict=True):
-    squads = []
-    current = None
-    section = None
-
-    def new_squad(name):
-        sq = {"name": name, "formation": [], "starters": [], "substitutes": [], "wildcards": [], "_seen": set()}
-        squads.append(sq)
-        return sq
-
-    for line in text.splitlines():
-        low = line.strip().lower()
-        header = _SQUAD_HEADER_RE.match(line)
-        if header:
-            current = new_squad(header.group(1).capitalize())
-            section = None
-            continue
-        if low.startswith(("starters", "substitutes", "wildcard")):
-            if current is None:
-                current = new_squad("First")
-            section = low.split(":")[0].rstrip()
-            section = {"starters": "starters", "substitutes": "substitutes"}.get(section, "wildcards")
-            current["_seen"].add(section)
-            continue
-        if section is None:
-            continue
-        vacant = _VACANT_RE.match(line)
-        if vacant:
-            slot, occ = vacant["slot"], None
-        else:
-            row_match = _parse_row(line)
-            if not row_match or row_match["slot"] == "SLOT":
-                continue
-            slot = row_match["slot"]
-            name, pos = row_match["name"].strip(), row_match["pos"]
-            rating = round(float(row_match["rating"]), 2)
-            row = match_player_row(name, pos, rating, players_rows)
-            if row is None and strict:
-                raise ValueError(f"squad row not in players file: {name}, {pos}, {rating:.2f}")
-            row = row or {}
-            occ = {
-                "player_id": None,
-                "name": name,
-                "position": pos,
-                "rating": rating,
-                "card_type": row.get("card_type", ""),
-                "recent": bool(row.get("recent", False)),
-                "proficient_positions": split_positions(row.get("proficient_positions")),
-                "semiproficient_positions": split_positions(row.get("semiproficient_positions")),
-                "jersey": int(row_match["num"]),
-            }
-        if section == "wildcards":
+def snapshot_from_rows(squad_rows, players_rows, country=None, group=None, strict=True):
+    squads = {}
+    for row in squad_rows:
+        squad = squads.setdefault(row["squad"], {"name": row["squad"].capitalize(), "formation": [], "starters": [],
+                                                 "substitutes": [], "wildcards": []})
+        occ = _occupant_of_row(row, players_rows, strict)
+        if row["section"] == "wildcard":
             if occ is not None:
-                current["wildcards"].append(occ)
+                squad["wildcards"].append(occ)
             continue
-        current[section].append({"slot": slot, "occupant": occ})
-
-    for sq in squads:
-        seen = sq.pop("_seen")
-        sq["formation"] = [s["slot"] for s in sq["starters"]]
-        if "substitutes" not in seen:
-            sq["substitutes"] = None
-        if "wildcards" not in seen:
-            sq["wildcards"] = None
-
+        squad[row["section"]].append({"slot": row["slot"], "occupant": occ})
+    squads = list(squads.values())
+    for squad in squads:
+        squad["formation"] = [s["slot"] for s in squad["starters"]]
     if group is None:
         group = next((g for g, count in SQUADS_PER_GROUP.items() if count == len(squads)), "reserve")
     return {"country": country, "group": group, "squads": squads}

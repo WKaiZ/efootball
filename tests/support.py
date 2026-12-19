@@ -3,7 +3,8 @@ import weakref
 
 from common.db import create_tables
 from gameplan.data import load_roles
-from gameplan.render import render_squads
+from common import squadfile
+from gameplan.render import squad_rows
 from gameplan.squads import draft_squads
 
 COUNTRY = "testland"
@@ -46,7 +47,7 @@ class Roster:
         return draft_squads(self.conn, self.roles(), group, candidate_observer=observer)
 
     def render(self, group="backup"):
-        return render_squads(self.draft(group), group)
+        return squadfile.dump(squad_rows(self.draft(group)))
 
 
 def filler(roster, skip=(), number_base=60, rating=70.0):

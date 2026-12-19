@@ -1,0 +1,62 @@
+name, position, rating, recent, card, proficient, semiproficient
+Jackson Irvine, CMF, 92.21, false, Highlight, CMF DMF, AMF
+Jordan Bos, LB, 93.03, false, Highlight, LMF LB, RB
+Mathew Ryan, GK, 93.92, false, Highlight, GK,
+Martin Boyle, CF, 73.27, false, Standard, CF SS RWF RMF, LWF LMF
+Mohamed Touré, CF, 71.97, false, Standard, CF, LWF SS
+Ante Suto, CF, 70.19, false, Standard, CF RWF RMF, LWF SS LMF
+Mitchell Duke, CF, 69.45, false, Standard, CF, LWF SS RWF
+John Iredale, CF, 69.36, false, Standard, CF, SS
+Tete Yengi, CF, 68.83, true, Standard, CF, LWF SS RWF
+Kusini Yengi, CF, 68.58, true, Standard, CF, LWF SS AMF
+Thomas Waddingham, CF, 67.79, true, Standard, CF, LWF SS RWF
+Craig Goodwin, LWF, 72.22, false, Standard, LWF LMF, LB CF SS RWF RMF
+Mathew Leckie, LWF, 72.19, false, Standard, LWF LMF CF, RWF RMF SS AMF CMF
+Awer Mabil, LWF, 71.50, false, Standard, LWF RWF LMF RMF, CF SS AMF
+Nishan Velupillay, LWF, 70.26, false, Standard, LWF RWF LMF RMF, CF
+Chris Ikonomidis, LWF, 70.22, false, Standard, LWF CF SS RWF LMF RMF,
+Nestory Irankunda, RWF, 73.36, true, Standard, RWF LWF CF LMF RMF,
+Cristian Volpato, RWF, 71.27, false, Standard, RWF AMF RMF, SS CMF
+Marcus Younis, RWF, 65.60, true, Standard, RWF LWF LMF RMF, CF
+Anthony Cáceres, AMF, 70.53, false, Standard, LWF RWF SS AMF LMF RMF CMF DMF,
+Stefan Mauk, AMF, 68.41, false, Standard, AMF CMF SS, CF DMF RWF RMF LMF
+Riley McGree, LMF, 72.08, true, Standard, LMF AMF, LWF RWF SS CMF RMF
+Ben Folami, LMF, 69.85, false, Standard, LMF LWF CF, SS
+Jacob Italiano, RMF, 70.11, true, Standard, RMF LWF RWF LMF LB RB,
+Eli Adams, RMF, 69.24, false, Standard, RMF RWF AMF, LWF CF SS LMF CMF
+Patrick Yazbek, CMF, 73.15, false, Standard, CMF DMF, AMF
+Connor Metcalfe, CMF, 73.02, true, Standard, CMF RWF AMF RMF DMF,
+Ajdin Hrustic, CMF, 70.72, false, Standard, CMF AMF RMF, SS LMF DMF
+Alex Robertson, CMF, 70.36, false, Standard, CMF AMF DMF,
+Keanu Baccus, CMF, 70.19, false, Standard, CMF DMF, AMF RB
+Kai Trewin, DMF, 72.77, false, Standard, DMF CB, CMF
+Cammy Devlin, DMF, 72.61, false, Standard, CMF DMF,
+Aiden O'Neill, DMF, 72.38, false, Standard, CMF DMF, AMF CB
+Massimo Luongo, DMF, 71.48, false, Standard, DMF CMF, AMF
+Kenny Dougall, DMF, 69.92, false, Standard, DMF CMF CB, LMF LB
+Ryan Teague, DMF, 69.77, false, Standard, DMF CMF,
+Paul Okon-Engstler, DMF, 69.73, true, Standard, DMF CMF, CB
+Denis Genreau, DMF, 68.59, false, Standard, DMF AMF CMF,
+Harry Souttar, CB, 74.30, true, Standard, CB,
+Alessandro Circati, CB, 73.98, true, Standard, CB, RB
+Lucas Herrington, CB, 73.21, true, Standard, CB,
+Kye Rowles, CB, 72.72, false, Standard, CB,
+Milos Degenek, CB, 72.48, false, Standard, CB, DMF RB
+Jason Geria, CB, 72.32, true, Standard, CB RB, LB RMF
+Cameron Burgess, CB, 71.09, false, Standard, CB,
+Curtis Good, CB, 70.85, false, Standard, CB, LB
+Thomas Deng, CB, 70.50, false, Standard, CB, RB
+Jack Iredale, CB, 70.17, false, Standard, CB LB,
+Alex Grant, CB, 70.14, false, Standard, CB, LB
+Bailey Wright, CB, 68.92, false, Standard, CB RB, LB
+Aziz Behich, LB, 70.56, true, Standard, LMF LB, LWF
+Callum Elder, LB, 69.55, false, Standard, LB LMF, CB
+Jason Davidson, LB, 68.87, false, Standard, LB CB, LMF CMF DMF
+Kasey Bos, LB, 65.84, true, Standard, LB LMF, LWF RMF
+Lewis Miller, RB, 70.55, false, Standard, RB RMF,
+Ryan Strain, RB, 68.27, false, Standard, RB RMF,
+Kealey Adamson, RB, 67.49, true, Standard, RB, RMF
+Patrick Beach, GK, 72.03, true, Standard, GK,
+Joe Gauci, GK, 71.98, true, Standard, GK,
+Paul Izzo, GK, 70.66, false, Standard, GK,
+Tom Glover, GK, 69.95, true, Standard, GK,

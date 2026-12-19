@@ -4,6 +4,7 @@ import sqlite3
 import tempfile
 import unittest
 from contextlib import ExitStack, closing
+from pathlib import Path
 from unittest import mock
 
 from common.db import create_tables
@@ -11,6 +12,8 @@ from jersey_fetch import run as fetch_run
 from jersey_fetch import storage
 from jersey_fetch.espn import espn_seed_entry
 from jersey_fetch.names import normalize_name
+import reserve
+import standard_numbers
 from standard import search as search_module
 from standard import write
 from tests.test_standard_search import SearchCase
@@ -113,12 +116,28 @@ class WrittenCardTest(DiskCase):
         self.assertEqual(len(shown), 1)
 
 
+class Session:
+    def __init__(self, *args):
+        pass
+
+    async def close(self):
+        pass
+
+
 class NormalRunTest(DiskCase):
-    def run_fetch(self, *args, jersey=10):
-        path = os.path.join(self.folder, "testland_players.txt")
+    def setUp(self):
+        super().setUp()
+        self.taken = []
+        patch = mock.patch.object(standard_numbers, "Session", Session)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def run_fetch(self, *args, jersey=10, reserves=(), called_up=None):
+        path = os.path.join(self.folder, "testland.csv")
         with open(path, "w", encoding="utf-8") as fh:
-            fh.write("Star Nine, CF, 75.00, False, Standard, [CF], []\n"
-                     "Old Hand, CB, 74.00, True, Standard, [CB], []\n")
+            fh.write("name, position, rating, recent, card, proficient, semiproficient\n"
+                     "Star Nine, CF, 75.00, false, Standard, CF,\n"
+                     "Old Hand, CB, 74.00, true, Standard, CB,\n")
 
         class Playwright:
             async def __aenter__(self):
@@ -134,7 +153,12 @@ class NormalRunTest(DiskCase):
             for p in (mock.patch.object(storage, "DB_PATH", self.db),
                       mock.patch.object(fetch_run, "parse_args",
                                         lambda argv: ("testland", "--refetch" in args, None, 1, False, False)),
-                      mock.patch.object(fetch_run, "resolve_players_file", lambda folder: path),
+                      mock.patch.object(fetch_run, "players_path", lambda country: Path(path)),
+                      mock.patch.object(reserve, "load", lambda: list(reserves)),
+                      mock.patch.object(reserve, "call_up", mock.AsyncMock(return_value=called_up)),
+                      mock.patch.object(reserve, "take_out", self.taken.extend),
+                      mock.patch.object(reserve, "remember_names", lambda items: None),
+                      mock.patch.object(fetch_run, "seed_espn_card_caches", lambda *a: None),
                       mock.patch.object(fetch_run, "country_display_name", lambda country: "Testland"),
                       mock.patch.object(fetch_run, "latest_lineup",
                                         lambda *a, **k: match(("Star Nine", jersey, "F"))),
@@ -151,14 +175,14 @@ class NormalRunTest(DiskCase):
 
     def test_a_normal_run_stores_the_number_behind_the_recent_flag(self):
         text = self.run_fetch()
-        self.assertIn("Star Nine, CF, 75.00, True", text)
-        self.assertIn("Old Hand, CB, 74.00, False", text)
+        self.assertIn("Star Nine, CF, 75.00, true", text)
+        self.assertIn("Old Hand, CB, 74.00, false", text)
         self.assertEqual(self.numbers("1"), [("2026", 10), ("26/27", 9)])
         self.assertEqual(self.numbers("2"), [("26/27", 9)])
 
     def test_no_espn_number_leaves_the_stored_numbers_alone(self):
         text = self.run_fetch(jersey=None)
-        self.assertIn("Star Nine, CF, 75.00, True", text)
+        self.assertIn("Star Nine, CF, 75.00, true", text)
         self.assertEqual(self.numbers("1"), [("26/27", 9)])
 
     def test_a_player_with_no_stored_numbers_is_left_for_the_next_fetch(self):
@@ -167,6 +191,20 @@ class NormalRunTest(DiskCase):
             conn.commit()
         self.run_fetch()
         self.assertEqual(self.numbers("1"), [])
+
+    def test_a_called_up_player_is_added_with_the_espn_number(self):
+        row = {"name": "Star Nine", "position": "SS", "rating": 94.0, "recent": False, "card_type": "Highlight",
+               "proficient_positions": "SS", "semiproficient_positions": "CF", "line": 2}
+        player = match(("Star Nine", 10, "F"))["roster"][0]
+        item = {"row": row, "name": "Star Nine", "tm_name": "Star Nine", "card_name": "Star Nine", "pos": "SS",
+                "rating": 94.0, "recent": True, "prof": ["SS"], "semi": ["CF"], "card_id": "1", "type": "Highlight",
+                "ovr": 80, "max": 94, "tm_id": "1", "jersey": 10}
+        text = self.run_fetch(reserves=[row], called_up={"items": [item], "replaced": {2}, "dropped": [],
+                                                         "players": [player]})
+        self.assertIn("Star Nine, SS, 94.00, true, Highlight, SS, CF\n", text)
+        self.assertNotIn("Star Nine, CF", text)
+        self.assertEqual(self.numbers("1"), [("2026", 10), ("26/27", 9)])
+        self.assertEqual(self.taken, [row])
 
     def test_a_second_run_changes_nothing(self):
         self.run_fetch()

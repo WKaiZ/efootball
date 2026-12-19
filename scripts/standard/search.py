@@ -1,6 +1,5 @@
 import heapq
 import math
-import os
 import sqlite3
 from datetime import date
 from functools import cached_property
@@ -10,14 +9,12 @@ import efhub
 import fetch_game_data
 import squad_sim
 import standard_numbers
+from common import nations, playerfile
 from common.paths import DB_PATH
 from efootball_build import card_key, norm as _norm
-from fetch_game_data import (
-    load_player_id_map, parse_line, replace_country_game_data, resolve_players_file, resolve_row_id
-)
+from fetch_game_data import load_player_id_map, replace_country_game_data, resolve_row_id
 from gameplan import compare
 from gameplan.constants import SUB_WING_SLOTS
-from gameplan.snapshot import parse_squad_text
 from jersey_fetch import lineup
 from jersey_fetch.names import normalize_name
 from jersey_fetch.players_file import country_display_name
@@ -51,27 +48,21 @@ def memory_db():
 def planned_file_rows(country, plan):
     by_line = {a["line"]: a for a in plan}
     rows = []
-    with open(resolve_players_file(country), encoding="utf-8") as fh:
-        for n, line in enumerate(fh, start=1):
-            text = line.strip()
-            if not text or text.startswith("#"):
-                continue
-            ok, data = parse_line(text, n)
-            if not ok:
-                raise ValueError(data["error"])
-            a = by_line.get(n)
-            if a and a["action"] == "remove":
-                continue
-            if a and a["action"] in ("rating", "relink", "link") and a.get("new_rating") is not None:
-                data = {**data, "rating": a["new_rating"]}
-            if a and a.get("new_prof") is not None:
-                data = {**data, "proficient_positions": ",".join(a["new_prof"]),
-                        "semiproficient_positions": ",".join(a["new_semi"])}
-            if a and a.get("rename"):
-                data = {**data, "name": a["rename"]["to"]}
-            if a and a.get("new_pos"):
-                data = {**data, "position": a["new_pos"]}
-            rows.append((n, data))
+    for data in playerfile.read(nations.players_path(country)):
+        n = data["line"]
+        a = by_line.get(n)
+        if a and a["action"] == "remove":
+            continue
+        if a and a["action"] in ("rating", "relink", "link") and a.get("new_rating") is not None:
+            data = {**data, "rating": a["new_rating"]}
+        if a and a.get("new_prof") is not None:
+            data = {**data, "proficient_positions": ",".join(a["new_prof"]),
+                    "semiproficient_positions": ",".join(a["new_semi"])}
+        if a and a.get("rename"):
+            data = {**data, "name": a["rename"]["to"]}
+        if a and a.get("new_pos"):
+            data = {**data, "position": a["new_pos"]}
+        rows.append((n, data))
     return rows
 
 
@@ -130,7 +121,7 @@ class Search:
         self.dry_run = dry_run
         self.out = out
         self.verbose = verbose
-        self.group = squad_sim.country_group(country)
+        self.group = nations.group_of(country)
         self.label = country_display_name(country)
         self.plan = plan
         self.conn = memory_db()
@@ -222,11 +213,7 @@ class Search:
         return squad_sim.simulate(self.conn, self.country, group=self.group)
 
     def baseline(self):
-        folder = os.path.dirname(resolve_players_file(self.country))
-        with open(os.path.join(folder, f"{self.country}.txt"), encoding="utf-8") as fh:
-            text = fh.read()
-        rows = squad_sim.load_players_rows(self.country)
-        base = parse_squad_text(text, rows, country=self.country, group=self.group, strict=False)
+        base = squad_sim.read_squad(self.country, self.group, strict=False)
         cache = load_card_cache()
         for sq in base["squads"]:
             occs = [s["occupant"] for s in sq["starters"] + (sq["substitutes"] or [])] + (sq["wildcards"] or [])
@@ -946,7 +933,7 @@ class Search:
             self.enqueue(t)
         ups = len(self.queue) - before
         if self.queue or self.verbose:
-            self.out(f"  {'search':<10} {len(worse)} slot(s) worse than {self.country}.txt, {ups} upgrade target(s)"
+            self.out(f"  {'search':<10} {len(worse)} slot(s) worse than the current squad, {ups} upgrade target(s)"
                      + (f", {resumed} pending target(s) resumed" if pending else ""))
         if self.foreign and self.queue:
             listed = ", ".join(f"{c['name']} ({c['pos']} {c['ovr']}, {(c.get('nation') or '?').title()}) #{c['id']}"

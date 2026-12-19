@@ -1,0 +1,80 @@
+name, position, rating, recent, card, proficient, semiproficient
+Rasmus Højlund, CF, 95.99, true, Highlight, CF, SS
+William Osula, CF, 93.18, true, Highlight, CF, LWF SS
+Mika Biereth, CF, 92.94, false, Highlight, CF, SS
+Mikkel Damsgaard, LWF, 93.39, true, Highlight, LMF LWF AMF, SS RWF RMF CMF
+Gustav Isaksen, RWF, 93.22, true, Highlight, RWF LWF RMF, CF SS AMF LMF
+Mikkel Damsgaard, AMF, 95.43, true, Highlight, LMF LWF AMF CMF, SS RWF RMF
+Mikkel Damsgaard, LMF, 94.97, true, Highlight, LMF LWF AMF CMF, SS RWF RMF
+Patrick Dorgu, LMF, 93.41, false, Highlight, LB LMF LWF, RWF RMF
+Gustav Isaksen, RMF, 93.04, true, Highlight, LWF RWF RMF, CF SS AMF LMF
+Pierre-Emile Højbjerg, CMF, 95.28, true, Highlight, CMF DMF, AMF CB
+Mathias Jensen, CMF, 94.00, true, Highlight, CMF, AMF DMF
+Morten Hjulmand, DMF, 94.43, true, Highlight, DMF CMF,
+Oliver Provstgaard, CB, 93.99, true, Highlight, CB, LB
+Andreas Christensen, CB, 93.98, false, Highlight, CB DMF, RB
+Patrick Dorgu, LB, 94.06, false, Highlight, LB LMF LWF, RB RWF RMF
+Peter Schmeichel, GK, 99.98, false, Epic, GK,
+Kasper Dolberg, CF, 75.10, false, Standard, CF, LWF SS RWF AMF
+Yussuf Poulsen, CF, 74.36, false, Standard, CF SS, LWF RWF AMF
+Martin Braithwaite, CF, 74.29, false, Standard, CF, LWF SS RWF AMF
+Mathias Kvistgaarden, CF, 74.11, false, Standard, CF LWF, SS RWF AMF
+Marcus Ingvartsen, CF, 74.05, false, Standard, CF SS, LWF RWF AMF
+Mikael Uhre, CF, 73.48, false, Standard, CF, SS
+Jonas Wind, CF, 73.31, false, Standard, CF SS, LWF AMF
+Conrad Harder, CF, 73.14, false, Standard, CF, LWF SS RWF
+Andreas Cornelius, CF, 72.61, false, Standard, CF, SS
+Kasper Høgh, CF, 71.78, false, Standard, CF, SS RMF
+Patrick Mortensen, CF, 71.63, false, Standard, CF, SS
+Jacob Bruun Larsen, LWF, 72.58, false, Standard, LWF LMF AMF RWF RMF, CF SS
+Mohamed Daramy, LWF, 71.40, true, Standard, LWF CF RWF, SS LMF RMF
+Anders Dreyer, RWF, 76.98, false, Standard, RWF RMF, LWF LMF CF SS AMF CMF
+Andreas Skov Olsen, RWF, 74.20, true, Standard, RWF RMF, AMF
+Nicolai Vallys, AMF, 74.11, false, Standard, AMF SS LWF RWF RMF LMF, CMF
+Carlo Holse, AMF, 72.80, false, Standard, LWF RWF AMF LMF RMF, CF SS CMF
+Noah Nartey, AMF, 72.18, false, Standard, SS AMF CMF, DMF
+Lucas Andersen, AMF, 70.83, false, Standard, AMF LWF SS RWF LMF RMF, CF CMF
+Jacob Trenskow, RMF, 71.21, false, Standard, RMF RWF CMF, LMF AMF DMF
+Christian Eriksen, CMF, 75.51, false, Standard, CMF AMF, DMF
+Philip Billing, CMF, 75.18, false, Standard, CMF AMF DMF,
+Victor Froholdt, CMF, 75.14, true, Standard, CMF AMF, RMF DMF
+Matt O'Riley, CMF, 75.04, false, Standard, CMF DMF, AMF
+Morten Frendrup, CMF, 74.26, false, Standard, CMF DMF, LMF AMF RMF LB RB
+Daniel Wass, CMF, 73.27, false, Standard, CMF RMF DMF RB, RWF AMF LB
+Mads Bidstrup, CMF, 73.00, false, Standard, CMF DMF, LMF AMF
+Rasmus Falk, CMF, 72.23, false, Standard, CMF DMF, LWF RWF LMF AMF RMF
+Thomas Jørgensen, CMF, 72.23, false, Standard, CMF, AMF DMF
+Casper Nielsen, CMF, 71.94, false, Standard, CMF DMF, SS AMF
+Maurits Kjærgaard, CMF, 71.05, false, Standard, CMF, LWF LMF AMF DMF
+Christian Nørgaard, DMF, 76.03, false, Standard, CMF DMF CB,
+Thomas Delaney, DMF, 74.36, false, Standard, DMF CMF, LMF
+Jens Jønsson, DMF, 72.01, false, Standard, DMF CMF, CB
+Oliver Abildgaard, DMF, 70.05, false, Standard, DMF CMF, LMF AMF
+Joachim Andersen, CB, 78.21, true, Standard, CB,
+Rasmus Nicolaisen, CB, 74.97, true, Standard, CB,
+Jannik Vestergaard, CB, 74.72, false, Standard, CB,
+Mads Bech Sørensen, CB, 73.59, false, Standard, CB, LMF LB
+Lucas Høgsberg, CB, 73.52, false, Standard, CB RB, RMF LB
+Alexander Scholz, CB, 73.49, false, Standard, CB, RB
+Victor Nelsson, CB, 73.43, true, Standard, CB,
+Erik Sviatchenko, CB, 73.05, false, Standard, CB,
+Asger Sørensen, CB, 71.50, false, Standard, CB,
+Andreas Maxsø, CB, 70.57, false, Standard, CB, DMF RB
+Joakim Maehle, LB, 75.98, true, Standard, LB LMF RMF RB,
+Victor Bak, LB, 72.26, true, Standard, LB LMF, CMF DMF CB
+Rasmus Nissen Kristensen, RB, 75.05, true, Standard, RB RMF, CB LB
+Alexander Bah, RB, 74.22, true, Standard, RB RMF RWF, LWF LMF CF
+Mads Roerslev, RB, 72.94, false, Standard, RB RMF, CB
+Anton Gaaei, RB, 72.38, false, Standard, RB, RWF RMF
+Elias Jelert, RB, 72.24, false, Standard, RB LB, RMF
+Peter Ankersen, RB, 70.35, false, Standard, RB RMF, LMF LB CB
+Filip Jørgensen, GK, 75.48, false, Standard, GK,
+Kasper Schmeichel, GK, 75.19, false, Standard, GK,
+Mads Hermansen, GK, 73.67, true, Standard, GK,
+Oliver Christensen, GK, 73.38, false, Standard, GK,
+Andreas Hansen, GK, 72.57, true, Standard, GK,
+Peter Vindahl, GK, 72.48, false, Standard, GK,
+Daniel Iversen, GK, 71.63, false, Standard, GK,
+Andreas Jungdal, GK, 71.60, true, Standard, GK,
+Jesper Hansen, GK, 70.72, false, Standard, GK,
+Thomas Mikkelsen, GK, 66.97, false, Standard, GK,

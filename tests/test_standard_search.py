@@ -123,7 +123,7 @@ class SearchCase(unittest.TestCase):
                                 load_aliases=lambda country: {}, load_card_cache=lambda: {},
                                 load_pending=world.load_pending, save_pending=world.save_pending,
                                 country_display_name=lambda country: "Testland"),
-            mock.patch.object(search_module.squad_sim, "country_group", return_value=self.group),
+            mock.patch.object(search_module.nations, "group_of", return_value=self.group),
             mock.patch.object(search_module.lineup, "latest_lineup", return_value=None),
             mock.patch.object(cardfetch, "cached_standard_cards", world.cached_standard_cards),
             mock.patch.object(cardfetch, "ranked_cards", world.ranked_cards),

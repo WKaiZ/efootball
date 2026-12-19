@@ -1,0 +1,29 @@
+name, position, rating, recent, card, proficient, semiproficient
+Danny Musovski, CF, 73.38, false, Standard, CF, LWF RWF SS
+Bojan Miovski, CF, 72.27, false, Standard, CF, LWF SS
+Milan Ristovski, CF, 69.69, false, Standard, CF, SS RWF AMF
+Aleksandar Trajkovski, SS, 70.80, false, Standard, SS LWF CF RWF LMF AMF RMF, CMF
+Darko Churlinov, LWF, 70.22, true, Standard, LWF LMF RWF RMF SS, CF AMF
+Dimitar Mitrovski, RWF, 71.38, false, Standard, RWF RMF,
+Lirim Qamili, RWF, 68.43, false, Standard, RWF LWF CF SS LMF RMF,
+Eljif Elmas, AMF, 74.11, true, Standard, LWF LMF RWF RMF AMF CMF, SS DMF
+Enis Bardhi, AMF, 73.22, true, Standard, LWF LMF AMF CMF, SS
+Stefan Ashkovski, LMF, 69.81, false, Standard, LMF LWF RMF LB, RWF RB
+Isnik Alimi, CMF, 72.51, false, Standard, CMF DMF, AMF
+Tihomir Kostadinov, CMF, 71.16, false, Standard, CMF DMF, AMF LWF RWF LMF RMF
+David Babunski, CMF, 70.70, false, Standard, CMF AMF, RWF RMF DMF
+Sefer Emini, CMF, 67.48, false, Standard, CMF DMF, AMF
+Jani Atanasov, DMF, 70.24, true, Standard, DMF CMF, AMF
+Agon Elezi, DMF, 69.36, true, Standard, DMF AMF CMF,
+Darko Velkovski, CB, 73.67, false, Standard, CB,
+Visar Musliu, CB, 72.35, true, Standard, CB, RB
+Gjoko Zajkov, CB, 71.33, false, Standard, CB,
+Nikola Serafimov, CB, 70.82, true, Standard, CB,
+Andrej Stojcevski, CB, 70.34, false, Standard, CB, DMF
+Jovan Manev, CB, 69.80, false, Standard, CB, RB
+Ezgjan Alioski, LB, 69.96, true, Standard, LB LMF RWF, LWF CMF RMF
+Bojan Dimoski, LB, 69.32, false, Standard, LB DMF, LMF
+Bojan Ilievski, RB, 69.18, true, Standard, CB RB, RMF
+Stole Dimitrievski, GK, 75.49, true, Standard, GK,
+Damjan Siskovski, GK, 71.63, true, Standard, GK,
+Dejan Iliev, GK, 71.50, false, Standard, GK,

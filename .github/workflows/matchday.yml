@@ -43,10 +43,10 @@ jobs:
             picked=""
             read -ra asked <<< "$REQUESTED"
             for nation in "${asked[@]}"; do
-              if [[ "$nation" =~ ^[a-z][a-z-]*$ ]] && ls -d nations/*/"$nation" >/dev/null 2>&1; then
+              if [[ "$nation" =~ ^[a-z][a-z-]*$ ]] && [ -f "players/$nation.csv" ]; then
                 picked="$picked $nation"
               else
-                echo "::warning::not a nation folder: $nation"
+                echo "::warning::not a nation: $nation"
               fi
             done
           else
@@ -101,11 +101,11 @@ jobs:
             echo "::group::$nation"
             start=$(date +%s)
             if ./run_workflow.sh --refetch "$nation" && python scripts/fetch_next_matches.py --complete "$nation"; then
-              git add nations pes.db cache data
+              git add players squads pes.db cache data
               echo "- $nation: refetched in $(( $(date +%s) - start ))s" >> "$GITHUB_STEP_SUMMARY"
             else
-              git add nations pes.db cache data
-              git restore --source="$checkpoint" --staged --worktree -- nations pes.db cache data
+              git add players squads pes.db cache data
+              git restore --source="$checkpoint" --staged --worktree -- players squads pes.db cache data
               python scripts/fetch_next_matches.py --retry "$nation"
               git add cache/matchday.jsonl
               failed="${failed:+$failed }$nation"
@@ -118,7 +118,7 @@ jobs:
 
       - name: Stage changes
         if: steps.due.outputs.nations != ''
-        run: git add nations pes.db cache data
+        run: git add players squads pes.db cache data
 
       - name: Commit and push
         if: steps.due.outputs.nations != ''

@@ -1,52 +1,30 @@
 import argparse
 import math
-import os
 import sqlite3
-import stat
 import sys
-import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from common import nations, playerfile
+from common.files import read_bytes, restore
 from common.paths import DB_PATH
 from gameplan.constants import is_standard
 from gameplan.data import load_roles
-from scripts import fetch_game_data
 from gameplan.squads import draft_squads
-from scripts.fetch_game_data import load_player_id_map, parse_line, resolve_players_file, resolve_row_id
+from scripts.fetch_game_data import load_country, load_player_id_map, resolve_row_id
 
 
-def _input_standard_cards(conn, players_path, country, group):
+def _input_standard_cards(conn, rows, country):
     name_map, ambiguous_names = load_player_id_map(conn)
     cards_by_key = {}
-    with open(players_path, "r", encoding="utf-8") as handle:
-        lines = handle.readlines()
-
-    for line_number, line in enumerate(lines, start=1):
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
+    for row in rows:
+        if row["card_type"] != "Standard":
             continue
-        ok, data = parse_line(stripped, line_number)
-        if not ok:
-            raise ValueError(data["error"])
-        if data["card_type"].strip().lower() != "standard":
-            continue
-        player_id = resolve_row_id(
-            conn, country, data, name_map, ambiguous_names, line_number
-        )
-        key = (player_id, data["position"].strip().upper())
-        cards_by_key.setdefault(key, []).append(
-            {
-                "line_number": line_number,
-                "recent": bool(data["recent"]),
-                "name": data["name"],
-                "rating": float(data["rating"]),
-            }
-        )
-
-    return lines, cards_by_key
+        player_id = resolve_row_id(conn, country, row, name_map, ambiguous_names, row["line"])
+        cards_by_key.setdefault((player_id, row["position"]), []).append(row)
+    return cards_by_key
 
 
 def _considered_cards(conn, roles_by_pos, group):
@@ -60,33 +38,15 @@ def _considered_cards(conn, roles_by_pos, group):
     return considered
 
 
-def _atomic_write(path, content):
-    mode = stat.S_IMODE(os.stat(path).st_mode)
-    fd, temporary_path = tempfile.mkstemp(prefix=f".{Path(path).name}.", dir=os.path.dirname(path))
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8", newline="") as handle:
-            handle.write(content)
-        os.chmod(temporary_path, mode)
-        os.replace(temporary_path, path)
-    except BaseException:
-        try:
-            os.unlink(temporary_path)
-        except FileNotFoundError:
-            pass
-        raise
-
-
 def prune_country(country_arg, dry_run=False):
-    players_path = resolve_players_file(country_arg)
-    if not os.path.isfile(players_path):
-        raise FileNotFoundError(f"Players file not found: {players_path}")
-
-    country = os.path.basename(os.path.dirname(players_path))
-    group = os.path.basename(os.path.dirname(os.path.dirname(players_path)))
+    country = nations.slug(country_arg)
+    group = nations.group_of(country)
+    players_path = nations.players_path(country)
+    rows = playerfile.read(players_path)
+    original_content = read_bytes(players_path)
     conn = sqlite3.connect(DB_PATH, timeout=600)
-    original_content = Path(players_path).read_text(encoding="utf-8")
     try:
-        lines, file_cards = _input_standard_cards(conn, players_path, country, group)
+        file_cards = _input_standard_cards(conn, rows, country)
         roles_by_pos = load_roles(conn, country)
         baseline_considered = _considered_cards(conn, roles_by_pos, group)
         standard_roles = [
@@ -144,41 +104,33 @@ def prune_country(country_arg, dry_run=False):
             print(f"  {'prune':<10} no Standard cards removed")
             return 0
 
-        line_numbers_to_remove = {
-            row["line_number"]
+        lines_to_remove = {
+            row["line"]
             for key in remove_keys
             for row in file_cards.get(key, [])
         }
-        updated_content = "".join(
-            line for line_number, line in enumerate(lines, start=1)
-            if line_number not in line_numbers_to_remove
-        )
         verb = "would remove" if dry_run else "removed"
-        print(f"  {'prune':<10} {verb} {len(line_numbers_to_remove)} Standard row(s)")
+        print(f"  {'prune':<10} {verb} {len(lines_to_remove)} Standard row(s)")
         for label in removed_labels:
             print(f"  {'':<10} - {label}")
         if dry_run:
-            return len(line_numbers_to_remove)
+            return len(lines_to_remove)
 
-        _atomic_write(players_path, updated_content)
-        old_argv = sys.argv[:]
+        playerfile.write(players_path, [row for row in rows if row["line"] not in lines_to_remove])
         try:
             conn.commit()
-            sys.argv[:] = [str(ROOT / "scripts" / "fetch_game_data.py"), country]
-            fetch_game_data.main()
+            load_country(country)
         except BaseException:
-            _atomic_write(players_path, original_content)
+            restore(players_path, original_content)
             raise
-        finally:
-            sys.argv[:] = old_argv
-        return len(line_numbers_to_remove)
+        return len(lines_to_remove)
     finally:
         conn.close()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("country", help="country slug or country directory")
+    parser.add_argument("country", help="nation slug, e.g. france")
     parser.add_argument("--dry-run", action="store_true", help="report rows without removing them")
     args = parser.parse_args()
     try:

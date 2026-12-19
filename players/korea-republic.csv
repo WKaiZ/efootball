@@ -1,0 +1,95 @@
+name, position, rating, recent, card, proficient, semiproficient
+Heung-min Son, CF, 96.92, true, Showtime, CF LWF LMF, SS AMF RWF RMF
+Se-hun Oh, CF, 94.20, true, Showtime, CF, SS
+Jae-sung Lee, AMF, 93.23, true, Highlight, CF SS AMF CMF, LMF RMF LWF
+Min-jae Kim, CB, 94.95, true, Highlight, CB,
+Hee-chan Hwang, CF, 75.67, true, Standard, CF LWF RWF LMF RMF, SS
+Hyeon-gyu Oh, CF, 74.36, true, Standard, CF, SS RWF
+Gue-sung Cho, CF, 72.42, false, Standard, CF SS AMF, LWF RWF LMF RMF
+Ui-jo Hwang, CF, 71.20, false, Standard, CF LWF SS, RWF LMF AMF RMF
+Sang-bin Jeong, CF, 70.54, false, Standard, CF RWF, LWF SS LMF AMF RMF
+Min-kyu Joo, CF, 69.17, false, Standard, CF, SS
+Young-wook Cho, CF, 68.64, false, Standard, CF, LWF SS AMF
+Gun-hee Kim, CF, 67.62, false, Standard, CF, SS
+Jeong-hyeop Lee, CF, 67.23, false, Standard, CF, SS
+Heung-min Son, LWF, 78.04, true, Standard, LWF CF LMF, SS RWF AMF RMF
+Min-su Kim, LWF, 72.14, false, Standard, LWF LMF AMF, CF SS RWF RMF
+Dae-won Kim, LWF, 71.40, false, Standard, LWF, CF RWF LMF
+Jun-ho Bae, LWF, 70.80, false, Standard, LWF AMF, CF SS RWF LMF RMF CMF
+Min-kyu Song, LWF, 70.53, true, Standard, LWF LMF, CF RWF
+Kang-in Lee, RWF, 78.27, true, Standard, RWF RMF AMF, LWF CF SS LMF CMF
+Hyun-jun Yang, RWF, 72.18, false, Standard, RWF RMF LWF LMF, CF
+Min-hyeok Yang, RWF, 69.77, false, Standard, RWF LWF RMF, CF SS LMF
+Won-sang Um, RWF, 69.74, false, Standard, RWF RMF, LWF LMF
+Dong-jun Lee, RWF, 69.22, false, Standard, RWF RMF,
+Chung-yong Lee, RWF, 68.79, false, Standard, RWF AMF RMF CMF, LWF LMF DMF
+Jae-hyeon Mo, RWF, 68.61, false, Standard, RWF, LWF SS AMF RMF
+Dong-gyeong Lee, AMF, 74.09, true, Standard, AMF RWF RMF, LWF LMF CF SS CMF
+Hyun-seok Hong, AMF, 72.29, false, Standard, AMF CMF, LWF SS RWF LMF RMF DMF
+Sang-ho Na, AMF, 70.83, false, Standard, AMF LWF RWF LMF RMF, CF SS CMF
+Seung-woo Lee, AMF, 69.49, false, Standard, AMF LWF SS, CF RWF LMF CMF
+Sang-yun Kang, AMF, 69.36, false, Standard, AMF LWF CMF, SS LMF DMF
+Young-jun Goh, AMF, 68.33, false, Standard, AMF, CF SS RWF RMF CMF
+Hyun-ju Lee, AMF, 67.83, false, Standard, AMF CMF, SS DMF
+Seung-won Lee, AMF, 67.11, false, Standard, AMF CMF, LWF SS LMF DMF
+Bo-kyung Kim, AMF, 66.75, false, Standard, AMF CMF, LWF SS RWF LMF RMF DMF
+Ji-sung Eom, LMF, 69.52, true, Standard, LMF LWF, SS RWF AMF RMF
+Seung-won Jeong, RMF, 71.31, false, Standard, RMF RWF RB, LWF CMF
+In-beom Hwang, CMF, 73.87, true, Standard, CMF AMF DMF,
+Jin-kyu Kim, CMF, 71.76, false, Standard, CMF AMF, DMF SS RWF RMF
+Jens Castrop, CMF, 71.55, false, Standard, AMF CMF, SS LMF RMF DMF RB
+Chang-min Lee, CMF, 70.74, false, Standard, CMF DMF, SS AMF
+Bong-soo Kim, CMF, 70.46, true, Standard, CMF DMF, AMF CB
+Seung-ho Paik, CMF, 70.26, false, Standard, CMF DMF, AMF RB
+You-hyeon Lee, CMF, 69.27, false, Standard, CMF RB, AMF RMF DMF LB
+Soon-min Lee, CMF, 69.26, false, Standard, CMF DMF, LMF AMF RMF LB RB
+Min-woo Seo, CMF, 69.13, false, Standard, CMF DMF, AMF CB
+Bit-garam Yoon, CMF, 69.06, false, Standard, CMF, AMF DMF
+Myung-joo Lee, CMF, 68.49, false, Standard, CMF DMF, AMF RMF
+Se-jong Ju, CMF, 68.44, false, Standard, CMF DMF, AMF
+Yong-woo Park, DMF, 70.92, false, Standard, CMF DMF,
+Sung-yueng Ki, DMF, 70.69, false, Standard, DMF CMF,
+Du-jae Won, DMF, 69.94, false, Standard, DMF CB, CMF
+Jin-seob Park, DMF, 69.92, true, Standard, DMF CB, CMF
+Woo-young Jung, DMF, 69.70, true, Standard, DMF CMF CB,
+Dong-hyun Kim, DMF, 68.51, false, Standard, DMF CMF, RB
+Han-beom Lee, CB, 73.21, true, Standard, CB, RB
+Hyun-soo Jang, CB, 72.55, false, Standard, CB, DMF RB
+Tae-hyeon Kim, CB, 72.47, false, Standard, CB, LB LMF
+Gi-hyuk Lee, CB, 71.46, false, Standard, CB LB, CMF DMF
+Ju-sung Kim, CB, 71.38, false, Standard, CB, DMF
+Yu-min Cho, CB, 71.30, false, Standard, CB, CMF DMF RB
+Jun-soo Byeon, CB, 70.74, false, Standard, CB,
+Geon-hui Kim, CB, 70.52, false, Standard, CB CMF DMF,
+Kyung-won Kwon, CB, 70.21, false, Standard, CB, DMF
+Wi-je Cho, CB, 70.18, false, Standard, CB,
+Young-gwon Kim, CB, 70.17, false, Standard, CB, DMF LB
+Kee-hee Kim, CB, 70.11, false, Standard, CB,
+Seung-hyun Jung, CB, 69.70, false, Standard, CB,
+Ji-su Park, CB, 69.68, false, Standard, CB LB RB,
+Young-bin Kim, CB, 69.53, false, Standard, CB, RB
+Chang-rae Ha, CB, 69.47, false, Standard, CB,
+Seung-wook Park, CB, 69.11, false, Standard, CB RB, RMF LB
+Myung-jae Lee, LB, 71.26, true, Standard, LB, LMF DMF CB
+Tae-seok Lee, LB, 71.13, false, Standard, LB, LMF RB
+Jin-su Kim, LB, 70.24, false, Standard, LB, LMF CB
+Hyun-taek Cho, LB, 70.16, true, Standard, LB LWF LMF,
+Min-kyu Park, LB, 68.92, false, Standard, LB, LMF
+Ki-je Lee, LB, 68.49, false, Standard, LB, LWF LMF
+Young-woo Seol, RB, 72.57, true, Standard, RB, LMF RMF LB
+Tae-hyeon Kim, RB, 69.85, false, Standard, RB LB, LMF RMF
+Jun Choi, RB, 69.51, true, Standard, RB LB, RMF LMF
+Moon-hwan Kim, RB, 69.51, false, Standard, RB, RMF RWF
+Tae-hwan Kim, RB, 69.24, false, Standard, RB, RWF RMF
+Chang-woo Rim, RB, 66.69, false, Standard, RB LB CB, LMF RMF
+Jae-suk Oh, RB, 66.20, false, Standard, RB LMF RMF LB,
+Jong-gyu Yoon, RB, 65.96, false, Standard, RB RMF,
+Kwang-hoon Shin, RB, 65.61, false, Standard, RB RMF, RWF CMF DMF CB
+Seung-gyu Kim, GK, 72.63, true, Standard, GK,
+Hyeon-woo Jo, GK, 72.37, true, Standard, GK,
+Sung-yun Gu, GK, 72.18, false, Standard, GK,
+Jin-hyeon Kim, GK, 71.44, false, Standard, GK,
+Chang-geun Lee, GK, 70.50, false, Standard, GK,
+Dong-jun Kim, GK, 70.48, false, Standard, GK,
+Bum-keun Song, GK, 70.34, true, Standard, GK,
+Kyeong-min Kim, GK, 69.64, false, Standard, GK,

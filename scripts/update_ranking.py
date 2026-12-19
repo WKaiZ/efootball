@@ -3,7 +3,6 @@ import json
 import os
 import re
 import sys
-import tempfile
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -11,7 +10,11 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RANKING_PATH = ROOT / "nations" / "ranking.json"
+sys.path.insert(0, str(ROOT))
+
+from common.files import write_atomic
+from common.nations import RANKING_PATH
+
 RANKING_PAGE = "https://inside.fifa.com/fifa-rankings/world-ranking/men"
 FIFA_API = "https://api.fifa.com/api/v3"
 USER_AGENT = (
@@ -169,29 +172,8 @@ def snapshot_rows(results, old_countries):
     return rows
 
 
-def nation_directory(nation_id):
-    matches = [
-        path
-        for path in (ROOT / "nations").glob(f"*/{nation_id}")
-        if path.is_dir()
-    ]
-    if len(matches) != 1:
-        raise RuntimeError(
-            f"Expected one nation folder for {nation_id}, found {len(matches)}"
-        )
-    return matches[0]
-
-
 def write_ranking(data):
-    fd, temp_name = tempfile.mkstemp(dir=RANKING_PATH.parent, prefix="ranking.", suffix=".tmp")
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as stream:
-            json.dump(data, stream, ensure_ascii=False, indent=2)
-            stream.write("\n")
-        os.replace(temp_name, RANKING_PATH)
-    finally:
-        if os.path.exists(temp_name):
-            os.unlink(temp_name)
+    write_atomic(RANKING_PATH, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
 def set_github_output(values):
@@ -224,31 +206,16 @@ def main():
 
     results = read_snapshot(schedule_id)
     updated_rows = snapshot_rows(results, current["countries"])
-    old_by_id = {item["id"]: item for item in current["countries"]}
-    changed_nations = []
-    moves = []
-
-    for item in updated_rows:
-        old = old_by_id[item["id"]]
-        current_path = nation_directory(item["id"])
-        target_path = ROOT / "nations" / item["group"] / item["id"]
-        if old["group"] != item["group"] or current_path.parent.name != item["group"]:
-            changed_nations.append(item["id"])
-        if current_path != target_path:
-            if target_path.exists():
-                raise RuntimeError(f"Cannot move {item['id']}: destination already exists")
-            moves.append((current_path, target_path))
-
-    for source, destination in moves:
-        source.rename(destination)
+    old_groups = {item["id"]: item["group"] for item in current["countries"]}
+    changed_nations = [item["id"] for item in updated_rows if old_groups[item["id"]] != item["group"]]
 
     current["ranking_date"] = ranking_date
     current["countries"] = updated_rows
     write_ranking(current)
 
-    changed = " ".join(dict.fromkeys(changed_nations))
+    changed = " ".join(changed_nations)
     print(f"Updated FIFA ranking to {ranking_date} ({len(updated_rows)} teams).")
-    print(f"Moved {len(moves)} nation folders; workflow nations: {changed or 'none'}")
+    print(f"Nations whose group changed: {changed or 'none'}")
     print(f"Next FIFA update: {next_date}")
     set_github_output(
         {

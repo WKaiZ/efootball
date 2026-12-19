@@ -1,4 +1,5 @@
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -226,29 +227,30 @@ class ReleaseDateTest(unittest.TestCase):
 
 
 class PruneTest(unittest.TestCase):
-    TEXT = ("Mover, CF, 95.00, False, Highlight, [CF], []\n"
-            "Mover, SS, 99.00, False, Epic, [SS], []\n"
-            "Stayer, CF, 94.00, True, Highlight, [CF], []\n"
-            "\n"
-            "Mover, AMF, 75.00, False, Standard, [AMF], []\n")
+    TEXT = ("name, position, rating, recent, card, proficient, semiproficient\n"
+            "Mover, CF, 95.00, false, Highlight, CF,\n"
+            "Stayer, CF, 94.00, true, Highlight, CF,\n"
+            "Mover, SS, 99.00, false, Epic, SS,\n"
+            "Mover, AMF, 75.00, false, Standard, AMF,\n")
 
     def run_prune(self, results, **kwargs):
         with tempfile.TemporaryDirectory() as folder:
-            path, report = Path(folder) / "x_players.txt", Path(folder) / "report"
+            path, report = Path(folder) / "x.csv", Path(folder) / "report"
             path.write_text(self.TEXT, encoding="utf-8")
-            rows = [{"line": 1, "name": "Mover", "pos": "CF", "rating": 95.0},
+            rows = [{"line": 2, "name": "Mover", "pos": "CF", "rating": 95.0},
                     {"line": 3, "name": "Stayer", "pos": "CF", "rating": 94.0}]
             out = []
-            with mock.patch.object(pm, "resolve_players_file", return_value=str(path)), \
+            with mock.patch.object(pm, "players_path", return_value=path), \
+                    mock.patch.dict(os.environ, {"EFOOTBALL_WORKFLOW_REPORT": str(report)}), \
                     mock.patch.object(pm, "highlight_rows", return_value=rows), \
                     mock.patch.object(pm, "check", return_value=[(r, *v) for r, v in zip(rows, results)]):
-                pm.prune_country("x", report=str(report), out=out.append, **kwargs)
+                pm.prune_country("x", out=out.append, **kwargs)
             shown = report.read_text(encoding="utf-8") if report.exists() else ""
             return path.read_text(encoding="utf-8"), shown, "\n".join(out)
 
     def test_only_the_highlight_row_is_removed(self):
         text, shown, _out = self.run_prune([("remove", "moved"), ("keep", "")])
-        self.assertEqual(text, "".join(self.TEXT.splitlines(keepends=True)[1:]))
+        self.assertEqual(text, self.TEXT.replace("Mover, CF, 95.00, false, Highlight, CF,\n", ""))
         self.assertIn("Mover (CF 95.00): moved", shown)
 
     def test_dry_run_and_undecided_rows_change_nothing(self):

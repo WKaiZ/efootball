@@ -1,0 +1,39 @@
+name, position, rating, recent, card, proficient, semiproficient
+Ionuț Radu, GK, 92.89, false, Highlight, GK,
+Louis Munteanu, CF, 73.22, false, Standard, CF, SS
+Denis Drăguș, CF, 72.30, false, Standard, CF SS LWF LMF, AMF RWF RMF
+Daniel Bîrligea, CF, 70.92, true, Standard, CF, SS
+Florinel Coman, LWF, 72.82, true, Standard, LWF, CF RWF LMF RMF
+Ianis Stoica, LWF, 70.27, false, Standard, LWF RWF LMF RMF, SS AMF
+Florin Tănase, LWF, 70.24, false, Standard, LWF AMF, CF SS LMF CMF
+Valentin Mihăilă, LWF, 70.24, false, Standard, LWF LMF, RWF AMF RMF
+Enes Sali, LWF, 69.96, false, Standard, LWF LMF, RWF AMF RMF
+Dennis Man, RWF, 75.21, true, Standard, RWF RMF SS, CF AMF LMF LWF
+Olimpiu Moruțan, RWF, 71.59, true, Standard, RWF AMF, SS RMF CMF DMF
+Nicolae Stanciu, AMF, 74.43, false, Standard, AMF CMF, SS DMF
+Alexandru Maxim, AMF, 74.20, false, Standard, AMF CMF LWF LMF, CF SS RWF RMF
+Ianis Hagi, AMF, 73.32, true, Standard, AMF RWF RMF, LWF LMF SS CMF
+Darius Olaru, AMF, 70.34, false, Standard, AMF CMF, SS DMF
+Rareș Ilie, AMF, 70.30, true, Standard, AMF LWF, SS LMF RMF CMF
+Răzvan Marin, DMF, 73.91, true, Standard, CMF DMF, AMF
+Daniel Boloca, DMF, 73.22, false, Standard, CMF DMF, LMF AMF
+Marius Marin, DMF, 72.92, false, Standard, DMF CMF, AMF RMF
+Adrian Șut, DMF, 71.14, false, Standard, DMF CMF,
+Radu Drăgușin, CB, 74.26, true, Standard, CB,
+Andrei Burcă, CB, 71.85, false, Standard, CB, DMF RB
+Virgil Ghiță, CB, 70.77, true, Standard, CB,
+Adrian Rus, CB, 70.52, false, Standard, CB RB, DMF
+Mihai Popescu, CB, 70.10, false, Standard, CB,
+Matei Ilie, CB, 69.59, true, Standard, CB,
+Lisav Eissat, CB, 68.60, true, Standard, CB LB,
+Nicușor Bancu, LB, 72.70, true, Standard, LMF LB, LWF AMF
+Alexandru Chipciu, LB, 71.40, false, Standard, LB RMF RB, LMF
+Andrei Borza, LB, 70.19, false, Standard, LB, LMF
+Kevin Ciubotaru, LB, 65.16, false, Standard, LB LMF,
+Andrei Rațiu, RB, 76.33, true, Standard, RB, RMF CMF
+Cristian Manea, RB, 72.85, false, Standard, CB RB, RMF LB
+Deian Sorescu, RB, 71.47, false, Standard, RB RWF RMF, LWF LMF
+Andrei Coubiș, RB, 68.05, true, Standard, RB, RMF CB
+Tony Strata, RB, 65.87, true, Standard, RB LB, LMF RMF
+Ștefan Târnovanu, GK, 71.63, true, Standard, GK,
+Horațiu Moldovan, GK, 71.50, false, Standard, GK,

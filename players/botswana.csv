@@ -1,0 +1,26 @@
+name, position, rating, recent, card, proficient, semiproficient
+Tumisang Orebonye, CF, 68.51, true, Standard, CF, LWF SS RWF LMF
+Omaatla Kebatho, CF, 64.23, false, Standard, CF, SS
+Thabo Maponda, CF, 63.36, true, Standard, CF, SS
+Kabelo Seakanyeng, LWF, 67.15, false, Standard, LWF LMF CF, RWF RMF SS AMF
+Thero Setsile, LWF, 65.21, true, Standard, LWF RWF LMF RMF, AMF
+Segolame Boy, RWF, 65.04, false, Standard, RWF RMF CMF, LWF LMF AMF DMF
+Thabang Sesinyi, RWF, 64.62, false, Standard, RWF CF, LWF SS LMF RMF
+Gilbert Baruti, AMF, 65.10, true, Standard, AMF CMF, SS DMF
+Thatayaone Kgamanyane, AMF, 64.44, false, Standard, AMF LWF, SS LMF CMF DMF
+Godiraone Modingwane, AMF, 63.62, true, Standard, AMF CMF, SS RWF RMF DMF
+Olebogeng Ramotse, CMF, 64.71, true, Standard, CMF DMF, AMF RWF RMF
+Mothusi Cooper, CMF, 61.24, false, Standard, CMF DMF, AMF
+Gape Edwin Mohutsiwa, DMF, 65.64, true, Standard, CMF DMF, AMF
+Lebogang Ditsile, DMF, 64.64, true, Standard, DMF CB, CMF
+Thatayaone Ditlhokwe, CB, 69.39, false, Standard, CB, LB
+Mosha Gaolaolwe, CB, 66.42, false, Standard, CB, DMF RB
+Tebogo Kopelang, CB, 65.36, true, Standard, CB,
+Thabo Leinanyane, CB, 63.80, false, Standard, CB RB,
+Mothusi Johnson, LB, 65.55, false, Standard, LB CB, LMF
+Chicco Molefe, LB, 62.64, true, Standard, LB, LMF
+Alford Velaphi, RB, 65.87, true, Standard, CB RB, RMF
+Botsile Sakana, RB, 63.70, true, Standard, RB CB, RMF
+Goitseone Phoko, GK, 65.69, true, Standard, GK,
+Keoagile Kgosipula, GK, 64.65, false, Standard, GK,
+Kabelo Dambe, GK, 63.63, false, Standard, GK,

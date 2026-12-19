@@ -1,0 +1,28 @@
+name, position, rating, recent, card, proficient, semiproficient
+Álex Valera, CF, 71.89, false, Standard, CF, SS
+Paolo Guerrero, CF, 71.69, false, Standard, CF SS,
+Luis Ramos, CF, 70.30, false, Standard, CF, SS
+Bryan Reyna, LWF, 71.35, false, Standard, LWF LMF SS, CF AMF RWF
+Joao Grimaldo, LWF, 70.11, false, Standard, LWF SS RWF RMF, CF LMF AMF
+Bassco Soyer, LWF, 65.11, true, Standard, LWF, LMF AMF
+Kevin Quevedo, RWF, 71.01, false, Standard, RWF LMF, LWF CF SS AMF RMF
+Piero Quispe, AMF, 71.49, false, Standard, AMF CMF, LMF DMF RMF SS
+Edison Flores, AMF, 71.49, false, Standard, CF SS AMF LMF, LWF CMF RMF
+Kenji Cabrera, LMF, 70.92, false, Standard, LMF LWF AMF, RWF RMF CMF
+Andy Polo, RMF, 73.18, false, Standard, RWF RMF, LWF LMF SS AMF CMF
+André Carrillo, CMF, 73.10, false, Standard, CMF RWF RMF, LWF LMF CF SS AMF DMF
+Sergio Peña, CMF, 71.65, false, Standard, LMF AMF CMF DMF RMF, SS
+Yoshimar Yotún, CMF, 71.51, false, Standard, CMF LMF, AMF DMF LB
+Renato Tapia, DMF, 74.29, false, Standard, CMF DMF, AMF CB
+Wilder Cartagena, DMF, 71.75, false, Standard, CMF DMF, CB
+Luis Abram, CB, 73.12, false, Standard, LB CB, DMF
+Carlos Zambrano, CB, 72.69, false, Standard, DMF CB RB,
+Miguel Araujo, CB, 71.56, false, Standard, CB,
+Erick Noriega, CB, 70.35, false, Standard, CB, DMF
+Renzo Garcés, CB, 70.32, false, Standard, CB,
+Marcos López, LB, 72.12, false, Standard, LMF LB, LWF
+Luis Advíncula, RB, 74.38, false, Standard, LWF LMF SS AMF RWF RMF RB, CMF LB
+Oliver Sonne, RB, 69.85, false, Standard, RB RMF, DMF LB CB
+Pedro Gallese, GK, 74.44, false, Standard, GK,
+Diego Enríquez, GK, 71.10, true, Standard, GK,
+Carlos Cáceda, GK, 71.08, false, Standard, GK,

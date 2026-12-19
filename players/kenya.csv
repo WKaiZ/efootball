@@ -1,0 +1,29 @@
+name, position, rating, recent, card, proficient, semiproficient
+Michael Olunga, CF, 75.29, true, Standard, CF, SS
+Jonah Ayunga, CF, 69.46, false, Standard, CF, LWF SS RWF
+John Avire, CF, 68.02, false, Standard, CF, LWF SS RWF
+Eric Omondi, LWF, 70.98, false, Standard, LWF LMF CF RWF RMF, SS
+Job Ochieng, LWF, 68.91, true, Standard, LWF CF LMF, SS
+Boniface Muchiri, LWF, 64.94, false, Standard, RWF LWF, LMF RMF
+Kenneth Muguna, AMF, 69.20, false, Standard, AMF CMF, SS
+Erick Otieno, LMF, 72.17, true, Standard, LMF LWF LB,
+Timothy Ouma, CMF, 68.89, false, Standard, CMF, AMF DMF
+Richard Odada, CMF, 67.44, false, Standard, CMF DMF, AMF
+Austin Odhiambo, CMF, 67.35, false, Standard, CMF AMF DMF, SS
+Duke Abuya, CMF, 66.62, false, Standard, CMF DMF, AMF
+Teddy Akumu, DMF, 71.10, false, Standard, DMF, CMF CB
+Amos Nondi, DMF, 69.54, false, Standard, DMF CB, CMF RB
+Joseph Okumu, CB, 72.58, false, Standard, CB,
+Zak Vyner, CB, 72.51, true, Standard, CB, RB
+Daniel Anyembe, CB, 70.37, false, Standard, CB RB, LB
+Brian Onyango, CB, 69.72, false, Standard, CB,
+Collins Sichenje, CB, 69.65, false, Standard, CB,
+Johnstone Omurwa, CB, 67.58, false, Standard, CB,
+Ismael Athuman, CB, 67.57, false, Standard, CB, CMF DMF RB
+Abud Omar, LB, 70.50, true, Standard, LB, LMF
+Manzur Okwaro, LB, 64.88, false, Standard, LB CB, LMF CMF DMF
+Ronney Onyango, RB, 67.81, true, Standard, RWF RMF RB,
+Daniel Sakari, RB, 64.87, false, Standard, RB, RMF
+Patrick Matasi, GK, 69.70, false, Standard, GK,
+Bryne Odhiambo, GK, 68.12, true, Standard, GK,
+Ian Otieno, GK, 67.20, false, Standard, GK,

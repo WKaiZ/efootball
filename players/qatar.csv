@@ -1,0 +1,31 @@
+name, position, rating, recent, card, proficient, semiproficient
+Ahmed Alaaeldin, CF, 69.71, true, Standard, CF SS LWF LMF LB RWF, RMF
+Yusuf Abdurisag, CF, 69.68, true, Standard, LWF CF RWF, SS LMF RMF
+Ahmed Al-Ganehi, CF, 68.59, true, Standard, CF LWF SS RWF, LMF AMF RMF
+Akram Afif, LWF, 74.98, true, Standard, LWF CF SS, LMF AMF RMF RWF
+Hashim Ali, RWF, 69.46, true, Standard, RWF, LWF LMF LB RMF RB
+Hassan Al-Haydos, AMF, 72.35, true, Standard, LWF CF SS RWF RMF RB LMF AMF, CMF
+Ali Asad, AMF, 71.13, false, Standard, AMF CMF, LMF DMF RMF RWF RB SS
+Mohamed Manai, AMF, 68.37, true, Standard, AMF CMF, SS DMF
+Mustafa Mashaal, AMF, 67.39, false, Standard, AMF SS CMF, CF DMF
+Ibrahim Al-Hassan, AMF, 63.86, true, Standard, AMF, LWF SS RWF CMF
+Amro Surag, RMF, 68.85, false, Standard, RMF RB, RWF LMF
+Khalid Ali Sabah, RMF, 67.88, false, Standard, RMF RWF AMF, SS CMF
+Abdullah Al-Ahrak, CMF, 70.28, false, Standard, AMF CMF, DMF
+Jassem Gaber, DMF, 69.82, true, Standard, DMF CMF CB RB,
+Boualem Khoukhi, CB, 72.44, true, Standard, DMF CB RWF, LWF AMF CMF RMF
+Tarek Salman, CB, 70.77, true, Standard, CB DMF, CMF RB
+Youssef Ayman, CB, 70.39, true, Standard, CB, DMF
+Dame Traoré, CB, 70.26, false, Standard, CB, LB
+Homam Al-Amin, LB, 70.74, true, Standard, LB, LMF
+Mohammed Waad, LB, 68.76, false, Standard, LB CMF, LMF AMF DMF
+Hazem Ahmed, LB, 68.08, false, Standard, LB LWF CF LMF RMF, SS
+Pedro Miguel, RB, 72.38, false, Standard, CB RB, DMF RMF
+Musab Khoder, RB, 69.52, false, Standard, RB RMF, RWF LB
+Ayoub Al-Oui, RB, 69.29, true, Standard, RB CMF DMF CB, AMF RMF
+Abdullah Yousef, RB, 68.66, false, Standard, RB CB, RMF LB
+Meshaal Barsham, GK, 71.78, true, Standard, GK,
+Mahmoud Abunada, GK, 70.19, true, Standard, GK,
+Khalifa N'Diaye, GK, 69.10, false, Standard, GK,
+Saad Al-Sheeb, GK, 67.67, false, Standard, GK,
+Saoud Al-Khater, GK, 61.56, false, Standard, GK,

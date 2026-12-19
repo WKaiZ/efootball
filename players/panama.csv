@@ -1,0 +1,35 @@
+name, position, rating, recent, card, proficient, semiproficient
+Cecilio Waterman, CF, 71.32, false, Standard, CF RWF, SS RMF
+Azarías Londoño, CF, 70.93, false, Standard, CF RWF, RMF SS
+Tomás Rodríguez, CF, 70.03, false, Standard, CF SS LWF, LMF
+José Fajardo, CF, 69.64, false, Standard, CF, SS
+Mijahir Jiménez, CF, 67.05, false, Standard, CF, SS
+Kadir Barría, CF, 66.65, false, Standard, CF, SS
+Josué Vergara, CF, 65.18, false, Standard, CF, SS
+Ismael Díaz, LWF, 73.17, false, Standard, LWF SS, CF AMF LMF
+José Luis Rodríguez, LWF, 72.28, false, Standard, LWF RWF RMF, SS AMF CMF LMF
+Rafael Mosquera, LWF, 67.33, true, Standard, LWF LMF, CF RWF RMF
+Janpol Morales, LWF, 65.43, false, Standard, LWF LMF, RWF
+César Yanis, RWF, 70.56, false, Standard, RWF RMF AMF LMF, LWF CMF
+Alberto Quintero, RWF, 70.15, false, Standard, LWF LMF RWF RMF SS, CF AMF CMF
+Yoel Bárcenas, AMF, 71.42, false, Standard, RWF RMF LWF LMF CMF AMF, SS
+Adalberto Carrasquilla, CMF, 73.35, false, Standard, CMF RMF, AMF DMF
+Cristian Martínez, CMF, 69.27, false, Standard, CMF RMF, RWF AMF DMF
+Edward Cedeño, CMF, 65.86, false, Standard, CMF, AMF DMF
+Aníbal Godoy, DMF, 72.82, false, Standard, CMF DMF,
+Carlos Harvey, DMF, 70.71, true, Standard, DMF, CMF CB
+Andrés Andrade, CB, 73.51, false, Standard, CB, LB
+Jiovany Ramos, CB, 70.84, false, Standard, CB,
+José Córdoba, CB, 70.15, false, Standard, CB,
+Fidel Escobar, CB, 69.59, false, Standard, CB DMF, CMF
+Roderick Miller, CB, 68.41, false, Standard, CB, LB RB
+Edgardo Fariña, CB, 68.04, false, Standard, CB,
+Omar Valencia, LB, 71.04, false, Standard, LB, LMF
+Jorge Gutiérrez, LB, 69.66, false, Standard, LB, LMF
+Éric Davis, LB, 67.33, false, Standard, LB LMF,
+Amir Murillo, RB, 74.19, false, Standard, RMF RB CB, LMF LB
+César Blackman, RB, 69.30, false, Standard, RB RMF, RWF LB LMF
+Orlando Mosquera, GK, 69.85, false, Standard, GK,
+Luis Mejía, GK, 69.41, false, Standard, GK,
+César Samudio, GK, 67.22, false, Standard, GK,
+JD Gunn, GK, 65.79, false, Standard, GK,

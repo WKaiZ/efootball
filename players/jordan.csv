@@ -1,0 +1,35 @@
+name, position, rating, recent, card, proficient, semiproficient
+Ibrahim Sabra, CF, 66.59, false, Standard, CF, SS
+Reziq Bani Hani, CF, 65.48, false, Standard, CF, SS
+Mahmoud Al-Mardi, LWF, 71.15, true, Standard, LWF LMF AMF, SS CMF RWF RMF LB CF
+Aref Al-Haj, LWF, 70.02, false, Standard, LWF LMF RWF RMF, CF SS
+Ahmed Ersan, LWF, 68.23, false, Standard, LWF LMF CMF, AMF RMF
+Amin Al-Shanaineh, LWF, 65.39, false, Standard, LWF CMF, LMF AMF DMF
+Mohammad Abu Zrayq, RWF, 66.89, true, Standard, RWF RMF, LWF SS
+Anas Al-Awadat, RWF, 65.57, false, Standard, RWF LWF, RMF
+Yousef Qashi, AMF, 66.94, true, Standard, AMF CMF, SS DMF RWF
+Ahmed Israiwah, AMF, 66.10, false, Standard, AMF, CF SS CMF RWF
+Mousa Al-Tamari, RMF, 74.23, true, Standard, RWF RMF, CF SS AMF LWF LMF
+Ahmad Tha'er, RMF, 67.01, false, Standard, RMF LWF RWF LMF, CF SS AMF CMF RB
+Noor Al-Rawabdeh, CMF, 70.73, true, Standard, CMF DMF, AMF
+Mahmoud Shawkat, CMF, 68.45, false, Standard, CMF DMF, AMF
+Ahmad Al-Salman, CMF, 67.75, false, Standard, CMF AMF DMF,
+Nizar Al-Rashdan, DMF, 69.67, true, Standard, CMF DMF, AMF
+Fadel Haikal, DMF, 64.19, false, Standard, DMF CMF, AMF
+Yazan Al-Arab, CB, 71.24, true, Standard, CB,
+Husam Abu Dahab, CB, 70.68, false, Standard, CB, LB
+Saleem Obaid, CB, 70.32, false, Standard, CB LB,
+Yousef Abu Al-Jazar, CB, 69.36, false, Standard, CB DMF CMF RB, RMF
+Abdallah Nasib, CB, 68.95, true, Standard, CB, RB
+Mohannad Khairullah, CB, 68.56, false, Standard, CB,
+Saed Al-Rousan, CB, 65.69, false, Standard, CB, DMF
+Ali Hajabi, LB, 65.35, false, Standard, LB CB, LMF
+Ehsan Haddad, RB, 68.69, false, Standard, DMF CB RB, RMF
+Anas Badawi, RB, 67.30, true, Standard, RB, RMF
+Ahmad Assaf, RB, 62.61, true, Standard, RB RMF, RWF LB CB
+Yazeed Abulaila, GK, 69.04, false, Standard, GK,
+Noor Bane Ataya, GK, 67.46, false, Standard, GK,
+Mahmoud Al-Kawamleh, GK, 65.49, false, Standard, GK,
+Abdallah Al-Fakhouri, GK, 65.41, true, Standard, GK,
+Murad Al-Faluji, GK, 64.50, true, Standard, GK,
+Abdel Rahman Al-Talalga, GK, 61.62, false, Standard, GK,

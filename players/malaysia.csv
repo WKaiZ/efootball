@@ -1,0 +1,41 @@
+name, position, rating, recent, card, proficient, semiproficient
+Fergus Tierney, CF, 95.37, false, Showtime, CF LWF, SS RWF
+Bérgson, CF, 95.16, false, BigTime, CF, LWF RWF SS
+Safee Sali, CF, 92.35, false, Epic, CF, SS
+João Figueiredo, CF, 73.32, false, Standard, CF LWF LMF, SS RWF AMF RMF
+Rodrigo Holgado, CF, 73.01, false, Standard, CF, SS
+Romel Morales, CF, 71.44, false, Standard, CF, LWF SS LMF AMF CMF
+Imanol Machuca, LWF, 73.20, false, Standard, LWF RWF RMF, SS AMF LMF
+Ramadhan Saifullah, LWF, 69.75, false, Standard, LWF RWF LMF, CF SS RMF
+Akhyar Rashid, LWF, 69.37, false, Standard, LWF LMF, CF RWF RMF
+Manuel Hidalgo, RWF, 69.29, false, Standard, RWF RMF, LWF LMF
+Mohamadou Sumareh, RWF, 68.22, false, Standard, RWF RMF, LWF LMF
+Safawi Rasid, RWF, 66.60, false, Standard, RWF RMF, LWF CF LMF CMF
+Haqimi Azim, RWF, 65.27, false, Standard, RWF CF, SS RMF
+Endrick, AMF, 69.89, false, Standard, AMF CMF, SS
+Syahir Bashah, AMF, 66.47, false, Standard, AMF LWF RWF LMF RMF CMF, SS DMF
+Aliff Izwan, AMF, 66.43, false, Standard, AMF LWF LMF CMF, SS RWF RMF
+Arif Aiman, RMF, 71.08, false, Standard, RMF RWF, LWF CF LMF
+Stuart Wilkin, CMF, 71.10, false, Standard, CMF, DMF AMF LMF RMF
+Afiq Fazail, CMF, 70.68, false, Standard, CMF DMF, LMF AMF
+Hong Wan, DMF, 70.17, false, Standard, CMF DMF,
+Syamer Kutty, DMF, 69.44, false, Standard, CMF DMF, AMF CB
+Ibrahim Manusi, DMF, 66.40, false, Standard, DMF CB, CMF
+Facundo Garcés, CB, 73.28, false, Standard, CB,
+Jon Irazábal, CB, 71.85, false, Standard, CB, LB
+Harith Haiqal, CB, 69.34, false, Standard, CB,
+Shahrul Saad, CB, 69.26, false, Standard, CB, RB
+Feroz Baharudin, CB, 68.33, false, Standard, CB, LB RB
+Junior Eldstal, CB, 67.93, false, Standard, CB,
+Sharul Nazeem, CB, 67.53, false, Standard, CB,
+Brad Tapp, CB, 67.10, false, Standard, CB CMF DMF,
+Ubaidullah Shamsul, CB, 67.04, false, Standard, CB LB, LMF
+La'Vere Corbin-Ong, LB, 70.16, false, Standard, LB LMF, CB
+Fazly Mazlan, LB, 66.43, false, Standard, LB, LMF
+Daniel Ting, LB, 65.95, false, Standard, LB LMF,
+Declan Lambert, LB, 65.76, false, Standard, LB RB, LMF RMF
+Adib Ra'op, LB, 65.43, false, Standard, LB, LWF LMF
+Dion Cools, RB, 71.38, false, Standard, RB CB RMF, RWF LB
+Matthew Davies, RB, 71.35, false, Standard, CB RB, RMF
+Syihan Hazmi, GK, 70.82, false, Standard, GK,
+Kalamullah Al-Hafiz, GK, 70.75, false, Standard, GK,

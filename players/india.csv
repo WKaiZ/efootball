@@ -1,0 +1,34 @@
+name, position, rating, recent, card, proficient, semiproficient
+Rahim Ali, CF, 65.49, false, Standard, CF, LWF SS
+David Lalhlansanga, CF, 63.80, false, Standard, CF, SS
+Edmund Lalrindika, CF, 63.22, false, Standard, CF, SS RWF
+Brandon Fernandes, LWF, 68.91, false, Standard, LWF LMF AMF, SS CMF DMF
+Sahal Abdul Samad, LWF, 67.52, false, Standard, LWF RWF AMF, SS LMF RMF CMF
+Bipin Singh, LWF, 67.24, false, Standard, LWF LMF, LB
+Lallianzuala Chhangte, RWF, 70.24, false, Standard, LWF RWF, LMF AMF RMF
+Udanta Singh, RWF, 68.17, false, Standard, RWF, RMF
+Manvir Singh, RWF, 67.15, false, Standard, RWF CF RMF, SS RB
+Raynier Fernandes, AMF, 66.26, false, Standard, AMF CMF, SS DMF
+Ashique Kuruniyan, LMF, 68.19, false, Standard, LMF LWF LB, RMF
+Liston Colaco, LMF, 67.23, false, Standard, LMF RMF, LWF CF SS RWF AMF LB
+Suresh Singh, CMF, 66.66, false, Standard, CMF DMF, AMF
+Jeakson Singh, DMF, 68.55, false, Standard, CMF DMF,
+Apuia, DMF, 66.71, false, Standard, DMF CMF, AMF
+Rohit Kumar, DMF, 65.07, false, Standard, DMF CMF, AMF
+Anwar Ali, CB, 69.43, false, Standard, CB,
+Sandesh Jhingan, CB, 69.11, false, Standard, CB RB,
+Chinglensana Singh, CB, 66.88, false, Standard, CB,
+Valpuia, CB, 66.57, false, Standard, CB, RB
+Narender Gahlot, CB, 62.91, false, Standard, CB, LB RB
+Lalchungnunga, CB, 61.80, false, Standard, CB, RB
+Naorem Roshan Singh, LB, 68.46, false, Standard, LB, LMF
+Subhasish Bose, LB, 68.13, false, Standard, LB, LMF CB
+Jay Gupta, LB, 65.98, false, Standard, LB, LMF CB
+Akash Mishra, LB, 65.86, false, Standard, LB, LMF
+Sandip Mandi, LB, 65.77, false, Standard, LB, LMF CB
+Nikhil Poojary, RB, 68.61, false, Standard, RB, RMF
+Rahul Bheke, RB, 67.75, false, Standard, RB CB, RMF
+Gurpreet Singh Sandhu, GK, 69.65, false, Standard, GK,
+Vishal Kaith, GK, 67.88, false, Standard, GK,
+Amrinder Singh, GK, 67.88, false, Standard, GK,
+Prabhsukhan Singh Gill, GK, 67.85, false, Standard, GK,

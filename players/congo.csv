@@ -1,0 +1,15 @@
+name, position, rating, recent, card, proficient, semiproficient
+Mons Bassouamina, CF, 70.87, true, Standard, CF RWF, SS AMF LWF LMF RMF
+Silvere Ganvoula, CF, 70.62, false, Standard, CF, LWF SS RWF
+Christopher Ibayi, CF, 68.98, false, Standard, CF, SS
+Déo Bassinga, CF, 67.33, false, Standard, CF, LWF SS RWF
+Merveil Ndockyt, RWF, 68.49, true, Standard, RWF RMF AMF LWF LMF, CMF SS
+Gaius Makouta, CMF, 71.54, true, Standard, CMF, SS AMF DMF
+Antoine Makoumbou, DMF, 73.31, true, Standard, CMF DMF,
+Chandrel Massanga, DMF, 66.83, true, Standard, DMF CMF, AMF
+Digne Kaelas Pounga, DMF, 63.93, false, Standard, DMF CMF,
+Christ Makosso, CB, 68.87, true, Standard, CB,
+Bradley Mazikou, LB, 70.23, true, Standard, LB, LMF CMF DMF
+Morgan Poaty, LB, 68.46, true, Standard, LB LMF, RMF RB
+Yhoan Andzouana, RB, 70.25, true, Standard, RB RMF RWF LWF LMF LB,
+Melvin Zinga, GK, 67.63, true, Standard, GK,

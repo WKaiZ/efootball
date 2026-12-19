@@ -1,0 +1,44 @@
+name, position, rating, recent, card, proficient, semiproficient
+Raúl Jiménez, CF, 93.90, false, Highlight, CF, SS
+Rafa Márquez, CB, 96.20, false, Epic, CB DMF, CMF
+Julián Quiñones, CF, 79.01, true, Standard, CF LWF, SS RWF LMF
+German Berterame, CF, 76.29, false, Standard, CF SS RWF RMF, AMF
+Henry Martin, CF, 75.14, false, Standard, CF SS,
+Santiago Gimenez, CF, 74.85, true, Standard, CF, SS
+Ángel Sepúlveda, CF, 73.33, false, Standard, CF RWF RMF, SS AMF
+Rogelio Funes Mori, CF, 72.30, false, Standard, CF, LWF SS
+Hirving Lozano, LWF, 73.22, false, Standard, LWF LMF RWF RMF, CF SS
+Roberto Alvarado, RWF, 75.06, true, Standard, RWF RMF AMF CMF LWF LMF, CF SS
+Hugo Camberos, RWF, 69.41, false, Standard, LWF RWF, CF SS LMF RMF
+Jordán Carrillo, AMF, 72.26, false, Standard, LWF LMF AMF CMF, SS RWF
+Alexis Gutiérrez, AMF, 71.57, false, Standard, AMF CMF, LWF LMF LB SS DMF
+Efraín Álvarez, AMF, 70.28, false, Standard, LWF LMF RWF RMF AMF, CF SS CMF
+Santiago Sandoval, AMF, 67.52, true, Standard, AMF CMF, SS RWF
+Isaías Violante, LMF, 71.19, false, Standard, LMF LWF RWF, RMF LB RB
+Erick Sanchez, CMF, 74.67, false, Standard, CMF AMF DMF, CF SS
+Álvaro Fidalgo, CMF, 74.21, true, Standard, CMF AMF, SS DMF
+Brian Gutiérrez, CMF, 73.79, false, Standard, LMF AMF CMF, LWF SS DMF RMF
+Obed Vargas, CMF, 73.38, true, Standard, CMF, AMF DMF RMF
+Héctor Herrera, CMF, 72.63, false, Standard, CMF, AMF DMF
+Omar Govea, CMF, 72.37, false, Standard, CMF DMF AMF, SS RMF
+Edson Álvarez, DMF, 76.14, false, Standard, CMF DMF CB,
+Luis Romo, DMF, 75.17, false, Standard, DMF CMF CB, AMF
+Alan Cervantes, DMF, 73.31, false, Standard, DMF CMF, CB
+Jonathan González, DMF, 69.98, false, Standard, CMF DMF, AMF
+Israel Reyes, CB, 74.18, true, Standard, DMF CB RB, CMF
+Diego Campillo, CB, 73.58, true, Standard, DMF CB, CMF
+Johan Vasquez, CB, 73.36, true, Standard, CB, LB
+Ramón Juárez, CB, 72.52, false, Standard, CB,
+Luis Gabriel Rey, CB, 67.89, false, Standard, CB, DMF
+Bryan González, LB, 71.51, false, Standard, LWF LMF LB, RMF
+Mateo Chávez, LB, 71.40, true, Standard, LB AMF, LMF CMF SS
+Julián Araujo, RB, 73.19, false, Standard, RMF RB,
+Kevin Álvarez, RB, 73.01, true, Standard, RB, RMF LB
+Rodrigo Huescas, RB, 72.26, true, Standard, RMF RB, RWF
+Emilio Lara, RB, 71.09, false, Standard, CB RB, RMF
+Dagoberto Espinoza, RB, 70.60, false, Standard, RB RMF CMF, AMF DMF LB
+Luis Malagón, GK, 75.55, false, Standard, GK,
+Raúl Rangel, GK, 73.85, true, Standard, GK,
+Rodolfo Cota, GK, 72.54, false, Standard, GK,
+Fernando Tapia, GK, 71.55, false, Standard, GK,
+Álex Padilla, GK, 71.10, true, Standard, GK,

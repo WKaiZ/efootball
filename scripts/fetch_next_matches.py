@@ -14,6 +14,8 @@ for path in (ROOT, ROOT / "scripts"):
 
 import cachedb
 
+from common import playerfile
+from common.nations import players_path, select
 from jersey_fetch import espn, lineup
 from jersey_fetch.constants import ESPN_TEAM_ID_OVERRIDES
 from jersey_fetch.espn import espn_request_json, is_womens_espn_competition, lookup_espn_team
@@ -32,13 +34,8 @@ WAKE_MARGIN = timedelta(minutes=1)
 
 
 def populated_nations():
-    found = []
-    for players_file in sorted(ROOT.glob("nations/*/*/*_players.txt")):
-        lines = players_file.read_text(encoding="utf-8").splitlines()
-        if any(line.strip() and not line.lstrip().startswith("#") and "," in line for line in lines):
-            if players_file.parent.name not in found:
-                found.append(players_file.parent.name)
-    return found
+    return [nation for nation in select([])
+            if playerfile.scan(players_path(nation).read_text(encoding="utf-8"))[0]]
 
 
 def _kickoff(raw):

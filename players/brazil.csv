@@ -1,0 +1,138 @@
+name, position, rating, recent, card, proficient, semiproficient
+Pelé, CF, 99.81, false, Epic, CF SS, AMF
+Adriano, CF, 98.68, false, Epic, CF, SS
+Romário, CF, 98.28, false, Epic, CF, SS
+João Pedro, CF, 98.24, false, Showtime, CF SS AMF, LWF LMF
+Alexandre Pato, CF, 97.70, false, Epic, CF, SS LWF RWF
+Bebeto, CF, 97.56, false, Epic, CF SS, AMF
+Raphinha, CF, 97.26, false, Showtime, RWF LWF AMF CF SS, LMF RMF
+Vinicius Junior, CF, 97.01, true, Highlight, LWF CF LMF, SS RWF
+Igor Thiago, CF, 95.90, false, Highlight, CF, SS
+Rodrygo, CF, 95.89, false, Highlight, LWF CF RWF, SS AMF LMF RMF
+Pedro, CF, 95.37, false, Showtime, CF, SS
+Matheus Cunha, CF, 95.14, false, Highlight, AMF SS CF LWF LMF, RWF RMF CMF
+Kaio Jorge, CF, 94.97, false, Highlight, CF, SS
+Yuri Alberto, CF, 94.87, false, Showtime, CF, LWF SS RWF
+Neymar, CF, 94.75, false, BigTime, LWF CF SS LMF AMF, CMF RWF RMF
+Vitor Roque, CF, 94.45, false, Showtime, CF LWF RWF SS AMF, RMF
+Igor Jesus, CF, 94.12, false, Highlight, CF, SS
+Roberto Firmino, CF, 94.03, false, Highlight, SS CF RWF, LWF AMF
+Richarlison, CF, 93.88, false, Highlight, LWF CF RWF LMF RMF, SS
+Pelé, SS, 101.49, false, Epic, CF SS, AMF
+Matheus Cunha, SS, 96.99, false, Highlight, AMF SS CF LWF LMF, RWF RMF CMF
+Neymar, SS, 95.54, false, Highlight, LWF SS AMF, CF RWF RMF CMF LMF
+Paulinho, SS, 93.99, false, Highlight, LWF CF SS RWF AMF, CMF LMF RMF
+Ronaldinho, LWF, 99.95, false, BigTime, AMF SS LWF, LMF CMF RMF RWF
+Vinicius Junior, LWF, 99.34, true, Showtime, LWF CF LMF, SS RWF
+Neymar, LWF, 99.19, false, BigTime, LWF SS LMF AMF, CF RWF
+Raphinha, LWF, 96.69, false, Highlight, RWF LWF AMF, SS CF LMF RMF
+Denilson, LWF, 95.65, false, Epic, LWF LMF,
+Rodrygo, LWF, 95.46, false, Highlight, LWF CF RWF, SS AMF LMF RMF
+Bruno Henrique, LWF, 93.03, false, Highlight, CF LWF SS RWF LMF RMF, AMF
+Raphinha, RWF, 96.99, false, Highlight, RWF LWF AMF, SS CF LMF RMF
+Sávio, RWF, 95.45, false, Highlight, LWF LMF RWF RMF, CF SS
+Luiz Henrique, RWF, 95.39, false, Highlight, LWF CF RWF, LMF SS RMF
+Estêvão, RWF, 94.39, true, Highlight, SS RWF RMF, CF LWF AMF
+Rayan, RWF, 94.04, true, Highlight, RWF, LWF CF SS RMF
+Antony, RWF, 94.00, false, Highlight, RWF RMF, SS AMF
+David Neres, RWF, 93.98, false, Highlight, LWF CF RWF RMF, SS AMF LMF
+Kaká, AMF, 99.41, false, Epic, SS AMF RWF, LWF LMF RMF CMF
+Zico, AMF, 98.94, false, Epic, AMF SS, CMF
+Ronaldinho, AMF, 98.60, false, BigTime, AMF SS LWF, LMF CMF RMF RWF
+Rivaldo, AMF, 97.67, false, Epic, LWF AMF SS, CF CMF RWF
+Raphinha, AMF, 97.23, false, Highlight, RWF LWF AMF, SS CF LMF RMF CMF
+Alex, AMF, 96.90, false, Epic, AMF SS, CF CMF LWF RWF LMF RMF
+Matheus Cunha, AMF, 96.23, false, Highlight, AMF SS CF LWF LMF, RWF RMF CMF
+Neymar, AMF, 95.20, false, Showtime, LWF SS LMF AMF CF, RWF RMF CMF
+Lucas Paquetá, AMF, 94.98, false, Highlight, AMF CMF LMF LWF, CF SS
+João Pedro, AMF, 94.91, false, Highlight, CF SS AMF LWF LMF, CMF
+Pepe, AMF, 94.19, false, Highlight, LWF RWF AMF LMF RMF RB, CF SS CMF
+Everton Ribeiro, AMF, 93.99, false, Showtime, AMF RMF RWF, LWF SS CMF
+Neymar, LMF, 99.62, false, BigTime, LWF SS LMF AMF, CF
+Roberto Carlos, LMF, 98.13, false, Epic, LMF LB, LWF
+Vinicius Junior, LMF, 97.46, true, Showtime, LWF CF LMF, SS RWF
+Raphinha, LMF, 97.40, false, Showtime, RWF LWF AMF LMF RMF, SS CF
+Zé Roberto, LMF, 97.10, false, Epic, LMF LB CMF, AMF DMF LWF DMF
+Serginho, LMF, 96.64, false, Epic, LMF LB AMF CMF, SS LWF
+Matheus Cunha, LMF, 96.14, false, Highlight, AMF SS CF LWF LMF, RWF RMF CMF
+Rodrygo, LMF, 95.16, false, Highlight, LWF CF RWF LMF, SS AMF RMF
+Samuel Lino, LMF, 94.95, false, Highlight, LMF LWF LB CF CMF, SS RWF RMF AMF DMF
+Wesley, LMF, 93.92, true, Highlight, RB LB LMF, LWF RMF
+Cafu, RMF, 97.18, false, Epic, RMF RB, RWF
+Rodrygo, RMF, 96.03, false, Highlight, LWF CF RWF RMF, SS AMF LMF
+Lucas Moura, RMF, 95.07, false, Showtime, LWF CF RWF SS RMF, AMF
+Estêvão, RMF, 95.01, true, Highlight, SS RWF RMF, CF LWF AMF
+Everton Ribeiro, RMF, 94.10, false, Highlight, AMF CMF LMF RMF RWF, LWF SS
+Antony, RMF, 93.96, false, Highlight, RWF RMF, SS AMF
+Júnior, CMF, 96.98, false, Epic, CMF DMF LB, LMF AMF RB
+Bruno Guimarães, CMF, 96.23, true, Highlight, CMF DMF, AMF
+Ederson, CMF, 94.97, false, Highlight, CMF AMF DMF, LWF
+Joelinton, CMF, 94.78, false, Showtime, CMF AMF LWF LMF, DMF RMF RWF
+Andrey Santos, CMF, 94.21, true, Highlight, CMF DMF, AMF
+Douglas Luiz, CMF, 94.12, false, Highlight, CMF DMF, AMF
+Andreas Pereira, CMF, 93.34, false, Highlight, CMF AMF, DMF RMF
+Bruno Guimarães, DMF, 98.17, true, Showtime, CMF DMF, AMF
+Casemiro, DMF, 97.38, false, Showtime, DMF CMF, CB
+Edmílson, DMF, 96.70, false, Epic, DMF CB, CMF
+Danilo Santos, DMF, 94.01, false, Highlight, DMF CMF, AMF
+Pablo Maia, DMF, 93.04, false, Highlight, CMF DMF, CB
+Allan, DMF, 93.02, false, Highlight, DMF CMF,
+Gabriel, CB, 97.96, true, BigTime, CB,
+Marquinhos, CB, 96.97, false, Showtime, CB DMF RB, CMF
+Thiago Silva, CB, 95.80, false, Showtime, CB, DMF
+Éder Militão, CB, 95.22, false, Highlight, CB RB,
+Murillo, CB, 94.98, false, Highlight, CB,
+Bremer, CB, 94.92, false, Highlight, CB,
+Léo Pereira, CB, 94.91, false, Highlight, CB,
+Fabrício Bruno, CB, 94.56, false, Highlight, CB,
+Roger Ibañez, CB, 94.31, false, Highlight, CB, LB RMF DMF
+Alexsandro, CB, 94.26, false, Highlight, CB,
+Léo Ortiz, CB, 93.99, false, Highlight, CB DMF, RB
+Murilo, CB, 93.99, false, Highlight, CB DMF, CMF
+Lucas Beraldo, CB, 93.98, false, Showtime, CB, DMF LB
+Roberto Carlos, LB, 99.93, false, Epic, LMF LB DMF, LWF
+Marcelo, LB, 97.92, false, Epic, LB LMF, LWF
+Wesley, LB, 97.39, true, Showtime, RB RMF LB LMF, LWF RWF
+Alex Sandro, LB, 94.21, false, Highlight, LB LMF CB, LWF
+Ayrton Lucas, LB, 93.98, false, Highlight, LB, LMF CMF
+Carlos Augusto, LB, 93.88, true, Highlight, LB LMF, CB
+Alex Telles, LB, 93.43, false, Highlight, LB LMF, LWF
+Cafu, RB, 98.85, false, Epic, RMF RB,
+Maicon, RB, 98.30, false, Epic, RB, RMF
+Juliano Belletti, RB, 97.04, false, Epic, RB, RMF CMF DMF
+Dodô, RB, 94.44, false, Highlight, RB, CB RMF
+Wesley, RB, 94.11, true, Highlight, RB, RMF
+Danilo, RB, 94.04, false, Highlight, RB CB LB, DMF RMF
+Vanderson, RB, 94.01, true, Highlight, RB RMF,
+Vitinho, RB, 93.98, false, Highlight, RB LB RMF RWF, LMF
+Yan Couto, RB, 93.97, false, Highlight, RB RMF, RWF
+Dida, GK, 97.90, false, Epic, GK,
+Alisson, GK, 95.99, false, Highlight, GK,
+Cássio, GK, 95.25, false, Showtime, GK,
+Bento, GK, 94.38, true, Highlight, GK,
+Gabriel Brazão, GK, 94.33, false, Showtime, GK,
+Fábio, GK, 93.98, false, Highlight, GK,
+Weverton, GK, 93.93, false, Highlight, GK,
+Rafael, GK, 91.99, false, Highlight, GK,
+Endrick, CF, 76.42, true, Standard, CF SS, LWF RWF
+Gabriel Bontempo, AMF, 72.17, true, Standard, AMF CMF RMF, DMF SS
+João Gomes, CMF, 77.74, true, Standard, CMF DMF, AMF
+Arthur Melo, CMF, 76.12, false, Standard, CMF DMF, AMF
+Martinelli, CMF, 75.44, false, Standard, CMF DMF, AMF
+Edenilson, CMF, 72.52, false, Standard, CMF AMF RMF DMF RB, RWF LMF
+Fabinho, DMF, 77.35, false, Standard, DMF CB, CMF
+André, DMF, 76.21, true, Standard, DMF CMF, CB
+Luiz Gustavo, DMF, 73.91, false, Standard, DMF CMF CB, LMF LB
+Willian Arão, DMF, 73.45, false, Standard, DMF CMF, CB
+Danilo, CB, 78.01, false, Standard, CB LB RB, RMF DMF
+Diego Carlos, CB, 76.42, false, Standard, CB,
+Lucas Veríssimo, CB, 75.98, false, Standard, CB, RB
+Juan Jesus, CB, 74.74, false, Standard, CB LB, LMF RB
+Matheus Dória, CB, 73.55, false, Standard, CB, LB
+Jair Cunha, CB, 73.50, true, Standard, CB,
+Vitor Reis, CB, 71.67, true, Standard, CB,
+Arthur Dias, CB, 66.80, true, Standard, CB, LB
+Mauro Júnior, LB, 77.37, false, Standard, LB AMF CMF DMF RB, LWF RWF LMF RMF
+Emerson Royal, RB, 75.94, false, Standard, RB RMF, LB CB
+Lucas Perri, GK, 75.19, true, Standard, GK,
+Pedro Morisco, GK, 71.79, true, Standard, GK,

@@ -1,0 +1,104 @@
+name, position, rating, recent, card, proficient, semiproficient
+Thierry Henry, CF, 100.03, false, Epic, CF LWF, SS
+Éric Cantona, CF, 99.67, false, Epic, CF SS AMF,
+Ousmane Dembélé, CF, 99.48, false, BigTime, LWF RWF LMF RMF CF, SS
+Hugo Ekitiké, CF, 99.29, false, Showtime, CF, SS RWF
+Kylian Mbappé, CF, 99.17, true, BigTime, CF LWF RWF LMF RMF, SS AMF
+Marcus Thuram, CF, 98.11, false, Showtime, CF LWF, SS RWF LMF RMF
+Antoine Griezmann, CF, 97.44, false, Showtime, LWF CF RWF AMF SS, LMF RMF
+Randal Kolo Muani, CF, 95.38, false, Highlight, CF RWF, LWF SS RMF
+Jean-Philippe Mateta, CF, 94.99, false, Highlight, CF, SS
+Olivier Giroud, CF, 94.00, false, Highlight, CF, SS
+Senny Mayulu, CF, 92.81, true, Highlight, CF SS AMF, LWF LMF CMF DMF RWF RMF
+Antoine Griezmann, SS, 97.99, false, BigTime, LWF CF RMF RWF AMF SS, LMF
+Désiré Doué, SS, 97.33, false, Showtime, SS CF LWF RWF AMF CMF LMF RMF,
+Florian Thauvin, SS, 93.97, false, Highlight, RWF CF SS LWF RMF, AMF LMF
+Franck Ribéry, LWF, 100.43, false, Epic, LWF SS RWF AMF LMF, CMF
+Désiré Doué, LWF, 95.99, false, Highlight, LWF RWF AMF LMF, CF SS CMF RMF
+Lucas Da Cunha, LWF, 93.32, true, Highlight, LWF RWF RMF AMF, SS CMF LMF
+Ousmane Dembélé, RWF, 99.92, false, Showtime, LWF RWF LMF RMF CF, SS AMF
+Désiré Doué, RWF, 99.22, false, Showtime, RWF AMF CF SS LWF, LMF RMF CMF
+Michael Olise, RWF, 97.00, true, Highlight, RWF RMF AMF, SS CMF
+Florian Thauvin, RWF, 94.99, false, Highlight, RWF CF SS LWF RMF, AMF LMF
+Michel Platini, AMF, 99.09, false, Epic, AMF SS, CMF
+Michael Olise, AMF, 98.26, true, Showtime, AMF RMF RWF, SS CMF
+Eduardo Camavinga, AMF, 95.33, true, Highlight, LB AMF CMF DMF, SS LMF
+Rayan Cherki, AMF, 95.18, true, Highlight, AMF RWF SS RMF, LWF CF CMF
+Florian Thauvin, AMF, 93.81, false, Highlight, RWF CF SS LWF RMF AMF, CMF LMF
+Franck Ribéry, AMF, 93.24, false, Epic, LWF RWF AMF, SS LMF RMF CMF
+Franck Ribéry, LMF, 99.90, false, Epic, LWF RWF AMF SS LMF, CMF
+Robert Pirès, LMF, 96.89, false, Epic, LWF LMF, RWF RMF
+Michael Olise, RMF, 98.71, true, Showtime, AMF CMF LWF RMF RWF, SS LMF
+Christian Karembeu, RMF, 96.12, false, Epic, RMF CMF DMF RB, RWF
+Maghnes Akliouche, RMF, 95.45, false, Highlight, RMF RWF AMF, SS CMF
+Andy Diouf, RMF, 94.00, true, Highlight, RMF CMF, LWF RWF SS AMF DMF LMF RB
+Emmanuel Petit, CMF, 98.39, false, Epic, CMF DMF, LMF AMF LB
+Warren Zaïre-Emery, CMF, 96.13, true, Highlight, CMF DMF, RMF RB AMF
+Youssouf Fofana, CMF, 95.17, false, Highlight, CMF DMF, AMF RMF
+Eduardo Camavinga, CMF, 95.07, true, Highlight, LB CMF DMF, AMF LMF
+Adrien Rabiot, CMF, 95.00, true, Highlight, CMF DMF, AMF LMF SS
+Mattéo Guendouzi, CMF, 94.98, false, Highlight, CMF DMF, LMF RMF AMF SS RWF
+Khéphren Thuram, CMF, 94.23, false, Highlight, CMF DMF, AMF LMF LWF
+Manu Koné, CMF, 93.99, false, Highlight, CMF DMF, AMF
+Senny Mayulu, CMF, 93.99, true, Highlight, CMF AMF, LWF LMF CF SS DMF RMF RB
+Corentin Tolisso, CMF, 93.13, false, Highlight, CMF DMF, AMF LMF RMF LB RB
+Lucas Da Cunha, CMF, 92.01, true, Highlight, LWF RWF RMF AMF CMF, SS LMF DMF
+Patrick Vieira, DMF, 100.12, false, Epic, DMF CMF, AMF
+Claude Makélélé, DMF, 99.11, false, Epic, CMF DMF,
+Aurélien Tchouaméni, DMF, 96.00, false, Highlight, DMF CMF CB, AMF
+Boubacar Kamara, DMF, 95.46, false, Highlight, DMF CB CMF,
+Mattéo Guendouzi, DMF, 94.03, false, Highlight, CMF DMF, AMF
+N'Golo Kanté, DMF, 93.96, false, Showtime, CMF DMF,
+Lilian Thuram, CB, 100.24, false, Epic, CB RB,
+Marcel Desailly, CB, 99.62, false, Epic, CB, DMF
+Raphaël Varane, CB, 98.56, false, Epic, CB,
+William Saliba, CB, 96.99, false, Showtime, CB, RB
+Dayot Upamecano, CB, 95.62, false, Highlight, CB, DMF
+Ibrahima Konaté, CB, 95.55, true, Highlight, CB,
+Leny Yoro, CB, 95.55, true, Highlight, CB,
+Loïc Badé, CB, 95.53, false, Highlight, CB,
+Jules Koundé, CB, 95.26, false, Highlight, CB RB,
+Lucas Hernández, CB, 95.17, false, Highlight, CB LB, LMF
+Benjamin Pavard, CB, 94.56, false, Highlight, CB RB, CMF DMF RMF LB
+Jérémy Jacquet, CB, 94.53, true, Highlight, CB, RB
+Clément Lenglet, CB, 94.22, false, Highlight, CB,
+Wesley Fofana, CB, 93.99, false, Highlight, CB,
+Pierre Kalulu, CB, 93.58, false, Highlight, CB RB, LB
+Maxence Lacroix, CB, 93.57, false, Highlight, CB,
+Theo Hernández, LB, 95.41, false, Highlight, LB, LMF CB
+Lucas Digne, LB, 94.44, false, Highlight, LB, LMF CB
+Adrien Truffert, LB, 94.36, true, Highlight, LB LMF,
+Lucas Hernández, LB, 94.06, false, Highlight, CB LB, LMF
+Mikaël Silvestre, LB, 93.78, false, Epic, LB CB, LMF
+Ferland Mendy, LB, 93.67, false, Highlight, LB LMF,
+Lilian Thuram, RB, 100.09, false, Epic, CB RB, RMF
+Jules Koundé, RB, 96.79, false, Showtime, CB RB, RMF
+Warren Zaïre-Emery, RB, 96.51, true, Highlight, CMF DMF RB, RMF AMF
+Malo Gusto, RB, 93.99, true, Highlight, RB RMF,
+Nordi Mukiele, RB, 93.98, false, Highlight, RB RMF CB, LB
+Jonathan Clauss, RB, 93.04, false, Highlight, RB RMF, RWF LB LMF
+Hugo Lloris, GK, 98.08, false, BigTime, GK,
+Mike Maignan, GK, 95.44, true, Highlight, GK,
+Brice Samba, GK, 94.95, false, Highlight, GK,
+Robin Risser, GK, 94.39, true, Highlight, GK,
+Lucas Chevalier, GK, 94.29, false, Highlight, GK,
+Jean Butez, GK, 93.37, false, Highlight, GK,
+Estéban Lepaul, CF, 76.60, false, Standard, CF, SS AMF
+Alassane Pléa, CF, 75.99, false, Standard, CF LWF SS LMF AMF, RWF RMF
+Junior Kroupi, SS, 75.16, true, Standard, LWF CF SS AMF, CMF LMF
+Bradley Barcola, LWF, 79.97, true, Standard, LWF, SS LMF RMF CF RWF AMF
+Jonathan Ikoné, RWF, 74.15, false, Standard, RWF LWF AMF, CF SS LMF RMF CMF
+Pablo Pagis, AMF, 73.82, true, Standard, LWF LMF CF SS AMF RWF, CMF RMF
+Kingsley Coman, RMF, 78.51, false, Standard, RMF LWF RWF LMF, SS AMF
+Moussa Diaby, RMF, 77.31, false, Standard, RMF LWF RWF LMF, CF SS AMF
+Thomas Lemar, CMF, 72.80, false, Standard, CMF LWF LMF AMF, SS RWF RMF DMF
+Andy Diouf, CMF, 72.79, true, Standard, CMF, LWF RWF SS AMF DMF LMF RMF
+Steven Nzonzi, DMF, 72.39, false, Standard, DMF, CMF CB
+Jean-Clair Todibo, CB, 76.34, false, Standard, CB,
+Axel Disasi, CB, 76.33, false, Standard, CB RB,
+Benoît Badiashile, CB, 75.58, false, Standard, CB,
+Ruben Aguilar, RB, 74.27, false, Standard, RB RMF, LMF LB CB
+Djibril Sidibé, RB, 73.03, false, Standard, RB RMF LB CB, LMF
+Guillaume Restes, GK, 75.91, true, Standard, GK,
+Alphonse Areola, GK, 74.10, false, Standard, GK,
+Benjamin Lecomte, GK, 73.52, false, Standard, GK,

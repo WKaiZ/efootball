@@ -1,0 +1,32 @@
+name, position, rating, recent, card, proficient, semiproficient
+Chris Wood, CF, 94.97, true, Highlight, CF, SS
+Kosta Barbarouses, CF, 70.68, false, Standard, CF RWF RMF, LWF LMF SS AMF
+Moses Dyer, CF, 69.77, false, Standard, CF SS AMF, CMF DMF
+Ben Waine, CF, 66.97, false, Standard, CF SS, LWF RWF
+Jesse Randall, LWF, 69.05, true, Standard, LWF, CF SS RWF LMF
+Luke Brooke-Smith, LWF, 65.65, false, Standard, LWF RWF LMF RMF, AMF
+Logan Rogerson, RWF, 69.55, false, Standard, RWF RMF, CF CMF LWF LMF
+Elijah Just, AMF, 72.37, false, Standard, LWF RWF AMF LMF RMF, SS CMF
+Callum McCowatt, AMF, 71.86, true, Standard, LWF LMF AMF RWF RMF, SS CMF
+Lachlan Bayliss, AMF, 70.12, false, Standard, AMF CMF, SS RMF DMF
+Sarpreet Singh, AMF, 69.65, false, Standard, AMF, LWF SS LMF CMF
+Ryan Thomas, CMF, 70.17, false, Standard, AMF CMF DMF, LWF LMF SS RWF RMF
+Joe Bell, DMF, 72.32, false, Standard, CMF DMF,
+Marko Stamenić, DMF, 71.68, false, Standard, CMF DMF,
+Alex Rufer, DMF, 71.40, false, Standard, CMF DMF,
+Finn Surman, CB, 73.01, true, Standard, CB,
+Michael Boxall, CB, 71.36, true, Standard, CB RB,
+Tyler Bindon, CB, 70.28, false, Standard, CB,
+George Stanger, CB, 69.23, false, Standard, CB, RB
+Nando Pijnaker, CB, 68.77, false, Standard, CB,
+Tommy Smith, CB, 66.81, false, Standard, CB, LB
+Liberato Cacace, LB, 71.47, false, Standard, LB LMF, SS DMF CB
+Ben Old, LB, 71.08, false, Standard, LWF LMF LB RWF RMF, AMF CMF
+Francis de Vries, LB, 70.42, true, Standard, LB, LMF CB
+Dalton Wilkins, LB, 66.56, false, Standard, LB LMF, RMF RB
+Tim Payne, RB, 70.54, false, Standard, CB RB, DMF RMF
+Callan Elliot, RB, 68.41, false, Standard, RB, RMF LB
+Dane Ingham, RB, 67.60, false, Standard, RB, RMF LB
+Max Crocombe, GK, 71.63, false, Standard, GK,
+Alex Paulsen, GK, 71.07, true, Standard, GK,
+Michael Woud, GK, 67.22, false, Standard, GK,

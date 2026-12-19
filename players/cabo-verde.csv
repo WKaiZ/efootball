@@ -1,0 +1,23 @@
+name, position, rating, recent, card, proficient, semiproficient
+Vozinha, GK, 96.99, true, Showtime, GK,
+Dailon Livramento, CF, 70.47, true, Standard, CF, LWF RWF SS
+Julio Tavarès, CF, 67.69, false, Standard, CF, LWF SS RWF
+Ryan Mendes, LWF, 71.57, true, Standard, LWF RWF LMF RMF, CF SS
+Jovane Cabral, LWF, 71.08, false, Standard, LWF RWF, CF SS LMF RMF
+Ilano Silva Timas, LWF, 65.46, false, Standard, LWF CF LMF, SS RWF AMF RMF CMF
+Vasco Lopes, RWF, 69.82, false, Standard, RWF CF RMF, SS
+Fabrício Garcia, RWF, 69.26, false, Standard, RWF RMF, LWF RB
+David Costa, AMF, 67.44, false, Standard, AMF CMF, LWF RWF SS
+Telmo Arcanjo, RMF, 71.91, false, Standard, RWF RMF, AMF CMF LWF LMF
+Jamiro Monteiro, CMF, 71.25, true, Standard, AMF CMF, LMF DMF
+Ayoni Santos, CMF, 67.97, true, Standard, CMF LWF AMF, SS RWF LMF RMF DMF
+Djé, CMF, 63.07, true, Standard, CMF, AMF DMF
+Elson Mendes, CMF, 62.80, true, Standard, CMF, AMF DMF
+Logan Costa, CB, 75.22, true, Standard, CB,
+Ivanildo Fernandes, CB, 69.18, true, Standard, CB, LB
+David Moreira, CB, 68.64, true, Standard, CB LB, LMF
+Dylan Tavares, LB, 67.68, false, Standard, LB, LMF
+Steven Moreira, RB, 73.46, true, Standard, CB RB RMF,
+Wagner Pina, RB, 73.14, false, Standard, RB RMF,
+Sidny Lopes Cabral, RB, 72.28, true, Standard, LB RB LMF RMF,
+CJ dos Santos, GK, 72.14, true, Standard, GK,

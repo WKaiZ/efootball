@@ -1,0 +1,121 @@
+name, position, rating, recent, card, proficient, semiproficient
+Michael Owen, CF, 98.13, false, Epic, CF SS,
+Andy Cole, CF, 97.79, false, Epic, CF, SS
+Harry Kane, CF, 97.43, true, BigTime, CF, SS
+Ivan Toney, CF, 95.13, false, Highlight, CF SS, RWF
+Dominic Calvert-Lewin, CF, 94.97, true, Highlight, CF, SS
+Eddie Nketiah, CF, 93.07, false, Highlight, CF, SS
+Harry Kane, SS, 100.55, true, BigTime, CF SS AMF,
+Wayne Rooney, SS, 99.36, false, Epic, CF SS, LWF AMF
+Anthony Gordon, LWF, 96.89, true, Showtime, LWF LMF CF SS, AMF RWF RMF
+Harvey Barnes, LWF, 93.94, false, Highlight, LWF LMF RWF, AMF
+Rio Ngumoha, LWF, 93.39, true, Highlight, LWF LMF RWF, RMF
+Jack Grealish, LWF, 93.16, false, Highlight, LWF LMF AMF, SS RWF RMF
+Bukayo Saka, RWF, 96.91, false, Showtime, RWF RMF, LWF LMF LB
+Phil Foden, RWF, 96.16, false, Highlight, LWF RWF LMF RMF CF SS AMF CMF,
+Noni Madueke, RWF, 94.42, false, Highlight, RWF RMF, LWF LMF
+Rio Ngumoha, RWF, 93.95, true, Highlight, LWF LMF RWF RMF,
+Harvey Barnes, RWF, 93.92, false, Highlight, LWF LMF RWF, AMF RMF
+Jude Bellingham, AMF, 99.15, true, BigTime, CMF AMF SS LMF RMF, CF DMF
+Cole Palmer, AMF, 96.78, false, Highlight, RMF AMF RWF CF SS, CMF
+Phil Foden, AMF, 95.88, false, Highlight, LWF RWF LMF RMF CF SS AMF CMF,
+James Maddison, AMF, 95.20, false, Highlight, AMF CMF, SS LMF RMF LWF RWF
+Morgan Gibbs-White, AMF, 94.98, true, Highlight, CMF CF AMF SS, LWF RWF LMF RMF
+Eberechi Eze, AMF, 94.76, true, Highlight, AMF CMF LMF LWF, SS CF RWF RMF
+Mason Mount, AMF, 94.00, false, Highlight, AMF CMF, SS LWF RMF LMF RWF DMF
+Eddie Nketiah, AMF, 93.10, false, Highlight, AMF SS CF, CMF
+Emile Smith Rowe, AMF, 93.04, false, Highlight, AMF LWF LMF SS, CMF CF RWF RMF
+Josh King, AMF, 91.25, false, Highlight, AMF CMF, SS DMF RWF RMF
+Paul Scholes, LMF, 97.16, false, Epic, CMF AMF DMF RMF LMF, LWF SS
+Morgan Rogers, LMF, 95.72, true, Highlight, AMF LWF LMF, CF CMF SS RWF RMF
+Jesse Lingard, LMF, 95.07, false, Showtime, LMF LWF RWF AMF, CF SS CMF RMF
+Jack Grealish, LMF, 93.95, false, Highlight, LMF LWF AMF, SS RMF RWF
+Callum Hudson-Odoi, LMF, 93.60, false, Highlight, LMF RMF LWF RWF, AMF SS
+Harvey Barnes, LMF, 93.14, false, Highlight, LWF LMF, AMF
+David Beckham, RMF, 99.07, false, Epic, RMF CMF RWF DMF, AMF
+Cole Palmer, RMF, 98.93, false, BigTime, RMF AMF RWF CF SS, CMF
+Steve McManaman, RMF, 97.78, false, Epic, RMF RWF LMF LWF,
+Ray Parlour, RMF, 96.89, false, Epic, RMF CMF AMF, LMF RWF
+Phil Foden, RMF, 96.81, false, Highlight, LWF RWF LMF RMF CF SS AMF CMF,
+Jarrod Bowen, RMF, 96.02, false, Highlight, RMF RWF CF SS,
+Djed Spence, RMF, 94.89, true, Highlight, RB LB RMF, LMF RWF
+Callum Hudson-Odoi, RMF, 93.83, false, Highlight, LMF RMF LWF RWF, AMF SS
+Declan Rice, CMF, 98.93, true, BigTime, DMF CMF, AMF RB
+Steven Gerrard, CMF, 98.58, false, Epic, CMF AMF DMF, RMF
+Jude Bellingham, CMF, 98.27, true, Showtime, CMF AMF, CF SS LMF RMF DMF
+Frank Lampard, CMF, 98.11, false, Epic, CMF AMF, DMF
+David Beckham, CMF, 98.06, false, Epic, RMF CMF RWF DMF, AMF
+Kobbie Mainoo, CMF, 97.97, false, Showtime, CMF AMF DMF,
+Bryan Robson, CMF, 97.84, false, Epic, CMF AMF DMF LMF RMF,
+Paul Scholes, CMF, 97.33, false, Epic, CMF AMF DMF RMF, LMF
+Conor Gallagher, CMF, 95.39, false, Highlight, LMF AMF CMF DMF, SS
+Jobe Bellingham, CMF, 95.15, true, Highlight, CMF AMF, CF SS DMF
+Alex Scott, CMF, 95.00, false, Highlight, CMF AMF DMF, SS RWF RMF RB
+Jack Wilshere, CMF, 94.97, false, Epic, CMF AMF DMF,
+Ross Barkley, CMF, 93.99, false, Highlight, CMF AMF, DMF
+Curtis Jones, CMF, 93.93, false, Highlight, CMF AMF LMF, LWF RB RMF DMF
+James Maddison, CMF, 93.37, false, Highlight, AMF CMF LWF RWF LMF RMF, SS DMF
+Lewis Cook, CMF, 93.23, false, Highlight, CMF DMF, AMF
+Alex Oxlade-Chamberlain, CMF, 93.10, false, Highlight, LWF RWF LMF RMF AMF CMF, DMF
+Elliot Anderson, DMF, 97.99, true, Showtime, CMF DMF, LMF AMF
+Declan Rice, DMF, 96.87, true, Highlight, DMF CMF,
+Jordan Henderson, DMF, 96.28, false, Showtime, DMF CMF, AMF CB
+Myles Lewis-Skelly, DMF, 95.44, true, Highlight, LB CMF DMF, LMF
+Marc Guéhi, DMF, 95.41, false, Highlight, CB DMF CMF,
+James Garner, DMF, 94.94, false, Highlight, CMF DMF RMF RB LB, AMF
+Adam Wharton, DMF, 94.24, false, Highlight, DMF CMF,
+Ross Barkley, DMF, 92.01, false, Highlight, DMF CMF AMF,
+Sol Campbell, CB, 99.07, false, Epic, CB,
+Rio Ferdinand, CB, 97.73, false, Epic, CB,
+Gary Cahill, CB, 97.73, false, Epic, CB,
+John Stones, CB, 96.79, false, Showtime, CB, DMF RB
+Jarrad Branthwaite, CB, 95.98, false, Highlight, CB,
+Tony Adams, CB, 95.62, false, Epic, CB,
+Ezri Konsa, CB, 95.57, true, Highlight, CB RB,
+Levi Colwill, CB, 95.45, false, Highlight, CB LB,
+Marc Guéhi, CB, 95.45, false, Highlight, CB,
+Lewis Dunk, CB, 95.00, false, Highlight, CB,
+Fikayo Tomori, CB, 94.99, false, Highlight, CB RB,
+Jarell Quansah, CB, 94.03, true, Highlight, CB, RB
+Dan Burn, CB, 94.00, true, Highlight, LB CB, LMF
+Harry Maguire, CB, 94.00, false, Highlight, CB,
+Eric Dier, CB, 94.00, false, Highlight, CB DMF,
+Tyrone Mings, CB, 93.98, false, Highlight, CB LB,
+James Tarkowski, CB, 93.51, false, Highlight, CB,
+Michael Keane, CB, 93.41, false, Highlight, CB,
+Nico O'Reilly, LB, 96.40, false, Showtime, LB AMF CMF, LMF SS CF
+Luke Shaw, LB, 95.99, false, Highlight, LB LMF CB,
+Djed Spence, LB, 95.41, true, Highlight, RB LB RMF, LMF
+Tyrick Mitchell, LB, 94.43, false, Highlight, LB LMF,
+Lewis Hall, LB, 94.08, true, Highlight, LB CMF LMF DMF, AMF
+Dan Burn, LB, 93.26, true, Highlight, LB CB, LMF
+Myles Lewis-Skelly, LB, 92.94, true, Highlight, LB CMF DMF, LMF
+Ben White, RB, 96.22, true, Showtime, RB CB, RMF
+Trent Alexander-Arnold, RB, 95.94, true, Highlight, RB RMF CMF, DMF
+Kyle Walker, RB, 94.92, false, Highlight, RB CB RMF,
+Reece James, RB, 94.01, false, Highlight, RB RMF DMF, CB
+Tino Livramento, RB, 93.40, false, Highlight, LB RB LMF RMF,
+Ainsley Maitland-Niles, RB, 93.29, false, Highlight, LB RB LMF RMF CMF DMF, LWF RWF AMF
+David Seaman, GK, 99.06, false, Epic, GK,
+Jordan Pickford, GK, 94.98, true, Highlight, GK,
+Nick Pope, GK, 94.44, false, Highlight, GK,
+Dean Henderson, GK, 93.08, false, Highlight, GK,
+Ollie Watkins, CF, 79.13, false, Standard, CF, LWF SS RWF LMF RMF
+Danny Welbeck, CF, 78.58, false, Standard, CF, LWF SS
+Mason Greenwood, RWF, 79.89, false, Standard, RWF LWF CF SS RMF, LMF AMF
+Jarrod Bowen, RWF, 78.97, false, Standard, RWF CF SS RMF,
+Morgan Rogers, AMF, 80.64, true, Standard, AMF LWF LMF, CF CMF SS RWF RMF
+Joe Gomez, CB, 75.98, false, Standard, CB LB RB,
+James Hill, CB, 73.88, true, Standard, CB RB,
+Ben Godfrey, CB, 73.49, false, Standard, CB LB RB,
+Ben Chilwell, LB, 75.17, false, Standard, LB LMF,
+Aaron Cresswell, LB, 73.01, false, Standard, LB LMF CB,
+James Justin, RB, 75.07, false, Standard, RB LB, LMF RMF CB
+Kieran Trippier, RB, 74.68, false, Standard, RB RMF LB,
+Rico Lewis, RB, 73.91, false, Standard, RB DMF, RMF CMF LB
+Kyle Walker-Peters, RB, 73.40, false, Standard, RB LMF RMF LB, RWF
+James Trafford, GK, 76.13, true, Standard, GK,
+Aaron Ramsdale, GK, 75.40, false, Standard, GK,
+Jack Butland, GK, 74.61, false, Standard, GK,
+Jason Steele, GK, 74.49, true, Standard, GK,
+Sam Johnstone, GK, 74.36, false, Standard, GK,

@@ -1,0 +1,25 @@
+name, position, rating, recent, card, proficient, semiproficient
+Ernest Muci, AMF, 94.79, false, Showtime, LWF LMF AMF SS, CMF RWF RMF
+Myrto Uzuni, CF, 74.49, true, Standard, LWF CF SS, LMF AMF RMF RWF
+Armando Broja, CF, 74.38, false, Standard, CF, SS
+Cristian Shpendi, CF, 70.29, true, Standard, CF, SS
+Anis Mehmeti, LWF, 71.56, false, Standard, LWF LMF RWF AMF, SS CMF RMF
+Arbnor Muja, RWF, 72.26, false, Standard, RWF RMF, LWF LMF AMF
+Jasir Asani, RWF, 72.13, false, Standard, RWF, LWF LMF RMF
+Nedim Bajrami, AMF, 72.09, false, Standard, LWF LMF AMF, SS CMF RWF RMF
+Luis Hasa, AMF, 70.09, true, Standard, AMF CMF, SS DMF LMF RMF
+Valon Ahmedi, AMF, 64.94, false, Standard, AMF, SS CMF
+Qazim Laci, CMF, 73.27, true, Standard, AMF CMF DMF,
+Medon Berisha, CMF, 70.64, false, Standard, AMF CMF, DMF
+Serxho Ujka, CMF, 64.87, false, Standard, CMF, AMF DMF
+Ylber Ramadani, DMF, 70.83, false, Standard, DMF, CMF
+Amir Abrashi, DMF, 68.19, false, Standard, DMF CMF, AMF
+Ardian Ismajli, CB, 73.49, true, Standard, CB, RB
+Enea Mihaj, CB, 71.65, false, Standard, CB,
+Marash Kumbulla, CB, 71.44, false, Standard, CB,
+Bujar Pllana, CB, 69.66, false, Standard, CB, RB
+Mario Mitaj, LB, 70.76, true, Standard, LB, LWF LMF CB
+Iván Balliu, RB, 71.21, false, Standard, LB RB, CB RMF
+Alen Sherri, GK, 70.67, true, Standard, GK,
+Simon Simoni, GK, 65.59, false, Standard, GK,
+Alain Taho, GK, 63.87, false, Standard, GK,

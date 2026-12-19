@@ -1,0 +1,58 @@
+name, position, rating, recent, card, proficient, semiproficient
+Troy Parrott, CF, 95.02, true, Highlight, CF SS, RWF
+John O'Shea, DMF, 96.26, false, Epic, CMF DMF CB LB RB,
+Nathan Collins, CB, 93.51, false, Highlight, CB,
+Caoimhín Kelleher, GK, 94.38, true, Highlight, GK,
+Evan Ferguson, CF, 74.10, false, Standard, CF, LWF SS RWF
+Tom Cannon, CF, 72.34, true, Standard, CF, SS
+Adam Idah, CF, 71.74, true, Standard, CF, LWF SS RWF
+Michael Obafemi, CF, 71.55, false, Standard, CF, SS
+Callum Robinson, CF, 71.32, false, Standard, CF LWF SS LMF, RWF AMF RMF CMF
+Sinclair Armstrong, CF, 71.32, false, Standard, CF, SS
+Johnny Kenny, CF, 69.84, false, Standard, CF, SS
+Owen Elding, CF, 69.05, false, Standard, CF SS RWF,
+Sammie Szmodics, LWF, 74.76, false, Standard, LWF LMF CF SS AMF, CMF RWF RMF
+Mikey Johnston, LWF, 73.43, false, Standard, LWF LMF RWF, CF RMF
+Rocco Vata, LWF, 69.98, true, Standard, LWF AMF, CF SS RWF LMF RMF CMF
+Chiedozie Ogbene, RWF, 74.07, true, Standard, RWF RMF, LWF LMF CF SS AMF
+Finn Azaz, AMF, 73.70, true, Standard, AMF CMF LMF, LWF SS
+Jamie McGrath, AMF, 71.33, false, Standard, AMF LWF RWF LMF RMF CMF, SS
+Andy Moran, AMF, 69.44, false, Standard, AMF LWF LMF RMF CMF, SS RWF DMF
+Jack Moylan, AMF, 69.33, true, Standard, AMF CF SS, CMF
+Harvey Vale, AMF, 69.27, true, Standard, AMF LMF CMF, SS RMF
+Robbie Brady, LMF, 69.96, false, Standard, LMF LB, LWF RWF RMF CMF
+Josh Honohan, LMF, 65.01, false, Standard, LMF LWF LB, CB
+Kasey McAteer, RMF, 70.82, false, Standard, RMF RWF LMF AMF, LWF CMF
+Mark Sykes, RMF, 70.54, false, Standard, RMF RWF RB, LWF LMF AMF CMF DMF LB
+Jason Knight, CMF, 73.04, true, Standard, CMF AMF, LMF RMF DMF RB SS
+Jayson Molumby, CMF, 72.13, true, Standard, CMF DMF, AMF
+Alan Browne, CMF, 71.19, false, Standard, CMF, AMF RMF DMF RB
+Jack Taylor, CMF, 70.31, false, Standard, CMF, AMF RMF DMF RB
+Killian Phillips, CMF, 70.13, false, Standard, CMF AMF DMF,
+Joe Hodge, CMF, 69.60, false, Standard, CMF DMF, AMF
+Conor Coventry, CMF, 68.75, true, Standard, CMF DMF, AMF
+John Patrick, CMF, 66.81, false, Standard, CMF AMF, LWF CF SS RWF DMF
+Josh Cullen, DMF, 74.65, false, Standard, CMF DMF, AMF
+Dara O'Shea, CB, 74.02, true, Standard, CB, RB
+Jake O'Brien, CB, 73.88, true, Standard, CB RB,
+Liam Scales, CB, 73.33, true, Standard, LB CB, LMF
+Mark McGuinness, CB, 73.00, false, Standard, CB, RB
+Andrew Omobamidele, CB, 72.64, false, Standard, CB, LB
+Jimmy Dunne, CB, 72.60, true, Standard, CB RB,
+Liam Kitching, CB, 72.52, true, Standard, CB LB,
+John Egan, CB, 71.95, true, Standard, CB,
+Shane Duffy, CB, 70.93, false, Standard, CB,
+Bosun Lawal, CB, 70.59, true, Standard, CB DMF, CMF RB
+James Abankwah, CB, 70.50, true, Standard, CB, RB
+Ryan Manning, LB, 72.75, true, Standard, LMF LB, LWF CB
+Will Ferry, LB, 72.27, false, Standard, LB LWF LMF,
+Kevin O'Toole, LB, 72.20, false, Standard, LB LMF,
+Callum O'Dowda, LB, 71.22, false, Standard, LB LWF LMF, RWF RMF
+Joel Bagan, LB, 69.28, false, Standard, LB, LMF CB
+Matt Doherty, RB, 75.02, false, Standard, LB RB RMF, CB
+Séamus Coleman, RB, 73.01, false, Standard, RMF RB, LB CB
+Festy Ebosele, RB, 71.64, false, Standard, RB RMF, LMF
+Mark Travers, GK, 73.88, true, Standard, GK,
+Gavin Bazunu, GK, 73.60, false, Standard, GK,
+Max O'Leary, GK, 72.61, true, Standard, GK,
+Kieran O'Hara, GK, 68.60, false, Standard, GK,

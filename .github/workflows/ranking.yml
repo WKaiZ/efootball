@@ -62,18 +62,17 @@ jobs:
         run: |
           set -euo pipefail
           read -ra nations <<< "$NATIONS"
-          git add nations
           failed=""
           for nation in "${nations[@]}"; do
-            git add nations pes.db cache data
+            git add players squads pes.db cache data
             checkpoint=$(git write-tree)
             echo "::group::$nation"
             start=$(date +%s)
             if ./run_workflow.sh "$nation"; then
-              git add nations pes.db cache data
+              git add players squads pes.db cache data
               echo "- $nation: completed in $(( $(date +%s) - start ))s" >> "$GITHUB_STEP_SUMMARY"
             else
-              git restore --source="$checkpoint" --staged --worktree -- nations pes.db cache data
+              git restore --source="$checkpoint" --staged --worktree -- players squads pes.db cache data
               failed="${failed:+$failed }$nation"
               echo "- $nation: run_workflow.sh failed" >> "$GITHUB_STEP_SUMMARY"
             fi
@@ -86,7 +85,7 @@ jobs:
 
       - name: Stage ranking and nation updates
         if: steps.ranking.outputs.updated == 'true'
-        run: git add nations pes.db cache data
+        run: git add players squads pes.db cache data
 
       - name: Save ranking and nation updates
         if: steps.ranking.outputs.updated == 'true'

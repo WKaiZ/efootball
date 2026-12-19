@@ -1,0 +1,32 @@
+name, position, rating, recent, card, proficient, semiproficient
+Mitchell Baker, CF, 95.34, true, Showtime, CF, SS
+Kevin Diks, RMF, 94.46, false, Highlight, RMF RB CB, RWF DMF LB
+Calvin Verdonk, DMF, 93.22, false, Highlight, LMF LB DMF CB, LWF CMF
+Elkan Baggott, CB, 94.58, false, BigTime, CB,
+Jay Idzes, CB, 94.06, false, Highlight, CB DMF, CMF
+Ole Romeny, CF, 70.12, false, Standard, CF, LWF SS RWF LMF AMF CMF
+Ramadhan Sananta, CF, 65.69, false, Standard, CF, SS
+Ragnar Oratmangoen, LWF, 68.16, true, Standard, LWF CF SS AMF CMF RWF, LMF DMF RMF
+Stefano Lilipaly, LWF, 67.28, false, Standard, LWF SS RWF LMF AMF RMF RB, CMF
+Adam Alis, AMF, 67.27, false, Standard, AMF CMF LWF LMF, SS RWF
+Marselino Ferdinan, AMF, 67.23, false, Standard, AMF CMF LWF RWF LMF RMF, SS
+Beckham Putra, AMF, 65.01, true, Standard, AMF CMF, SS
+Eliano Reijnders, RMF, 68.98, true, Standard, RMF AMF CMF LB RB, SS RWF LMF DMF
+Miliano Jonathans, RMF, 67.75, false, Standard, RMF RWF, AMF
+Marc Klok, CMF, 69.23, true, Standard, CMF DMF, AMF
+Ricky Kambuaya, CMF, 68.22, false, Standard, CMF AMF, DMF
+Thom Haye, DMF, 72.20, true, Standard, DMF RMF CMF, LWF SS RWF LMF AMF
+Joey Pelupessy, DMF, 70.26, false, Standard, DMF CMF,
+Mees Hilgers, CB, 71.56, false, Standard, CB,
+Jordi Amat, CB, 71.02, true, Standard, CB, DMF
+Justin Hubner, CB, 69.70, false, Standard, CB LB, DMF
+Rizky Ridho, CB, 67.26, true, Standard, CB,
+Dean James, LB, 69.00, false, Standard, LB, LMF RB
+Nathan Tjoe-A-On, LB, 67.57, false, Standard, LB, LMF CMF DMF CB
+Shayne Pattynama, LB, 67.13, true, Standard, LB CMF, LMF AMF DMF
+Sandy Walsh, RB, 69.32, true, Standard, RB RMF, CMF DMF LB CB
+Asnawi Mangkualam, RB, 67.28, false, Standard, RB RMF, LB
+Emil Audero, GK, 73.57, false, Standard, GK,
+Maarten Paes, GK, 72.63, false, Standard, GK,
+Ernando Ari, GK, 67.83, false, Standard, GK,
+Teja Paku Alam, GK, 67.76, false, Standard, GK,

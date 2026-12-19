@@ -1,0 +1,29 @@
+name, position, rating, recent, card, proficient, semiproficient
+Hákon Arnar Haraldsson, LMF, 93.91, true, Highlight, LWF LMF CF RWF LMF CMF, AMF SS DMF RMF
+Albert Gudmundsson, CF, 76.37, false, Standard, LWF CF RWF LMF RMF SS AMF, CMF
+Orri Óskarsson, CF, 73.32, true, Standard, CF, SS AMF LWF
+Andri Gudjohnsen, CF, 71.12, true, Standard, CF, SS
+Brynjólfur Willumsson, CF, 68.45, true, Standard, CF, SS
+Hólmbert Aron Fridjónsson, CF, 67.94, false, Standard, CF, SS AMF
+Ísak Snær Thorvaldsson, CF, 67.71, true, Standard, CF SS AMF, CMF DMF
+Nökkvi Thórisson, CF, 67.32, false, Standard, CF LWF LMF, SS RWF AMF RMF
+Mikael Anderson, LWF, 71.33, true, Standard, LWF LMF CMF, CF SS AMF DMF RWF RMF
+Hákon Arnar Haraldsson, AMF, 75.52, true, Standard, AMF LWF SS RWF CMF, CF LMF RMF DMF
+Kristian Hlynsson, AMF, 72.05, true, Standard, AMF CMF, LWF SS RWF RMF DMF
+Willum Thór Willumsson, AMF, 69.54, false, Standard, AMF RMF, CF SS CMF RWF
+Bjarki Bjarkason, LMF, 68.86, false, Standard, LWF LMF RWF RMF, CMF
+Mikael Egill Ellertsson, CMF, 70.50, true, Standard, LMF CMF RWF, LWF AMF DMF RMF LB
+Thórir Jóhann Helgason, CMF, 69.54, true, Standard, CMF AMF, DMF SS
+Andri Fannar Baldursson, DMF, 68.95, false, Standard, CMF DMF,
+Daníel Leó Grétarsson, CB, 69.46, true, Standard, CB, LB
+Brynjar Ingi Bjarnason, CB, 68.73, true, Standard, CB,
+Logi Tómasson, LB, 69.34, true, Standard, LMF LB, CB
+Rúnar Thór Sigurgeirsson, LB, 66.80, false, Standard, LB, LMF
+Dagur Dan Thórhallsson, RB, 71.19, false, Standard, RWF RMF RB CMF, DMF LWF LMF LB
+Alfons Sampsted, RB, 70.43, false, Standard, RB, LB RMF
+Victor Pálsson, RB, 69.55, true, Standard, CMF DMF CB RB, RMF
+Valgeir Lunddal, RB, 69.12, false, Standard, RMF RB, LMF LB
+Elías Ólafsson, GK, 73.34, false, Standard, GK,
+Hákon Valdimarsson, GK, 71.94, true, Standard, GK,
+Rúnar Alex Rúnarsson, GK, 71.36, true, Standard, GK,
+Patrik Gunnarsson, GK, 68.60, false, Standard, GK,
