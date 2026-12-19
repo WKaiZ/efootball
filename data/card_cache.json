@@ -5335,15 +5335,6 @@
    "type": "Epic",
    "rating": "97.18"
   },
-  "brazil|caio henrique|LB|Standard|75": {
-   "id": "113969",
-   "type": "Standard",
-   "ovr": 75,
-   "max": 89,
-   "rating": "75.56",
-   "status": "confirmed",
-   "t": "2026-12-17"
-  },
   "brazil|carlos augusto|LB|Highlight|93": {
    "asof": "2026-03-22",
    "id": "52882590261075",
@@ -5481,15 +5472,6 @@
    "type": "Trending",
    "rating": "95.22"
   },
-  "brazil|ederson moraes|GK|Standard|78": {
-   "id": "46815",
-   "type": "Standard",
-   "ovr": 78,
-   "max": 88,
-   "rating": "78.44",
-   "status": "confirmed",
-   "t": "2026-12-17"
-  },
   "brazil|ederson|CMF|Highlight|94": {
    "asof": "2026-03-22",
    "id": "52883932442165",
@@ -5547,15 +5529,6 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "94.39"
-  },
-  "brazil|evanilson|CF|Standard|78": {
-   "id": "121276",
-   "type": "Standard",
-   "ovr": 78,
-   "max": 91,
-   "rating": "78.29",
-   "status": "confirmed",
-   "t": "2026-12-17"
   },
   "brazil|everton ribeiro|AMF|Showtime|": {
    "asof": "2026-03-22",
@@ -5625,24 +5598,6 @@
    "type": "Showtime",
    "rating": "94.33"
   },
-  "brazil|gabriel menino|CMF|Standard|72": {
-   "id": "135044",
-   "type": "Standard",
-   "ovr": 72,
-   "max": 72,
-   "rating": "72.58",
-   "status": "confirmed",
-   "t": "2026-12-17"
-  },
-  "brazil|gabriel sara|CMF|Standard|75": {
-   "id": "119141",
-   "type": "Standard",
-   "ovr": 75,
-   "max": 75,
-   "rating": "75.93",
-   "status": "confirmed",
-   "t": "2026-12-17"
-  },
   "brazil|gabriel|CB|EpicBigTime|": {
    "asof": "2026-05-07",
    "id": "89138019807847",
@@ -5681,15 +5636,6 @@
    "rating": "73.50",
    "status": "confirmed",
    "t": "2026-12-02"
-  },
-  "brazil|jean lucas|CMF|Standard|74": {
-   "id": "115246",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 74,
-   "rating": "74.77",
-   "status": "confirmed",
-   "t": "2026-12-17"
   },
   "brazil|joao gomes|CMF|Standard|77": {
    "id": "135038",
@@ -6056,15 +6002,6 @@
    "type": "Trending",
    "rating": "93.99"
   },
-  "brazil|paulo henrique|RB|Standard|74": {
-   "id": "134941",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 74,
-   "rating": "74.99",
-   "status": "confirmed",
-   "t": "2026-12-17"
-  },
   "brazil|pedro morisco|GK|Standard|71": {
    "id": "164520",
    "type": "Standard",
@@ -6123,15 +6060,6 @@
    "t": "2026-11-23",
    "type": "Trending",
    "rating": "91.99"
-  },
-  "brazil|raphael veiga|AMF|Standard|74": {
-   "id": "111422",
-   "type": "Standard",
-   "ovr": 74,
-   "max": 74,
-   "rating": "74.97",
-   "status": "confirmed",
-   "t": "2026-12-17"
   },
   "brazil|raphinha|AMF|Highlight|97": {
    "asof": "2026-06-07",
