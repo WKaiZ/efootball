@@ -2368,6 +2368,7 @@
 {"k": "1305470", "v": {"club": "", "history": [{"club": "Kuopion Palloseura", "club_id": "6251", "left": "2026-02-12", "type": "STANDARD"}, {"club": "Turun Palloseura", "club_id": "2275", "left": "2025-01-28", "type": "STANDARD"}, {"club": "", "club_id": "118402", "left": "2024-08-23", "type": "STANDARD"}], "history_t": "2026-12-09", "t": ""}}
 {"k": "1305554", "v": {"age": 18, "club": "Viborg FF", "name": "Adam Kleis-Kristoffersen", "pos": "Centre-Forward", "profile": true, "t": "2026-12-13"}}
 {"k": "1305564", "v": {"club": "Getafe CF", "name": "Jean Ives Valou", "t": "2026-12-13"}}
+{"k": "130568", "v": {"club": "", "name": "João Pedro", "t": "2026-12-19"}}
 {"k": "1305724", "v": {"age": 21, "club": "Real Valladolid Promesas", "full_name": "Brain Uwalakaji Chinedu", "height": 194, "name": "Brain Obosso", "pos": "Centre-Forward", "profile": true, "t": "2026-12-13"}}
 {"k": "1305781", "v": {"club": "CA Unión (Santa Fe)", "name": "Lucas Ayala", "t": "2026-12-08"}}
 {"k": "1305792", "v": {"club": "Cádiz CF", "name": "Álvaro García Pascual", "t": "2026-12-13"}}
@@ -7975,7 +7976,7 @@
 {"k": "62657", "v": {"club": "", "name": "Rúben Rodrigues", "t": "2026-12-09"}}
 {"k": "626592", "v": {"club": "Le Mans FC", "name": "Jean Vercruysse", "t": "2026-12-09"}}
 {"k": "626675", "v": {"age": 32, "club": "Independiente Santa Fe", "full_name": "Víctor Andrés Moreno Córdoba", "height": 184, "name": "Víctor Moreno", "profile": true, "t": "2026-12-03"}}
-{"k": "626724", "v": {"age": 25, "club": "Chelsea FC", "full_name": "João Pedro Junqueira de Jesus", "height": 186, "name": "João Pedro", "profile": true, "t": "2026-12-02"}}
+{"k": "626724", "v": {"age": 25, "club": "Chelsea FC", "full_name": "João Pedro Junqueira de Jesus", "height": 186, "history": [{"club": "Brighton & Hove Albion", "club_id": "1237", "left": "2025-07-02", "type": "STANDARD"}, {"club": "", "club_id": "1010", "left": "2023-07-01", "type": "STANDARD"}, {"club": "", "club_id": "2462", "left": "2020-01-01", "type": "STANDARD"}, {"club": "", "club_id": "15029", "left": "2019-01-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2026-12-19", "name": "João Pedro", "profile": true, "t": "2026-12-02"}}
 {"k": "626854", "v": {"club": "CF Estrela Amadora", "name": "Kevin Höög Jansson", "t": "2026-12-09"}}
 {"k": "62686", "v": {"club": "", "name": "Abdoul Traoré", "t": "2026-12-09"}}
 {"k": "626913", "v": {"age": 30, "club": "Stade Rennais FC", "height": 180, "loan_from": "SS Lazio", "name": "Boulaye Dia", "profile": true, "t": "2026-12-02"}}
@@ -9554,6 +9555,7 @@
 {"k": "799986", "v": {"club": "Silkeborg IF", "name": "Alexander Busch", "t": "2026-12-13"}}
 {"k": "799993", "v": {"age": 22, "club": "Eintracht Frankfurt", "height": 179, "name": "Ayoube Amaimouni-Echghouyab", "pos": "Right Winger", "profile": true, "t": "2026-12-13"}}
 {"k": "800162", "v": {"club": "Club Plaza Colonia U19", "name": "Rodrigo Pérez", "t": "2026-12-04"}}
+{"k": "800176", "v": {"age": 25, "club": "Wolverhampton Wanderers", "height": 176, "name": "André", "pos": "Defensive Midfield", "profile": true, "t": "2026-12-19"}}
 {"k": "800363", "v": {"age": 26, "club": "Wydad Casablanca", "height": 175, "name": "Mohamed Moufid", "profile": true, "t": "2026-12-09"}}
 {"k": "80059", "v": {"age": 35, "club": "Gaziantep FK", "height": 190, "name": "Serdar Dursun", "profile": true, "t": "2026-12-09"}}
 {"k": "800720", "v": {"club": "CS Independiente Rivadavia", "name": "Leonard Costa", "t": "2026-12-09"}}
@@ -10027,6 +10029,7 @@
 {"k": "862793", "v": {"age": 30, "club": "Al-Faisaly SC", "height": 167, "name": "Majdi Al-Attar", "profile": true, "t": "2026-12-09"}}
 {"k": "862859", "v": {"club": "Erzurumspor FK", "name": "Emre Erdem", "t": "2026-12-13"}}
 {"k": "862880", "v": {"age": 26, "club": "Sisaket United", "height": 181, "name": "Mahamadou Doucouré", "profile": true, "t": "2026-12-09"}}
+{"k": "862924", "v": {"club": "Kyoto Sanga", "name": "João Pedro", "t": "2026-12-19"}}
 {"k": "862972", "v": {"club": "Red Star FC", "name": "Josué Escartin", "t": "2026-12-09"}}
 {"k": "863038", "v": {"club": "Dijon FCO", "name": "Tom Meynadier", "t": "2026-12-13"}}
 {"k": "863139", "v": {"club": "Al-Kholood Club", "name": "Ramiro Enrique", "t": "2026-12-17"}}

@@ -24,6 +24,7 @@ data/                        JSON kept out of pes.db (all committed):
   overrides.json             hand-edited Transfermarkt id overrides
   card_names.json            hand-edited players-file name -> pesdb name
   club_aliases.json          made-up eFootball club names -> real clubs (auto-learned, reviewed)
+  fifa_codes.json            Transfermarkt country id -> FIFA association code, for transfer deadlines
 docs/                        static site: index.html, squads.json, players.json, history.json
 pes.db                       SQLite with the drafting data only: players, jersey history, game_data
 cache/                       scraper caches (scripts/cachedb.py), one JSON-lines file per kind, sorted by key
@@ -43,6 +44,7 @@ cache/                       scraper caches (scripts/cachedb.py), one JSON-lines
   espn_lineup.jsonl          each nation's latest ESPN match and squad (reused until a newer match has been played)
   espn_schedule.jsonl        each nation's ESPN team id, latest played match and scheduled matches (matchday.yml)
   standard_pending.jsonl     unfinished auto-fill searches, resumed on the next run
+  highlight_club.jsonl       club on each Highlight card, club at a card's release, club names and transfer windows
 run_workflow.sh              local workflow wrapper
 .github/workflows/           site.yml (build on push to main), matchday.yml (hourly: ESPN schedule, refetch nations whose match ended), tm-probe.yml (diagnostic)
 ```
@@ -122,9 +124,21 @@ GitHub starts only a few of the hourly runs (15 of about 182 between 6 and 13 De
 Matches that end together are handled in one run, one nation at a time, with one commit. Refetches never overlap (concurrency group `matchday`; a run queued behind a long one is replaced by the newest, which recomputes the same list from `main`). Each successful draft records its lineup match ID in `cache/matchday.jsonl`. A failed run restores that nation’s input, database and cache edits to the previous successful checkpoint and marks the nation for retry. The completion record and squad data are pushed together.
 
 Because this job commits `pes.db`, the players files and the caches, pull before running `run_workflow.sh` locally, or a local run and the bot will both change `pes.db`, which git cannot merge.
+
+## Highlight cards of players who moved
+
+`run_workflow.sh` starts each nation with `scripts/prune_moved_highlights.py` (not with `--lineup-only`). It removes a Highlight row from `<country>_players.txt` when the player has left the club on the card, by transfer or on loan. Epic, BigTime, Showtime and Standard rows are never touched by it. The terminal lists the removed rows above the squad changes, and the log also lists the rows it kept or could not decide. `python scripts/prune_moved_highlights.py <country> --dry-run` shows the same without changing the file.
+
+1. **Club on the card.** efHUB's page of a player names the club of each of that player's cards (one request per player, kept for good in `cache/highlight_club.jsonl`; clubs already in `data/site_clubs.json` are reused). A card's club does not change when the player moves. Made-up names are read through `data/club_aliases.json`.
+2. **Current club.** Asked from Transfermarkt's JSON API on every run, 100 players per request, so a move counts as soon as Transfermarkt has it. A reserve or youth team counts as its first team. When the two clubs differ, the player's transfer history is read.
+3. **National-team cards.** A card that names a nation, no club, or a made-up club without an alias belongs to the club the player was at when the card was released. pesdb's search can be limited by the date a card was added, so one search per player for cards added since the last transfer answers it; only a card from before that transfer needs another. The result is kept for good.
+4. **Back from a loan.** When the player has returned from the club on the card to the parent club, the row stays until the transfer window of the parent club's country closes, and is removed from the day after. The deadline is the end of the first registration period that closes on or after the return, from the association's page on inside.fifa.com (kept for `EFOOTBALL_WINDOW_TTL_DAYS`), and at most a year after the return if FIFA has not published one. A loan that becomes a permanent move shows on Transfermarkt as a return and a new transfer a few weeks later; that counts as one stay (Rodrigo De Paul was on paper an Atlético player from 31 December 2025 to 26 January 2026, between his loan to Inter Miami and the transfer, and his Argentina card came out on 8 January).
+
+A row is only removed when both clubs are known. It stays, and is listed as not decided, when a site does not answer, the player has retired or has no club, a goalkeeper's card is linked to an outfield player or the reverse (Brazil's goalkeeper Fábio was linked to the retired right-back Fábio da Silva until an override), pesdb does not list the card, or the row is new: the player must have been through the workflow once, and the card must be in `data/card_cache.json`, which the site build fills. If a made-up club name is read wrongly, add it to `data/club_aliases.json`. A run with nothing new takes about 1 s; a new card adds one efHUB request, and a national-team card of a player who has moved usually one pesdb and one Transfermarkt request.
+
 ## Standard auto-fill
 
-Special cards are added to `<country>_players.txt` by hand; the workflow never adds, removes or edits non-Standard rows. `run_workflow.sh` runs `scripts/fill_standard.py` after `fetch_game_data.py` and before `prune_unconsidered_standard.py`, so prune deletes any added row that can never be selected as a starter, substitute or wildcard (in every group, reserve included).
+Special cards are added to `<country>_players.txt` by hand; apart from the Highlight rows above, the workflow never adds, removes or edits non-Standard rows. `run_workflow.sh` runs `scripts/fill_standard.py` after `fetch_game_data.py` and before `prune_unconsidered_standard.py`, so prune deletes any added row that can never be selected as a starter, substitute or wildcard (in every group, reserve included).
 
 1. **Sync existing Standard rows.** Each row is linked to its pesdb card (cached id in `card_cache.json`, else a name match). The rating is set to efHUB's current two-decimal value, which always wins, and the proficient/semi-proficient lists are synced to efHUB's cached positions for the card (compared as sets, so order alone is not rewritten). If the cached card id is gone but the player has another Standard card at that position, the row is relinked to it. Before any pesdb name search, the row is also matched under its Transfermarkt names from the cached profile (display name, full name, and the full name's first given name with each later name: "Kaku" is pesdb's "Alejandro Romero", from "Alejandro Sebastián Romero Gamarra"), then to a card at its position that an earlier run identified as the row's Transfermarkt player ("Tae-hyeon Kim" is pesdb's "Kim Tae-Hyun"). If no name matches, the row is linked to an unclaimed Standard card at its position on the nation list that is an exact copy of the row (same two-decimal rating and position lists) and whose efHUB build fits the row's Transfermarkt player (birth year, foot, height): Tanzania's "Kelvin John" is pesdb's "Kelvin Pius", from his full name Kelvin Pius John. Exactly one card must qualify, and this is tried before any removal, so a card renamed in the game data is relinked instead of its row being deleted. A row whose card is missing from its position list is checked after the other rows, once the lists of all the file's positions are in, so a card moved in an update (Sallai RMF → RB) is found without name searches. A cached card that turns up at another position where a different row already holds it is a leftover duplicate link, not a move: the row looks for its own card instead. A row is removed only when the player has no Standard card at that position (checked with a cross-nationality name search) and its old card is listed as unavailable on pesdb; a card that can't be found at all is treated as a name mismatch and reported, never removed, as are unmatched or ambiguous names.
 
@@ -177,7 +191,7 @@ Preview: `python scripts/fill_standard.py --dry-run <country>` prints every plan
 
 ## Recent flags
 
-`scripts/fetch_number.py` (the first step of `run_workflow.sh`) rewrites the `RECENT` column on every run, not only with `--refetch` or `--lineup-only`.
+`scripts/fetch_number.py` (the second step of `run_workflow.sh`) rewrites the `RECENT` column on every run, not only with `--refetch` or `--lineup-only`.
 
 - **Latest squad**: the same match `--refetch` uses: the roster of the nation's most recent completed ESPN match (or the one `--game-index` / `--gameid` picks), as listed, with no merging of other matches. Women's matches are skipped (ESPN files some under the men's team, and the team lookup now refuses a women's team whose slug is `<nation>_women` or whose league is a women's competition such as `fifa.wwcq`; Uzbekistan resolved to the women's team 20908 instead of 2570), and when the latest match lists no players for the nation every row is set `False`, as `--refetch` does (15 nations as of 2026-12-05: Afghanistan, Bangladesh, Brunei, Chad, Hong Kong, India, Lebanon, Malaysia, Mongolia, Oman, Palestine, São Tomé and Príncipe, Suriname, Turkmenistan, Vietnam). A match that lists only the starting XI is used as it is, as `--refetch` does.
 - **Cache**: the squad, the ESPN team id and the players' ESPN roles are cached in `cache/espn_lineup.jsonl`, keyed by nation, including a latest match with no players. The cached squad is reused until `cache/espn_schedule.jsonl` (see Match schedule) shows a newer match that has ended: one that kicked off at least `EFOOTBALL_ESPN_RESULT_DELAY_HOURS` (3) hours ago, is not the cached match, and kicked off more than that long before the squad was fetched. The next run then fetches once (about 6–20 s and 17–40 ESPN requests, most of them a 14-day scoreboard scan and one role lookup per substitute), and every later run reuses that until the following match ends (about 0.03 s, no ESPN requests). The cached line says what it is waiting for: "next match 2027-03-27", "no next match on ESPN yet", or "no schedule entry" for a nation the weekly job has not seen (its squad is reused, or fetched if there is none). `--refetch`, `--lineup-only`, `--game-index` and `--gameid` always fetch again; an entry fetched for an older match (`--game-index`, `--gameid`) is reused by `fill_standard.py` in the same run but never by a later plain run. If ESPN fails, the cached squad is used.
@@ -271,6 +285,8 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 | `TM_SOCKS_PROXY` | unset | `host:port` of a SOCKS5 proxy for every Transfermarkt request (set by the WARP action on GitHub) |
 | `EFOOTBALL_CACHE_DIR` | `cache/` | Where the scraper caches live |
 | `EFOOTBALL_DEBUG_HTML` | unset | `1` saves Transfermarkt pages with no national numbers under `debug_html/` |
+| `EFOOTBALL_WINDOW_TTL_DAYS` | `14` | Days a FIFA association's transfer window dates are reused |
+| `EFOOTBALL_UNDATED_RETRY_DAYS` | `14` | Days before a Highlight card pesdb does not list is dated again |
 | `SQUAD_SIM_DB` | `pes.db` | Database used by `scripts/squad_sim.py` when run directly |
 
 ## Scripts
@@ -280,6 +296,7 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 - `scripts/fetch_number.py`: refreshes the `RECENT` column from the cached latest ESPN squad (`jersey_fetch/lineup.py`) and loads Transfermarkt jersey history into `pes.db`.
 - `scripts/fetch_next_matches.py`: records each nation's latest played and scheduled ESPN matches in `cache/espn_schedule.jsonl` for every nation (or the given slugs); with `--due`, as run hourly by `matchday.yml`, refreshes the whole schedule once a week and otherwise only nations whose match just ended, then prints the nations whose squad needs a refetch; with `--next-due <epoch>`, prints when the next match after that time becomes due.
 - `scripts/fetch_game_data.py`: loads `<country>_players.txt` into `pes.db`.
+- `scripts/prune_moved_highlights.py`: removes Highlight rows of players who left the club on the card (`--dry-run` only lists them).
 - `scripts/prune_unconsidered_standard.py`: removes Standard rows that can never be selected.
 - `scripts/fill_standard.py`: syncs Standard rows with pesdb/efHUB and adds Standard cards for slots that got worse; the work is done in `scripts/standard/` (see Code structure).
 - `scripts/efhub.py`: efHUB two-decimal rating and positions for a card id (`python scripts/efhub.py <card id>`).
@@ -288,7 +305,7 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 - `scripts/cardfetch.py`: card lookup and matching against pesdb.net.
 - `scripts/cachedb.py`: the JSON-lines cache store under `cache/`; `python scripts/cachedb.py --migrate` moves the cache tables of an older `pes.db` into it.
 - `scripts/gamever.py`: the current game data version from pesdb's Updates page; pesdb lists and efHUB ratings fetched under an older version are refetched. An entry without a version tag is dated by its fetch day, and a fetch on an update's release day counts as the version before it (pesdb publishes the new data during that day), so it is refetched.
-- `common/runlock.py`: the workflow lock (`.workflow.lock`). `run_workflow.sh` holds it for each nation's six steps, and each script takes it when run alone, so two workflow runs (for example `backup` and `contender` in two terminals) take turns per nation instead of overwriting each other's `pes.db` rows and caches; the waiting run prints which run holds the lock.
+- `common/runlock.py`: the workflow lock (`.workflow.lock`). `run_workflow.sh` holds it for each nation's seven steps, and each script takes it when run alone, so two workflow runs (for example `backup` and `contender` in two terminals) take turns per nation instead of overwriting each other's `pes.db` rows and caches; the waiting run prints which run holds the lock.
 - `scripts/identity.py`: matches cards to Transfermarkt players from national squad pages and efHUB fingerprints.
 - `scripts/tmfetch.py`, `scripts/imgcache.py`: Transfermarkt photo fetching and cache.
 - `scripts/siteclubs.py`: finds the club shown for each card on the site (the club on the card, else the player's current club).
@@ -296,15 +313,16 @@ GitHub Pages serves `docs/` from `main`. To preview locally, run `python3 -m htt
 
 ## Code structure
 
-`run_workflow.sh` runs five scripts per nation while holding the workflow lock. Each script is a thin command-line layer over modules that do one job each:
+`run_workflow.sh` runs six scripts per nation while holding the workflow lock. Each script is a thin command-line layer over modules that do one job each:
 
 | Step | Script | Work done in |
 |---|---|---|
-| 1 | `scripts/fetch_number.py` | `jersey_fetch/run.py` (orchestration), `jersey_fetch/lineup.py` and `espn.py` (latest ESPN squad, `RECENT`), `jersey_fetch/transfermarkt.py` and `discovery.py` (Transfermarkt ids and numbers), `jersey_fetch/storage.py` (players and jersey tables, manual overrides) |
-| 2 | `scripts/fetch_game_data.py` | parses `<country>_players.txt` and replaces the nation's `game_data` rows |
-| 3 | `scripts/fill_standard.py` | `scripts/standard/` |
-| 4 | `scripts/prune_unconsidered_standard.py` | `gameplan.squads.draft_squads` with a candidate observer |
-| 5 | `scripts/draft_gameplan.py` | `gameplan.squads` and `gameplan.render` |
+| 1 | `scripts/prune_moved_highlights.py` | removes Highlight rows of players who moved, before anything else reads the players file |
+| 2 | `scripts/fetch_number.py` | `jersey_fetch/run.py` (orchestration), `jersey_fetch/lineup.py` and `espn.py` (latest ESPN squad, `RECENT`), `jersey_fetch/transfermarkt.py` and `discovery.py` (Transfermarkt ids and numbers), `jersey_fetch/storage.py` (players and jersey tables, manual overrides) |
+| 3 | `scripts/fetch_game_data.py` | parses `<country>_players.txt` and replaces the nation's `game_data` rows |
+| 4 | `scripts/fill_standard.py` | `scripts/standard/` |
+| 5 | `scripts/prune_unconsidered_standard.py` | `gameplan.squads.draft_squads` with a candidate observer |
+| 6 | `scripts/draft_gameplan.py` | `gameplan.squads` and `gameplan.render` |
 
 `gameplan/` drafts squads; apart from reading `pes.db` it has no side effects:
 
@@ -357,6 +375,7 @@ Notes:
 - `test_site_clubs.py`: the club on the card wins, cards without a club and national-team cards use the current club, made-up names show the real club, and a retired player's national-team card uses the club at the date of its pack. The club lookup takes the current club and not the national team, asks only for new or old entries, and keeps the saved clubs when Transfermarkt does not answer.
 - `test_match_wait.py`: when a matchday run waits for the next match: the first one to become due, none twice, none lost during a long refetch, and none more than a day away.
 - `test_squad_changes.py`: the change summary ignores column padding and still reports changed players, ratings and numbers.
+- `test_moved_highlights.py`: which Highlight rows go: transfers, loans, returns from loan before and after the deadline, national-team cards by release date, a loan made permanent, reserve teams, players without a club. Also the deadline from FIFA's page, one pesdb search per player, and no row removed when a site does not answer.
 - `test_prune.py`: prune keeps bench and wildcard cards, in reserve nations as in backup ones.
 - `test_transfermarkt_requests.py`: one curl request, then at most one browser load, per profile page.
 - `test_page_loading.py`: a Transfermarkt page whose load is aborted or still navigating is tried again (up to 3 times), and a shirt-number page that never loads skips that player instead of ending the run.

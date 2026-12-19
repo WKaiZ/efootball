@@ -5198,6 +5198,15 @@
    "type": "Highlight",
    "rating": "94.21"
   },
+  "brazil|andre|DMF|Standard|76": {
+   "id": "137926",
+   "type": "Standard",
+   "ovr": 76,
+   "max": 90,
+   "rating": "76.21",
+   "status": "confirmed",
+   "t": "2026-12-19"
+  },
   "brazil|antony|RMF|Highlight|93": {
    "asof": "2026-07-23",
    "id": "52890911764664",

@@ -34,7 +34,7 @@ python3 -m http.server -d docs 8000         # preview the site at http://localho
 
 ## Still to do
 
-- [ ] Add special cards (Epic, BigTime, Showtime, Highlight) to `<country>_players.txt` by hand. The workflow only adds, updates and removes Standard rows.
+- [ ] Add special cards (Epic, BigTime, Showtime, Highlight) to `<country>_players.txt` by hand. The workflow adds, updates and removes Standard rows, and removes Highlight rows of players who left the club on the card ([rules](reference/workflow.md#highlight-cards-of-players-who-moved)).
 - [ ] Check the special-card art picks still marked `"status": "likely"` in `data/card_cache.json` (9 as of 2026-12-03). Change each correct one to `"confirmed"`.
 - [ ] When a lookup can't match a player, add the name to `data/card_names.json` (players-file name → pesdb.net name). For a wrong Transfermarkt id, add an override to `data/overrides.json`. Review auto-learned entries in `data/club_aliases.json`.
 - [ ] If Transfermarkt shows a bot check, rerun with `TRANSFERMARKT_INTERACTIVE=1` and pass the check in the browser window that opens.

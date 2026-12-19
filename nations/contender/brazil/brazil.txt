@@ -94,7 +94,7 @@ Substitutes:
   CB    Léo Ortiz         CB    93.99  #14
   CB    Jair Cunha        CB    73.50  #4
   RB    Wesley            RB    94.11  #2
-  GK    Weverton          GK    93.93  #12
+  GK    Fábio             GK    93.98  #12
 
 Wildcard:
   SLOT  PLAYER            POS  RATING  NO.
@@ -114,7 +114,7 @@ Starters:
   CB    Murilo            CB    93.99  #3
   CB    Lucas Beraldo     CB    93.98  #15
   RB    Vanderson         RB    94.01  #13
-  GK    Fábio             GK    93.98  #21
+  GK    Weverton          GK    93.93  #12
 
 Substitutes:
   SLOT  PLAYER            POS  RATING  NO.
@@ -123,7 +123,7 @@ Substitutes:
   RWF   Rayan             RWF   94.04  #26
   AMF   Lucas Paquetá     AMF   94.98  #8
   CMF   João Gomes        CMF   77.74  #18
-  DMF   VACANT
+  DMF   Samuel Lino       LMF   94.95  #21
   LB    Mauro Júnior      LB    77.37  #16
   CB    Danilo            CB    78.01  #22
   CB    Diego Carlos      CB    76.42  #14
@@ -133,4 +133,3 @@ Substitutes:
 Wildcard:
   SLOT  PLAYER            POS  RATING  NO.
   WILD  Pedro             CF    95.37  #19
-  WILD  Ederson Moraes    GK    78.44  #1

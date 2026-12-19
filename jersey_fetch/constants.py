@@ -84,6 +84,7 @@ MANUAL_ID_OVERRIDES = {
         "paulinho": {"player_id": "428791", "preserve_name": True},
         "alex sandro": {"player_id": "79960", "preserve_name": True},
         "rafael": {"player_id": "68097", "preserve_name": True},
+        "fabio": {"GK": {"player_id": "22415", "preserve_name": True}},
         "otavio": {
             "GK": {"player_id": "997947", "preserve_name": True},
         },

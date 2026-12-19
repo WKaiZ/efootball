@@ -150,6 +150,9 @@ run_country() {
   local country="$1"
   exec 8>>"$ROOT_DIR/.workflow.active"
   python common/runlock.py shared 8
+  if [ -z "$LINEUP_ONLY_FLAG" ]; then
+    python scripts/prune_moved_highlights.py "$country" --report "$removed_cards"
+  fi
   python scripts/fetch_number.py ${fetch_args[@]+"${fetch_args[@]}"} "$country"
   python scripts/fetch_game_data.py "$country"
   if [ -z "$LINEUP_ONLY_FLAG" ]; then
@@ -170,7 +173,8 @@ first_country=1
 for country in "${countries[@]}"; do
   group="$(find "$ROOT_DIR/nations" -mindepth 2 -maxdepth 2 -type d -name "$country" 2>/dev/null | head -n 1 | xargs -n 1 dirname | xargs -n 1 basename)" || group=""
   old_squad="$(mktemp)"
-  trap 'rm -f "$old_squad"' EXIT
+  removed_cards="$(mktemp)"
+  trap 'rm -f "$old_squad" "$removed_cards"' EXIT
   squad_path="$ROOT_DIR/nations/$group/$country/$country.txt"
   if [ -f "$squad_path" ]; then
     cp "$squad_path" "$old_squad"
@@ -182,8 +186,10 @@ for country in "${countries[@]}"; do
   fi
   printf '%s · %s\n' "$country" "${group:-unknown}"
   first_country=0
+  cat "$removed_cards"
   python scripts/print_squad_changes.py "$old_squad" "$squad_path"
-  rm -f "$old_squad"
+  rm -f "$old_squad" "$removed_cards"
   old_squad=""
+  removed_cards=""
 done
 

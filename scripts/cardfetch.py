@@ -163,7 +163,7 @@ def nation_id(country):
 
 
 def search(name, pos, page=1, as_of=None, nation=None, ovr=None, availability=None, plays=None,
-           sort="time_added"):
+           sort="time_added", since=None):
     params = [("name", name)] if name else []
     if availability:
         if availability not in AVAILABILITY:
@@ -178,6 +178,8 @@ def search(name, pos, page=1, as_of=None, nation=None, ovr=None, availability=No
     if ovr is not None:
         params += [("overall_rating[min]", str(ovr)), ("overall_rating[max]", str(ovr))]
     params += [("sort", sort), ("order", "desc")]
+    if since:
+        params.append(("time_added[min]", since))
     if as_of:
         params.append(("time_added[max]", as_of))
     if page > 1:
