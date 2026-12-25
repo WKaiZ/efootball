@@ -10706,14 +10706,14 @@
    "t": "2026-12-09"
   },
   "central-african-republic|geoffrey kondogbia|DMF|Highlight|94": {
-   "asof": "2026-10-16",
+   "asof": "2026-12-25",
    "id": "105818330540099",
    "max": 94,
    "ovr": 81,
    "status": "confirmed",
    "t": "2026-11-23",
    "type": "Highlight",
-   "rating": "94.24"
+   "rating": "94.06"
   },
   "central-african-republic|geoffrey lembet|GK|Standard|67": {
    "id": "100670",
@@ -35674,14 +35674,14 @@
    "t": "2026-12-09"
   },
   "nigeria|raphael onyedika|DMF|Highlight|94": {
-   "asof": "2026-08-20",
+   "asof": "2026-12-25",
    "id": "105869148822987",
    "max": 94,
    "ovr": 80,
    "status": "confirmed",
    "t": "2026-11-23",
    "type": "Highlight",
-   "rating": "94.24"
+   "rating": "94.43"
   },
   "nigeria|ryan alebiosu|RB|Standard|70": {
    "id": "152388",
@@ -44397,15 +44397,15 @@
    "type": "Epic",
    "rating": "94.05"
   },
-  "spain|ansu fati|AMF|Highlight|94": {
-   "asof": "2026-04-19",
+  "spain|ansu fati|AMF|Highlight|93": {
+   "asof": "2026-12-25",
    "id": "105799003277407",
    "max": 94,
    "ovr": 81,
    "status": "confirmed",
    "t": "2026-11-23",
    "type": "Highlight",
-   "rating": "94.23"
+   "rating": "93.97"
   },
   "spain|ansu fati|CF|Highlight|93": {
    "asof": "2026-03-22",
@@ -51726,10 +51726,10 @@
    "type": "Highlight",
    "ovr": 81,
    "max": 94,
-   "rating": "94.23",
+   "rating": "94.21",
    "status": "confirmed",
    "t": "2026-12-02",
-   "asof": "2026-11-30",
+   "asof": "2026-12-25",
    "confirmed_at": "2026-12-03"
   },
   "usa|johnny cardoso|DMF|Highlight|93": {

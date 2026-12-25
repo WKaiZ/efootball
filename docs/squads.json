@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 22:11 UTC",
+ "updated": "2026-12-25 22:17 UTC",
  "source": "https://github.com/WKaiZ/efootball",
  "countries": [
   {
@@ -18348,7 +18348,7 @@
      "slot": "DMF",
      "name": "Geoffrey Kondogbia",
      "pos": "DMF",
-     "rating": 94.24,
+     "rating": 94.06,
      "number": 19,
      "card_type": "Highlight",
      "since": "2026-10-16",
@@ -67190,7 +67190,7 @@
      "slot": "DMF",
      "name": "Raphael Onyedika",
      "pos": "DMF",
-     "rating": 94.24,
+     "rating": 94.43,
      "number": 20,
      "card_type": "Highlight",
      "since": "2026-08-20",
@@ -87832,7 +87832,7 @@
      "slot": "AMF",
      "name": "Ansu Fati",
      "pos": "AMF",
-     "rating": 94.23,
+     "rating": 93.97,
      "number": 12,
      "card_type": "Highlight",
      "since": "2026-12-13",
@@ -101241,7 +101241,7 @@
      "slot": "CMF",
      "name": "Johnny Cardoso",
      "pos": "CMF",
-     "rating": 94.23,
+     "rating": 94.21,
      "number": 15,
      "card_type": "Highlight",
      "since": "2026-11-30",
