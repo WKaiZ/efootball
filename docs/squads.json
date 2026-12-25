@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 22:17 UTC",
+ "updated": "2026-12-25 22:31 UTC",
  "source": "https://github.com/WKaiZ/efootball",
  "countries": [
   {
@@ -89363,19 +89363,19 @@
      "slot": "CF",
      "name": "Zlatan Ibrahimović",
      "pos": "CF",
-     "rating": 100.82,
+     "rating": 101.83,
      "number": 10,
      "card_type": "Epic",
-     "since": "2026-06-30",
-     "days": 178,
-     "tenureRank": 1,
+     "since": "2026-12-25",
+     "days": 0,
+     "tenureRank": 0,
      "callups": 1,
      "joined": "2026-06-30",
      "posSince": "2026-06-30",
      "numberSince": "2026-06-30",
      "img": "https://img.a.transfermarkt.technology/portrait/big/3455-1579506060.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/3455",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/89136140651034_l.png"
+     "card": "https://efimg.com/efootballhub22/images/player_cards/88046292699674_l.png"
     },
     {
      "squad": "first",
@@ -89408,7 +89408,7 @@
      "card_type": "Highlight",
      "since": "2026-06-30",
      "days": 178,
-     "tenureRank": 2,
+     "tenureRank": 1,
      "callups": 1,
      "joined": "2026-06-30",
      "posSince": "2026-06-30",
@@ -89448,7 +89448,7 @@
      "card_type": "Highlight",
      "since": "2026-06-30",
      "days": 178,
-     "tenureRank": 0,
+     "tenureRank": 3,
      "callups": 1,
      "joined": "2026-06-30",
      "posSince": "2026-06-30",
@@ -89488,7 +89488,7 @@
      "card_type": "Highlight",
      "since": "2026-06-30",
      "days": 178,
-     "tenureRank": 3,
+     "tenureRank": 2,
      "callups": 1,
      "joined": "2026-06-30",
      "posSince": "2026-06-30",

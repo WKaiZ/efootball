@@ -46496,14 +46496,14 @@
    "rating": "93.83"
   },
   "sweden|zlatan ibrahimovic|CF|EpicBigTime|": {
-   "id": "89136140651034",
-   "type": "Pinned",
-   "ovr": null,
-   "max": null,
+   "id": "88046292699674",
+   "type": "Epic",
+   "ovr": 89,
+   "max": 103,
    "status": "confirmed",
-   "t": "2026-11-23",
-   "asof": "2026-06-30",
-   "rating": "100.82"
+   "t": "2026-12-25",
+   "asof": "2026-12-21",
+   "rating": "101.83"
   },
   "switzerland|adrian bajrami|CB|Standard|72": {
    "id": "167702",

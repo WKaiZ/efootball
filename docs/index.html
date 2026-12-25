@@ -79,7 +79,9 @@
     .nation-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;
                    padding-bottom:.9rem; border-bottom:1px solid var(--line); }
     .nation-name { display:flex; align-items:center; gap:.7rem; font-size:1.5rem; font-weight:700; letter-spacing:-.01em; }
-    .nation-flag { width:1.33em; height:1em; object-fit:contain; vertical-align:-.12em; }
+    .nation-flag { --flag-width:1.333333em; width:var(--flag-width);
+                   width:round(nearest, var(--flag-width), var(--flag-pixel-step, 3px));
+                   height:auto; aspect-ratio:4 / 3; object-fit:contain; vertical-align:-.12em; }
     .nation-name .flag { font-size:1.7rem; line-height:1; }
     .tier { font-family:var(--mono); font-size:.66rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase;
             padding:.18rem .45rem; border:1px solid currentColor; border-radius:3px; color:var(--muted); }
@@ -200,7 +202,7 @@
     .rank-n { font-family:var(--mono); font-size:.74rem; color:var(--dim); }
     .rank-nation { display:flex; align-items:center; gap:.5rem; min-width:0; font-weight:500; }
     .rank-flag { display:flex; flex:0 0 18px; height:13.5px; align-items:center; justify-content:center; }
-    .rank-flag .nation-flag { width:100%; height:100%; }
+    .rank-flag .nation-flag { --flag-width:18px; }
     .rank-nation .nm { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .rank-nation .tier { font-size:.58rem; padding:0 .3rem; }
     .bar { height:6px; background:#1a1f25; position:relative; }
@@ -764,6 +766,11 @@
 
   const esc = (s) => String(s).replace(/[&<>"]/g, c =>
     ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+  const sizeFlags = () => document.documentElement.style.setProperty(
+    "--flag-pixel-step", `${3 / (window.devicePixelRatio || 1)}px`);
+  sizeFlags();
+  window.addEventListener("resize", sizeFlags);
+
   function flagHTML(country) {
     const subdivisions = { england: "gb-eng", scotland: "gb-sct", wales: "gb-wls" };
     const emoji = country.flag || "";
@@ -772,7 +779,8 @@
       code = [...emoji].map(char => String.fromCharCode(char.codePointAt(0) - 0x1F1E6 + 97)).join("");
     }
     if (!code) return country.id === RESERVE ? '<span aria-hidden="true">⚐</span>' : "";
-    return `<img class="nation-flag" src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.9.0/flags/4x3/${code}.svg" alt="" width="20" height="15">`;
+    const src = code === "fr" ? "icons/fr.svg" : `https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.9.0/flags/4x3/${code}.svg`;
+    return `<img class="nation-flag" src="${src}" alt="" width="20" height="15">`;
   }
   const fold = (str) => [...String(str)].map(ch =>
     (ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "") || ch)[0].toLowerCase());
@@ -2027,10 +2035,22 @@
 
   const goCard = (entry, pos) => location.replace(`#/player/${entry.key}/${pos}`);
 
-  function fillHistory(entry, pos) {
+  const tenureText = (since, how) =>
+    `<b>${plural(daysSince(since), "day")}</b> ${how} since ${niceDate(since)}`;
+
+  function slotTenureSince(snaps, slot) {
+    let since = null;
+    for (const snap of snaps) {
+      since = snap.a.some(spot => spot[2] === slot) ? since || snap.d : null;
+    }
+    return since;
+  }
+
+  function fillHistory(entry, pos, listing) {
+    const box = document.getElementById("pl-history");
     loadHistory().then(h => {
-      const box = document.getElementById("pl-history"), rank = document.getElementById("pl-rank");
-      if (!box || box.dataset.key !== entry.key) return;
+      if (!box?.isConnected) return;
+      const rank = document.getElementById("pl-rank");
       const strip = document.getElementById("pl-stints");
       if (!h) {
         if (strip) strip.hidden = true;
@@ -2042,6 +2062,14 @@
       const name = Object.keys(nation).find(n => n === entry.p.name)
         || Object.keys(nation).find(n => slug(n) === slug(entry.p.name));
       const cards = name ? nation[name] : {};
+      const slot = slotName(listing?.slot);
+      const since = slot && slotTenureSince(cards[pos] || [], slot);
+      if (since) {
+        const joined = joinedOf(entry.p);
+        document.getElementById("pl-tenure").innerHTML = tenureText(since, `in the squad at ${esc(slot)}`);
+        document.getElementById("pl-joined-note").textContent =
+          joined < since ? `player in the squad since ${niceDate(joined)} · ` : "";
+      }
       if (strip) {
         const listed = entry.apps.some(a => a.pos === pos) && cards[pos];
         if (name) strip.innerHTML = stintsHTML(squadStints(h, listed ? { [pos]: listed } : cards));
@@ -2177,9 +2205,9 @@
       role = listing ? `<span class="number">#${listing.number}</span><span>${roleText(listing)}</span>` : `<span>not in a squad at ${esc(pos)}</span>`;
       meters += listing ? rankMeter(squadRank, squadPlayers.length, `of ${squadPlayers.length} in the ${lp.squad || "first"} squad`) : gapMeter();
       const joined = joinedOf(p), here = listing ? listing.posSince || listing.since : joined, before = joined < here;
-      const how = listing ? `in the squad at ${esc(listing.pos)}` : "in the squad with another card";
-      tenure = `<span><b>${plural(daysSince(here), "day")}</b> ${how} since ${niceDate(here)}</span>
-        <span>${before ? `player in the squad since ${niceDate(joined)} · ` : ""}${lp.tenureRank ? `${MEDAL[lp.tenureRank]} ${lp.tenureRank === 1 ? "longest" : `${nth(lp.tenureRank)}-longest`} in the ${lp.squad || "first"} squad · ` : ""}${nth(p.callups || 1)} call-up</span>`;
+      const how = listing ? "in the squad with this card" : "in the squad with another card";
+      tenure = `<span id="pl-tenure">${tenureText(here, how)}</span>
+        <span><span id="pl-joined-note">${before ? `player in the squad since ${niceDate(joined)} · ` : ""}</span>${lp.tenureRank ? `${MEDAL[lp.tenureRank]} ${lp.tenureRank === 1 ? "longest" : `${nth(lp.tenureRank)}-longest`} in the ${lp.squad || "first"} squad · ` : ""}${nth(p.callups || 1)} call-up</span>`;
     } else if (status === "dropped") {
       const d = entry.drop;
       role = `<span class="number">#${d.number}</span><span class="gone">dropped ${niceDate(d.dropped)}</span>`;
@@ -2238,14 +2266,14 @@
         <div class="ladder-panel">${panel(`${esc(pos)} ladder`, listing ? `all ${ladderAll.length} squad ${esc(pos)}s by rating`
                                              : `where this card would sit among ${lad.listed} squad ${esc(pos)}s`, `<div class="ladder-list scroll-list">${ladderRows}</div>`)}</div>
       </div>
-      ${entry.reserve ? "" : `<div id="pl-history" class="pl-history" data-key="${esc(entry.key)}">${panel("Card history", "loading…", "")}</div>`}
+      ${entry.reserve ? "" : `<div id="pl-history" class="pl-history">${panel("Card history", "loading…", "")}</div>`}
       ${nationAtPos.length ? gridSectionPlayers(`${listing ? "Other" : "Current"} ${esc(pos)}s in ${esc(c.name)}`, nationAtPos, c) : ""}
       ${poolAtPos.length ? gridSectionPlayers(`${esc(pos)} cards in the ${esc(c.name)} pool, not in a squad at ${esc(pos)}`, poolAtPos, c) : ""}`;
     root().querySelectorAll("button.card-tile").forEach(el =>
       el.addEventListener("click", () => goCard(entry, el.dataset.pos)));
     centreLadder();
     fillDetails(cur);
-    if (!entry.reserve) fillHistory(entry, pos);
+    if (!entry.reserve) fillHistory(entry, pos, inSquad ? listing : null);
   }
 
   const statTier = (value) => value >= 90 ? "top" : value >= 80 ? "high" : value >= 70 ? "mid" : "low";
