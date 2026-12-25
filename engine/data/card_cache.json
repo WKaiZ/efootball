@@ -14850,15 +14850,15 @@
    "type": "Trending",
    "rating": "93.99"
   },
-  "croatia|martin baturina|CMF|Highlight|94": {
-   "asof": "2026-03-22",
+  "croatia|martin baturina|CMF|Highlight|93": {
+   "asof": "2026-12-25",
    "id": "105768133208663",
    "max": null,
    "ovr": null,
    "status": "confirmed",
    "t": "2026-11-22",
    "type": "Pinned",
-   "rating": "94.17"
+   "rating": "93.17"
   },
   "croatia|martin baturina|LMF|Highlight|94": {
    "id": "52897354230359",
@@ -26998,14 +26998,14 @@
    "asof": "2026-12-24"
   },
   "italy|raoul bellanova|RB|Highlight|94": {
-   "asof": "2026-03-22",
+   "asof": "2026-12-25",
    "id": "105768133185903",
    "max": 94,
    "ovr": 82,
    "status": "confirmed",
    "t": "2026-11-23",
    "type": "Highlight",
-   "rating": "94.20"
+   "rating": "94.21"
   },
   "italy|riccardo calafiori|CB|Highlight|96": {
    "asof": "2026-03-22",
