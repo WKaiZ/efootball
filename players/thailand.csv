@@ -1,6 +1,6 @@
 name, position, rating, recent, card, proficient, semiproficient
 Kiatisuk Senamuang, CF, 94.36, false, Epic, CF, SS
-Iklas Sanron, LMF, 95.35, false, Showtime, LWF LMF CF, SS
+Iklas Sanron, LMF, 95.33, false, Showtime, LWF LMF CF, SS
 Nicholas Mickelson, LB, 93.42, false, Highlight, LB LMF RMF RB,
 Teerasil Dangda, CF, 68.12, false, Standard, CF LWF RWF, SS AMF RMF
 Teerasak Poeiphimai, CF, 67.62, true, Standard, CF, LWF SS RWF
@@ -18,8 +18,8 @@ Ben Davis, AMF, 68.29, false, Standard, AMF LWF LMF CMF, SS DMF
 Kakana Khamyok, AMF, 68.08, true, Standard, AMF CMF, SS DMF
 Anon Amornlerdsak, AMF, 67.22, false, Standard, AMF RWF RMF CMF, SS LMF DMF
 Janepob Phokhi, AMF, 66.29, false, Standard, AMF LWF SS RWF LMF RMF CMF, CF
-Supachok Sarachat, LMF, 70.02, false, Standard, LMF LWF CF SS AMF, CMF RWF
-Chayawat Srinawong, LMF, 66.30, false, Standard, LMF LWF CF RWF, SS AMF RMF CMF
+Supachok Sarachat, LMF, 70.03, false, Standard, LMF LWF CF SS AMF, CMF RWF
+Chayawat Srinawong, LMF, 66.35, false, Standard, LMF LWF CF RWF, SS AMF RMF CMF
 Thitiphan Puangchan, CMF, 69.29, false, Standard, CMF AMF RMF RB, SS DMF
 Phitiwat Sookjitthammakul, CMF, 69.06, false, Standard, CMF LMF, AMF DMF RMF LB
 Picha Autra, CMF, 68.38, true, Standard, CMF RWF AMF RMF DMF, LWF LMF

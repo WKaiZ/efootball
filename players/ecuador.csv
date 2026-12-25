@@ -1,8 +1,8 @@
 name, position, rating, recent, card, proficient, semiproficient
 John Yeboah, SS, 93.07, true, Highlight, SS CF RWF, LWF AMF RMF
 Keny Arroyo, RWF, 93.18, true, Highlight, LWF RWF CMF, AMF LMF RMF DMF
-Pervis Estupiñán, LMF, 94.18, true, Highlight, LMF LB, LWF
-Nilson Angulo, LMF, 92.84, true, Highlight, LMF LWF CF SS AMF, CMF RWF
+Pervis Estupiñán, LMF, 94.19, true, Highlight, LMF LB, LWF
+Nilson Angulo, LMF, 92.88, true, Highlight, LMF LWF CF SS AMF, CMF RWF
 Moisés Caicedo, DMF, 97.32, true, Showtime, CMF DMF, RB
 Willian Pacho, CB, 95.72, true, Highlight, CB,
 Piero Hincapié, CB, 95.55, true, Highlight, CB LB, LMF
@@ -26,7 +26,7 @@ Anthony Valencia, RWF, 70.44, true, Standard, RWF, AMF RMF
 Jeremy Arévalo, RWF, 69.75, false, Standard, RWF CF SS, AMF RMF
 Elías Legendre Quiñónez, RWF, 64.98, false, Standard, RWF, AMF RMF
 Kendry Páez, AMF, 71.65, true, Standard, AMF CMF RWF RMF, SS
-Bryan Ramírez, LMF, 72.88, true, Standard, LMF LWF RWF RMF LB,
+Bryan Ramírez, LMF, 72.96, true, Standard, LMF LWF RWF RMF LB,
 Alan Franco, CMF, 73.43, false, Standard, CMF AMF DMF RB, LMF RMF
 Pedro Vite, CMF, 73.19, true, Standard, CMF RMF, LWF RWF SS AMF LMF DMF
 Patrickson Delgado, CMF, 72.33, false, Standard, AMF CMF DMF,

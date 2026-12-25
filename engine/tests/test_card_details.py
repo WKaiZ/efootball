@@ -231,6 +231,19 @@ class HighlightRatingsTest(CardTestCase):
 
 
 class RepositoryBuildsTest(unittest.TestCase):
+    def test_wide_midfielder_base_ratings_match_published_cards(self):
+        cache = carddetails.load()
+        for card, position, expected in (
+            ("52895743595540", "RMF", 94),  # Pedro Porro
+            ("105800077026754", "LMF", 81),  # Andrea Cambiaso
+        ):
+            with self.subTest(card=card, position=position):
+                entry = cache[card]
+                self.assertEqual(entry["pos"], position)
+                stats = dict(zip(carddetails.STAT_KEYS, entry["stats"]))
+                score = efhub._raw_score(position, entry["height"], entry["wf"], stats)
+                self.assertEqual((score + 500) // 1000, expected)
+
     def test_every_build_fits_its_points_and_gives_its_rating(self):
         cache, wrong = carddetails.load(), []
         for row in carddetails._rows(carddetails.BUILDS_PATH):

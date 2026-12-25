@@ -5,7 +5,7 @@ FIRST SQUAD ══════════════════════�
   CF    El-Hadji Diouf         CF    96.26  #11  │  CF    Nicolas Jackson        CF    96.14  #7
   LWF   Sadio Mané             LWF   97.89  #10  │  LWF   Abdallah Sima          LWF   74.04  #21
   RWF   Ismaïla Sarr           RWF   94.13  #18  │  RWF   Ibrahim Mbaye          RWF   73.55  #20
-  AMF   Ousseynou Fall Seck    AMF   64.50  #4   │  AMF   Iliman Ndiaye          RMF   77.42  #13
+  AMF   Ousseynou Fall Seck    AMF   64.50  #4   │  AMF   Iliman Ndiaye          RMF   77.30  #13
   CMF   Lamine Camara          CMF   94.07  #8   │  CMF   Pape Matar Sarr        CMF   93.12  #17
   DMF   Pape Gueye             DMF   95.17  #26  │  DMF   Pathé Ciss             DMF   93.32  #6
   LB    El Hadji Malick Diouf  LB    75.23  #25  │  LB    Ismail Jakobs          LB    73.54  #14
@@ -24,7 +24,7 @@ SECOND SQUAD ══════════════════════�
   SLOT  PLAYER                 POS  RATING  NO.  │  SLOT  PLAYER                 POS  RATING  NO.
   CF    Boulaye Dia            CF    75.35  #9   │  CF    Habib Diallo           CF    74.11  #20
   LWF   Assane Diao            LWF   74.64  #7   │  LWF   Issa Soumaré           LWF   73.23  #12
-  RWF   Malick Mbaye           RWF   68.02  #11  │  RWF   Krépin Diatta          RMF   74.84  #15
+  RWF   Malick Mbaye           RWF   68.02  #11  │  RWF   Krépin Diatta          RMF   74.85  #15
   AMF   Ismaïla Sarr           AMF   94.05  #18  │  AMF   Pape Demba Diop        CMF   72.22  #17
   CMF   Pape Gueye             CMF   93.99  #26  │  CMF   Rassoul Ndiaye         CMF   72.35  #24
   DMF   Cheikh Niasse          DMF   72.95  #19  │  DMF   Dion Lopy              DMF   72.22  #21
@@ -44,7 +44,7 @@ THIRD SQUAD ══════════════════════�
   SLOT  PLAYER                 POS  RATING  NO.  │  SLOT  PLAYER                 POS  RATING  NO.
   CF    Cherif Ndiaye          CF    72.39  #12  │  CF    Mame Thiam             CF    72.32  #27
   LWF   Cheikh Sabaly          LWF   72.41  #9   │  LWF   Ousseynou Niang        LWF   71.76  #22
-  RWF   Ismaïla Sarr           RMF   93.52  #18  │  RWF   Keita Baldé            CF    72.03  #7
+  RWF   Ismaïla Sarr           RMF   93.46  #18  │  RWF   Keita Baldé            CF    72.03  #7
   AMF   VACANT                                   │  AMF   Samba Diba             CMF   66.50  #8
   CMF   Habib Diarra           CMF   74.24  #21  │  CMF   Dominique Mendy        CMF   67.33  #10
   DMF   Nampalys Mendy         DMF   71.42  #6   │  DMF   Mamadou Loum           DMF   68.75  #14

@@ -20,6 +20,7 @@ UA = (
 )
 MIN_INTERVAL = float(os.environ.get("EFOOTBALL_EFHUB_MIN_INTERVAL", "6"))
 TTL_DAYS = int(os.environ.get("EFOOTBALL_EFHUB_TTL_DAYS", "30"))
+WIDE_RATING_REVISION = 1
 REQUEST_LOG = []
 PROGRESS = None
 
@@ -41,8 +42,8 @@ WEIGHTS = [
     186, 136, 49, 49, 61, 37, 12, 12, 37, 49, 49, 62, 99,
     0, 14, 61, 61, 61, 98, 98, 98, 171, 159, 159, 173, 210,
     13, 27, 86, 86, 122, 171, 171, 171, 196, 159, 159, 210, 123,
-    0, 14, 61, 61, 37, 98, 110, 122, 122, 159, 159, 123, 62,
-    0, 0, 37, 37, 24, 49, 73, 61, 73, 86, 86, 86, 37,
+    0, 14, 61, 61, 37, 98, 122, 110, 122, 159, 159, 123, 62,
+    0, 0, 37, 37, 24, 49, 61, 73, 73, 86, 86, 86, 37,
     27, 41, 61, 61, 122, 208, 135, 135, 196, 73, 73, 99, 37,
     40, 68, 147, 147, 122, 159, 196, 196, 159, 98, 98, 74, 12,
     0, 27, 24, 24, 37, 73, 86, 86, 184, 159, 159, 284, 358,
@@ -306,6 +307,9 @@ def list_change(entry, ovr=None, pos=None):
 def _entry_due(entry, ovr, today, pos=None):
     if not entry or "rating" not in entry:
         return True
+    main_position = (entry.get("prof") or [pos or entry.get("pesdb_pos")])[0]
+    if main_position in ("LMF", "RMF") and entry.get("rating_rev") != WIDE_RATING_REVISION:
+        return True
     known = entry.get("pesdb_ovr")
     if ovr is not None and (entry.get("ovr") if known is None else known) != int(ovr):
         return True
@@ -358,6 +362,8 @@ def cached_entry(card_id, ovr=None, refresh=False, need_positions=False, need_cl
         rating, efhub_ovr, prof, semi, club, identity = _card_data(key)
         entry = {"rating": f"{rating:.2f}", "ovr": efhub_ovr, "t": today.isoformat(),
                  "prof": prof, "semi": semi, "club": club, **identity, "gv": gamever.tag()}
+        if prof[0] in ("LMF", "RMF"):
+            entry["rating_rev"] = WIDE_RATING_REVISION
         old = cache.get(key) or {}
         if pos or old.get("pesdb_pos"):
             entry["pesdb_pos"] = pos or old["pesdb_pos"]

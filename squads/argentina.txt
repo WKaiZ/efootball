@@ -15,7 +15,7 @@ FIRST SQUAD ══════════════════════�
   GK    Emiliano Martínez      GK    94.29  #23  │  GK    Juan Musso             GK    93.93  #1
 
   WILDCARD
-  WILD  Giuliano Simeone       RMF   97.17  #16
+  WILD  Giuliano Simeone       RMF   97.12  #16
 
 
 SECOND SQUAD ════════════════════════════════════════════════════════════════════════════════════
@@ -43,7 +43,7 @@ THIRD SQUAD ══════════════════════�
   STARTERS                                       │  SUBSTITUTES
   SLOT  PLAYER                 POS  RATING  NO.  │  SLOT  PLAYER                 POS  RATING  NO.
   CF    Lionel Messi           CF    99.24  #10  │  CF    Gabriel Batistuta      CF    96.55  #9
-  LWF   Cristian Pavón         RMF   94.04  #22  │  LWF   Matías Vargas          LWF   74.15  #26
+  LWF   Cristian Pavón         RMF   93.99  #22  │  LWF   Matías Vargas          LWF   74.15  #26
   RWF   Matías Soulé           AMF   94.99  #28  │  RWF   Nico González          RWF   77.05  #24
   AMF   Paulo Dybala           AMF   95.00  #21  │  AMF   Thiago Almada          AMF   77.06  #16
   CMF   Giovani Lo Celso       AMF   92.93  #11  │  CMF   Nicolás Domínguez      CMF   76.01  #13
@@ -55,7 +55,7 @@ THIRD SQUAD ══════════════════════�
   GK    Facundo Cambeses       GK    76.55  #1   │  GK    Agustín Marchesín      GK    76.46  #12
 
   WILDCARD
-  WILD  Franco Mastantuono     RMF   94.43  #20
+  WILD  Franco Mastantuono     RMF   94.46  #20
 
 
 FOURTH SQUAD ════════════════════════════════════════════════════════════════════════════════════
@@ -63,8 +63,8 @@ FOURTH SQUAD ══════════════════════�
   STARTERS                                       │  SUBSTITUTES
   SLOT  PLAYER                 POS  RATING  NO.  │  SLOT  PLAYER                 POS  RATING  NO.
   CF    Lucas Boyé             CF    94.98  #22  │  CF    Taty Castellanos       CF    76.51  #16
-  LWF   Joaquín Correa         SS    74.42  #19  │  LWF   Eduardo Salvio         RMF   74.18  #18
-  RWF   Matías Soulé           RMF   94.73  #28  │  RWF   Gianluca Prestianni    RWF   73.62  #17
+  LWF   Joaquín Correa         SS    74.42  #19  │  LWF   Eduardo Salvio         RMF   74.14  #18
+  RWF   Matías Soulé           RMF   94.68  #28  │  RWF   Gianluca Prestianni    RWF   73.62  #17
   AMF   Paulo Dybala           CF    94.07  #10  │  AMF   Franco Vázquez         AMF   75.14  #25
   CMF   Éver Banega            CMF   74.17  #7   │  CMF   José Sosa              CMF   72.96  #8
   DMF   Aníbal Moreno          DMF   75.13  #14  │  DMF   Enzo Barrenechea       DMF   74.57  #5

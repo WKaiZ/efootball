@@ -1,7 +1,7 @@
 name, position, rating, recent, card, proficient, semiproficient
 Farès Chaïbi, AMF, 94.20, true, Highlight, LWF RWF AMF CMF, CF SS LMF RMF
 Ibrahim Maza, AMF, 94.08, false, Highlight, CF SS AMF CMF,
-Farès Chaïbi, LMF, 94.37, true, Highlight, LMF LWF RWF AMF CMF, CF SS RMF
+Farès Chaïbi, LMF, 94.35, true, Highlight, LMF LWF RWF AMF CMF, CF SS RMF
 Hicham Boudaoui, CMF, 94.17, false, Highlight, AMF CMF DMF RMF, SS RWF LMF
 Nabil Bentaleb, CMF, 93.41, true, Highlight, CMF DMF, AMF
 Ramy Bensebaini, CB, 95.48, true, Highlight, CB LB, LMF
@@ -27,9 +27,9 @@ Houssem Aouar, AMF, 76.21, false, Standard, AMF CMF LMF, LWF SS DMF RMF
 Himad Abdelli, AMF, 74.61, true, Standard, AMF CMF, LWF CF SS LMF RMF DMF
 Abdelkahar Kadri, AMF, 72.69, false, Standard, AMF LMF CMF, LWF SS DMF
 Ilan Kebbal, AMF, 71.63, false, Standard, AMF RMF, CF SS RWF LMF CMF
-Mehdi Dorval, LMF, 72.09, false, Standard, LMF RMF LB RB, LWF
-Mehdi Léris, RMF, 71.45, false, Standard, RMF SS RWF AMF CMF, LWF CF LMF RB
-Mehdi Merghem, RMF, 68.83, false, Standard, RMF RWF AMF, LWF LMF
+Mehdi Dorval, LMF, 72.18, false, Standard, LMF RMF LB RB, LWF
+Mehdi Léris, RMF, 71.46, false, Standard, RMF SS RWF AMF CMF, LWF CF LMF RB
+Mehdi Merghem, RMF, 68.81, false, Standard, RMF RWF AMF, LWF LMF
 Ismaël Bennacer, CMF, 76.15, false, Standard, CMF DMF, AMF
 Adem Zorgane, CMF, 75.41, true, Standard, CMF DMF, AMF LMF
 Haris Belkebla, CMF, 73.23, false, Standard, CMF DMF, RWF LMF AMF RMF LB RB

@@ -4,7 +4,7 @@ FIRST SQUAD ══════════════════════�
   SLOT  PLAYER            POS  RATING  NO.  │  SLOT  PLAYER            POS  RATING  NO.
   CF    Adriano           CF    98.68  #9   │  CF    Romário           CF    98.28  #19
   LWF   Ronaldinho        LWF   99.95  #10  │  LWF   Vinicius Junior   LWF   99.34  #18
-  RMF   Rodrygo           RMF   96.03  #11  │  RMF   Lucas Moura       RMF   95.07  #21
+  RMF   Rodrygo           RMF   96.03  #11  │  RMF   Lucas Moura       RMF   95.06  #21
   AMF   Kaká              AMF   99.41  #7   │  AMF   Rivaldo           AMF   97.70  #20
   CMF   Danilo Santos     CMF   95.18  #5   │  CMF   Ederson           CMF   94.97  #24
   DMF   Bruno Guimarães   DMF   98.17  #8   │  DMF   Casemiro          DMF   97.38  #22
@@ -24,7 +24,7 @@ SECOND SQUAD ══════════════════════�
   SLOT  PLAYER            POS  RATING  NO.  │  SLOT  PLAYER            POS  RATING  NO.
   CF    Pelé              CF    99.85  #10  │  CF    Alexandre Pato    CF    97.70  #21
   LWF   Neymar            LWF   99.19  #11  │  LWF   Raphinha          LWF   96.69  #19
-  RMF   Cafu              RMF   97.18  #14  │  RMF   Estêvão           RMF   95.01  #22
+  RMF   Cafu              RMF   97.15  #14  │  RMF   Estêvão           RMF   95.00  #22
   AMF   Zico              AMF   98.94  #8   │  AMF   Ronaldinho        AMF   98.60  #7
   CMF   Júnior            CMF   96.98  #6   │  CMF   Bruno Guimarães   CMF   96.23  #18
   DMF   Edmílson          DMF   96.70  #5   │  DMF   Martinelli        DMF   95.04  #20
@@ -63,7 +63,7 @@ FOURTH SQUAD ══════════════════════�
   STARTERS                                  │  SUBSTITUTES
   SLOT  PLAYER            POS  RATING  NO.  │  SLOT  PLAYER            POS  RATING  NO.
   CF    Raphinha          CF    97.26  #7   │  CF    Pedro             CF    95.75  #19
-  LMF   Neymar            LMF   99.62  #10  │  LMF   Zé Roberto        LMF   97.10  #17
+  LMF   Neymar            LMF   99.62  #10  │  LMF   Zé Roberto        LMF   97.06  #17
   RWF   Estêvão           RWF   94.39  #11  │  RWF   Rayan             RWF   94.04  #26
   AMF   Matheus Cunha     AMF   96.23  #9   │  AMF   Lucas Paquetá     AMF   94.98  #20
   CMF   Andrey Santos     CMF   94.21  #21  │  CMF   Douglas Luiz      CMF   94.12  #18

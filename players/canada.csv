@@ -1,6 +1,6 @@
 name, position, rating, recent, card, proficient, semiproficient
 Jonathan David, CF, 97.91, true, Showtime, CF SS AMF, LWF RWF CMF RMF
-Tajon Buchanan, RMF, 92.07, true, Highlight, LMF RWF RMF RB, LWF LB
+Tajon Buchanan, RMF, 92.04, true, Highlight, LMF RWF RMF RB, LWF LB
 Alphonso Davies, LB, 95.43, false, Highlight, LB LMF LWF, RWF AMF
 Promise David, CF, 75.22, true, Standard, CF, SS
 Cyle Larin, CF, 74.61, false, Standard, LWF CF, SS LMF RWF RMF
@@ -12,10 +12,10 @@ Kwasi Poku, CF, 68.84, false, Standard, CF LWF RWF LMF RMF, SS LB
 Stephen Afrifa, CF, 67.88, false, Standard, CF LWF LMF, SS RWF RMF
 Jacob Shaffelburg, LWF, 72.42, false, Standard, LWF LMF, CF LB
 Jayden Nelson, LWF, 71.96, false, Standard, LWF LMF, AMF RWF RMF
-Ali Ahmed, LMF, 71.31, false, Standard, LMF LB AMF, LWF CMF
-Liam Millar, LMF, 71.22, true, Standard, LMF LWF, RWF RMF
-Theo Corbeanu, RMF, 73.24, true, Standard, RMF RWF CF SS LWF LMF,
-Malik Henry, RMF, 67.43, false, Standard, RMF RWF, RB
+Liam Millar, LMF, 71.37, true, Standard, LMF LWF, RWF RMF
+Ali Ahmed, LMF, 71.36, false, Standard, LMF LB AMF, LWF CMF
+Theo Corbeanu, RMF, 73.20, true, Standard, RMF RWF CF SS LWF LMF,
+Malik Henry, RMF, 67.35, false, Standard, RMF RWF, RB
 Stephen Eustaquio, CMF, 73.76, false, Standard, CMF DMF, AMF CB
 Jonathan Osorio, CMF, 73.03, false, Standard, CMF, LMF RMF AMF DMF
 Ismaël Koné, CMF, 72.33, false, Standard, CMF, AMF DMF

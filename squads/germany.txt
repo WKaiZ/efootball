@@ -3,7 +3,7 @@ FIRST SQUAD ══════════════════════�
   STARTERS                                        │  SUBSTITUTES
   SLOT  PLAYER                  POS  RATING  NO.  │  SLOT  PLAYER                  POS  RATING  NO.
   CF    Karl-Heinz Rummenigge   CF    99.39  #11  │  CF    Gerd Müller             CF    99.05  #13
-  LMF   Jamal Musiala           LMF   97.68  #14  │  LMF   Marco Reus              LMF   97.37  #21
+  LMF   Jamal Musiala           LMF   97.67  #14  │  LMF   Marco Reus              LMF   97.36  #21
   RWF   Karim Adeyemi           RWF   97.83  #19  │  RWF   Leroy Sané              RWF   94.89  #20
   AMF   Uli Hoeneß              AMF   98.18  #8   │  AMF   Florian Wirtz           AMF   96.12  #17
   CMF   Lothar Matthäus         CMF   99.60  #10  │  CMF   Assan Ouédraogo         CMF   94.02  #25
@@ -28,14 +28,14 @@ SECOND SQUAD ══════════════════════�
   AMF   Lothar Matthäus         AMF   98.49  #10  │  AMF   Thomas Müller           AMF   95.36  #13
   CMF   Felix Nmecha            CMF   96.78  #8   │  CMF   Nadiem Amiri            CMF   93.48  #7
   DMF   Franz Beckenbauer       DMF   96.90  #5   │  DMF   Angelo Stiller          DMF   95.29  #16
-  LB    David Raum              LMF   93.96  #22  │  LB    VACANT
+  LB    David Raum              LMF   93.94  #22  │  LB    VACANT
   CB    Joshua Kimmich          CB    95.94  #6   │  CB    Malick Thiaw            CB    94.99  #2
   CB    Robert Andrich          CB    94.99  #23  │  CB    Emre Can                CB    93.98  #25
   RB    Jonas Hofmann           AMF   94.03  #18  │  RB    Thilo Kehrer            CB    76.32  #15
   GK    Marc ter Stegen         GK    95.43  #1   │  GK    Kevin Trapp             GK    94.34  #12
 
   WILDCARD
-  WILD  Florian Wirtz           LMF   96.96  #17
+  WILD  Florian Wirtz           LMF   96.94  #17
   WILD  Kai Havertz             CF    95.97  #21
 
 
@@ -66,7 +66,7 @@ FOURTH SQUAD ══════════════════════�
   STARTERS                                        │  SUBSTITUTES
   SLOT  PLAYER                  POS  RATING  NO.  │  SLOT  PLAYER                  POS  RATING  NO.
   CF    Nick Woltemade          CF    97.41  #11  │  CF    Maximilian Beier        CF    93.72  #9
-  LWF   Serge Gnabry            LMF   92.94  #20  │  LWF   Lukas Nmecha            CF    93.01  #16
+  LWF   Serge Gnabry            LMF   93.00  #20  │  LWF   Lukas Nmecha            CF    93.01  #16
   RWF   Julian Brandt           AMF   78.15  #14  │  RWF   Kevin Behrens           CF    72.22  #24
   AMF   Deniz Undav             AMF   92.41  #26  │  AMF   Suat Serdar             CMF   73.11  #15
   CMF   İlkay Gündoğan          CMF   75.00  #21  │  CMF   Kerem Demirbay          CMF   73.16  #10
@@ -74,7 +74,7 @@ FOURTH SQUAD ══════════════════════�
   LB    VACANT                                    │  LB    VACANT
   CB    Armel Bella-Kotchap     CB    74.52  #17  │  CB    VACANT
   CB    VACANT                                    │  CB    VACANT
-  RB    Jonas Hofmann           RMF   74.57  #18  │  RB    VACANT
+  RB    Jonas Hofmann           RMF   74.60  #18  │  RB    VACANT
   GK    Janis Blaswich          GK    71.70  #22  │  GK    VACANT
 
   WILDCARD

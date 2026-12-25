@@ -5,7 +5,7 @@ FIRST SQUAD ══════════════════════�
   CF    Samuel Eto'o              CF    99.80  #9   │  CF    Vincent Aboubakar         CF    75.27  #20
   LWF   Nicolas Moumi Ngamaleu    LWF   73.85  #13  │  LWF   Georges-Kevin N'Koudou    LWF   73.43  #7
   RWF   Bryan Mbeumo              RWF   98.48  #10  │  RWF   Christian Bassogog        RWF   73.25  #11
-  AMF   Olivier Ntcham            CMF   73.00  #21  │  AMF   Junior Dina Ebimbe        RMF   72.98  #25
+  AMF   Olivier Ntcham            CMF   73.00  #21  │  AMF   Junior Dina Ebimbe        RMF   72.89  #25
   CMF   Frank Anguissa            CMF   93.93  #8   │  CMF   Arthur Avom               CMF   73.35  #15
   DMF   Carlos Baleba             DMF   78.08  #17  │  DMF   Boris Enow                DMF   72.59  #14
   LB    Mahamadou Nagida          LB    92.99  #18  │  LB    Nouhou                    LB    74.68  #5
@@ -24,7 +24,7 @@ SECOND SQUAD ══════════════════════�
   SLOT  PLAYER                    POS  RATING  NO.  │  SLOT  PLAYER                    POS  RATING  NO.
   CF    Bryan Mbeumo              CF    95.20  #10  │  CF    Eric-Maxim Choupo-Moting  CF    75.44  #11
   LWF   Danny Namaso              LWF   72.53  #14  │  LWF   Ignatius Ganago           CF    70.76  #12
-  RMF   Samuel Eto'o              RMF   96.09  #9   │  RMF   Patrick Soko              RWF   72.24  #7
+  RMF   Samuel Eto'o              RMF   96.04  #9   │  RMF   Patrick Soko              RWF   72.24  #7
   AMF   Karl Etta Eyong           CF    70.33  #21  │  AMF   Ryan Fosso                CMF   68.62  #19
   CMF   Olivier Kemen             CMF   72.14  #20  │  CMF   Jean Onana                CMF   71.91  #8
   DMF   Petrus Boumal             DMF   72.43  #17  │  DMF   Martin Hongla             DMF   70.98  #18
@@ -51,7 +51,7 @@ THIRD SQUAD ══════════════════════�
   LB    VACANT                                      │  LB    VACANT
   CB    Stephane Keller           CB    70.18  #24  │  CB    Samuel Kotto              CB    69.39  #5
   CB    Kévin Keben               CB    69.68  #4   │  CB    Ngweni Ndasi              CB    67.25  #13
-  RB    Jackson Tchatchoua        RMF   73.61  #2   │  RB    VACANT
+  RB    Jackson Tchatchoua        RMF   73.49  #2   │  RB    VACANT
   GK    Blondy Nna Noukeu         GK    68.63  #1   │  GK    Edouard Sombang           GK    63.59  #28
 
   WILDCARD

@@ -221,7 +221,7 @@ def pesdb_list_put(key, entry):
 
 
 EFHUB_KEYS = ("rating", "ovr", "t", "prof", "semi", "club", "pesdb_pos", "pesdb_ovr", "age", "height",
-              "weight", "foot", "wf_usage", "wf_acc", "gp", "cap", "gv")
+              "weight", "foot", "wf_usage", "wf_acc", "gp", "cap", "gv", "rating_rev")
 
 
 def _rating_text(value):

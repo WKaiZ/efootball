@@ -4,7 +4,7 @@ FIRST SQUAD ══════════════════════�
   SLOT  PLAYER                POS  RATING  NO.  │  SLOT  PLAYER                POS  RATING  NO.
   CF    Thierry Henry         CF   100.03  #12  │  CF    Hugo Ekitiké          CF    99.29  #9
   LWF   Franck Ribéry         LWF  100.43  #7   │  LWF   Désiré Doué           LWF   95.99  #20
-  RMF   Michael Olise         RMF   97.82  #11  │  RMF   Christian Karembeu    RMF   96.12  #13
+  RMF   Michael Olise         RMF   97.80  #11  │  RMF   Christian Karembeu    RMF   96.16  #13
   AMF   Michel Platini        AMF   99.09  #10  │  AMF   Eduardo Camavinga     AMF   95.33  #6
   CMF   Emmanuel Petit        CMF   98.39  #17  │  CMF   Adrien Rabiot         CMF   95.00  #14
   DMF   Patrick Vieira        DMF  100.11  #4   │  DMF   N'Golo Kanté          DMF   93.96  #22
@@ -23,7 +23,7 @@ SECOND SQUAD ══════════════════════�
   STARTERS                                      │  SUBSTITUTES
   SLOT  PLAYER                POS  RATING  NO.  │  SLOT  PLAYER                POS  RATING  NO.
   CF    Kylian Mbappé         CF    99.17  #10  │  CF    Jean-Philippe Mateta  CF    94.99  #22
-  LMF   Franck Ribéry         LMF   99.90  #7   │  LMF   Robert Pirès          LMF   96.89  #14
+  LMF   Franck Ribéry         LMF   99.90  #7   │  LMF   Robert Pirès          LMF   96.95  #14
   RWF   Ousmane Dembélé       RWF   99.92  #12  │  RWF   Désiré Doué           RWF   99.22  #20
   AMF   Michael Olise         AMF   98.26  #11  │  AMF   Rayan Cherki          AMF   95.18  #9
   CMF   Warren Zaïre-Emery    CMF   96.13  #18  │  CMF   Youssouf Fofana       CMF   95.17  #19
@@ -35,7 +35,7 @@ SECOND SQUAD ══════════════════════�
   GK    Brice Samba           GK    94.95  #1   │  GK    Robin Risser          GK    94.39  #23
 
   WILDCARD
-  WILD  Maghnes Akliouche     RMF   95.45  #25
+  WILD  Maghnes Akliouche     RMF   95.46  #25
 
 
 THIRD SQUAD ═══════════════════════════════════════════════════════════════════════════════════

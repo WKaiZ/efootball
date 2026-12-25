@@ -2,8 +2,8 @@ name, position, rating, recent, card, proficient, semiproficient
 Robert Lewandowski, CF, 95.98, true, Highlight, CF, SS
 Arkadiusz Milik, CF, 93.01, false, Highlight, CF SS,
 Sebastian Szymański, AMF, 93.35, true, Highlight, AMF CMF, LWF RWF SS LMF RMF DMF
-Nicola Zalewski, LMF, 94.88, true, Highlight, LWF LMF AMF, SS CMF RMF LB
-Przemyslaw Frankowski, RMF, 93.22, false, Highlight, RMF RWF RB LMF, LWF LB AMF
+Nicola Zalewski, LMF, 94.94, true, Highlight, LWF LMF AMF, SS CMF RMF LB
+Przemyslaw Frankowski, RMF, 93.18, false, Highlight, RMF RWF RB LMF, LWF LB AMF
 Piotr Zielinski, CMF, 94.98, true, Highlight, CMF AMF LMF RMF, LWF RWF SS DMF
 Jakub Kiwior, CB, 95.40, false, Highlight, CB LB, DMF
 Matty Cash, RB, 93.99, false, Highlight, RB RMF,
@@ -20,8 +20,8 @@ Oskar Pietuszewski, LWF, 64.69, false, Standard, LWF, CF LMF
 Przemysław Płacheta, RWF, 69.81, false, Standard, RWF LWF LMF RMF, LB
 Mateusz Bogusz, AMF, 73.97, false, Standard, AMF RWF RMF CF SS, LWF LMF CMF
 Kacper Kozłowski, AMF, 72.24, false, Standard, AMF CMF, LWF RWF SS LMF RMF
-Paweł Wszołek, RMF, 72.51, false, Standard, RMF RWF LMF RB, LWF AMF CMF
-Dominik Marczuk, RMF, 71.13, false, Standard, RMF RWF RB,
+Paweł Wszołek, RMF, 72.46, false, Standard, RMF RWF LMF RB, LWF AMF CMF
+Dominik Marczuk, RMF, 71.07, false, Standard, RMF RWF RB,
 Jakub Piotrowski, CMF, 72.71, false, Standard, AMF CMF DMF, RWF
 Jakub Moder, CMF, 72.63, false, Standard, CMF, LMF RMF AMF DMF LB
 Bartosz Kapustka, CMF, 70.72, false, Standard, CMF LWF AMF RMF, SS RWF LMF DMF

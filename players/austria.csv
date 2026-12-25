@@ -1,6 +1,6 @@
 name, position, rating, recent, card, proficient, semiproficient
 Christoph Baumgartner, AMF, 94.18, true, Highlight, LWF AMF, CF SS LMF CMF RMF
-Marcel Sabitzer, LMF, 95.33, false, Highlight, CMF AMF LMF, LWF RMF RWF DMF
+Marcel Sabitzer, LMF, 95.29, false, Highlight, CMF AMF LMF, LWF RMF RWF DMF
 Marcel Sabitzer, CMF, 94.04, false, Highlight, CMF AMF, LMF RMF RWF DMF
 David Alaba, CB, 94.09, false, Showtime, CB LB CMF DMF LMF, LWF AMF RB
 Philipp Lienhart, CB, 93.92, true, Highlight, CB, DMF
@@ -15,8 +15,8 @@ Thierno Ballo, LWF, 70.38, false, Standard, LWF SS AMF, CF RWF LMF CMF
 Patrick Wimmer, RWF, 73.80, false, Standard, RWF RMF, LWF LMF RB AMF
 Raul Florucz, RWF, 72.14, true, Standard, RWF, CF SS AMF RMF
 Paul Wanner, AMF, 73.58, false, Standard, AMF CMF RWF, LWF LMF RMF SS DMF
-Alexander Prass, LMF, 72.19, false, Standard, LMF, LWF AMF RMF LB
-Valentino Lazaro, RMF, 73.98, false, Standard, RWF RMF RB LMF, LWF LB SS AMF
+Alexander Prass, LMF, 72.28, false, Standard, LMF, LWF AMF RMF LB
+Valentino Lazaro, RMF, 73.94, false, Standard, RWF RMF RB LMF, LWF LB SS AMF
 Xaver Schlager, CMF, 77.27, false, Standard, CMF DMF, AMF
 Carney Chukwuemeka, CMF, 73.78, false, Standard, CMF, AMF DMF
 Alessandro Schöpf, CMF, 71.99, false, Standard, CMF RWF AMF RMF, LWF LMF DMF

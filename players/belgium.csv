@@ -9,10 +9,10 @@ Eden Hazard, AMF, 100.35, false, Epic, LWF LMF AMF SS, RWF CF CMF
 Kevin De Bruyne, AMF, 97.41, true, Showtime, AMF CMF, SS RWF RMF
 Charles De Ketelaere, AMF, 94.99, true, Highlight, CF SS AMF, LWF RWF LMF RMF CMF
 Hans Vanaken, AMF, 93.99, true, Highlight, AMF CMF, SS DMF LMF RMF
-Leandro Trossard, LMF, 97.34, true, Showtime, LWF LMF CF SS AMF, RWF RMF CMF
-Alexis Saelemaekers, RMF, 94.99, false, Highlight, LWF LMF RWF RMF RB, AMF
+Leandro Trossard, LMF, 97.33, true, Showtime, LWF LMF CF SS AMF, RWF RMF CMF
 Diego Moreira, RMF, 94.99, true, Highlight, LMF LB LWF RWF RMF,
-Leandro Trossard, RMF, 94.02, true, Highlight, LWF LMF CF SS AMF RWF RMF,
+Alexis Saelemaekers, RMF, 94.96, false, Highlight, LWF LMF RWF RMF RB, AMF
+Leandro Trossard, RMF, 94.00, true, Highlight, LWF LMF CF SS AMF RWF RMF,
 Amadou Onana, DMF, 95.18, false, Highlight, CMF DMF,
 Roméo Lavia, DMF, 94.46, true, Highlight, CMF DMF,
 Vincent Kompany, CB, 99.12, false, Epic, CB,
@@ -44,8 +44,8 @@ Dodi Lukébakio, RWF, 76.32, true, Standard, RWF LWF LMF RMF SS CF,
 Cyril Ngonge, RWF, 74.06, false, Standard, CF SS RWF, LWF LMF AMF RMF
 Dennis Praet, AMF, 71.71, false, Standard, AMF CMF LMF, RWF RMF SS DMF
 Yari Verschaeren, AMF, 71.29, false, Standard, AMF RWF CMF, LWF SS LMF RMF DMF
-Maxim De Cuyper, LMF, 74.86, true, Standard, LB LMF LWF, RB RMF
-Diego Moreira, LMF, 74.58, true, Standard, LMF LB LWF RWF RMF,
+Maxim De Cuyper, LMF, 74.91, true, Standard, LB LMF LWF, RB RMF
+Diego Moreira, LMF, 74.57, true, Standard, LMF LB LWF RWF RMF,
 Youri Tielemans, CMF, 77.66, true, Standard, CMF DMF AMF,
 Nicolas Raskin, CMF, 76.09, true, Standard, CMF DMF, AMF
 Arthur Vermeeren, CMF, 74.86, false, Standard, CMF DMF, AMF

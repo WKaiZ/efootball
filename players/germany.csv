@@ -27,11 +27,11 @@ Kai Havertz, AMF, 95.17, true, Highlight, AMF CF SS CMF, LWF RWF LMF RMF
 Serge Gnabry, AMF, 94.13, false, Highlight, LWF RWF AMF RMF, CF SS LMF CMF
 Jonas Hofmann, AMF, 94.03, false, Highlight, AMF RWF RB RMF CMF, DMF SS LWF LMF
 Deniz Undav, AMF, 92.41, false, Highlight, AMF CF SS, CMF
-Jamal Musiala, LMF, 97.68, false, Showtime, AMF LWF LMF CMF, RWF SS DMF RMF
-Marco Reus, LMF, 97.37, false, BigTime, LMF AMF LWF RWF RMF, SS
-Florian Wirtz, LMF, 96.96, true, Highlight, LMF AMF RWF, LWF RMF CMF CF SS
-David Raum, LMF, 93.96, false, Highlight, LMF LB, LWF
-Serge Gnabry, LMF, 92.94, false, Highlight, LWF RWF LMF RMF, CF SS AMF CMF
+Jamal Musiala, LMF, 97.67, false, Showtime, AMF LWF LMF CMF, RWF SS DMF RMF
+Marco Reus, LMF, 97.36, false, BigTime, LMF AMF LWF RWF RMF, SS
+Florian Wirtz, LMF, 96.94, true, Highlight, LMF AMF RWF, LWF RMF CMF CF SS
+David Raum, LMF, 93.94, false, Highlight, LMF LB, LWF
+Serge Gnabry, LMF, 93.00, false, Highlight, LWF RWF LMF RMF, CF SS AMF CMF
 Lothar Matthäus, CMF, 99.60, false, Epic, DMF CMF CB, AMF
 Felix Nmecha, CMF, 96.78, true, Showtime, DMF CMF, AMF
 Assan Ouédraogo, CMF, 94.02, false, Highlight, AMF CMF, LMF SS DMF
@@ -78,7 +78,7 @@ Thomas Müller, SS, 76.97, false, Standard, SS AMF, CF RWF RMF
 Timo Werner, LWF, 75.06, false, Standard, LWF CF, SS RWF LMF
 Marco Reus, AMF, 78.19, false, Standard, AMF LWF LMF, CF SS RWF RMF CMF
 Julian Brandt, AMF, 78.15, false, Standard, AMF LWF RWF CMF, SS LMF RMF
-Jonas Hofmann, RMF, 74.57, false, Standard, RMF RWF AMF CMF RB, LWF SS LMF DMF
+Jonas Hofmann, RMF, 74.60, false, Standard, RMF RWF AMF CMF RB, LWF SS LMF DMF
 İlkay Gündoğan, CMF, 75.00, false, Standard, CMF AMF DMF,
 Kerem Demirbay, CMF, 73.16, false, Standard, CMF DMF, AMF
 Suat Serdar, CMF, 73.11, false, Standard, CMF, LMF AMF RMF DMF

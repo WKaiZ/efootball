@@ -3,7 +3,7 @@ FIRST SQUAD ══════════════════════�
   STARTERS                                     │  SUBSTITUTES
   SLOT  PLAYER               POS  RATING  NO.  │  SLOT  PLAYER               POS  RATING  NO.
   CF    Noah Okafor          CF    95.18  #19  │  CF    Breel Embolo         CF    75.96  #7
-  LWF   Rubén Vargas         LMF   93.33  #17  │  LWF   Zeki Amdouni         CF    73.77  #25
+  LWF   Rubén Vargas         LMF   93.37  #17  │  LWF   Zeki Amdouni         CF    73.77  #25
   RWF   Dan Ndoye            RWF   94.18  #11  │  RWF   Christian Fassnacht  RWF   73.55  #16
   AMF   Johan Manzambi       AMF   97.37  #9   │  AMF   Xherdan Shaqiri      AMF   93.01  #23
   CMF   Granit Xhaka         CMF   94.99  #10  │  CMF   Remo Freuler         CMF   76.26  #8
@@ -22,7 +22,7 @@ SECOND SQUAD ══════════════════════�
 
   STARTERS                                     │  SUBSTITUTES
   SLOT  PLAYER               POS  RATING  NO.  │  SLOT  PLAYER               POS  RATING  NO.
-  CF    Dan Ndoye            LMF   93.45  #11  │  CF    Cedric Itten         CF    72.42  #17
+  CF    Dan Ndoye            LMF   93.50  #11  │  CF    Cedric Itten         CF    72.42  #17
   LWF   Noah Okafor          LWF   75.96  #19  │  LWF   Isaac Schmidt        RB    67.69  #24
   RWF   Renato Steffen       RWF   71.81  #7   │  RWF   Michel Aebischer     CMF   73.38  #8
   AMF   Fabian Rieder        AMF   73.21  #22  │  AMF   Uran Bislimi         CMF   72.30  #16
@@ -42,8 +42,8 @@ THIRD SQUAD ══════════════════════�
 
   STARTERS                                     │  SUBSTITUTES
   SLOT  PLAYER               POS  RATING  NO.  │  SLOT  PLAYER               POS  RATING  NO.
-  CF    Dan Ndoye            RMF   93.40  #11  │  CF    Andi Zeqiri          CF    72.30  #14
-  LWF   Christian Witzig     LMF   69.43  #6   │  LWF   Joel Monteiro        RMF   71.06  #19
+  CF    Dan Ndoye            RMF   93.36  #11  │  CF    Andi Zeqiri          CF    72.30  #14
+  LWF   Christian Witzig     LMF   69.46  #6   │  LWF   Joel Monteiro        RMF   71.03  #19
   RWF   Samuel Ballet        RWF   71.25  #9   │  RWF   Albian Ajeti         CF    68.84  #17
   AMF   Alvyn Sanches        AMF   71.47  #23  │  AMF   VACANT
   CMF   Filip Ugrinic        CMF   74.25  #15  │  CMF   Simon Sohm           CMF   71.72  #7
