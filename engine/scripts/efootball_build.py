@@ -1,4 +1,5 @@
 import difflib
+import gzip
 import json
 import os
 import sqlite3
@@ -380,11 +381,13 @@ def parse_pool(rows):
         entry["rows"].sort(key=lambda r: -r[1])
     return pool
 
-def history_texts(repo, rel_path, related_paths=()):
+def history_texts(repo, rel_path, related_paths=(), after=None):
     paths_to_check = list(dict.fromkeys((rel_path, *related_paths)))
+    revisions = [f"{after}..HEAD"] if after else []
     commits = []
     for rel in paths_to_check:
-        out = git(repo, "log", "--follow", "--format=C|%H|%cI", "--name-status", "--", rel)
+        out = git(repo, "log", "--follow", "--format=C|%H|%cI", "--name-status",
+                  *revisions, "--", rel)
         h = stamp = None
         for ln in out.splitlines():
             if ln.startswith("C|"):
@@ -414,9 +417,12 @@ def history_baseline(repo):
     root = git(repo, "log", "--first-parent", "--max-parents=0",
                "--format=%H", "--grep=^eFootball-History-Baseline: 1$").strip()
     if not root:
-        return None, {}
+        return None, {}, {}, {}
     saved = json.loads(git(repo, "show", f"{root}:docs/history.json"))
-    return saved["updated"][:10], saved["countries"]
+    squads = json.loads(git(repo, "show", f"{root}:docs/squads.json"))
+    with gzip.open(os.path.join(DATA_DIR, "squad_history_baseline.json.gz"), "rt", encoding="utf-8") as f:
+        versions = json.load(f)
+    return root, saved["countries"], versions, published_cards(squads)
 
 def old_paths(country, suffix):
     return [f"nations/{group}/{country}/{country}{suffix}" for group in GROUPS]
@@ -438,7 +444,7 @@ def _pool_states(rows):
     return {(key, row[0]): [e["name"], [row[1], row[2], row[5]]]
             for key, e in parse_pool(rows).items() for row in e["rows"]}
 
-def _join_position_changes(hist, after=None):
+def _join_position_changes(hist):
     events = {}
     for (name, pos), snaps in hist.items():
         for i, snap in enumerate(snaps):
@@ -463,8 +469,7 @@ def _join_position_changes(hist, after=None):
             continue
         prior = [s for s in old_snaps if s["d"] < day]
         remaining = [s for s in old_snaps if s["d"] > day]
-        if (not prior or (after and (prior[0]["d"] <= after or new_snaps[0]["d"] <= after))
-                or not any(s["d"] == day and s["p"] for s in new_snaps)):
+        if not prior or not any(s["d"] == day and s["p"] for s in new_snaps):
             continue
         target_before = [s for s in new_snaps if s["d"] < day]
         target_at_start = next(
@@ -484,7 +489,7 @@ def _join_position_changes(hist, after=None):
         else:
             del hist[old_key]
 
-def card_history(squad_texts, pool_texts, squad_now, pool_now, today, archived=None, cutoff=None):
+def card_history(squad_texts, pool_texts, squad_now, pool_now, today):
     def by_day(texts, now, parser):
         days = {d: parser(t) for d, t in reversed(texts)}
         if now is not None:
@@ -494,18 +499,9 @@ def card_history(squad_texts, pool_texts, squad_now, pool_now, today, archived=N
     squads = by_day(squad_texts, squad_now, _squad_states)
     pools = by_day(pool_texts, pool_now, _pool_states)
     cur_sq, cur_pool, last, names, hist = {}, {}, {}, {}, {}
-    for name, cards in (archived or {}).items():
-        names[norm(name)] = name
-        for pos, snapshots in cards.items():
-            key = (norm(name), pos)
-            hist[key] = [dict(snap) for snap in snapshots]
-            if snapshots:
-                last[key] = snapshots[-1]
     for d in sorted(set(squads) | set(pools)):
         cur_sq = squads.get(d, cur_sq)
         cur_pool = pools.get(d, cur_pool)
-        if cutoff and d < cutoff:
-            continue
         for k in set(cur_sq) | set(cur_pool) | set(last):
             sq, pl = cur_sq.get(k), cur_pool.get(k)
             if sq or pl:
@@ -514,7 +510,7 @@ def card_history(squad_texts, pool_texts, squad_now, pool_now, today, archived=N
             if not snaps_close(snap, last.get(k)):
                 hist.setdefault(k, []).append({"d": d, **snap})
                 last[k] = snap
-    _join_position_changes(hist, cutoff)
+    _join_position_changes(hist)
     out = {}
     for (n, pos), snaps in hist.items():
         out.setdefault(names[n], {})[pos] = snaps
@@ -701,20 +697,17 @@ def nation_now(country):
     pool = history_files.pool_rows(pool_path.read_text(encoding="utf-8")) if pool_path.is_file() else None
     return squad, pool
 
-def nation_history_inputs(country, squad_now, pool_now, today, archived=None):
-    texts = [(d, history_files.squad_rows(t)) for d, t in history_texts(
-        REPO, f"squads/{country}.txt", old_paths(country, ".txt"))]
-    pool_texts = ([(d, history_files.pool_rows(t)) for d, t in history_texts(
-        REPO, f"players/{country}.csv", old_paths(country, "_players.txt"))]
-                  if pool_now is not None else [])
-    if archived:
-        old_squads, old_pools = history_files.published_rows(archived, pool_now)
-        squad_days = {day for day, _ in texts}
-        pool_days = {day for day, _ in pool_texts}
-        texts.extend((day, rows) for day, rows in old_squads if day not in squad_days)
-        pool_texts.extend((day, rows) for day, rows in old_pools if day not in pool_days)
-        texts.sort(reverse=True)
-        pool_texts.sort(reverse=True)
+def nation_history_inputs(country, squad_now, pool_now, today, after=None, saved=((), ())):
+    squad_versions = dict(saved[0])
+    squad_versions.update(history_texts(REPO, f"squads/{country}.txt",
+                                        old_paths(country, ".txt"), after))
+    texts = [(d, history_files.squad_rows(squad_versions[d])) for d in sorted(squad_versions, reverse=True)]
+    pool_texts = []
+    if pool_now is not None:
+        pool_versions = dict(saved[1])
+        pool_versions.update(history_texts(REPO, f"players/{country}.csv",
+                                           old_paths(country, "_players.txt"), after))
+        pool_texts = [(d, history_files.pool_rows(pool_versions[d])) for d in sorted(pool_versions, reverse=True)]
     renames = detect_renames(texts, pool_texts, squad_now, pool_now, today)
     if renames:
         log(f"  {country}: treating renames as one player: "
@@ -732,12 +725,12 @@ def refresh_history():
     pool_data = json.load(open(PLAYERS_PATH))["countries"]
     today = datetime.fromisoformat(squads["updated"][:10]).date()
     histories, art = {}, published_cards(squads)
-    cutoff, baseline = history_baseline(REPO)
+    root, baseline, versions, saved_art = history_baseline(REPO)
+    art = {**saved_art, **art}
     for country in countries:
         c = country["id"]
         squad_now, pool_now = nation_now(c)
-        archived = baseline.get(c)
-        texts, pool_texts = nation_history_inputs(c, squad_now, pool_now, today, archived)
+        texts, pool_texts = nation_history_inputs(c, squad_now, pool_now, today, root, versions.get(c, ((), ())))
         raw_players = squad_players(squad_now)
         published = country["players"]
         identity = lambda p: (p["name"], p["pos"], p["squad"], p["section"],
@@ -745,7 +738,7 @@ def refresh_history():
         if [identity(p) for p in raw_players] != [identity(p) for p in published]:
             raise ValueError(f"{c}: published squads differ from current local squad file")
         dropouts = apply_player_history(c, raw_players, texts, pool_texts, pool_now, today)
-        histories[c] = card_history(texts, pool_texts, squad_now, pool_now, today, archived, cutoff)
+        histories[c] = card_history(texts, pool_texts, squad_now, pool_now, today)
         add_serving_dates(raw_players, histories[c])
         for current, rebuilt in zip(published, raw_players):
             for field in ("since", "days", "tenureRank", "callups", "joined", "posSince", "numberSince"):
@@ -808,7 +801,8 @@ def build():
     today = datetime.now(timezone.utc).date()
 
     out_countries, all_players, extras, pools, histories, card_since = [], [], [], {}, {}, {}
-    cutoff, baseline = history_baseline(REPO)
+    root, baseline, versions, saved_art = history_baseline(REPO)
+    art = {**saved_art, **art}
     nation_groups = groups()
     for group in GROUPS:
         for c in sorted(nation for nation, its_group in nation_groups.items() if its_group == group):
@@ -816,8 +810,7 @@ def build():
             if not squad_now and pool_now is None:
                 continue
             players = squad_players(squad_now)
-            archived = baseline.get(c)
-            texts, pool_texts = nation_history_inputs(c, squad_now, pool_now, today, archived)
+            texts, pool_texts = nation_history_inputs(c, squad_now, pool_now, today, root, versions.get(c, ((), ())))
             card_since[c] = card_rows_since(pool_texts, today)
             ov = {norm(k): v for k, v in (overrides.get(c) or {}).items()
                   if not str(k).startswith("_")}
@@ -835,7 +828,7 @@ def build():
                                             ov.get(key), c)
             pools[c] = list(pool.values())
             histories[c] = card_history(
-                texts, pool_texts, squad_now, pool_now, today, archived, cutoff)
+                texts, pool_texts, squad_now, pool_now, today)
             add_serving_dates(players, histories[c])
             flag = flag_for(c)
             if not flag:
@@ -854,7 +847,7 @@ def build():
 
     _, reserve_now = nation_now(RESERVE)
     if reserve_now:
-        _, reserve_texts = nation_history_inputs(RESERVE, [], reserve_now, today)
+        _, reserve_texts = nation_history_inputs(RESERVE, [], reserve_now, today, root, versions.get(RESERVE, ((), ())))
         card_since[RESERVE] = card_rows_since(reserve_texts, today)
         pools[RESERVE] = reserve_pool(reserve_now)
         extras.extend((RESERVE, {"name": e["name"], "tm_id": e["tm_id"], "days": -1}) for e in pools[RESERVE])

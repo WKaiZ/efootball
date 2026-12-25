@@ -100,7 +100,7 @@ jobs:
             checkpoint=$(git write-tree)
             echo "::group::$nation"
             start=$(date +%s)
-            if engine/run_workflow.sh --refetch "$nation" && python engine/scripts/fetch_next_matches.py --complete "$nation"; then
+            if ./run_workflow.sh --refetch "$nation" && python engine/scripts/fetch_next_matches.py --complete "$nation"; then
               git add players squads engine/pes.db engine/cache engine/data
               echo "- $nation: refetched in $(( $(date +%s) - start ))s" >> "$GITHUB_STEP_SUMMARY"
             else

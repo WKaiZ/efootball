@@ -4,7 +4,7 @@ Details behind the [README](../../.github/README.md). The Standard-card rules ar
 
 ## Repo layout
 
-Only `players/`, `squads/` and `docs/` are at the top, next to `engine/`, which holds the rest. Elsewhere in this reference, paths such as `scripts/`, `data/`, `cache/` and `pes.db` are inside `engine/`. Commands are run from the top folder.
+`run_workflow.sh`, `players/`, `squads/`, `docs/` and `engine/` are at the repo root. Elsewhere in this reference, paths such as `scripts/`, `data/`, `cache/` and `pes.db` are inside `engine/`. Commands are run from the top folder.
 
 ```
 players/<country>.csv        a nation's player pool (special cards by hand, Standard cards by the workflow)
@@ -13,6 +13,7 @@ squads/<country>.txt         a nation's drafted squads (generated)
 docs/                        static site: index.html, squads.json, players.json, history.json, cards.json (card details), icons/ (efHUB and Transfermarkt logos for the player page links)
 .github/README.md            the README GitHub shows on the repo page
 .github/workflows/           site.yml (build on push to main), matchday.yml (hourly: ESPN schedule, refetch nations whose match ended or group changed), ranking.yml (daily: FIFA ranking), tm-probe.yml (diagnostic)
+run_workflow.sh              local workflow wrapper
 engine/                      everything below:
   scripts/                     command-line entry points and site build
     standard/                  Standard-card sync and search behind fill_standard.py
@@ -54,7 +55,6 @@ engine/                      everything below:
     standard_pending.jsonl     unfinished auto-fill searches, resumed on the next run
     highlight_club.jsonl       club on each Highlight card, club at a card's release, club names and transfer windows
     reserve.jsonl              pesdb card and Transfermarkt player of reserve-list cards, and birth dates of ESPN players compared with them
-  run_workflow.sh              local workflow wrapper
 ```
 
 Groups follow the FIFA men's ranking: `contender` (1-20), `challenger` (21-50), `backup` (51-100), `reserve` (101+). Slugs follow FIFA labels (`cabo-verde`, `korea-republic`); scripts take a bare slug such as `france`. A nation's group is only recorded in `data/ranking.json`, so a nation that changes group keeps its files where they are.
@@ -119,7 +119,7 @@ FIRST SQUAD ══════════════════════�
 2. It resolves Transfermarkt photos and card images within a budget per run, and caches the results under `data/`. Existing FotMob photo IDs can still supply a portrait when Transfermarkt has none.
 3. It refreshes card details, then pushes the site and card updates together in one commit to `main`. GitHub Pages serves `docs/`.
 
-When the root commit includes the `eFootball-History-Baseline: 1` trailer, the build reads the original `docs/history.json` from that commit. It preserves those card snapshots and adds changes from the current Git history. Keep the root commit available in build checkouts. The published snapshots omit some CSV details, including historical proficiency positions, so the build uses current proficiency when deriving tenure from the baseline.
+When the root commit includes the `eFootball-History-Baseline: 1` trailer, the build reads the original `docs/history.json` from that commit. It preserves those card snapshots and adds changes from the current Git history. Keep the root commit available in build checkouts. The build uses `data/squad_history_baseline.json.gz` for dated squad and player-file versions captured before the reset. It combines those exact source versions with newer Git changes to calculate tenure and former-player details.
 
 ### Player search
 
@@ -180,7 +180,7 @@ Every drop-out in `docs/squads.json` keeps the type (`card_type`), positions (`p
 
 1. **Schedule.** `scripts/fetch_next_matches.py --due` fetches the nations again whose scheduled match kicked off between `EFOOTBALL_ESPN_RESULT_DELAY_HOURS` hours and 3 days ago (2 requests each, plus shared scoreboards). It then prints every nation whose cached ESPN squad is older than its newest played match, and every nation whose [group changed](#group-changes), at most `MATCHDAY_MAX_NATIONS`; the rest wait for the next hour. Failed lookups are retried on the next run.
 2. **Full refresh.** When the last one (key `_full_refresh`) is `ESPN_SCHEDULE_FULL_DAYS` or more days old, the same command refreshes every nation with a populated players file: ESPN team id, newest played men's match and every scheduled match, from the team schedule and the scoreboards of the last `ESPN_SCHEDULE_BOARD_DAYS` days, which catch matches ESPN added late. It fails if no nation can be reached.
-3. **Refetch.** Each due nation runs `engine/run_workflow.sh --refetch <nation>`, one after another, in a conda env `pes` with Transfermarkt reached through the WARP proxy (`TM_SOCKS_PROXY`). A nation without open questions takes under a minute; one with many ESPN players without a row takes several, since each is searched on pesdb.
+3. **Refetch.** Each due nation runs `./run_workflow.sh --refetch <nation>`, one after another, in a conda env `pes` with Transfermarkt reached through the WARP proxy (`TM_SOCKS_PROXY`). A nation without open questions takes under a minute; one with many ESPN players without a row takes several, since each is searched on pesdb.
 4. **Record.** After each draft, `scripts/fetch_next_matches.py --complete <nation>` checks that the latest lineup is current and records its event ID and date in `cache/matchday.jsonl`. If the workflow or that check fails, the job restores the previous files, database and caches and marks the nation for retry. After processing the batch, it refreshes the schedule for those nations. The job reports any failed nations at the end.
 5. **Commit.** One commit of `players/`, `squads/`, `pes.db`, `cache/` and `data/`, pushed with the rebase retry of `.github/actions/commit-push`. Then `site.yml` is started, since a push made by a workflow does not trigger others.
 
@@ -272,12 +272,12 @@ Try one lookup: `python3 engine/scripts/cardfetch.py "Thierry Henry" CF Epic 100
 Setup: `conda create -n pes python=3.12 -y && conda activate pes && pip install -r engine/requirements.txt && python -m playwright install chromium` (`run_workflow.sh` activates the `pes` env; override with `ENV_NAME`).
 
 ```bash
-engine/run_workflow.sh                       # every nation
-engine/run_workflow.sh france germany        # specific nations
-engine/run_workflow.sh backup                # a whole group
-engine/run_workflow.sh --lineup-only france  # refetch the ESPN lineup; refresh recent and seed numbers only
-engine/run_workflow.sh --refetch france      # refetch the lineup + reseed numbers; scrape new players
-engine/run_workflow.sh --rescrape france     # full Transfermarkt re-scrape (slow)
+./run_workflow.sh                       # every nation
+./run_workflow.sh france germany        # specific nations
+./run_workflow.sh backup                # a whole group
+./run_workflow.sh --lineup-only france  # refetch the ESPN lineup; refresh recent and seed numbers only
+./run_workflow.sh --refetch france      # refetch the lineup + reseed numbers; scrape new players
+./run_workflow.sh --rescrape france     # full Transfermarkt re-scrape (slow)
 python3 engine/scripts/draft_gameplan.py france     # redraft from existing pes.db data
 python3 engine/scripts/efootball_build.py           # rebuild the site JSON
 ```

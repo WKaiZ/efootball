@@ -1,6 +1,5 @@
 import difflib
 import re
-from collections import defaultdict
 
 from common import playerfile, squadfile
 
@@ -78,33 +77,3 @@ def squad_rows(text):
         return [{**_place(row["squad"], row["section"], row["slot"]), "name": row["player"], "pos": row["position"],
                  "rating": row["rating"], "number": row["number"]} for row in squadfile.parse(text)]
     return _old_squad_rows(text)
-
-
-def published_rows(history, current_pool):
-    positions = {(row["name"], row["pos"]): (row["prof"], row["semi"])
-                 for row in current_pool or []}
-    changes = defaultdict(list)
-    for name, cards in history.items():
-        for pos, snapshots in cards.items():
-            for snap in snapshots:
-                actual_pos = snap.get("pos", pos)
-                squad = [dict(name=name, pos=actual_pos, squad=squad, section=section,
-                              slot=slot, number=number, rating=rating)
-                         for squad, section, slot, number, rating in snap["a"]]
-                pool = []
-                if snap["p"]:
-                    rating, card, recent = snap["p"]
-                    prof, semi = positions.get((name, actual_pos), ("", ""))
-                    pool.append(dict(name=name, pos=actual_pos, rating=rating, card=card,
-                                     recent=recent, prof=prof, semi=semi))
-                changes[snap["d"]].append(((name, pos), squad, pool))
-
-    squad, pool = {}, {}
-    squads, pools = [], []
-    for day, rows in sorted(changes.items()):
-        for key, squad_rows, pool_rows in rows:
-            squad[key] = squad_rows
-            pool[key] = pool_rows
-        squads.append((day, [row for rows in squad.values() for row in rows]))
-        pools.append((day, [row for rows in pool.values() for row in rows]))
-    return squads[::-1], pools[::-1]

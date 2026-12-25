@@ -7,7 +7,7 @@ This repo picks a national-team squad for every country in eFootball (Konami's f
 ```bash
 conda create -n pes python=3.12 -y && conda activate pes
 pip install -r engine/requirements.txt && python -m playwright install chromium
-engine/run_workflow.sh <country>                   # scrape, fill and draft one nation, e.g. france (minutes; uses the network)
+./run_workflow.sh <country>                   # scrape, fill and draft one nation, e.g. france (minutes; uses the network)
 python3 engine/scripts/draft_gameplan.py <country> # redraft from the data already in pes.db (offline)
 python3 -m http.server -d docs 8000                # preview the site at http://localhost:8000
 ```
@@ -16,12 +16,13 @@ python3 -m http.server -d docs 8000                # preview the site at http://
 
 ## Layout
 
-| Folder | What it is |
+| Path | What it is |
 |---|---|
 | [`players/`](../players) | each nation's player pool, edited by hand |
 | [`squads/`](../squads) | each nation's drafted squads, generated |
 | [`docs/`](../docs) | the site; GitHub Pages only serves it from here |
-| [`engine/`](../engine) | everything else: the code, `run_workflow.sh`, `pes.db`, caches, tests and reference |
+| [`run_workflow.sh`](../run_workflow.sh) | local workflow entry point |
+| [`engine/`](../engine) | scripts, `pes.db`, caches, tests and reference |
 
 ## Maintaining the squads
 

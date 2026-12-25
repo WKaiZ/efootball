@@ -5,22 +5,23 @@ set -euo pipefail
 ENV_NAME="${ENV_NAME:-pes}"
 export PYTHONUNBUFFERED=1
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SQUADS_DIR="$(dirname "$ROOT_DIR")/squads"
+ENGINE_DIR="$ROOT_DIR/engine"
+SQUADS_DIR="$ROOT_DIR/squads"
 
 usage() {
-  echo "Usage: engine/run_workflow.sh [--refetch | --rescrape | --lineup-only] [--game-index <N>] [<country> | <group> ...]"
+  echo "Usage: ./run_workflow.sh [--refetch | --rescrape | --lineup-only] [--game-index <N>] [<country> | <group> ...]"
   echo
   echo "Examples:"
-  echo "  engine/run_workflow.sh"
-  echo "  engine/run_workflow.sh --refetch"
-  echo "  engine/run_workflow.sh --lineup-only france"
-  echo "  engine/run_workflow.sh france"
-  echo "  engine/run_workflow.sh --refetch france       # refresh lineup + fetch only uncached players"
-  echo "  engine/run_workflow.sh --rescrape france      # force a Transfermarkt re-scrape of every player"
-  echo "  engine/run_workflow.sh --refetch --game-index 2 morocco"
-  echo "  engine/run_workflow.sh belgium france germany"
-  echo "  engine/run_workflow.sh backup"
-  echo "  engine/run_workflow.sh --lineup-only challenger"
+  echo "  ./run_workflow.sh"
+  echo "  ./run_workflow.sh --refetch"
+  echo "  ./run_workflow.sh --lineup-only france"
+  echo "  ./run_workflow.sh france"
+  echo "  ./run_workflow.sh --refetch france       # refresh lineup + fetch only uncached players"
+  echo "  ./run_workflow.sh --rescrape france      # force a Transfermarkt re-scrape of every player"
+  echo "  ./run_workflow.sh --refetch --game-index 2 morocco"
+  echo "  ./run_workflow.sh belgium france germany"
+  echo "  ./run_workflow.sh backup"
+  echo "  ./run_workflow.sh --lineup-only challenger"
 }
 
 REFETCH_FLAG=""
@@ -80,7 +81,7 @@ fi
 source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate "$ENV_NAME"
 
-cd "$ROOT_DIR"
+cd "$ENGINE_DIR"
 
 selected="$(python common/nations.py ${selection[@]+"${selection[@]}"})"
 if [ -z "$selected" ]; then
@@ -89,7 +90,7 @@ if [ -z "$selected" ]; then
 fi
 
 export EFOOTBALL_WORKFLOW_LOCK_HELD=1
-LOG_DIR="$ROOT_DIR/logs"
+LOG_DIR="$ENGINE_DIR/logs"
 mkdir -p "$LOG_DIR"
 find "$LOG_DIR" -type f \( -name 'workflow-*.log' -o -name 'workflow.log' \) -mmin +4320 -delete
 WORKFLOW_LOG="$LOG_DIR/workflow-$(date '+%Y%m%d-%H%M%S')-$$.log"
@@ -97,7 +98,7 @@ printf 'Workflow started %s\n' "$(date '+%Y-%m-%dT%H:%M:%S%z')" >> "$WORKFLOW_LO
 
 run_country() {
   local country="$1"
-  exec 8>>"$ROOT_DIR/.workflow.active"
+  exec 8>>"$ENGINE_DIR/.workflow.active"
   python common/runlock.py shared 8
   if [ -z "$LINEUP_ONLY_FLAG" ]; then
     python scripts/prune_moved_highlights.py "$country"
