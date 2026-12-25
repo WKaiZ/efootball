@@ -199,6 +199,8 @@
     .rank-move { font-family:var(--mono); font-size:.7rem; color:var(--dim); white-space:nowrap; }
     .rank-n { font-family:var(--mono); font-size:.74rem; color:var(--dim); }
     .rank-nation { display:flex; align-items:center; gap:.5rem; min-width:0; font-weight:500; }
+    .rank-flag { display:flex; flex:0 0 18px; height:13.5px; align-items:center; justify-content:center; }
+    .rank-flag .nation-flag { width:100%; height:100%; }
     .rank-nation .nm { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .rank-nation .tier { font-size:.58rem; padding:0 .3rem; }
     .bar { height:6px; background:#1a1f25; position:relative; }
@@ -1034,7 +1036,7 @@
       <a class="rank-row has-move" href="#${esc(c.id)}" data-id="${esc(c.id)}" data-tier="${esc(c.group || "")}" title="${esc(`${c.name} · ${avg.toFixed(1)} ${strengthLabel} · ${count}/${FIRST_SQUAD_SIZE} squad slots filled; empty slots count as 0`)}">
         <span class="rank-n">${String(i + 1).padStart(2, "0")}</span>
         <span class="rank-move"></span>
-        <span class="rank-nation"><span>${flagHTML(c)}</span><span class="nm">${esc(c.name)}</span>${tierLabel(c)}</span>
+        <span class="rank-nation"><span class="rank-flag">${flagHTML(c)}</span><span class="nm">${esc(c.name)}</span>${tierLabel(c)}</span>
         <span class="bar"><i style="width:${width(avg).toFixed(1)}%"></i></span>
         <span class="num">${avg > 0 ? avg.toFixed(1) : "0"}</span>
       </a>`).join("");
@@ -2138,7 +2140,7 @@
       const shown = e === entry && !listing ? "→" : rank;
       return `<a class="rank-row${e === entry ? " me" : ""}" href="#/player/${esc(e.key)}/${esc(e === entry ? cur.key : pos)}">
         <span class="rank-n">${typeof shown === "number" ? String(shown).padStart(2, "0") : shown}</span>
-        <span class="rank-nation"><span>${flagHTML(e.c)}</span><span class="nm">${esc(e.p.name)}</span></span>
+        <span class="rank-nation"><span class="rank-flag">${flagHTML(e.c)}</span><span class="nm">${esc(e.p.name)}</span></span>
         <span class="bar"><i style="width:${w(r).toFixed(1)}%"></i></span>
         <span class="num">${Math.floor(r)}</span>
       </a>`;
