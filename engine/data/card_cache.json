@@ -725,20 +725,20 @@
    "type": "Highlight",
    "ovr": 80,
    "max": 94,
-   "rating": "94.16",
+   "rating": "94.25",
    "status": "confirmed",
    "t": "2026-12-19",
-   "asof": "2026-12-19"
+   "asof": "2026-12-25"
   },
   "_reserve|i. ruiz de galarreta|DMF|Highlight|94": {
    "id": "105827994220228",
    "type": "Highlight",
    "ovr": 80,
    "max": 94,
-   "rating": "94.16",
+   "rating": "94.35",
    "status": "confirmed",
    "t": "2026-12-19",
-   "asof": "2026-12-19"
+   "asof": "2026-12-25"
   },
   "_reserve|igor paixao|LWF|Highlight|94": {
    "id": "105839805463547",
@@ -7500,14 +7500,14 @@
    "rating": "97.96"
   },
   "brazil|igor jesus|CF|Highlight|94": {
-   "asof": "2026-06-07",
+   "asof": "2026-12-25",
    "id": "105850811317244",
    "max": 94,
    "ovr": 81,
    "status": "confirmed",
    "t": "2026-11-23",
    "type": "Highlight",
-   "rating": "94.12"
+   "rating": "94.18"
   },
   "brazil|igor thiago|CF|Highlight|95": {
    "asof": "2026-05-28",
