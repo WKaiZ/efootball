@@ -1,0 +1,93 @@
+Draft gameplan rules (reference)
+
+Goal
+- Build a gameplan of 11 starters + 11 substitutes + wildcard(s).
+- Wildcard count is `1 + vacant_count`, where `vacant_count` is the number of starter/sub
+  slots left `VACANT` after selection/jersey assignment. With no vacancies this is exactly
+  1 wildcard; each unfillable slot allows one additional wildcard to compensate.
+- Output will mark any empty formation slot as `VACANT`.
+
+Formation (default)
+- Slot order (each exactly one player):
+  CF, LWF, RWF, AMF, CMF, DMF, LB, CB, CB, RB, GK
+- Each squad starts from the default above; no formation file is required.
+- For each eligible slot, compare the rendered starter and substitute main-position cards. Switch only if the alternate slot has a strictly higher special-card tier: LWF→LMF, RWF→RMF, CF→SS, AMF→SS. Epic and BigTime share the top tier, above Showtime; equal tiers keep the current position. Other card types do not trigger a switch.
+- Contender formations are selected independently using the remaining cards after prior squad exclusions.
+
+Player selection
+- Choose STARTERS first, then choose SUBSTITUTES.
+- Starters use this order:
+  - Stage A: non-Standard cards (`Epic`/`BigTime`/`Showtime`/`Highlight`) in their `MAIN position`.
+  - Stage B: if starter slots are still `VACANT`, non-Standard cards via `proficient_positions`.
+  - Stage C: if starter slots are still `VACANT`, Standard cards in their `MAIN position`.
+  - Stage D: if starter slots are still `VACANT`, Standard cards via `proficient_positions`.
+  - `semiproficient_positions` are not used for starters.
+  - Within a stage, the best-rated candidate across all open slots is placed first. When two open slots have equally rated best candidates, the slot that comes first in the formation wins (the same applies to initial substitutes).
+- Initial substitutes: same rating-driven “pick the best eligible player for any open sub slot” pattern as starters, but each slot only considers `MAIN position` matches; for sub `LWF`/`RWF`, candidates are considered in this priority order: non-Standard direct winger → Standard direct winger → non-Standard `SS` → Standard `SS`. `SS` is only considered once neither a non-Standard nor a Standard direct winger is available for that slot.
+- Every substitute slot takes part in the initial substitute pass, including a slot whose starter is `VACANT`. A vacant starter slot still has priority over its substitute slot: starters are chosen first, so a player who could start there (`MAIN` or `proficient_positions`) is already a starter, and the later vacancy fills try starter slots (which may pull from the bench) before substitute slots. An `SS` without proficiency for the wing cannot start there and may take the substitute wing slot.
+- If substitute slots are still `VACANT` after lineup + jersey processing, fill them in this order:
+  - `MAIN` non-Standard
+  - `MAIN` Standard
+  - `proficient_positions` non-Standard
+  - `proficient_positions` Standard
+  - `semiproficient_positions` non-Standard
+  - `semiproficient_positions` Standard
+- The same player_id may not appear more than once anywhere in the gameplan (no duplicates across starters, subs, wildcard).
+- When a player has multiple cards and a vacancy/swap fill is considering them for a slot, prefer their MAIN-position card for that slot over a different-position card that only lists the slot as proficient/semiproficient. A higher-rated side card may still help win jersey contention, but the card inserted into the slot should be the direct one when it exists.
+- Initial starters are chosen before the first substitute pass; after that, starters may still change (jersey failures, promotions, vacancy fill) while honoring uniqueness.
+
+Jersey number assignment (overall)
+- Assign jerseys after players are selected.
+- If a player cannot be assigned ANY available jersey number, that player is eliminated from the gameplan.
+- Assign jerseys in this order. Each group applies recent locks and card-tier priority:
+  1. Non-Standard starters at their main position.
+  2. Non-Standard starters at a proficient position.
+  3. Standard starters at their main position.
+  4. Standard starters at a proficient position.
+  5. Non-Standard substitutes outside the two SS-on-wing groups below.
+  6. Non-Standard wing substitutes whose main position is SS.
+  7. Standard substitutes.
+  8. Non-Standard wing substitutes playing outside their main position who list SS as proficient.
+- A substitute with recent=True cannot take a number already assigned to someone else; it does not override starters.
+
+Jersey number assignment priority & preferences
+1) recent=True lock (within the group being assigned)
+   - If recent is marked True, that player secures the MOST RECENT jersey number they have worn (newest → oldest).
+
+2) Card-type priority (after applying recent=True locks)
+   - Epic and BigTime share the highest tier in code (then Showtime, then Highlight, then Standard).
+
+3) How each card-type chooses numbers
+  - Epic:
+    - Preference list is based on MOST-WORN jersey number over all stored senior international history, including appearances for another nation.
+    - Tie-break among equal wear counts: earlier in stored jersey order (newest entries first in the DB ordering used by the script).
+  - BigTime / Showtime / Highlight / Standard:
+    - **Number preference list** (all except Epic): jersey history order from the DB (newest → older), with duplicates removed while preserving that order (BigTime, Showtime, Highlight, and Standard use this same preference shape in code).
+  - Within a jersey group, a lower-priority player will not take a number that is still another (same-group) player’s first choice when that tie-break applies.
+
+Wildcard rule
+- Once starters and substitutes have their numbers, consider remaining players in descending
+  rating order. Try a recent player's latest number first, then use the card type's jersey
+  preferences. Skip players with no available worn number. Stop at the wildcard cap or when
+  no eligible players remain.
+
+Starter replacement rule (when jerseys fail)
+- If a selected starter cannot be assigned ANY available jersey number:
+  - First try promoting the best already-selected substitute whose MAIN position matches that starter slot, and backfill that cleared substitute slot later.
+  - If promotion is not possible, replace the starter with the best next available candidate for that slot.
+
+- Vacant slot fill (starters)
+  - After starter + substitute selection/jersey assignment, empty starter slots are filled in this order: non-Standard via `proficient_positions`, then Standard in `MAIN position`, then Standard via `proficient_positions` (can pull from bench roles where allowed by code). Numbers already on starters block picking duplicates for those fills.
+  - If still no candidate works, the slot stays empty (`VACANT` in the output).
+- Vacant sub slots may also use an extra swap routine in code (reassign another sub to free a number) before remaining `VACANT`.
+  - That swap must not displace a substitute who is already on their MAIN position for their slot (e.g. a proficient RB fill cannot steal a MAIN LB's jersey and kick them off the bench).
+
+Second, Third and Fourth Squads
+- Contender nations draft four squads, challenger nations three, backup nations two, and reserve nations one: after the First Squad is finalized, each further squad is drafted in order with the same selection and jersey rules.
+- Card exclusion: any card used in an earlier squad (identified by `player_id` + main position) cannot be used again. A different-position card of the same player may still be selected.
+- Within each squad, `player_id` uniqueness still applies (no duplicate person inside one squad).
+- Jersey numbers are assigned independently for each squad and may overlap other squads' numbers.
+
+Data source
+- All necessary information is pulled from the SQLite database (players, game_data, jersey history).
+

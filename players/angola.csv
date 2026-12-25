@@ -1,0 +1,37 @@
+name, position, rating, recent, card, proficient, semiproficient
+Clinton Mata, CB, 93.28, false, Highlight, CB RB RMF, RWF
+M'Bala Nzola, CF, 76.10, false, Standard, CF, SS RWF
+Fabio Abreu, CF, 73.73, false, Standard, CF, SS
+Randy Nteka, CF, 73.29, false, Standard, CF SS AMF CMF, LMF DMF RMF
+Mabululu, CF, 71.57, true, Standard, CF, SS
+Gelson Dala, CF, 71.38, false, Standard, CF SS AMF, LWF RWF LMF RMF
+André Vidigal, LWF, 69.96, false, Standard, LWF LMF, CF SS AMF RWF RMF
+Milson, LWF, 69.28, true, Standard, LWF AMF RWF, LMF RMF
+Capita, LWF, 67.90, false, Standard, LWF RWF LMF RMF, AMF
+Ary Papel, LWF, 67.76, false, Standard, LWF LMF, RWF RMF
+Chico Banza, LWF, 67.41, true, Standard, LWF CF, SS LMF
+Anderson Cruz, LWF, 66.02, false, Standard, LWF RWF, CF SS LMF AMF RMF
+Zito Luvumbo, RWF, 73.25, true, Standard, RWF CF RMF, SS
+Manuel Benson, RWF, 72.24, false, Standard, RWF RMF, CF LWF LMF
+Fredy, AMF, 71.30, false, Standard, AMF SS, LWF CF RWF LMF RMF CMF DMF
+Rui Modesto, RMF, 65.27, false, Standard, RMF LMF CMF LB RB, LWF RWF DMF
+Maestro, CMF, 71.83, true, Standard, CMF DMF, AMF
+Beni Mukendi, CMF, 71.71, false, Standard, CMF DMF, AMF
+Fredy, CMF, 71.17, false, Standard, CMF AMF, SS RWF RMF DMF
+Megue, CMF, 69.89, false, Standard, CMF DMF, AMF
+Mário Balbúrdia, CMF, 68.05, true, Standard, CMF, AMF DMF
+Show, DMF, 69.86, false, Standard, CMF DMF,
+Kelliano, DMF, 68.10, true, Standard, CMF DMF,
+Domingos Andrade, DMF, 66.86, true, Standard, DMF CMF, AMF
+David Carmo, CB, 76.03, false, Standard, CB, DMF
+Gaspar, CB, 74.10, true, Standard, CB,
+Buatu, CB, 72.46, true, Standard, CB, DMF RMF
+Kaly, CB, 66.61, true, Standard, CB,
+Núrio Fortuna, LB, 71.55, false, Standard, LMF LB CB,
+Tó Carneiro, LB, 70.70, true, Standard, LB, LMF
+Pedro Bondo, LB, 67.35, true, Standard, LB, LMF
+Eddie Afonso, RB, 64.71, true, Standard, RB CB, RMF LB
+Neblú, GK, 71.63, true, Standard, GK,
+Signori Antonio, GK, 70.04, false, Standard, GK,
+Hugo Marques, GK, 68.53, true, Standard, GK,
+Agostinho Calunga, GK, 63.16, false, Standard, GK,

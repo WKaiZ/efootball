@@ -1,0 +1,57 @@
+name, position, rating, recent, card, proficient, semiproficient
+Jonathan David, CF, 97.91, true, Showtime, CF SS AMF, LWF RWF CMF RMF
+Tajon Buchanan, RMF, 92.07, true, Highlight, LMF RWF RMF RB, LWF LB
+Alphonso Davies, LB, 95.43, false, Highlight, LB LMF LWF, RWF AMF
+Promise David, CF, 75.22, true, Standard, CF, SS
+Cyle Larin, CF, 74.61, false, Standard, LWF CF, SS LMF RWF RMF
+Tani Oluwaseyi, CF, 72.47, true, Standard, CF, SS
+Jacen Russell-Rowe, CF, 71.20, true, Standard, CF, LWF SS AMF
+Daniel Jebbison, CF, 70.47, true, Standard, CF SS,
+Theo Bair, CF, 69.62, false, Standard, CF, LWF SS
+Kwasi Poku, CF, 68.84, false, Standard, CF LWF RWF LMF RMF, SS LB
+Stephen Afrifa, CF, 67.88, false, Standard, CF LWF LMF, SS RWF RMF
+Jacob Shaffelburg, LWF, 72.42, false, Standard, LWF LMF, CF LB
+Jayden Nelson, LWF, 71.96, false, Standard, LWF LMF, AMF RWF RMF
+Ali Ahmed, LMF, 71.31, false, Standard, LMF LB AMF, LWF CMF
+Liam Millar, LMF, 71.22, true, Standard, LMF LWF, RWF RMF
+Theo Corbeanu, RMF, 73.24, true, Standard, RMF RWF CF SS LWF LMF,
+Malik Henry, RMF, 67.43, false, Standard, RMF RWF, RB
+Stephen Eustaquio, CMF, 73.76, false, Standard, CMF DMF, AMF CB
+Jonathan Osorio, CMF, 73.03, false, Standard, CMF, LMF RMF AMF DMF
+Ismaël Koné, CMF, 72.33, false, Standard, CMF, AMF DMF
+Mathieu Choinière, CMF, 72.20, true, Standard, CMF DMF, AMF LWF RWF LMF RMF
+Nathan Saliba, CMF, 71.28, true, Standard, CMF, AMF DMF
+Jeevan Badwal, CMF, 70.52, false, Standard, AMF CMF, DMF RWF
+Justin Smith, CMF, 67.39, false, Standard, CMF RMF DMF CB, RWF AMF
+Victor Loturi, DMF, 72.02, false, Standard, DMF CMF,
+Samuel Piette, DMF, 71.94, false, Standard, CMF DMF,
+Ralph Priso, DMF, 71.33, true, Standard, DMF CB, CMF
+Derek Cornelius, CB, 74.39, false, Standard, CB, LB
+Kamal Miller, CB, 73.67, false, Standard, CB, LB
+Moïse Bombito, CB, 73.54, false, Standard, CB,
+Joel Waterman, CB, 73.44, true, Standard, CB,
+Kyle Hiebert, CB, 73.36, false, Standard, LB CB,
+Zac McGraw, CB, 71.55, false, Standard, CB,
+Alfie Jones, CB, 71.12, false, Standard, CB, DMF RB
+Lukas MacNaughton, CB, 70.57, false, Standard, CB,
+Luc De Fougerolles, CB, 70.35, true, Standard, CB, LB RB
+Jamie Knight-Lebel, CB, 67.41, false, Standard, CB,
+Stefan Cebara, CB, 66.35, false, Standard, CB,
+Luca Petrasso, LB, 71.94, false, Standard, LB LMF, LWF
+Sam Adekugbe, LB, 71.75, false, Standard, LB LMF,
+Zorhan Bassong, LB, 70.33, true, Standard, LB, LMF DMF CB
+Raheem Edwards, LB, 70.11, false, Standard, LB LWF LMF, RWF RMF
+Cristián Gutiérrez, LB, 68.61, false, Standard, LB LMF, LWF CB
+Richard Chukwu, LB, 65.16, true, Standard, LB CB, LMF
+Alistair Johnston, RB, 74.77, false, Standard, RB RMF, CB
+Richie Laryea, RB, 73.49, true, Standard, LB LMF RMF RB, CB
+Jahkeele Marshall-Rutty, RB, 71.87, false, Standard, RB RWF RMF,
+Niko Sigur, RB, 71.46, true, Standard, RB CMF DMF, RMF
+Maxime Crépeau, GK, 74.82, true, Standard, GK,
+Dayne St. Clair, GK, 74.40, true, Standard, GK,
+James Pantemis, GK, 73.39, false, Standard, GK,
+Luka Gavran, GK, 72.19, false, Standard, GK,
+Jonathan Sirois, GK, 71.55, false, Standard, GK,
+Thomas Hasal, GK, 70.07, false, Standard, GK,
+Tom McGill, GK, 69.89, false, Standard, GK,
+Owen Goodman, GK, 67.92, true, Standard, GK,

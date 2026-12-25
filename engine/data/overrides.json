@@ -1,0 +1,36 @@
+{
+ "_comment": "Optional Transfermarkt id overrides for players the pes.db mapping gets wrong. Shape: nation slug, or _reserve for players/_reserve.csv -> player name (as in the squad file) -> transfermarkt player id. Player names match case/accent-insensitively. Empty by default; pes.db supplies ids for all drafted players.",
+ "norway": {
+  "Marcus Pedersen": "583404"
+ },
+ "mexico": {
+  "Luis Gabriel Rey": "686445"
+ },
+ "bolivia": {
+  "Moisés Villarroel": "431863"
+ },
+ "cabo-verde": {
+  "Ivanildo Fernandes": "340524"
+ },
+ "brazil": {
+  "João Pedro": "626724",
+  "Júnior": "117623"
+ },
+ "colombia": {
+  "Jhon Solís": "742521",
+  "Álvaro Montero": "292985"
+ },
+ "romania": {
+  "Nicolae Stanciu": "148372"
+ },
+ "senegal": {
+  "Pape Fall": "1176295"
+ },
+ "usa": {
+  "Mauricio Pineda": "345621"
+ },
+ "_reserve": {
+  "Diego": "376155",
+  "Riqui Puig": "331511"
+ }
+}

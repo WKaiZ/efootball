@@ -1,0 +1,16 @@
+name, position, rating, recent, card, proficient, semiproficient
+Gervane Kastaneer, CF, 70.14, false, Standard, CF RWF RMF, LWF LMF SS
+Jerolldino Bergraaf, CF, 65.12, true, Standard, CF, SS
+Jearl Margaritha, LWF, 69.24, true, Standard, LWF RWF LMF RMF,
+Nigel Thomas, LWF, 67.66, true, Standard, LWF LMF, SS AMF RWF RMF
+Sontje Hansen, RWF, 70.94, false, Standard, RWF RMF LMF, LWF CF SS AMF
+Ar'jany Martha, RWF, 68.31, true, Standard, LWF LMF RWF RMF LB, SS AMF
+Tahith Chong, AMF, 72.39, true, Standard, AMF LWF LMF RWF RMF, CF SS CMF
+Juninho Bacuna, CMF, 73.02, true, Standard, CMF AMF, LWF LMF RWF RMF DMF RB
+Nicky Souren, DMF, 68.48, true, Standard, DMF, LMF CMF
+Armando Obispo, CB, 72.96, true, Standard, CB,
+Deveron Fonville, CB, 69.40, true, Standard, CB LB, LMF
+Sherel Floranus, LB, 70.31, false, Standard, LB CB RB, LMF RMF
+Livano Comenencia, RB, 70.06, true, Standard, RB CMF DMF RMF, LB CB
+Shurandy Sambo, RB, 69.75, true, Standard, RB, RMF
+Tyrique Mercera, RB, 65.43, false, Standard, CB RB, RMF

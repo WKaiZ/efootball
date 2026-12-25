@@ -1,0 +1,23 @@
+name, position, rating, recent, card, proficient, semiproficient
+Mohamed Al-Romaihi, CF, 67.13, false, Standard, CF, SS
+Husain Abdulkarim, CF, 65.36, true, Standard, CF, SS
+Mahdi Al-Humaidan, LWF, 68.43, false, Standard, LWF SS, CF RWF RMF LMF
+Mohamed Marhoon, LWF, 68.19, true, Standard, LWF LMF AMF RWF RMF, RB CMF
+Ahmed Al-Sherooqi, RWF, 63.77, true, Standard, RWF LWF, LMF RMF
+Abdulwahab Al-Malood, AMF, 66.97, false, Standard, AMF, SS LMF RMF CMF
+Moses Atede, DMF, 67.40, true, Standard, CMF DMF,
+Mohamed Al-Hardan, DMF, 65.81, false, Standard, DMF CMF, AMF
+Amine Benaddi, CB, 68.75, true, Standard, CB,
+Waleed Al-Hayyam, CB, 68.15, true, Standard, CB, LB
+Ahmed Bughammar, CB, 66.26, true, Standard, CB RB,
+Ahmad Khaled Rabeea, CB, 61.85, false, Standard, CB,
+Sayed Dhiya Saeed, LB, 68.55, true, Standard, LB LMF CMF DMF, LWF RWF RMF
+Hazza Ali, LB, 65.66, true, Standard, LB LMF, LWF
+Abdulla Al-Khulasi, LB, 64.31, true, Standard, LB CB, LMF
+Hasan Al-Karrani, LB, 62.86, false, Standard, LB CF, SS LMF
+Mohamed Adel, RB, 66.20, false, Standard, RB, CB RMF
+Mohamed Al-Banna, RB, 64.87, false, Standard, RB, RMF
+Husain Jameel, RB, 63.86, false, Standard, RB, RMF
+Sayed Ahmed Jaafar, GK, 66.78, false, Standard, GK,
+Mohamed El Garably, GK, 65.59, true, Standard, GK,
+Ashraf Waheed, GK, 62.31, false, Standard, GK,

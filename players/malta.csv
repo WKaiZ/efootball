@@ -1,0 +1,27 @@
+name, position, rating, recent, card, proficient, semiproficient
+Irvin Cardona, CF, 72.30, true, Standard, CF RWF, LWF SS LMF AMF RMF
+Alexander Satariano, CF, 65.96, false, Standard, CF, SS
+Kyrian Nwoko, CF, 65.36, false, Standard, CF LWF, SS LMF
+Paul Mbong, LWF, 65.45, true, Standard, LWF LMF AMF RWF, RMF
+Trent Buhagiar, RWF, 69.89, false, Standard, RWF LWF CF, SS LMF AMF RMF
+Basil Tuma, RWF, 64.03, true, Standard, RWF, LWF CF RMF
+Ilyas Chouaref, AMF, 72.66, true, Standard, AMF LWF, CF SS CMF RWF LMF
+Jake Grech, AMF, 64.08, false, Standard, AMF CMF, CF SS LMF
+Joseph Mbong, RMF, 67.20, true, Standard, RMF CF RWF RB, SS
+Teddy Teuma, CMF, 73.18, true, Standard, AMF CMF DMF, SS LMF
+Yannick Yankam, CMF, 69.68, true, Standard, CMF AMF DMF,
+Stephen Pisani, CMF, 64.78, true, Standard, CMF AMF, DMF
+Brandon Paiber, CMF, 64.50, true, Standard, CMF DMF, AMF
+Matthew Guillaumier, DMF, 66.42, true, Standard, CMF DMF, AMF
+Zach Muscat, CB, 72.33, true, Standard, CB RB, RMF
+James Carragher, CB, 67.07, false, Standard, CB, RB
+Enrico Pepe, CB, 66.97, true, Standard, CB, RB
+Kurt Shaw, CB, 66.38, true, Standard, CB, DMF
+Jean Borg, CB, 65.41, false, Standard, CB, DMF LB
+Myles Beerman, LB, 65.83, true, Standard, LB RB, LMF RMF
+Ryan Camenzuli, LB, 65.61, true, Standard, LB LMF, CMF LWF
+Juan Corbalan, RB, 66.09, true, Standard, RWF RMF RB AMF,
+Adam Magri Overend, RB, 64.23, false, Standard, RB, RMF
+Henry Bonello, GK, 66.64, true, Standard, GK,
+Rashed Al-Tumi, GK, 64.69, false, Standard, GK,
+James Sissons, GK, 63.77, true, Standard, GK,

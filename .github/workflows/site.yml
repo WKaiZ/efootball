@@ -1,0 +1,57 @@
+name: Update eFootball site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tm_limit:
+        description: "Profile pages to read for photos when the Transfermarkt API does not answer (blank = the standard default)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: efootball-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Route Transfermarkt requests around the runner IP block
+        uses: ./.github/actions/warp-proxy
+
+      - name: Build the site from current main
+        env:
+          EFOOTBALL_TM_LIMIT: ${{ inputs.tm_limit }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: |
+          git fetch origin main
+          git checkout --detach FETCH_HEAD
+          python3 engine/scripts/efootball_build.py
+
+      - name: Read the next 23 cards on efHUB
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python3 engine/scripts/update_card_details.py 23
+
+      - name: Stage the site and card updates
+        run: |
+          git add docs/squads.json docs/players.json docs/history.json docs/cards.json
+          git add players squads engine/pes.db engine/data engine/cache/reserve.jsonl
+          git restore --worktree -- engine/cache
+
+      - name: Commit and push
+        uses: ./.github/actions/commit-push
+        with:
+          message: "chore: update eFootball site and card details"

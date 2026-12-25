@@ -1,0 +1,46 @@
+name, position, rating, recent, card, proficient, semiproficient
+Mehdi Taremi, CF, 76.16, false, Standard, CF SS, LWF LMF AMF RMF
+Sardar Azmoun, CF, 73.05, true, Standard, CF, LWF SS RWF AMF
+Dennis Eckert Ayensa, CF, 72.00, true, Standard, CF, LWF SS RWF AMF
+Shahriar Moghanlou, CF, 69.71, false, Standard, CF, SS
+Saeed Saharkhizan, CF, 69.65, false, Standard, CF, SS
+Amirhossein Hosseinzadeh, CF, 69.50, true, Standard, CF LWF, SS LMF AMF CMF
+Shahab Zahedi, CF, 68.91, false, Standard, CF, SS
+Mohammadreza Azadi, CF, 67.87, false, Standard, CF, LWF SS
+Majid Aliyari, CF, 67.70, false, Standard, CF, SS
+Mehdi Torabi, LWF, 71.26, false, Standard, LWF RWF LMF RMF AMF,
+Alireza Koushki, LWF, 68.31, false, Standard, LWF, CF RWF LMF
+Omid Alishah, RWF, 70.16, false, Standard, RWF RMF RB LWF LMF AMF CMF, SS DMF LB
+Mohammadhossein Eslami, RWF, 69.10, false, Standard, RWF RMF, LWF CF SS LMF AMF CMF
+Mehdi Hashemnejad, RWF, 68.55, false, Standard, RWF, LWF RMF RB
+Amirhossein Mahmoudi, AMF, 61.85, false, Standard, AMF LWF LMF RWF, SS CMF
+Esmaeil Gholizadeh, AMF, 60.81, true, Standard, AMF CMF, LWF SS RWF LMF RMF DMF
+Alireza Jahanbakhsh, RMF, 70.42, false, Standard, RMF LWF RWF LMF,
+Amirmohammad Razzaghinia, CMF, 69.19, true, Standard, CMF DMF, AMF
+Mehran Ahmadi, CMF, 68.46, false, Standard, CMF RWF AMF RMF, SS DMF
+Seyed Mehdi Hosseini, CMF, 67.73, false, Standard, CMF, AMF RMF DMF
+Hadi Habibinejad, CMF, 66.45, false, Standard, CMF, AMF DMF
+Saeed Ezatolahi, DMF, 70.59, true, Standard, DMF CMF, LMF LB AMF
+Roozbeh Cheshmi, DMF, 69.65, false, Standard, DMF CB, CMF
+Alireza Alizadeh, DMF, 68.37, false, Standard, DMF, CMF CB
+Mohammad Ghorbani, DMF, 67.97, true, Standard, DMF CB, CMF
+Ahmadreza Zendehrouh, DMF, 65.80, false, Standard, DMF CMF, CB
+Morteza Pouraliganji, CB, 72.54, false, Standard, CB, DMF CMF RB
+Shoja Khalilzadeh, CB, 70.24, false, Standard, CB, LB
+Mohammad Daneshgar, CB, 69.85, false, Standard, CB, DMF RB
+Aref Aghasi, CB, 69.83, true, Standard, CB, LB
+Saman Fallah, CB, 69.20, true, Standard, CB,
+Ehsan Hosseini, CB, 67.69, false, Standard, CB DMF,
+Farshad Faraji, CB, 67.53, false, Standard, CB, DMF RB
+Milad Zakipour, LB, 68.96, false, Standard, LB, LWF LMF DMF RB
+Hossein Goudarzi, LB, 68.72, true, Standard, LB LMF, DMF CB
+Mohammad Naderi, LB, 67.59, false, Standard, LB, LMF CB
+Sadegh Moharrami, RB, 72.06, false, Standard, RB, RMF LB
+Saleh Hardani, RB, 69.94, true, Standard, RMF RB, CB
+Danial Esmaeilifar, RB, 69.75, false, Standard, RB RMF, CMF DMF RWF
+Mojtaba Najjarian, RB, 68.31, false, Standard, RB RWF RMF,
+Mehdi Shiri, RB, 67.21, false, Standard, RB RWF AMF RMF CMF, LMF DMF
+Saman Touranian, RB, 64.72, false, Standard, RB CB, RWF RMF
+Alireza Beiranvand, GK, 72.67, false, Standard, GK,
+Mohammadreza Akhbari, GK, 70.02, false, Standard, GK,
+Habib Farabbasi, GK, 68.10, true, Standard, GK,

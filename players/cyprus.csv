@@ -1,0 +1,29 @@
+name, position, rating, recent, card, proficient, semiproficient
+Ioannis Pittas, CF, 72.66, true, Standard, CF SS LWF LMF, RWF RMF
+Pieros Sotiriou, CF, 72.07, false, Standard, CF, LWF RWF SS
+Andreas Makris, CF, 70.75, false, Standard, CF LWF RWF LMF RMF, SS
+Marios Ilia, CF, 70.06, false, Standard, CF SS RWF, LWF
+Andronikos Kakoullis, CF, 69.25, false, Standard, CF, LWF SS RWF
+Marinos Tzionis, LWF, 71.25, true, Standard, LWF, LMF AMF RWF
+Marcus Edwards, RWF, 75.11, true, Standard, RWF RMF AMF, CF SS CMF LWF
+Loizos Loizou, RWF, 70.01, true, Standard, RWF, LWF AMF RMF
+Grigoris Kastanos, CMF, 71.74, true, Standard, AMF CMF, LWF SS DMF RMF
+Charalampos Charalampous, CMF, 70.30, true, Standard, CMF AMF, DMF
+Charalampos Kyriakou, DMF, 71.22, false, Standard, CMF DMF RB, LB CB RMF
+Ioannis Kousoulos, DMF, 70.93, false, Standard, DMF CB, CMF RB
+Kostakis Artymatas, DMF, 70.85, true, Standard, DMF CMF CB, AMF RMF LB RB
+Danilo Spoljaric, DMF, 70.37, false, Standard, DMF, CMF CB
+Hector Kyprianou, DMF, 69.90, false, Standard, DMF CMF, AMF CB
+Konstantinos Laifis, CB, 72.19, true, Standard, CB, LB DMF
+Andreas Karo, CB, 71.57, false, Standard, CB, RB
+Nikolas Panagiotou, CB, 71.39, true, Standard, CB, LB
+Stelios Andreou, CB, 71.12, false, Standard, CB RB, RMF
+Alex Gogic, CB, 70.54, false, Standard, CB DMF, CMF
+Anderson Correia, LB, 71.21, false, Standard, LMF LB, LWF
+Nikolas Ioannou, LB, 70.09, false, Standard, LB LMF CB,
+Kostas Pileas, LB, 69.57, true, Standard, LB LWF LMF,
+Minas Antoniou, RB, 71.18, false, Standard, RB LWF, CF RWF RMF LMF
+Marios Stylianou, RB, 70.41, false, Standard, RB CB, RMF LB
+Neofytos Michail, GK, 71.63, false, Standard, GK,
+Dimitris Dimitriou, GK, 70.45, false, Standard, GK,
+Joël Mall, GK, 68.38, true, Standard, GK,

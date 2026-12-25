@@ -1,0 +1,40 @@
+name, position, rating, recent, card, proficient, semiproficient
+Gareth Bale, RWF, 100.80, false, Epic, LWF CF RWF, LMF RMF SS
+Joe Rodon, CB, 93.30, true, Highlight, CB, LB RB
+Gareth Bale, LB, 97.18, false, Epic, LWF LMF LB, CF SS
+Neco Williams, LB, 94.05, false, Highlight, LB LMF RB RMF,
+Kieffer Moore, CF, 72.92, false, Standard, CF, SS
+Brennan Johnson, SS, 75.22, true, Standard, RWF RMF CF SS AMF, LWF LMF
+Nathan Broadhead, LWF, 71.83, false, Standard, LWF LMF CF SS, AMF
+Rabbi Matondo, LWF, 71.49, false, Standard, LWF RWF LMF RMF, CF SS
+Lewis Koumas, LWF, 69.32, true, Standard, LWF LMF CF, SS AMF RMF
+Isaak Davies, LWF, 67.41, false, Standard, LWF CF RWF, SS LMF
+David Brooks, RWF, 75.39, true, Standard, RWF RMF SS AMF,
+Daniel James, RWF, 73.95, true, Standard, LWF RWF, CF LMF RMF
+Ryan Hedges, RWF, 70.31, false, Standard, RWF LWF RMF, CF SS LMF AMF CMF
+Cameron Congreve, RWF, 69.96, false, Standard, RWF LWF LMF AMF RMF, CMF
+Cian Ashford, RWF, 67.21, true, Standard, RWF LWF LMF AMF, SS RMF CMF
+Rubin Colwill, AMF, 70.55, true, Standard, AMF SS, LWF CF RWF LMF CMF RMF
+Harry Wilson, RMF, 78.17, true, Standard, RMF RWF LWF LMF AMF, SS CMF
+Sorba Thomas, RMF, 72.52, true, Standard, RWF RMF LMF, LWF CF SS AMF CMF RB
+Jordan James, CMF, 71.56, false, Standard, AMF DMF CMF, LMF RMF SS
+Josh Sheehan, CMF, 70.52, true, Standard, CMF, AMF DMF
+Dylan Levitt, CMF, 69.92, false, Standard, CMF DMF, AMF
+Joel Colwill, CMF, 67.34, false, Standard, CMF, AMF DMF
+Ethan Ampadu, DMF, 74.04, false, Standard, DMF CB, CMF RB
+Chris Mepham, CB, 72.50, true, Standard, CB,
+Ben Cabango, CB, 72.13, true, Standard, CB,
+Tom Lockyer, CB, 71.11, false, Standard, CB, DMF RB
+Regan Poole, CB, 69.26, false, Standard, CB, RB
+Dylan Lawlor, CB, 68.50, false, Standard, CB, RB
+Ben Davies, LB, 73.25, true, Standard, LB CB, LMF
+Jay Dasilva, LB, 72.08, true, Standard, LB, LMF RB
+Rhys Norrington-Davies, LB, 70.25, false, Standard, LB LMF CB,
+Declan John, LB, 69.47, false, Standard, LB LMF,
+Jayden Lienou, LB, 63.12, true, Standard, LB, LMF
+Connor Roberts, RB, 72.96, true, Standard, RB RMF, LB
+Ronan Kpakio, RB, 68.04, false, Standard, RB LB, RMF
+Karl Darlow, GK, 73.23, true, Standard, GK,
+Danny Ward, GK, 71.66, true, Standard, GK,
+Tom King, GK, 70.34, false, Standard, GK,
+Adam Davies, GK, 69.70, false, Standard, GK,

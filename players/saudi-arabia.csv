@@ -1,0 +1,59 @@
+name, position, rating, recent, card, proficient, semiproficient
+Feras Al-Buraikan, CF, 71.41, true, Standard, CF SS AMF, LWF LMF RWF RMF
+Saleh Al-Shehri, CF, 71.30, false, Standard, CF SS, AMF RWF
+Abdullah Al-Salem, CF, 70.89, false, Standard, CF DMF CB, SS
+Abdullah Al-Hamdan, CF, 70.23, true, Standard, CF, LWF RWF SS AMF
+Marwan Al-Sahafi, CF, 67.41, true, Standard, CF SS AMF, LWF RWF CMF
+Abdullah Radif, CF, 66.55, false, Standard, CF, SS
+Mohammed Marran, CF, 65.97, false, Standard, CF, SS
+Sami Al-Najei, SS, 70.36, false, Standard, SS AMF CMF, CF DMF
+Salem Al-Dawsari, LWF, 72.13, false, Standard, LWF LMF RWF RMF, CF SS AMF CMF
+Saleh Abu Al-Shamat, LWF, 68.68, false, Standard, LWF RWF, SS LMF AMF RMF RB
+Ahmed Al-Ghamdi, LWF, 68.11, true, Standard, LWF, RWF LMF AMF RMF
+Ayman Yahya, RWF, 70.24, false, Standard, RWF CMF, AMF DMF LWF RMF
+Mohammed Al-Kuwaykibi, RWF, 70.02, true, Standard, RWF, LWF CF RMF
+Sultan Mandash, RWF, 69.39, false, Standard, RWF RMF, LWF LMF AMF
+Haitham Asiri, RWF, 68.98, false, Standard, RWF CF, SS RMF
+Turki Al-Ammar, RWF, 68.96, true, Standard, RWF CMF, AMF RMF DMF
+Mohammed Al-Qahtani, RWF, 67.34, false, Standard, RWF RMF, LWF SS LMF AMF CMF
+Abdulrahman Ghareeb, LMF, 70.18, false, Standard, LMF CF SS AMF, LWF RWF RMF CMF
+Saad Al-Nasser, LMF, 65.19, false, Standard, LMF LWF CMF, RWF RMF LB
+Musab Al-Juwayr, CMF, 73.27, true, Standard, AMF CMF, DMF RMF RWF
+Mohamed Kanno, CMF, 70.93, true, Standard, AMF CMF DMF,
+Hamed Al-Ghamdi, CMF, 69.66, false, Standard, CMF LMF AMF RMF, DMF
+Ali Hazazi, CMF, 68.94, false, Standard, CMF RMF, RWF LMF AMF DMF
+Naif Masoud, CMF, 64.19, false, Standard, CMF DMF, AMF
+Murad Al-Hawsawi, CMF, 61.31, false, Standard, CMF, AMF DMF
+Nasser Al-Dawsari, DMF, 70.98, true, Standard, CMF DMF, LMF LB
+Mukhtar Ali, DMF, 70.01, true, Standard, CMF DMF, CB
+Abdullah Al-Khaibari, DMF, 69.76, true, Standard, DMF, CMF
+Ibrahim Mahnashi, DMF, 68.44, false, Standard, DMF CMF CB,
+Ziyad Al-Johani, DMF, 67.64, true, Standard, DMF CMF,
+Abdulelah Al-Amri, CB, 71.19, true, Standard, CB,
+Hassan Tambakti, CB, 70.96, true, Standard, CB,
+Rayan Hamed, CB, 70.38, false, Standard, CB RB, RMF
+Waleed Al-Ahmad, CB, 70.14, false, Standard, CB,
+Muteb Al-Mufarrij, CB, 69.93, false, Standard, CB,
+Jehad Thakri, CB, 69.70, false, Standard, CB, RB
+Ahmed Sharahili, CB, 69.11, false, Standard, CB, LB
+Ali Lajami, CB, 68.98, true, Standard, CB, DMF LB RB
+Saad Al-Mousa, CB, 68.33, false, Standard, CB, RB
+Awn Al-Saluli, CB, 66.56, false, Standard, CB,
+Mohammed Sulaiman, CB, 64.60, false, Standard, CB, LB RB
+Yasser Al-Shahrani, LB, 70.24, false, Standard, LMF LB, RMF RB
+Mohammed Qassim, LB, 69.49, false, Standard, LB, LMF
+Moteb Al-Harbi, LB, 69.43, true, Standard, LB CB, LMF
+Hassan Kadesh, LB, 69.36, false, Standard, LB CB, LMF
+Muath Faqihi, LB, 66.42, false, Standard, LB, LMF CB
+Sultan Al-Ghannam, RB, 74.06, false, Standard, RB, RMF LB
+Saud Abdulhamid, RB, 73.85, true, Standard, RB, RMF
+Nawaf Boushal, RB, 70.98, true, Standard, LB RB, LMF RMF
+Muhannad Al-Shanqeeti, RB, 70.41, false, Standard, RMF RB, RWF LB LMF
+Ali Majrashi, RB, 69.83, false, Standard, RB, RMF
+Mohammed Mahzari, RB, 69.07, false, Standard, RB, RMF CMF DMF
+Mohammed Abu Al-Shamat, RB, 68.38, false, Standard, RB RMF, RWF
+Nawaf Al-Aqidi, GK, 70.66, false, Standard, GK,
+Mohammed Al-Owais, GK, 70.17, false, Standard, GK,
+Mohammed Al-Yami, GK, 69.26, false, Standard, GK,
+Abdullah Al-Jadani, GK, 68.61, false, Standard, GK,
+Ahmed Al-Kassar, GK, 66.75, false, Standard, GK,

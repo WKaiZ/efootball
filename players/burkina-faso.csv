@@ -1,0 +1,40 @@
+name, position, rating, recent, card, proficient, semiproficient
+Dango Ouattara, LWF, 94.09, true, Highlight, LWF LMF LB RWF RMF, CF
+Dango Ouattara, RMF, 94.01, true, Highlight, LWF LMF LB RWF RMF CF,
+Edmond Tapsoba, CB, 94.98, true, Highlight, CB,
+Lassina Traoré, CF, 73.08, true, Standard, CF SS,
+Mohamed Konaté, CF, 71.46, false, Standard, CF, SS
+Pierre Landry Kaboré, CF, 69.13, false, Standard, CF LWF RWF LMF RMF, SS
+Elohim Kaboré, CF, 65.41, true, Standard, CF, SS
+Abdoul Kader Ouattara, CF, 62.45, false, Standard, CF, SS RWF AMF
+Georgi Minoungou, LWF, 70.94, true, Standard, LWF RWF RMF, LMF
+Ousseni Bouda, RWF, 72.86, true, Standard, LWF LMF CF RWF RMF,
+Bertrand Traoré, RWF, 72.36, false, Standard, CF SS RWF RMF, LWF LMF
+Cyriaque Irié, RWF, 69.31, false, Standard, RWF CF, LWF SS RMF
+Cedric Badolo, AMF, 69.35, false, Standard, AMF CMF LMF, LWF SS
+Stephane Aziz Ki, AMF, 67.51, false, Standard, AMF RMF, CF SS RWF LMF CMF
+Georgi Minoungou, RMF, 70.12, true, Standard, RMF RWF, LWF LMF
+Ibrahim Blati Touré, CMF, 69.58, false, Standard, CMF DMF, AMF RWF
+Rachid Kouda, CMF, 69.26, true, Standard, CMF AMF, SS DMF
+Aboubacar Bassinga, CMF, 65.41, false, Standard, CMF AMF, DMF
+Josué Tiendrébéogo, CMF, 64.70, true, Standard, CMF DMF, LWF AMF RMF
+Ismahila Ouédraogo, DMF, 70.23, true, Standard, DMF CMF,
+Lohann Doucet, DMF, 69.29, true, Standard, DMF, AMF CMF CB
+Gustavo Sangaré, DMF, 69.05, false, Standard, DMF CMF, LMF AMF RMF
+Mohamed Zougrana, DMF, 68.39, true, Standard, DMF CMF, AMF
+Abdoul Yoda, DMF, 62.79, false, Standard, DMF CMF, AMF
+Adamo Nagalo, CB, 73.46, false, Standard, CB, RB
+Nasser Djiga, CB, 72.97, true, Standard, CB,
+Issoufou Dayo, CB, 72.56, true, Standard, CB, RB
+Saïdou Simporé, CB, 68.47, false, Standard, CB DMF, CMF
+Arsène Kouassi, LB, 73.75, true, Standard, LMF LB,
+Arthur Zagré, LB, 70.06, true, Standard, LB, LMF
+Mohamed Ouédraogo, LB, 69.51, false, Standard, LB CB, LMF
+Abdoul Guiebre, LB, 68.97, false, Standard, LB LMF, LWF
+Abdoul Ayinde, LB, 67.71, false, Standard, LB, LMF
+Issa Kaboré, RB, 74.08, false, Standard, RMF RB, CB
+Steeve Yago, RB, 70.24, false, Standard, RB CB, RMF LB
+Hervé Koffi, GK, 76.66, true, Standard, GK,
+Kilian Nikièma, GK, 70.50, false, Standard, GK,
+Hillel Konaté, GK, 70.50, true, Standard, GK,
+Farid Ouédraogo, GK, 70.33, true, Standard, GK,

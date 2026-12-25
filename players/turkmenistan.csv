@@ -1,0 +1,26 @@
+name, position, rating, recent, card, proficient, semiproficient
+Altymurad Annadurdyev, CF, 69.48, false, Standard, CF, SS LWF LMF
+Didar Durdyyev, CF, 68.70, false, Standard, CF SS, LWF RWF
+Meylis Diniyev, CF, 67.80, false, Standard, CF LWF LMF, SS RWF RMF
+Yazgylych Gurbanov, LWF, 69.30, false, Standard, LWF RWF LMF RMF,
+Shamammet Hydyrov, LWF, 66.54, false, Standard, LWF RWF LMF RMF, AMF
+Ruslan Mingazov, RWF, 70.38, false, Standard, LWF LMF RWF RMF, AMF
+Begench Akmammedov, RWF, 67.37, false, Standard, RWF CF RMF, LWF SS LMF AMF
+Bayram Atayev, AMF, 64.63, false, Standard, AMF, SS CMF
+Shanazar Tirkishov, RMF, 69.40, false, Standard, RMF LWF RWF LMF, CF SS AMF CMF
+Rahman Myratberdiyev, RMF, 66.19, false, Standard, RMF LWF RWF LMF,
+Mirza Beknazarov, CMF, 69.80, false, Standard, CMF DMF, AMF
+Velmyrat Ballakov, CMF, 68.44, false, Standard, CMF, AMF DMF
+Ahmet Atayev, CMF, 67.38, false, Standard, CMF DMF CB, AMF
+Ibrayym Amangeldiyev, CMF, 62.68, false, Standard, CMF, AMF DMF
+Resul Khozhaev, DMF, 69.53, false, Standard, CMF DMF,
+Abdy Byashimov, CB, 70.52, false, Standard, CB, LB RB
+Guychmyrat Annagulyyev, CB, 69.81, false, Standard, CB,
+Mekan Saparov, CB, 69.68, false, Standard, CB,
+Ykhlas Toydzhanov, CB, 66.67, false, Standard, CB,
+Yhlas Saparmammedov, LB, 67.43, false, Standard, LMF LB CMF,
+Arzuvguly Sapargulyev, LB, 65.86, false, Standard, LB, LMF CB
+Ibrayym Mammedov, RB, 69.49, false, Standard, LMF LB RMF RB,
+Berdimurad Rezhebov, RB, 65.62, false, Standard, RB, RMF LB
+Rustem Ahallyyev, GK, 65.94, false, Standard, GK,
+Kakageldi Berdiyev, GK, 63.85, false, Standard, GK,

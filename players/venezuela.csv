@@ -1,0 +1,42 @@
+name, position, rating, recent, card, proficient, semiproficient
+Jon Aramburu, RB, 93.32, true, Highlight, RB, LB CB RMF
+Salomón Rondón, CF, 74.52, false, Standard, CF SS, LWF
+Jhonder Cádiz, CF, 74.48, false, Standard, CF SS, AMF LWF LMF RWF RMF
+Josef Martínez, CF, 74.23, false, Standard, CF SS, AMF LWF RWF
+Kevin Kelsy, CF, 73.39, true, Standard, CF, SS
+Jesús Ramírez, CF, 71.66, true, Standard, CF, SS
+Alejandro Marqués, CF, 69.83, false, Standard, CF, LWF SS RWF
+Jan Hurtado, CF, 69.56, false, Standard, CF, SS RWF
+Yeferson Soteldo, LWF, 73.87, false, Standard, LWF LMF RWF RMF SS AMF, CF
+Jhon Murillo, LWF, 73.41, false, Standard, LWF LMF SS RWF RMF, CF AMF CMF RB
+Edson Tortolero, LWF, 70.45, false, Standard, LWF SS RWF, LMF AMF RMF
+Gleiker Mendoza, LWF, 68.12, false, Standard, LWF, LMF
+David Martínez, RWF, 74.14, false, Standard, LWF RWF LMF RMF, SS AMF
+Eduard Bello, RWF, 72.54, true, Standard, LWF RWF RMF RB AMF, LMF SS CMF
+Jefferson Savarino, AMF, 75.55, true, Standard, LWF LMF AMF RWF RMF, SS CMF
+Wikelman Carmona, AMF, 71.77, false, Standard, AMF, LWF SS RWF LMF CMF
+Yangel Herrera, CMF, 76.08, true, Standard, CMF DMF, AMF RMF
+Cristian Cásseres, CMF, 74.72, true, Standard, CMF DMF, AMF RMF
+Daniel Pereira, CMF, 74.18, true, Standard, CMF AMF, SS DMF
+Telasco Segovia, CMF, 73.43, true, Standard, CMF LWF LMF, RWF AMF RMF DMF
+Leonardo Flores, CMF, 71.20, false, Standard, CMF DMF, AMF
+Jorge Yriarte, CMF, 69.02, false, Standard, CMF DMF, AMF
+Tomás Rincón, DMF, 73.25, false, Standard, CMF DMF,
+José Martínez, DMF, 72.40, false, Standard, CMF DMF, RMF RB
+Jesús Bueno, DMF, 69.31, false, Standard, DMF CMF,
+Nahuel Ferraresi, CB, 74.81, true, Standard, CB, RB
+Wilker Ángel, CB, 71.71, false, Standard, CB, DMF RB
+Yordan Osorio, CB, 71.41, true, Standard, CB,
+Carlos Vivas, CB, 70.71, false, Standard, CB,
+Rubén Ramírez, CB, 70.01, false, Standard, CB RB,
+Christian Makoun, CB, 69.59, true, Standard, CB DMF, LB
+Teo Quintero, CB, 69.39, false, Standard, LB CB, CMF DMF
+Josua Mejías, CB, 69.31, false, Standard, CB,
+Miguel Navarro, LB, 73.95, false, Standard, LMF LB,
+Renne Rivas, LB, 65.67, false, Standard, LB, LMF
+Ronald Hernández, RB, 70.46, false, Standard, RB, LB RMF
+Alexander González, RB, 70.24, false, Standard, RMF RB, RWF
+Wuilker Fariñez, GK, 72.81, false, Standard, GK,
+Rafael Romo, GK, 72.43, false, Standard, GK,
+Alain Baroja, GK, 70.83, false, Standard, GK,
+Javier Otero, GK, 69.02, false, Standard, GK,

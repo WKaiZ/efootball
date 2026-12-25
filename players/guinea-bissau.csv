@@ -1,0 +1,20 @@
+name, position, rating, recent, card, proficient, semiproficient
+Franculino, CF, 75.36, false, Standard, CF, LWF SS RWF
+Beto, CF, 75.32, true, Standard, CF, SS
+Mama Baldé, CF, 72.50, true, Standard, LWF CF RWF RMF RB, SS AMF LMF LB
+Tamble, CF, 68.62, true, Standard, CF, SS
+Marciano Sanca, LWF, 66.48, false, Standard, LWF CF RWF, SS LMF RMF
+Álvaro Djaló, RWF, 71.36, true, Standard, LWF RWF LMF, CF SS AMF RMF
+Flinto Costa, RWF, 65.03, true, Standard, RWF LWF, LMF RMF
+Ronaldo Vieira, CMF, 71.39, true, Standard, CMF DMF, AMF
+Panutche Camara, CMF, 70.16, true, Standard, AMF CMF DMF,
+Renato Nhaga, CMF, 69.35, true, Standard, CMF DMF, AMF
+Fali Candé, CB, 71.46, false, Standard, LB CB, LMF
+Opa Sangante, CB, 70.57, true, Standard, CB DMF, CMF RMF RB
+Gilberto Batista, CB, 69.66, true, Standard, CB, CMF DMF
+Fallou Mendy, CB, 68.52, true, Standard, CB,
+Elydjah Mendy, CB, 67.75, false, Standard, CB,
+Víctor Rofino, CB, 67.65, true, Standard, CB,
+Houboulang Mendes, RB, 70.14, false, Standard, CB RB, RMF
+Jefferson Encada, RB, 67.46, true, Standard, RB RWF RMF, LWF
+Celton Biai, GK, 70.01, false, Standard, GK,

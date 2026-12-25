@@ -1,0 +1,45 @@
+name, position, rating, recent, card, proficient, semiproficient
+Robert Lewandowski, CF, 95.98, true, Highlight, CF, SS
+Arkadiusz Milik, CF, 93.01, false, Highlight, CF SS,
+Sebastian Szymański, AMF, 93.35, true, Highlight, AMF CMF, LWF RWF SS LMF RMF DMF
+Nicola Zalewski, LMF, 94.88, true, Highlight, LWF LMF AMF, SS CMF RMF LB
+Przemyslaw Frankowski, RMF, 93.22, false, Highlight, RMF RWF RB LMF, LWF LB AMF
+Piotr Zielinski, CMF, 94.98, true, Highlight, CMF AMF LMF RMF, LWF RWF SS DMF
+Jakub Kiwior, CB, 95.40, false, Highlight, CB LB, DMF
+Matty Cash, RB, 93.99, false, Highlight, RB RMF,
+Wojciech Szczesny, GK, 94.45, false, Highlight, GK,
+Krzysztof Piatek, CF, 75.31, false, Standard, CF, SS
+Adam Buksa, CF, 74.37, false, Standard, CF, LWF SS RWF
+Karol Świderski, CF, 74.10, true, Standard, CF SS AMF, LWF RWF
+Adrian Benedyczak, CF, 73.38, true, Standard, CF LWF SS LMF, RWF AMF RMF
+Jakub Kamiński, LWF, 73.68, false, Standard, LWF RWF, LMF AMF RMF
+Michał Skóraś, LWF, 72.44, true, Standard, LWF RWF, CF SS LMF AMF RMF
+Kamil Grosicki, LWF, 71.51, false, Standard, LWF RWF LMF RMF, SS AMF CMF
+Konrad Michalak, LWF, 70.20, false, Standard, LWF RWF LMF RMF,
+Oskar Pietuszewski, LWF, 64.69, false, Standard, LWF, CF LMF
+Przemysław Płacheta, RWF, 69.81, false, Standard, RWF LWF LMF RMF, LB
+Mateusz Bogusz, AMF, 73.97, false, Standard, AMF RWF RMF CF SS, LWF LMF CMF
+Kacper Kozłowski, AMF, 72.24, false, Standard, AMF CMF, LWF RWF SS LMF RMF
+Paweł Wszołek, RMF, 72.51, false, Standard, RMF RWF LMF RB, LWF AMF CMF
+Dominik Marczuk, RMF, 71.13, false, Standard, RMF RWF RB,
+Jakub Piotrowski, CMF, 72.71, false, Standard, AMF CMF DMF, RWF
+Jakub Moder, CMF, 72.63, false, Standard, CMF, LMF RMF AMF DMF LB
+Bartosz Kapustka, CMF, 70.72, false, Standard, CMF LWF AMF RMF, SS RWF LMF DMF
+Bartosz Slisz, DMF, 73.02, false, Standard, CMF DMF,
+Krystian Bielik, DMF, 71.74, false, Standard, DMF CB CMF, RB
+Maxi Oyedele, DMF, 68.57, false, Standard, DMF CMF,
+Jakub Kaluzinski, DMF, 68.46, false, Standard, DMF AMF RMF CMF,
+Jan Bednarek, CB, 75.74, true, Standard, CB, RB
+Tomasz Kędziora, CB, 74.33, true, Standard, CB RB, RMF LB
+Paweł Dawidowicz, CB, 73.44, false, Standard, DMF CB,
+Sebastian Walukiewicz, CB, 72.73, false, Standard, CB, RMF DMF
+Jan Ziółkowski, CB, 69.60, false, Standard, CB,
+Patryk Peda, CB, 69.32, false, Standard, CB, RB
+Michal Karbownik, LB, 72.33, false, Standard, CMF LB RB, LMF RMF
+Bartosz Bereszyński, RB, 71.72, false, Standard, RMF RB, LB CB
+Kamil Grabara, GK, 77.53, false, Standard, GK,
+Lukasz Skorupski, GK, 77.47, false, Standard, GK,
+Bartłomiej Drągowski, GK, 75.46, true, Standard, GK,
+Bartosz Mrozek, GK, 72.06, false, Standard, GK,
+Jakub Slowik, GK, 70.88, false, Standard, GK,
+Kacper Tobiasz, GK, 67.88, false, Standard, GK,

@@ -1,0 +1,37 @@
+name, position, rating, recent, card, proficient, semiproficient
+Andriy Shevchenko, CF, 100.14, false, Epic, CF, RWF RMF SS
+Yegor Yarmolyuk, AMF, 93.26, true, Highlight, AMF CMF, SS
+Ilya Zabarnyi, CB, 93.77, true, Highlight, CB,
+Vitaliy Mykolenko, LB, 93.23, true, Highlight, LB, LMF CB RB
+Andriy Lunin, GK, 91.28, false, Highlight, GK,
+Artem Dovbyk, CF, 77.99, true, Standard, CF, SS RWF
+Roman Yaremchuk, CF, 73.70, true, Standard, CF, LWF RWF SS
+Danylo Sikan, CF, 73.16, true, Standard, LWF CF SS, LMF RWF RMF AMF
+Vladyslav Vanat, CF, 72.70, false, Standard, CF, LWF SS LMF
+Artem Stepanov, CF, 67.48, false, Standard, CF, SS
+Mykhaylo Mudryk, LWF, 74.89, false, Standard, LWF LMF, CF SS AMF RWF RMF
+Viktor Tsygankov, RWF, 75.68, false, Standard, RWF RMF CMF, LWF LMF CF SS AMF DMF
+Oleksandr Zubkov, RWF, 75.15, false, Standard, RWF RMF, LWF LMF SS AMF
+Andriy Yarmolenko, RWF, 71.76, false, Standard, RWF CF, SS RMF
+Gennadiy Synchuk, RWF, 70.90, true, Standard, RWF AMF RMF, LWF LMF CMF
+Oleksiy Gutsulyak, RWF, 70.58, false, Standard, RWF CMF, CF SS AMF RMF DMF
+Georgiy Sudakov, AMF, 76.49, true, Standard, AMF CMF, SS DMF
+Artem Bondarenko, AMF, 71.68, false, Standard, AMF, SS LMF RMF CMF
+Oleg Ocheretko, AMF, 66.45, true, Standard, AMF, LWF CF SS RWF LMF RMF CMF
+Ruslan Malinovskyi, CMF, 74.18, false, Standard, CMF AMF, SS RWF DMF
+Yegor Yarmolyuk, CMF, 73.86, true, Standard, CMF DMF, SS AMF
+Mykola Shaparenko, CMF, 73.22, true, Standard, AMF CMF, LMF SS DMF
+Sergiy Sydorchuk, DMF, 71.46, false, Standard, CMF DMF, AMF
+Ivan Kalyuzhnyi, DMF, 67.61, false, Standard, DMF, CMF CB
+Ivan Varfolomeev, DMF, 67.46, false, Standard, CMF DMF, AMF
+Mykola Matvienko, CB, 75.38, true, Standard, CB LB, LMF
+Oleksandr Svatok, CB, 73.00, false, Standard, CB, DMF
+Valeriy Bondar, CB, 71.57, true, Standard, CB, DMF
+Yevgen Cheberko, CB, 71.19, false, Standard, CB, LB
+Maksym Taloverov, CB, 71.09, false, Standard, DMF CB,
+Oleksandr Zinchenko, LB, 74.58, false, Standard, LMF LB CMF, AMF DMF RMF
+Bogdan Mykhaylichenko, LB, 73.04, false, Standard, LB, LMF RB
+Yukhym Konoplya, RB, 73.20, false, Standard, RB, RMF LB
+Oleksandr Tymchyk, RB, 72.05, false, Standard, RB, RMF
+Anatoliy Trubin, GK, 78.66, true, Standard, GK,
+Dmytro Riznyk, GK, 73.39, true, Standard, GK,

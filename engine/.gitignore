@@ -1,0 +1,12 @@
+**/__pycache__/
+.planning/
+
+.transfermarkt-browser/
+
+cache/pesdb_list.jsonl
+cache/.*.tmp
+cache/.lock
+.workflow.lock
+.workflow.active
+debug_html/
+logs/

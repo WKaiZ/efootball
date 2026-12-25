@@ -1,0 +1,60 @@
+name, position, rating, recent, card, proficient, semiproficient
+Lassana Coulibaly, DMF, 93.00, false, Highlight, AMF CMF DMF, LMF RMF
+Modibo Sagnan, CB, 92.39, true, Highlight, CB,
+Hamari Traoré, RB, 94.15, true, Highlight, RB, RWF RMF LB
+Lassine Sinayoko, CF, 75.40, true, Standard, CF RWF, LWF SS LMF RMF
+El Bilal Touré, CF, 74.31, false, Standard, CF LWF, SS RWF LMF
+Sékou Koïta, CF, 73.37, false, Standard, CF SS RWF, AMF RMF
+Ibrahima Koné, CF, 71.51, false, Standard, CF, SS RWF
+Mamadou Doumbia, CF, 68.65, true, Standard, CF, LWF SS
+Mamadou Camara, CF, 68.29, true, Standard, CF LWF RWF, SS LMF RMF
+Amady Camara, CF, 67.71, false, Standard, CF RWF, SS RMF
+Gaoussou Diakité, CF, 67.01, true, Standard, CF, LWF SS LMF AMF
+Mahamadou Doucouré, CF, 66.10, false, Standard, CF, SS
+Gaoussou Diarra, LWF, 70.53, true, Standard, LWF CF RWF, SS LMF
+Moussa Yeo, LWF, 68.60, true, Standard, LWF LMF, CF SS RWF AMF RMF CMF
+Mamadou Camara, LWF, 66.77, true, Standard, LWF CF RWF, SS LMF RMF
+Dorgeles Nene, RWF, 74.32, true, Standard, RWF RMF CF SS LWF LMF,
+Lassine Sinayoko, RWF, 71.66, true, Standard, RWF CF, LWF SS LMF RMF
+Adama Traoré, RWF, 71.11, false, Standard, LWF RWF LMF RMF, CF
+Fousseni Diabaté, RWF, 70.32, false, Standard, RWF LWF LMF AMF RMF, CF SS CMF
+Kamory Doumbia, AMF, 73.22, true, Standard, AMF, LWF LMF SS CMF
+Martial Tia, AMF, 68.28, false, Standard, AMF LWF CMF, CF SS RWF LMF RMF DMF
+Mamadou Sangaré, CMF, 76.72, true, Standard, AMF CMF, SS DMF RMF
+Amadou Haidara, CMF, 75.65, true, Standard, CMF, AMF DMF RMF RB
+Ibrahima Sissoko, CMF, 72.74, false, Standard, CMF DMF, AMF RMF CB
+Adama Camara, CMF, 72.62, false, Standard, CMF DMF, LMF AMF RB
+Lassana Coulibaly, CMF, 71.20, false, Standard, CMF DMF, LMF AMF RMF
+Ismaila Coulibaly, CMF, 70.85, false, Standard, CMF, AMF DMF
+Rominigue Kouamé, CMF, 70.41, false, Standard, CMF DMF, LMF AMF RMF
+Mahamadou Doumbia, CMF, 68.42, false, Standard, CMF DMF, AMF
+Mohamadou Kanté, CMF, 66.45, true, Standard, CMF, AMF DMF
+Yves Bissouma, DMF, 77.31, false, Standard, CMF DMF,
+Mohamed Camara, DMF, 75.78, false, Standard, DMF CMF, AMF
+Cheick Doucouré, DMF, 75.45, false, Standard, CMF DMF, CB
+Aliou Dieng, DMF, 74.23, true, Standard, DMF CMF,
+Diadié Samassékou, DMF, 73.27, false, Standard, DMF CMF,
+Ibrahima Sissoko, DMF, 72.07, false, Standard, DMF CMF, AMF RMF CB
+Boubacar Traoré, DMF, 71.36, false, Standard, DMF CMF, AMF
+Moussa Diakité, DMF, 70.21, false, Standard, DMF CMF, AMF
+Ousmane Diakité, DMF, 70.09, false, Standard, DMF, AMF CMF
+Mamady Diambou, DMF, 68.71, false, Standard, DMF, CMF
+Sikou Niakaté, CB, 73.38, false, Standard, CB, LB RB
+Ousmane Camara, CB, 73.16, true, Standard, CB, DMF
+Mamadou Fofana, CB, 72.55, false, Standard, DMF CB, CMF RB
+Check Keita, CB, 71.70, true, Standard, CB, RB
+Abdoulaye Diaby, CB, 68.94, false, Standard, CB,
+Nathan Gassama, CB, 65.62, true, Standard, CB, DMF LB
+Massadio Haïdara, LB, 71.24, false, Standard, LB LMF, CB
+Daouda Guindo, LB, 70.90, true, Standard, LB, CB LMF
+Amadou Dante, LB, 69.56, true, Standard, LB LMF,
+Ousmane Diallo, LB, 66.23, false, Standard, LB CB, LMF
+Woyo Coulibaly, RB, 71.56, false, Standard, RB RMF LB, LMF
+Salim Diakité, RB, 71.26, false, Standard, CB RB RMF,
+Fodé Doucouré, RB, 69.94, true, Standard, RB RMF, LMF LB CB
+Cheick Oumar Konaté, RB, 69.35, false, Standard, RB CB, RMF DMF LB
+Ismael Diawara, GK, 71.51, false, Standard, GK,
+Djigui Diarra, GK, 71.51, true, Standard, GK,
+Mamadou Samassa, GK, 71.35, false, Standard, GK,
+Lassine Diarra, GK, 66.51, false, Standard, GK,
+Emile Doucouré, GK, 64.56, true, Standard, GK,

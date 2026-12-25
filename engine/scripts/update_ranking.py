@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+import json
+import os
+import re
+import sys
+import unicodedata
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from common.files import write_atomic
+from common.nations import RANKING_PATH
+
+RANKING_PAGE = "https://inside.fifa.com/fifa-rankings/world-ranking/men"
+FIFA_API = "https://api.fifa.com/api/v3"
+USER_AGENT = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36"
+)
+
+TEAM_NAME_ALIASES = {
+    "United States": "USA",
+    "Iran": "IR Iran",
+    "South Korea": "Korea Republic",
+    "DR Congo": "Congo DR",
+    "Ireland": "Republic of Ireland",
+    "Bosnia & Herzegovina": "Bosnia and Herzegovina",
+    "Cape Verde": "Cabo Verde",
+    "China": "China PR",
+    "Kyrgyzstan": "Kyrgyz Republic",
+    "Trinidad & Tobago": "Trinidad And Tobago",
+    "Gambia": "The Gambia",
+    "North Korea": "DPR Korea",
+    "Republic of the Congo": "Congo",
+    "St. Kitts & Nevis": "St. Kitts and Nevis",
+    "Antigua & Barbuda": "Antigua And Barbuda",
+    "Macao": "Macau, China",
+    "São Tomé & Príncipe": "São Tomé and Príncipe",
+    "Turks & Caicos Islands": "Turks And Caicos Islands",
+    "Hong Kong, China": "Hong Kong",
+    "St Vincent and the Grenadines": "St. Vincent / Grenadines",
+    "Brunei Darussalam": "Brunei",
+}
+
+
+def normalize_name(value):
+    value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]", "", value.lower())
+
+
+def request_json(url):
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json",
+            "Origin": "https://inside.fifa.com",
+            "Referer": RANKING_PAGE,
+        },
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def request_page():
+    request = urllib.request.Request(
+        RANKING_PAGE,
+        headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"},
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read().decode("utf-8")
+
+
+def latest_schedule():
+    match = re.search(
+        r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',
+        request_page(),
+        re.DOTALL,
+    )
+    if not match:
+        raise RuntimeError("Could not find FIFA ranking page data")
+    page = json.loads(match.group(1))
+    ranking = page["props"]["pageProps"]["pageData"]["ranking"]
+    schedules = ranking["allAvailableDates"]
+    if not schedules:
+        raise RuntimeError("FIFA ranking page has no published schedule dates")
+    latest = max(schedules, key=lambda item: item["date"])
+    schedule_id = latest.get("id")
+    ranking_date = latest.get("date")
+    date.fromisoformat(ranking_date)
+    if not schedule_id:
+        raise RuntimeError("Latest FIFA ranking has no schedule identifier")
+    next_update = ranking.get("nextUpdateDate")
+    if not next_update:
+        raise RuntimeError("FIFA ranking page has no next update date")
+    next_update = datetime.fromisoformat(next_update.replace("Z", "+00:00"))
+    if next_update.tzinfo is None:
+        next_update = next_update.replace(tzinfo=timezone.utc)
+    return ranking_date, schedule_id, next_update.astimezone(timezone.utc)
+
+
+def read_snapshot(schedule_id):
+    query = urllib.parse.urlencode(
+        {"rankingScheduleId": schedule_id, "count": 250, "language": "en"}
+    )
+    url = f"{FIFA_API}/fifarankings/rankings/rankingsbyschedule?{query}"
+    data = request_json(url)
+    results = data.get("Results") or []
+    if data.get("ContinuationToken"):
+        raise RuntimeError("FIFA ranking is paginated; refusing an incomplete snapshot")
+    if len(results) != 211:
+        raise RuntimeError(f"Expected 211 FIFA teams, received {len(results)}")
+    return results
+
+
+def group_for_rank(rank):
+    if rank <= 20:
+        return "contender"
+    if rank <= 50:
+        return "challenger"
+    if rank <= 100:
+        return "backup"
+    return "reserve"
+
+
+def team_label(result):
+    names = result.get("TeamName") or []
+    for item in names:
+        if item.get("Locale") == "en-GB" and item.get("Description"):
+            return item["Description"]
+    for item in names:
+        if item.get("Description"):
+            return item["Description"]
+    raise RuntimeError(f"FIFA team has no name: {result!r}")
+
+
+def snapshot_rows(results, old_countries):
+    by_name = {normalize_name(item["name"]): item for item in old_countries}
+    for source_name, repo_name in TEAM_NAME_ALIASES.items():
+        source = normalize_name(source_name)
+        target = normalize_name(repo_name)
+        if target in by_name:
+            by_name[source] = by_name[target]
+
+    rows = []
+    for result in results:
+        rank = result.get("Rank")
+        if not isinstance(rank, int) or rank < 1:
+            raise RuntimeError(f"Invalid FIFA rank: {rank!r}")
+        source_name = team_label(result)
+        old = by_name.get(normalize_name(source_name))
+        if old is None:
+            raise RuntimeError(f"Unmapped FIFA team name: {source_name}")
+        rows.append(
+            {
+                "rank": rank,
+                "id": old["id"],
+                "name": old["name"],
+                "group": group_for_rank(rank),
+            }
+        )
+
+    rows.sort(key=lambda item: item["rank"])
+    if [item["rank"] for item in rows] != list(range(1, 212)):
+        raise RuntimeError("FIFA ranking does not contain the expected ranks 1–211")
+    if len({item["id"] for item in rows}) != 211:
+        raise RuntimeError("FIFA team names did not map to 211 unique nation ids")
+    return rows
+
+
+def write_ranking(data):
+    write_atomic(RANKING_PATH, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
+
+def set_github_output(values):
+    output_path = os.environ.get("GITHUB_OUTPUT")
+    if not output_path:
+        return
+    with open(output_path, "a", encoding="utf-8") as stream:
+        for key, value in values.items():
+            stream.write(f"{key}={value}\n")
+
+
+def main():
+    current = json.loads(RANKING_PATH.read_text(encoding="utf-8"))
+    ranking_date, schedule_id, next_update = latest_schedule()
+    next_date = next_update.date().isoformat()
+    if ranking_date <= current["ranking_date"]:
+        print(
+            f"FIFA ranking is unchanged ({current['ranking_date']}); "
+            f"page reports {ranking_date}. Next FIFA update: {next_date}"
+        )
+        set_github_output(
+            {
+                "updated": "false",
+                "ranking_date": current["ranking_date"],
+                "next_update": next_date,
+                "nations": "",
+            }
+        )
+        return
+
+    results = read_snapshot(schedule_id)
+    updated_rows = snapshot_rows(results, current["countries"])
+    old_groups = {item["id"]: item["group"] for item in current["countries"]}
+    changed_nations = [item["id"] for item in updated_rows if old_groups[item["id"]] != item["group"]]
+
+    current["ranking_date"] = ranking_date
+    current["countries"] = updated_rows
+    write_ranking(current)
+
+    changed = " ".join(changed_nations)
+    print(f"Updated FIFA ranking to {ranking_date} ({len(updated_rows)} teams).")
+    print(f"Nations whose group changed: {changed or 'none'}")
+    print(f"Next FIFA update: {next_date}")
+    set_github_output(
+        {
+            "updated": "true",
+            "ranking_date": ranking_date,
+            "next_update": next_date,
+            "nations": changed,
+        }
+    )
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print(f"FIFA ranking update failed: {exc}", file=sys.stderr)
+        raise SystemExit(1)

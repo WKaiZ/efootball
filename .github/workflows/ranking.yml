@@ -1,0 +1,60 @@
+name: Update FIFA nation ranking
+
+on:
+  schedule:
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: fifa-ranking-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check FIFA's latest published ranking
+        id: ranking
+        run: python3 engine/scripts/update_ranking.py
+
+      - name: Stage the new ranking
+        if: steps.ranking.outputs.updated == 'true'
+        run: git add engine/data/ranking.json
+
+      - name: Commit the new ranking
+        if: steps.ranking.outputs.updated == 'true'
+        uses: ./.github/actions/commit-push
+        with:
+          message: "chore: update FIFA ranking (${{ steps.ranking.outputs.ranking_date }})"
+
+      - name: Rebuild the site and refetch nations whose group changed
+        if: steps.ranking.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIONS: ${{ steps.ranking.outputs.nations }}
+        run: |
+          gh workflow run site.yml --ref main
+          if [ -n "$NATIONS" ]; then
+            gh workflow run matchday.yml --ref main
+          fi
+          echo "Nations whose group changed: ${NATIONS:-none}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Summarize unchanged ranking
+        if: steps.ranking.outputs.updated != 'true'
+        env:
+          NEXT_UPDATE: ${{ steps.ranking.outputs.next_update }}
+        run: |
+          echo "No new FIFA ranking was published. Next FIFA update: $NEXT_UPDATE." >> "$GITHUB_STEP_SUMMARY"

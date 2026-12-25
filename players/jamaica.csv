@@ -1,0 +1,24 @@
+name, position, rating, recent, card, proficient, semiproficient
+Michail Antonio, CF, 75.21, false, Standard, CF RWF RMF, SS
+Rumarn Burrell, CF, 69.61, false, Standard, CF, SS RWF
+Bailey Cadamarteri, CF, 69.22, false, Standard, CF SS,
+Trivante Stewart, CF, 68.30, false, Standard, CF, LWF SS
+Nicholas Simmonds, CF, 64.09, true, Standard, CF SS, RWF
+Demarai Gray, LWF, 74.15, false, Standard, LWF LMF, CF SS AMF RWF RMF
+Ephron Mason-Clark, LWF, 72.51, false, Standard, LWF, CF RWF SS LMF RMF
+Tyreece Campbell, LWF, 70.57, false, Standard, LWF LMF, CF SS RWF RMF
+Andre Brooks, AMF, 69.53, false, Standard, LWF LMF AMF CMF, SS RMF
+Norman Campbell, RMF, 67.98, false, Standard, AMF LMF LWF RWF RMF, CF CMF SS
+Ethan Pinnock, CB, 75.31, false, Standard, CB,
+Amari'i Bell, CB, 73.18, false, Standard, LB LMF CB,
+Jon Bell, CB, 71.57, false, Standard, CB, LB
+Mason Holgate, CB, 71.04, false, Standard, CB RB, DMF
+Joel Latibeaudiere, CB, 70.76, false, Standard, CB, CMF DMF RMF RB
+Ian Fray, CB, 70.67, false, Standard, CB,
+Richard King, CB, 69.57, false, Standard, CB,
+Rico Henry, LB, 74.45, false, Standard, LB LMF,
+Tayvon Gray, RB, 72.46, false, Standard, CB RB, RMF LB
+Kyle Duncan, RB, 71.57, true, Standard, RB RMF,
+Alvas Powell, RB, 70.26, false, Standard, RMF RB, CB
+Andre Blake, GK, 74.69, false, Standard, GK,
+Jayden Hibbert, GK, 68.78, false, Standard, GK,

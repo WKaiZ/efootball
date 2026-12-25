@@ -1,0 +1,12 @@
+name, position, rating, recent, card, proficient, semiproficient
+Omar Khribin, CF, 73.15, true, Standard, LWF CF SS RWF, LMF AMF RMF
+Pablo Sabbag, CF, 72.25, false, Standard, CF, SS
+Ibrahim Hesar, LWF, 68.61, false, Standard, LWF LMF CF, SS
+Mohammed Osman, AMF, 70.56, true, Standard, AMF CMF, CF SS LMF DMF CB
+Jalil Elías, CMF, 72.70, false, Standard, CMF DMF RB, LMF AMF RMF
+Ezequiel Ham, CMF, 72.10, false, Standard, CMF, AMF DMF
+Aiham Ousou, CB, 72.99, true, Standard, CB, RB
+Emiliano Amor, CB, 72.94, false, Standard, CB,
+Belal Halbouni, CB, 70.95, false, Standard, CB,
+Ignacio Abraham, LB, 72.28, false, Standard, LB CB, LMF
+Facundo Mater, RB, 70.70, false, Standard, RMF RB DMF CMF, RWF AMF

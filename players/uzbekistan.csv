@@ -1,0 +1,45 @@
+name, position, rating, recent, card, proficient, semiproficient
+Abdukodir Khusanov, CB, 94.13, false, Highlight, CB,
+Eldor Shomurodov, CF, 75.01, false, Standard, CF SS, AMF LWF RWF
+Bobur Abdikholikov, CF, 67.91, false, Standard, CF, SS
+Murodbek Bobojonov, SS, 66.77, false, Standard, SS CF, LWF RWF AMF
+Jaloliddin Masharipov, LWF, 71.66, false, Standard, LWF LMF, AMF CMF RWF RMF
+Oybek Bozorov, LWF, 69.33, false, Standard, LWF SS, CF LMF AMF LB
+Khurshid Giyosov, LWF, 69.04, false, Standard, LWF CMF RB, LMF AMF RMF DMF
+Alisher Odilov, RWF, 70.11, false, Standard, LWF RWF AMF, CF SS LMF RMF
+Dostonbek Khamdamov, RWF, 69.90, true, Standard, RWF, LWF CF SS LMF AMF RMF CMF
+Khozhimat Erkinov, RWF, 69.39, false, Standard, RWF LWF, LMF RMF
+Abbosbek Fayzullaev, AMF, 71.39, true, Standard, LWF LMF AMF RWF, SS CMF RMF
+Jamshid Iskanderov, AMF, 67.86, false, Standard, AMF LWF LMF, SS RMF CMF
+Akmal Mozgovoy, CMF, 70.52, true, Standard, CMF DMF, AMF
+Sardor Sobirkhuzhaev, CMF, 70.28, false, Standard, CMF DMF, AMF
+Abrorbek Ismoilov, CMF, 68.78, false, Standard, CMF, AMF RMF DMF
+Ikromzhon Alibaev, CMF, 67.81, false, Standard, CMF AMF DMF, SS RMF
+Ibrokhim Ibrokhimov, CMF, 66.40, false, Standard, CMF, AMF RMF DMF
+Dilshod Murtozoev, CMF, 59.98, true, Standard, CMF DMF, RWF AMF RMF
+Odildzhon Khamrobekov, DMF, 71.19, true, Standard, CMF DMF CB, AMF
+Abdulla Abdullaev, DMF, 67.97, false, Standard, DMF CB, CMF
+Oybek Rustamov, DMF, 67.56, false, Standard, DMF, CMF CB
+Abdurauf Buriev, DMF, 66.45, false, Standard, DMF, RMF CMF LB
+Rustam Ashurmatov, CB, 69.76, true, Standard, CB RB, RMF
+Umar Eshmurodov, CB, 69.21, false, Standard, CB, DMF
+Khusniddin Alikulov, CB, 68.25, false, Standard, CB, DMF RB
+Golib Gaybullaev, CB, 67.91, false, Standard, CB, DMF LB RB
+Alibek Davronov, CB, 67.32, false, Standard, CB LB, LMF
+Mukhammadrasul Abdumazhidov, CB, 64.95, true, Standard, CB, RB
+Nurmukhammad Abduganiev, CB, 63.60, false, Standard, CB RB,
+Ibrokhimkhalil Yuldoshev, LB, 70.24, false, Standard, LB LMF CB,
+Sherzod Nasrullaev, LB, 69.46, false, Standard, LB, LMF
+Farrukh Sayfiev, LB, 69.04, false, Standard, LB DMF, LMF AMF CMF RB
+Sharof Mukhitdinov, LB, 68.76, false, Standard, LB AMF CMF, SS LMF DMF
+Akramzhon Komilov, LB, 68.40, false, Standard, LB CB, LMF
+Khozhiakbar Alizhonov, RB, 70.36, false, Standard, RB, RMF LB CB
+Bekhruz Karimov, RB, 68.94, true, Standard, RB RMF, RWF
+Dilshod Saitov, RB, 68.45, false, Standard, RB CMF, AMF RMF DMF
+Zafarmurod Abdirakhmatov, RB, 66.65, false, Standard, RB RMF, LB
+Sandzhar Kuvvatov, GK, 69.46, false, Standard, GK,
+Abduvokhid Nematov, GK, 69.22, true, Standard, GK,
+Akbar Turaev, GK, 68.35, false, Standard, GK,
+Botirali Ergashev, GK, 67.63, false, Standard, GK,
+Vladimir Nazarov, GK, 66.06, true, Standard, GK,
+Samandar Muratbaev, GK, 61.70, true, Standard, GK,

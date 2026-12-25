@@ -1,0 +1,31 @@
+name, position, rating, recent, card, proficient, semiproficient
+Aleksandar Kolev, CF, 72.47, false, Standard, CF, SS
+Martin Minchev, CF, 69.40, false, Standard, CF RWF, SS AMF RMF
+Radoslav Kirilov, LWF, 67.30, false, Standard, LWF LMF, SS
+Kiril Despodov, RWF, 74.41, false, Standard, RWF RMF LWF, CF SS LMF
+Stanislav Ivanov, RWF, 70.06, false, Standard, RWF RMF, CF LWF
+Georgi Rusev, RWF, 69.12, true, Standard, RWF AMF RMF, LWF CF SS LMF CMF
+Ilian Iliev, RWF, 68.97, false, Standard, RWF LMF AMF, LWF SS RMF CMF
+Georgi Milanov, AMF, 71.07, false, Standard, AMF CMF DMF SS LWF RWF LMF RMF,
+Filip Krastev, AMF, 71.00, false, Standard, AMF CMF LWF LMF, SS
+Ivaylo Chochev, CMF, 70.55, true, Standard, CMF DMF, AMF
+Ilia Gruev, DMF, 73.01, true, Standard, CMF DMF,
+Georgi Kostadinov, DMF, 72.52, false, Standard, AMF CMF DMF, CB
+Andrian Kraev, DMF, 69.45, true, Standard, DMF CMF,
+Valentin Antov, CB, 72.48, true, Standard, CB DMF,
+Simeon Petrov, CB, 70.61, false, Standard, CB,
+Kristian Dimitrov, CB, 69.83, false, Standard, CB,
+Stefan Velkov, CB, 69.80, true, Standard, CB,
+Zhivko Atanasov, CB, 69.49, false, Standard, CB,
+Hristiyan Petrov, CB, 69.41, false, Standard, CB, LB
+Alex Petkov, CB, 67.99, false, Standard, CB DMF, CMF
+Atanas Chernev, CB, 67.81, false, Standard, CB,
+Rosen Bozhinov, CB, 65.75, true, Standard, CB, DMF LB
+Fabian Nürnberger, LB, 70.24, false, Standard, LB, LMF CMF
+Anton Nedyalkov, LB, 69.82, false, Standard, LB, LMF CB RB
+Marin Petkov, LB, 69.50, true, Standard, LWF LMF LB RWF RMF, AMF
+Viktor Popov, RB, 68.50, false, Standard, RB, LB RMF
+Ivan Turitsov, RB, 67.14, true, Standard, RB, RMF LB CB
+Dimitar Mitov, GK, 71.10, false, Standard, GK,
+Ivan Dyulgerov, GK, 70.30, false, Standard, GK,
+Plamen Iliev, GK, 69.72, false, Standard, GK,

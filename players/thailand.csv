@@ -1,0 +1,67 @@
+name, position, rating, recent, card, proficient, semiproficient
+Kiatisuk Senamuang, CF, 94.36, false, Epic, CF, SS
+Iklas Sanron, LMF, 95.35, false, Showtime, LWF LMF CF, SS
+Nicholas Mickelson, LB, 93.42, false, Highlight, LB LMF RMF RB,
+Teerasil Dangda, CF, 68.12, false, Standard, CF LWF RWF, SS AMF RMF
+Teerasak Poeiphimai, CF, 67.62, true, Standard, CF, LWF SS RWF
+Poramet Arjvirai, CF, 66.94, false, Standard, CF, LWF SS LMF AMF RMF CMF
+Patrik Gustavsson, CF, 66.15, true, Standard, CF RWF RMF, SS
+Verot Pombuppha, CF, 66.15, false, Standard, CF LWF RWF, SS LMF AMF RMF CMF
+Supachai Chaided, SS, 69.14, false, Standard, SS CF AMF CMF, LWF LMF RWF RMF DMF
+Bordin Phala, LWF, 68.81, false, Standard, LWF LMF, SS AMF RMF CMF
+Iklas Sanron, LWF, 66.56, false, Standard, LWF CF, SS LMF
+Suphanat Mueanta, RWF, 67.38, false, Standard, RWF CF RMF, LWF LMF SS AMF
+Phanthamit Praphanth, RWF, 65.07, false, Standard, RWF LMF RMF, LWF
+Chanathip Songkrasin, AMF, 70.36, false, Standard, AMF CMF LWF, CF SS RWF
+Sivakorn Tiatrakul, AMF, 68.39, false, Standard, AMF RWF CMF, LWF SS RMF DMF
+Ben Davis, AMF, 68.29, false, Standard, AMF LWF LMF CMF, SS DMF
+Kakana Khamyok, AMF, 68.08, true, Standard, AMF CMF, SS DMF
+Anon Amornlerdsak, AMF, 67.22, false, Standard, AMF RWF RMF CMF, SS LMF DMF
+Janepob Phokhi, AMF, 66.29, false, Standard, AMF LWF SS RWF LMF RMF CMF, CF
+Supachok Sarachat, LMF, 70.02, false, Standard, LMF LWF CF SS AMF, CMF RWF
+Chayawat Srinawong, LMF, 66.30, false, Standard, LMF LWF CF RWF, SS AMF RMF CMF
+Thitiphan Puangchan, CMF, 69.29, false, Standard, CMF AMF RMF RB, SS DMF
+Phitiwat Sookjitthammakul, CMF, 69.06, false, Standard, CMF LMF, AMF DMF RMF LB
+Picha Autra, CMF, 68.38, true, Standard, CMF RWF AMF RMF DMF, LWF LMF
+Peeradol Chamrasamee, CMF, 68.36, false, Standard, CMF AMF, DMF
+Pokklaw Anan, CMF, 67.53, true, Standard, CMF, LWF RWF LMF AMF RMF DMF
+Chaowat Veerachart, CMF, 67.21, false, Standard, CMF DMF, AMF RMF
+Weerathep Pomphun, DMF, 69.54, false, Standard, DMF LWF, LMF RMF CMF
+Kritsada Kaman, DMF, 68.79, false, Standard, DMF CMF CB, LB
+Sarach Yooyen, DMF, 68.50, true, Standard, DMF AMF CMF, SS LMF
+Thossawat Limwannasthian, DMF, 67.15, true, Standard, DMF CMF, AMF RMF RB
+William Weidersjö, DMF, 66.79, false, Standard, DMF, CF CMF
+Wisarut Imura, DMF, 65.85, false, Standard, DMF, AMF RMF CMF CB
+Tanaboon Kesarat, DMF, 65.62, false, Standard, DMF LB CB, CMF
+Manuel Bihr, CB, 68.49, true, Standard, CB, LB RB
+Elias Dolah, CB, 67.77, false, Standard, CB,
+Pansa Hemviboon, CB, 67.45, true, Standard, CB,
+Suphan Thongsong, CB, 67.36, false, Standard, CB, DMF
+Shinnaphat Leeaoh, CB, 67.19, false, Standard, CB, DMF CMF RMF RB
+Adisorn Promrak, CB, 67.18, true, Standard, CB, LB RB
+Jakkaphan Praisuwan, CB, 67.12, false, Standard, CB RB, CMF DMF RMF
+Jonathan Khemdee, CB, 67.11, false, Standard, CB,
+Kevin Deeromram, LB, 71.27, false, Standard, LMF LB, LWF
+Theerathon Bunmathan, LB, 69.84, false, Standard, LB LMF CMF DMF, CB RB
+Sasalak Haiprakhon, LB, 68.41, false, Standard, LB RWF LMF RMF, LWF CMF RB
+Chaiyaphon Otton, LB, 67.72, true, Standard, LB, LMF
+Peerapat Notchaiya, LB, 67.25, false, Standard, LB, LWF LMF
+Sanukran Thinjom, LB, 66.43, false, Standard, LB LWF LMF AMF RMF CMF, SS DMF
+Suriya Singmui, LB, 65.77, false, Standard, LB LMF, CB
+Chaiyawat Buran, LB, 65.53, false, Standard, LB LMF, LWF CF SS AMF RMF CMF
+Wanchai Jarunongkran, LB, 64.77, true, Standard, LB, LWF LMF
+Thitathorn Auksornsri, LB, 64.53, false, Standard, LB, LMF CB
+Jaturapat Sattham, LB, 64.53, false, Standard, LB CB, LMF
+Narubadin Weerawatnodom, RB, 68.51, true, Standard, RB, CB DMF LMF RMF RWF
+Suphanan Bureerat, RB, 68.39, false, Standard, RMF RB, RWF
+Tristan Do, RB, 68.33, false, Standard, RMF RB RWF, CMF AMF
+Nicholas Mickelson, RB, 68.04, false, Standard, RB LB, LMF RMF
+Santiphap Channgom, RB, 67.91, false, Standard, RB, RMF DMF LB
+Nitipong Selanon, RB, 66.88, false, Standard, RB, RMF
+James Beresford, RB, 66.32, false, Standard, RB RMF,
+Ekkachai Samre, RB, 65.43, false, Standard, RB RMF,
+Waris Choolthong, RB, 65.03, true, Standard, RB, RMF DMF CB
+Saranon Anuin, GK, 69.00, false, Standard, GK,
+Patiwat Khammai, GK, 68.19, false, Standard, GK,
+Chirawat Wangthaphan, GK, 67.64, false, Standard, GK,
+Kampol Pathomakkakul, GK, 67.41, true, Standard, GK,

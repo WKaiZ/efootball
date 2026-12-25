@@ -1,0 +1,29 @@
+name, position, rating, recent, card, proficient, semiproficient
+Uche Ikpeazu, CF, 69.54, false, Standard, CF, SS
+Jude Ssemugabi, CF, 67.61, false, Standard, CF, SS
+Ivan Ahimbisibwe, CF, 67.29, false, Standard, CF, SS
+Steven Mukwala, CF, 66.34, false, Standard, CF, SS
+James Bogere, CF, 63.62, true, Standard, CF, SS
+Denis Omedi, SS, 65.42, true, Standard, SS CF RWF, AMF RMF
+Melvyn Lorenzen, LWF, 70.04, false, Standard, LWF LMF, CF RWF
+Rogers Mato, LWF, 67.92, false, Standard, LWF LMF RWF RMF, CF
+Reagan Mpande, LWF, 66.93, false, Standard, LWF, LMF
+Shafik Nana Kwikiriza, RWF, 65.28, false, Standard, RWF, SS RMF
+Allan Okello, AMF, 68.46, true, Standard, AMF, SS CMF RWF RMF
+Travis Mutyaba, AMF, 64.94, true, Standard, AMF, SS CMF
+Bobosi Byaruhanga, CMF, 67.43, true, Standard, CMF DMF, AMF
+Baba Alhassan, DMF, 67.77, true, Standard, CMF DMF,
+Kenneth Semakula, DMF, 65.73, true, Standard, DMF, CMF
+Khalid Aucho, DMF, 65.49, false, Standard, CMF DMF, AMF
+Ronald Ssekiganda, DMF, 63.01, false, Standard, DMF, CMF
+Elio Capradossi, CB, 70.62, false, Standard, CB,
+Toby Sibbick, CB, 70.19, true, Standard, DMF CB RB, RMF
+Rogers Torach, CB, 67.83, true, Standard, CB,
+Hilary Mukundane, CB, 66.50, true, Standard, CB,
+Timothy Awany, CB, 64.36, false, Standard, CB, RB
+Jordan Obita, LB, 70.47, false, Standard, LB LMF, CB LWF
+Aziz Kayondo, LB, 66.87, true, Standard, LB, LMF
+Isaac Muleme, LB, 63.83, false, Standard, LB, LMF
+Denis Onyango, GK, 68.61, false, Standard, GK,
+Salim Magoola, GK, 68.09, false, Standard, GK,
+Nafian Alionzi, GK, 63.27, false, Standard, GK,

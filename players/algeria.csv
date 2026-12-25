@@ -1,0 +1,59 @@
+name, position, rating, recent, card, proficient, semiproficient
+Farès Chaïbi, AMF, 94.20, true, Highlight, LWF RWF AMF CMF, CF SS LMF RMF
+Ibrahim Maza, AMF, 94.08, false, Highlight, CF SS AMF CMF,
+Farès Chaïbi, LMF, 94.37, true, Highlight, LMF LWF RWF AMF CMF, CF SS RMF
+Hicham Boudaoui, CMF, 94.17, false, Highlight, AMF CMF DMF RMF, SS RWF LMF
+Nabil Bentaleb, CMF, 93.41, true, Highlight, CMF DMF, AMF
+Ramy Bensebaini, CB, 95.48, true, Highlight, CB LB, LMF
+Rayan Aït-Nouri, LB, 93.99, false, Highlight, LB LMF,
+Amine Gouiri, CF, 76.29, true, Standard, CF SS LWF, RWF LMF AMF
+Mohamed Amoura, CF, 75.00, true, Standard, CF RWF, LWF SS AMF RMF
+Baghdad Bounedjah, CF, 74.72, false, Standard, CF, SS
+Ibrahim Maza, CF, 71.51, false, Standard, CF SS AMF CMF,
+Mounsef Bakrar, CF, 70.79, true, Standard, CF, SS
+Redouane Berkane, CF, 70.25, false, Standard, CF, SS
+Abde Rebbach, LWF, 71.66, true, Standard, LWF LMF,
+Billal Brahimi, LWF, 71.11, false, Standard, LWF RWF, CF SS AMF LMF RMF
+Adil Boulbina, LWF, 64.72, true, Standard, LWF LMF CMF, AMF DMF
+Riyad Mahrez, RWF, 78.92, false, Standard, RWF RMF, LWF LMF CF SS AMF
+Anis Hadj Moussa, RWF, 76.09, false, Standard, RWF, LWF AMF RMF
+Ilan Kebbal, RWF, 74.29, false, Standard, RWF RMF AMF, CF SS CMF LMF
+Adam Ounas, RWF, 73.29, false, Standard, LWF RWF SS AMF, CF CMF LMF RMF
+Badredine Bouanani, RWF, 72.45, false, Standard, RWF AMF, CF SS RMF
+Mohamed Belloumi, RWF, 72.26, false, Standard, RWF CF RMF, SS
+Rafik Guitane, RWF, 71.26, false, Standard, RWF AMF RMF CMF, SS DMF
+Farès Ghedjemis, RWF, 67.69, true, Standard, RWF, LWF AMF RMF
+Houssem Aouar, AMF, 76.21, false, Standard, AMF CMF LMF, LWF SS DMF RMF
+Himad Abdelli, AMF, 74.61, true, Standard, AMF CMF, LWF CF SS LMF RMF DMF
+Abdelkahar Kadri, AMF, 72.69, false, Standard, AMF LMF CMF, LWF SS DMF
+Ilan Kebbal, AMF, 71.63, false, Standard, AMF RMF, CF SS RWF LMF CMF
+Mehdi Dorval, LMF, 72.09, false, Standard, LMF RMF LB RB, LWF
+Mehdi Léris, RMF, 71.45, false, Standard, RMF SS RWF AMF CMF, LWF CF LMF RB
+Mehdi Merghem, RMF, 68.83, false, Standard, RMF RWF AMF, LWF LMF
+Ismaël Bennacer, CMF, 76.15, false, Standard, CMF DMF, AMF
+Adem Zorgane, CMF, 75.41, true, Standard, CMF DMF, AMF LMF
+Haris Belkebla, CMF, 73.23, false, Standard, CMF DMF, RWF LMF AMF RMF LB RB
+Yacine Titraoui, CMF, 73.01, true, Standard, CMF DMF, CF SS AMF RMF
+Ramiz Zerrouki, CMF, 71.34, false, Standard, CMF DMF, AMF CB
+Adil Bourabaa, CMF, 69.62, false, Standard, CMF, AMF RMF DMF RB
+Ahmed Kendouci, CMF, 67.84, false, Standard, CMF, RWF LMF AMF DMF
+Ismaël Bennacer, DMF, 77.32, false, Standard, DMF CMF, AMF RMF
+Ahmed Kashi, DMF, 70.34, false, Standard, DMF CMF, AMF
+Aïssa Mandi, CB, 75.50, false, Standard, CB LB RB, LMF RMF DMF
+Ahmed Touba, CB, 73.30, true, Standard, LB CB, LMF
+Zineddine Belaid, CB, 71.58, true, Standard, CB, RB
+Samir Chergui, CB, 70.83, false, Standard, CB RB, CMF DMF
+Sohaib Naïr, CB, 69.52, true, Standard, CB, DMF
+Mohamed Amine Tougai, CB, 65.77, false, Standard, CB,
+Jaouen Hadjam, LB, 72.72, false, Standard, LB, LMF RB
+Yasser Larouci, LB, 70.40, false, Standard, LB LMF, CB
+Fahem Benaïssa, LB, 69.06, true, Standard, LB LMF,
+Youcef Atal, RB, 72.66, false, Standard, RB RMF, RWF LWF LMF LB
+Rafik Belghali, RB, 71.94, false, Standard, RB, RMF
+Mohamed Farsi, RB, 71.57, false, Standard, RB RMF,
+Kevin Van Den Kerkhof, RB, 71.42, false, Standard, RB RMF, CB RWF
+Luca Zidane, GK, 72.40, false, Standard, GK,
+Anthony Mandréa, GK, 71.50, false, Standard, GK,
+Mehdi Jeannin, GK, 67.58, false, Standard, GK,
+Oussama Benbout, GK, 65.67, true, Standard, GK,
+Melvin Mastil, GK, 63.93, true, Standard, GK,

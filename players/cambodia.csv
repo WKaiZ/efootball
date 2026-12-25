@@ -1,0 +1,23 @@
+name, position, rating, recent, card, proficient, semiproficient
+Abdel Kader Coulibaly, CF, 65.51, false, Standard, CF SS LWF, RWF LMF
+Kakada Narong, CF, 62.08, false, Standard, CF RWF, SS
+Thiva Brak, SS, 62.61, false, Standard, SS, CF AMF
+Nick Taylor, LWF, 66.32, false, Standard, LWF LMF LB RWF, RMF RB
+Chanthea Sieng, RWF, 64.19, false, Standard, CF RWF, SS RMF
+Devit Yem, RWF, 62.41, true, Standard, RWF RMF,
+Sosidan Nhean, RWF, 61.40, false, Standard, RWF AMF, SS RMF CMF
+Ratanak Min, AMF, 64.27, false, Standard, SS AMF CMF, CF RMF
+Ty Sa, RMF, 62.72, true, Standard, RMF LWF CF RWF LMF,
+Dimong Sophal, CMF, 65.75, true, Standard, CMF DMF CB, AMF
+Samuel Bong, CMF, 62.93, true, Standard, CMF, AMF DMF
+Phearath Long, CMF, 61.59, false, Standard, CMF, LWF RWF LMF AMF RMF DMF LB
+Sokyuth Kim, CMF, 60.88, false, Standard, CMF LMF LB, AMF DMF
+Chanpolin Orn, DMF, 62.93, false, Standard, CMF DMF, CB RB
+Visal Soeuy, CB, 64.84, false, Standard, LB CB,
+Takaki Ose, CB, 63.49, false, Standard, CB,
+Pisa Choum, CB, 62.32, false, Standard, CB,
+Chanchav Choun, CB, 61.73, false, Standard, CB,
+Baraing Seut, LB, 61.84, false, Standard, LMF LB, LWF
+Krya Saret, RB, 65.88, false, Standard, RB CB, LB RMF
+Dara Vireak, GK, 65.86, false, Standard, GK,
+Vichet Um, GK, 63.41, false, Standard, GK,

@@ -1,0 +1,24 @@
+name, position, rating, recent, card, proficient, semiproficient
+Serhou Guirassy, CF, 95.97, false, Highlight, CF SS, LWF RWF
+Ilaix Moriba, CMF, 94.33, false, Highlight, CMF, AMF DMF
+Mohamed Bayo, CF, 73.31, false, Standard, CF, RWF SS
+Ousmane Camara, CF, 69.91, false, Standard, CF, SS LMF
+Abdoul Traoré, CF, 65.40, false, Standard, CF, SS
+Facinet Conte, CF, 65.38, false, Standard, CF, SS RWF
+Aliou Baldé, LWF, 69.72, true, Standard, LWF RWF, LMF RMF
+Kandet Diawara, LWF, 68.30, false, Standard, LWF SS RWF, CF AMF LMF RMF
+Morgan Guilavogui, RWF, 72.36, false, Standard, LWF CF RWF, SS AMF LMF RMF
+Yadaly Diaby, RWF, 68.30, true, Standard, RWF AMF, CF SS CMF RMF
+Cheick Condé, CMF, 70.31, false, Standard, CMF DMF, AMF
+Mohamed Cherif Haidara, CMF, 68.15, true, Standard, CMF AMF DMF,
+Lass Kourouma, CMF, 62.54, false, Standard, CMF, CF SS AMF DMF
+Amadou Diawara, DMF, 72.59, true, Standard, CMF DMF,
+Ibrahima Sory Bangoura, DMF, 69.53, true, Standard, DMF, CMF
+Ousmane Diabate, DMF, 67.30, true, Standard, DMF, CMF
+Mouctar Diakhaby, CB, 73.65, true, Standard, CMF DMF CB,
+Saïdou Sow, CB, 70.98, false, Standard, CB,
+Amadou Cissé, CB, 64.46, true, Standard, CB RB,
+Sekou Sylla, LB, 68.04, true, Standard, LB, LMF CMF RB
+Dembo Sylla, RB, 69.34, false, Standard, RB RMF, CB
+Ibrahim Diakité, RB, 68.43, false, Standard, CB RB, LB RMF
+Ibrahim Koné, GK, 66.60, false, Standard, GK,

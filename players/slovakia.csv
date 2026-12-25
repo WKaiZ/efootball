@@ -1,0 +1,18 @@
+name, position, rating, recent, card, proficient, semiproficient
+Stanislav Lobotka, DMF, 93.21, false, Highlight, CMF DMF, AMF
+Dávid Hancko, CB, 94.55, false, Highlight, LB CB, LMF
+Dominik Greif, GK, 92.99, false, Highlight, GK,
+Róbert Boženík, CF, 73.06, true, Standard, CF, SS
+Tomas Bobcek, CF, 70.89, true, Standard, CF, SS
+Samuel Mráz, CF, 70.64, false, Standard, CF SS, LWF RWF
+David Strelec, CF, 70.37, true, Standard, CF SS AMF RWF, LWF RMF
+Roland Galcik, RWF, 69.58, false, Standard, RWF RMF LWF LMF, CF
+Albert Rusnák, AMF, 74.86, false, Standard, AMF CMF, LWF RWF SS LMF RMF DMF
+Tomas Suslov, AMF, 72.39, false, Standard, AMF CMF RWF RMF, LWF LMF SS DMF
+László Bénes, CMF, 72.83, false, Standard, CMF, AMF DMF
+Tomas Rigo, CMF, 69.97, true, Standard, AMF CMF, SS DMF
+Milan Škriniar, CB, 78.58, false, Standard, CB,
+Martin Valjent, CB, 74.49, false, Standard, CB, RB
+Ivan Mesik, CB, 69.64, true, Standard, CB, LB RB
+Adam Obert, LB, 71.35, false, Standard, CB LB, LMF
+Martin Dúbravka, GK, 75.61, false, Standard, GK,

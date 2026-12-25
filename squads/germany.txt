@@ -1,0 +1,81 @@
+FIRST SQUAD ═══════════════════════════════════════════════════════════════════════════════════════
+
+  STARTERS                                        │  SUBSTITUTES
+  SLOT  PLAYER                  POS  RATING  NO.  │  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Karl-Heinz Rummenigge   CF    99.39  #11  │  CF    Gerd Müller             CF    99.05  #13
+  LMF   Jamal Musiala           LMF   97.68  #14  │  LMF   Marco Reus              LMF   97.37  #21
+  RWF   Karim Adeyemi           RWF   97.83  #19  │  RWF   Leroy Sané              RWF   94.89  #20
+  AMF   Uli Hoeneß              AMF   98.18  #8   │  AMF   Florian Wirtz           AMF   96.12  #17
+  CMF   Lothar Matthäus         CMF   99.60  #10  │  CMF   Assan Ouédraogo         CMF   94.02  #25
+  DMF   Bastian Schweinsteiger  DMF   98.08  #7   │  DMF   Felix Nmecha            DMF   97.61  #23
+  LB    David Raum              LB    94.18  #22  │  LB    Maximilian Mittelstädt  LB    93.26  #18
+  CB    Franz Beckenbauer       CB    97.82  #5   │  CB    Antonio Rüdiger         CB    95.72  #2
+  CB    Jonathan Tah            CB    96.56  #4   │  CB    Nico Schlotterbeck      CB    95.67  #15
+  RB    Philipp Lahm            RB   100.12  #16  │  RB    Joshua Kimmich          RB    95.99  #6
+  GK    Manuel Neuer            GK   100.29  #1   │  GK    Oliver Kahn             GK    95.91  #12
+
+  WILDCARD
+  WILD  Waldemar Anton          CB    95.45  #3
+
+
+SECOND SQUAD ══════════════════════════════════════════════════════════════════════════════════════
+
+  STARTERS                                        │  SUBSTITUTES
+  SLOT  PLAYER                  POS  RATING  NO.  │  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Miroslav Klose          CF    97.85  #11  │  CF    Mario Götze             CF    97.60  #19
+  LWF   Serge Gnabry            LWF   95.13  #20  │  LWF   Karim Adeyemi           LWF   95.00  #24
+  RWF   Jamal Musiala           RWF   96.48  #14  │  RWF   Jamie Leweling          RWF   94.85  #9
+  AMF   Lothar Matthäus         AMF   99.16  #10  │  AMF   Thomas Müller           AMF   95.36  #13
+  CMF   Felix Nmecha            CMF   96.78  #8   │  CMF   Nadiem Amiri            CMF   93.48  #7
+  DMF   Franz Beckenbauer       DMF   96.90  #5   │  DMF   Angelo Stiller          DMF   95.29  #16
+  LB    David Raum              LMF   93.96  #22  │  LB    VACANT
+  CB    Joshua Kimmich          CB    95.94  #6   │  CB    Malick Thiaw            CB    94.99  #2
+  CB    Robert Andrich          CB    94.99  #23  │  CB    Emre Can                CB    93.98  #25
+  RB    Jonas Hofmann           AMF   94.03  #18  │  RB    Thilo Kehrer            CB    76.32  #15
+  GK    Marc ter Stegen         GK    95.43  #1   │  GK    Kevin Trapp             GK    94.34  #12
+
+  WILDCARD
+  WILD  Florian Wirtz           LMF   96.96  #17
+  WILD  Kai Havertz             CF    95.97  #21
+
+
+THIRD SQUAD ═══════════════════════════════════════════════════════════════════════════════════════
+
+  STARTERS                                        │  SUBSTITUTES
+  SLOT  PLAYER                  POS  RATING  NO.  │  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Jonathan Burkardt       CF    95.09  #7   │  CF    Deniz Undav             CF    94.96  #26
+  LWF   Kevin Schade            LWF   94.09  #9   │  LWF   Thomas Müller           SS    76.97  #25
+  RWF   Serge Gnabry            AMF   94.13  #20  │  RWF   Florian Wirtz           SS    95.90  #24
+  AMF   Mario Götze             AMF   97.57  #11  │  AMF   Jamal Musiala           AMF   97.02  #14
+  CMF   Leon Goretzka           CMF   94.00  #8   │  CMF   Pascal Groß             CMF   93.89  #5
+  DMF   Lothar Matthäus         DMF   96.95  #10  │  DMF   Robert Andrich          DMF   95.11  #23
+  LB    Nathaniel Brown         LB    75.75  #18  │  LB    VACANT
+  CB    Robin Koch              CB    93.57  #2   │  CB    Anton Stach             DMF   93.14  #16
+  CB    Nnamdi Collins          CB    93.35  #13  │  CB    Yann Bisseck            CB    91.99  #17
+  RB    Joshua Kimmich          DMF   94.02  #6   │  RB    VACANT
+  GK    Oliver Baumann          GK    94.22  #12  │  GK    Bernd Leno              GK    94.07  #22
+
+  WILDCARD
+  WILD  Kai Havertz             AMF   95.17  #21
+  WILD  Alexander Nübel         GK    78.63  #1
+  WILD  Julian Weigl            DMF   76.35  #15
+
+
+FOURTH SQUAD ══════════════════════════════════════════════════════════════════════════════════════
+
+  STARTERS                                        │  SUBSTITUTES
+  SLOT  PLAYER                  POS  RATING  NO.  │  SLOT  PLAYER                  POS  RATING  NO.
+  CF    Nick Woltemade          CF    97.41  #11  │  CF    Maximilian Beier        CF    93.72  #9
+  LWF   Serge Gnabry            LMF   92.94  #20  │  LWF   Lukas Nmecha            CF    93.01  #16
+  RWF   Julian Brandt           AMF   78.15  #14  │  RWF   Kevin Behrens           CF    72.22  #24
+  AMF   Deniz Undav             AMF   92.41  #26  │  AMF   Suat Serdar             CMF   73.11  #15
+  CMF   İlkay Gündoğan          CMF   75.00  #21  │  CMF   Kerem Demirbay          CMF   73.16  #10
+  DMF   Vitaly Janelt           DMF   94.27  #23  │  DMF   Aleksandar Pavlovic     DMF   94.00  #5
+  LB    VACANT                                    │  LB    VACANT
+  CB    Armel Bella-Kotchap     CB    74.52  #17  │  CB    VACANT
+  CB    VACANT                                    │  CB    VACANT
+  RB    Jonas Hofmann           RMF   74.57  #18  │  RB    VACANT
+  GK    Janis Blaswich          GK    71.70  #22  │  GK    VACANT
+
+  WILDCARD
+  WILD  VACANT

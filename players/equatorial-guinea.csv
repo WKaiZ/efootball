@@ -1,0 +1,25 @@
+name, position, rating, recent, card, proficient, semiproficient
+Saúl Coco, CB, 94.98, true, Highlight, CB DMF, CMF
+Luis Asué, CF, 72.50, false, Standard, CF, SS AMF
+Emilio Nsue, CF, 71.05, false, Standard, CF SS RWF RMF, RB LWF LMF AMF
+Dorian Hanza, CF, 69.49, true, Standard, CF, LWF SS
+Loren Zúñiga, CF, 67.81, true, Standard, CF, SS RWF LMF
+Josete Miranda, LWF, 67.39, true, Standard, LWF LMF,
+Iban Salvador, AMF, 68.50, false, Standard, AMF LWF RWF, CF SS CMF LMF RMF
+Santiago Eneme, AMF, 67.45, true, Standard, AMF, LWF SS RWF LMF RMF CMF
+Pepín Machín, CMF, 72.28, false, Standard, AMF CMF, SS DMF
+Pedro Obiang, CMF, 72.10, false, Standard, CMF DMF, AMF RMF
+Junior Bita, CMF, 70.18, true, Standard, CMF DMF, AMF
+Álex Balboa, CMF, 69.23, true, Standard, CMF, AMF DMF
+Jannick Buyla, CMF, 69.14, true, Standard, CMF DMF, LMF AMF RMF
+Pablo Ganet, CMF, 66.96, true, Standard, CMF, AMF DMF
+Omar Mascarell, DMF, 73.31, false, Standard, DMF CMF CB, AMF LB
+Esteban Orozco, CB, 68.08, true, Standard, CB RB,
+Marvin Anieboh, CB, 67.11, true, Standard, CB RB, LB
+Javier Mum, CB, 63.57, false, Standard, CB DMF, CMF
+Basilio Ndong, LB, 67.70, true, Standard, LB, LMF
+Prince Ngaah, LB, 64.45, true, Standard, LB CB, LMF
+Carlos Akapo, RB, 70.77, false, Standard, RB, LB RMF
+Néstor Senra, RB, 66.27, false, Standard, RB CB, RMF
+Jesús Owono, GK, 68.97, false, Standard, GK,
+Manuel Sapunga, GK, 65.87, true, Standard, GK,

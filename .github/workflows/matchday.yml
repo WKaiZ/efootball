@@ -1,0 +1,184 @@
+name: ESPN schedule and post-match refetch
+
+on:
+  schedule:
+    - cron: "20 * * * *"
+  workflow_dispatch:
+    inputs:
+      nations:
+        description: "Nation slugs to refetch now, space separated (blank = every nation whose match has ended)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  refetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    concurrency:
+      group: matchday
+      cancel-in-progress: false
+    outputs:
+      checked: ${{ steps.due.outputs.checked }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Find nations whose match has ended
+        id: due
+        env:
+          REQUESTED: ${{ inputs.nations }}
+        run: |
+          pip install -q requests
+          echo "checked=$(date +%s)" >> "$GITHUB_OUTPUT"
+          if [ -n "$REQUESTED" ]; then
+            picked=""
+            read -ra asked <<< "$REQUESTED"
+            for nation in "${asked[@]}"; do
+              if [[ "$nation" =~ ^[a-z][a-z-]*$ ]] && [ -f "players/$nation.csv" ]; then
+                picked="$picked $nation"
+              else
+                echo "::warning::not a nation: $nation"
+              fi
+            done
+          else
+            picked="$(python3 engine/scripts/fetch_next_matches.py --due)"
+          fi
+          read -ra list <<< "$picked"
+          picked="${list[*]}"
+          echo "nations=$picked" >> "$GITHUB_OUTPUT"
+          echo "Nations to refetch: ${picked:-none}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save the match schedule when nothing is due
+        if: steps.due.outputs.nations == ''
+        run: git add engine/cache/espn_schedule.jsonl
+
+      - name: Commit the match schedule
+        if: steps.due.outputs.nations == ''
+        uses: ./.github/actions/commit-push
+        with:
+          message: "chore: update ESPN match schedule"
+
+      - uses: conda-incubator/setup-miniconda@v3
+        if: steps.due.outputs.nations != ''
+        with:
+          activate-environment: pes
+          python-version: "3.12"
+          auto-activate-base: false
+
+      - name: Install requirements
+        if: steps.due.outputs.nations != ''
+        shell: bash -el {0}
+        run: |
+          pip install -q -r engine/requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Route Transfermarkt requests around the runner IP block
+        if: steps.due.outputs.nations != ''
+        uses: ./.github/actions/warp-proxy
+
+      - name: Refetch each nation, then update its schedule
+        id: run
+        if: steps.due.outputs.nations != ''
+        shell: bash -el {0}
+        env:
+          NATIONS: ${{ steps.due.outputs.nations }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: |
+          read -ra list <<< "$NATIONS"
+          failed=""
+          git add engine/cache/espn_schedule.jsonl
+          for nation in "${list[@]}"; do
+            checkpoint=$(git write-tree)
+            echo "::group::$nation"
+            start=$(date +%s)
+            if engine/run_workflow.sh --refetch "$nation" && python engine/scripts/fetch_next_matches.py --complete "$nation"; then
+              git add players squads engine/pes.db engine/cache engine/data
+              echo "- $nation: refetched in $(( $(date +%s) - start ))s" >> "$GITHUB_STEP_SUMMARY"
+            else
+              git add players squads engine/pes.db engine/cache engine/data
+              git restore --source="$checkpoint" --staged --worktree -- players squads engine/pes.db engine/cache engine/data
+              python engine/scripts/fetch_next_matches.py --retry "$nation"
+              git add engine/cache/matchday.jsonl
+              failed="${failed:+$failed }$nation"
+              echo "- $nation: run_workflow.sh failed" >> "$GITHUB_STEP_SUMMARY"
+            fi
+            echo "::endgroup::"
+          done
+          python engine/scripts/fetch_next_matches.py "${list[@]}" || echo "::warning::schedule update failed"
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
+
+      - name: Stage changes
+        if: steps.due.outputs.nations != ''
+        run: git add players squads engine/pes.db engine/cache engine/data
+
+      - name: Commit and push
+        if: steps.due.outputs.nations != ''
+        uses: ./.github/actions/commit-push
+        with:
+          message: "chore: refetch squads after matches (${{ steps.due.outputs.nations }})"
+
+      - name: Rebuild the site
+        if: steps.due.outputs.nations != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            gh workflow run site.yml --ref main
+          fi
+
+      - name: Report failed nations
+        if: steps.run.outputs.failed != ''
+        run: |
+          echo "::error::run_workflow.sh failed for: ${{ steps.run.outputs.failed }}"
+          exit 1
+
+  wait:
+    needs: refetch
+    if: ${{ !cancelled() && needs.refetch.result != 'cancelled' && needs.refetch.outputs.checked != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    concurrency:
+      group: matchday-wait
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Find when the next match is due
+        id: next
+        env:
+          CHECKED: ${{ needs.refetch.outputs.checked }}
+        run: |
+          pip install -q requests
+          wake="$(python3 engine/scripts/fetch_next_matches.py --next-due "$CHECKED")"
+          echo "wake=$wake" >> "$GITHUB_OUTPUT"
+          if [ -n "$wake" ]; then
+            echo "Next match due: $(date -u -d "@$wake" '+%Y-%m-%d %H:%M UTC')" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No match due soon; the hourly schedule takes over" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Wait, then start the next run
+        if: steps.next.outputs.wake != ''
+        env:
+          WAKE: ${{ steps.next.outputs.wake }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          left=$(( WAKE - $(date +%s) ))
+          if [ "$left" -gt 18000 ]; then left=18000; fi
+          if [ "$left" -gt 0 ]; then sleep "$left"; fi
+          gh workflow run matchday.yml --ref main

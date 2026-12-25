@@ -1,0 +1,55 @@
+name, position, rating, recent, card, proficient, semiproficient
+Iñaki Williams, CF, 95.32, false, Highlight, RWF RMF LWF LMF CF SS, AMF
+Antoine Semenyo, RWF, 95.82, false, Highlight, LWF LMF RWF RMF, CF SS
+Mohammed Kudus, RWF, 95.00, true, Highlight, RWF RMF AMF, LWF LMF CF SS
+Iñaki Williams, RWF, 94.93, false, Highlight, RWF RMF LWF LMF CF SS, AMF
+Antoine Semenyo, LMF, 97.50, false, BigTime, LWF LMF RWF RMF, CF SS
+Mohammed Kudus, LMF, 94.24, true, Highlight, LWF LMF RWF RMF CF SS AMF,
+Mohammed Kudus, RMF, 95.03, true, Highlight, LWF LMF RWF RMF CF SS AMF,
+Brandon Thomas-Asante, CF, 72.70, true, Standard, CF, LWF SS RWF
+Caleb Ekuban, CF, 72.31, false, Standard, CF RWF, SS LMF AMF RMF CMF
+Jordan Ayew, CF, 71.32, true, Standard, CF RWF RMF, LWF SS LMF
+Mohammed Fuseini, CF, 70.64, false, Standard, CF RWF, LWF SS RMF
+Prince Adu, CF, 70.53, true, Standard, CF, LWF SS LMF AMF
+Joseph Paintsil, LWF, 76.12, false, Standard, LWF LMF RWF RMF, CF
+Emmanuel Gyasi, LWF, 73.29, false, Standard, LWF CF SS RWF LMF RMF, AMF
+Kamaldeen Sulemana, LWF, 72.54, false, Standard, LWF CF LMF, SS RWF AMF RMF CMF
+Ernest Nuamah, RWF, 73.76, false, Standard, RWF LWF CF, SS LMF RMF
+Augustine Boakye, RWF, 72.28, true, Standard, RWF CF SS AMF, LWF LMF RMF CMF
+Abdul Fatawu, RWF, 72.24, true, Standard, RWF, LWF LMF AMF RMF
+Ibrahim Osman, RWF, 71.74, true, Standard, RWF LWF CF, SS LMF RMF
+Ibrahim Sadiq, RWF, 71.46, false, Standard, RWF RMF, LWF CF LMF
+Kingsley Schindler, RWF, 68.14, false, Standard, RWF, RMF RB
+Christopher Bonsu Baah, LMF, 72.90, false, Standard, LWF LMF RWF RMF, LB
+Kwame Poku, RMF, 70.52, false, Standard, RMF RWF AMF, LWF SS LMF CMF
+Alfred Duncan, CMF, 73.60, false, Standard, CMF DMF, AMF RMF
+Caleb Yirenkyi, CMF, 71.64, false, Standard, CMF DMF, AMF CB
+Ronald Donkor, CMF, 71.22, false, Standard, CMF LWF LMF, AMF DMF
+Abu Francis, CMF, 69.39, false, Standard, CMF AMF, DMF CB
+Lawrence Agyekum, CMF, 67.36, false, Standard, CMF RB, AMF DMF
+Thomas Partey, DMF, 73.56, false, Standard, CMF DMF, RB
+Elisha Owusu, DMF, 72.30, false, Standard, DMF CMF, AMF CB
+Salis Abdul Samed, DMF, 71.38, false, Standard, DMF CMF,
+Ibrahim Sulemana, DMF, 71.00, true, Standard, DMF CMF,
+Kwasi Sibo, DMF, 70.15, false, Standard, DMF CMF, AMF
+Emmanuel Agyei, DMF, 70.08, false, Standard, DMF CMF, LB CB
+Mohammed Salisu, CB, 75.76, true, Standard, CB, LB
+Alidu Seidu, CB, 74.22, true, Standard, CB RB, RMF LB
+Jerome Opoku, CB, 73.14, true, Standard, CB,
+Abdul Mumin, CB, 73.11, false, Standard, CB,
+Derrick Luckassen, CB, 72.31, false, Standard, CB DMF RB, CMF LB
+Jonas Adjetey, CB, 72.14, true, Standard, CB, RB
+Kojo Oppong, CB, 71.71, true, Standard, CB,
+Joseph Adjei, CB, 69.82, false, Standard, CB,
+Nicholas Opoku, CB, 69.82, false, Standard, CB,
+Nathaniel Adjei, CB, 69.52, false, Standard, CB,
+Rockson Yeboah, CB, 69.39, false, Standard, CB,
+Stephan Ambrosius, CB, 68.45, false, Standard, CB, DMF
+Gideon Mensah, LB, 72.29, true, Standard, LMF LB, CB
+Abdul Rahman Baba, LB, 70.28, false, Standard, LB LMF,
+David Oduro, LB, 64.69, false, Standard, LB, LMF
+Tariq Lamptey, RB, 73.52, false, Standard, RMF RB, RWF LB
+Marvin Senaya, RB, 70.30, false, Standard, RB RMF, LB CB
+Lawrence Ati Zigi, GK, 72.59, true, Standard, GK,
+Benjamin Asare, GK, 68.73, true, Standard, GK,
+Joseph Anang, GK, 68.28, true, Standard, GK,

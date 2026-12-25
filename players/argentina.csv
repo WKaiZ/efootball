@@ -1,0 +1,106 @@
+name, position, rating, recent, card, proficient, semiproficient
+Lionel Messi, CF, 99.24, false, BigTime, RWF CF SS AMF, RMF
+Sergio Agüero, CF, 98.86, false, Epic, CF SS,
+Carlos Tévez, CF, 98.22, false, Epic, CF LWF RWF SS, AMF
+Julián Álvarez, CF, 98.11, true, Showtime, CF SS AMF, RWF RMF
+Javier Saviola, CF, 98.07, false, Epic, CF SS, RWF LWF AMF
+Gabriel Batistuta, CF, 96.55, false, Epic, CF, SS
+Lautaro Martínez, CF, 96.19, false, Showtime, CF SS,
+Lucas Boyé, CF, 94.98, false, Highlight, CF, LWF RWF SS LMF AMF
+Paulo Dybala, CF, 94.07, false, Highlight, SS CF AMF RWF, LWF
+Lionel Messi, SS, 101.33, false, BigTime, RWF CF SS AMF RMF,
+Diego Maradona, SS, 95.92, false, Epic, SS AMF, CF
+Paulo Dybala, SS, 94.37, false, Highlight, SS CF AMF RWF, LWF
+Emiliano Buendía, LWF, 95.29, false, Highlight, LWF LMF RWF RMF AMF, SS CMF
+Lionel Messi, RWF, 101.48, false, BigTime, RWF CF SS AMF, LWF RMF
+Matías Soulé, RWF, 95.32, true, Highlight, AMF SS RWF, CF RMF
+Ángel Di María, RWF, 94.53, false, Highlight, LWF RWF LMF RMF SS AMF, CF CMF
+Giuliano Simeone, RWF, 94.21, true, Highlight, LWF CF RWF, SS AMF LMF RMF
+Nico Paz, AMF, 98.59, true, Showtime, AMF CMF, CF SS RWF LWF LMF RMF DMF
+Juan Sebastián Verón, AMF, 98.38, false, Epic, AMF CMF DMF LMF RMF, SS
+Paulo Dybala, AMF, 95.00, false, Highlight, SS CF AMF RWF, LWF CMF
+Matías Soulé, AMF, 94.99, true, Highlight, AMF SS RWF RMF, CF CMF
+Giovani Lo Celso, AMF, 92.93, false, Highlight, AMF CMF RMF, CF SS DMF LMF
+Giuliano Simeone, RMF, 97.17, true, Showtime, CF RMF RWF, LWF LMF
+Matías Soulé, RMF, 94.73, true, Highlight, RMF AMF SS RWF, CF
+Franco Mastantuono, RMF, 94.43, true, Highlight, RWF RMF AMF, SS CMF
+Cristian Pavón, RMF, 94.04, false, Highlight, RWF LWF LMF RMF RB, CF SS AMF
+Enzo Fernández, CMF, 98.13, true, Showtime, AMF CMF DMF,
+Alexis Mac Allister, CMF, 96.80, true, Showtime, CMF DMF AMF, LMF
+Rodrigo De Paul, CMF, 95.37, false, Highlight, LWF RWF AMF CMF SS, DMF
+Alan Varela, DMF, 94.32, false, Highlight, DMF CMF AMF,
+Leandro Paredes, DMF, 93.63, false, Highlight, CMF DMF, AMF LMF
+Máximo Perrone, DMF, 93.18, true, Highlight, DMF LB, LMF CMF
+Cristian Romero, CB, 97.80, false, Showtime, CB,
+Lisandro Martínez, CB, 96.93, true, Showtime, CB DMF, LB CMF
+Nicolás Otamendi, CB, 95.26, false, Highlight, CB,
+Martín Demichelis, CB, 94.84, false, Epic, DMF CB, CMF
+Nehuén Pérez, CB, 94.16, false, Highlight, CB RB,
+Valentín Gómez, CB, 94.11, false, Highlight, CB, LB
+Javier Zanetti, LB, 99.04, false, Epic, LB RB DMF RMF CMF, CB LMF
+Nicolás Tagliafico, LB, 94.06, true, Highlight, LB, LMF CB
+Marcos Acuña, LB, 92.25, false, Highlight, LMF LB LWF, AMF CMF DMF CB RMF
+Javier Zanetti, RB, 97.89, false, Epic, LB RB DMF RMF CMF, CB LMF
+Agustín Giay, RB, 94.21, true, Showtime, RMF RB CMF, DMF CB RWF
+Juan Foyth, RB, 93.31, false, Highlight, RB CB, RMF
+Gonzalo Montiel, RB, 93.00, true, Highlight, RB RMF,
+Emiliano Martínez, GK, 94.29, true, Highlight, GK,
+Agustín Rossi, GK, 93.95, false, Highlight, GK,
+Juan Musso, GK, 93.93, true, Highlight, GK,
+Taty Castellanos, CF, 76.51, false, Standard, CF, LWF SS RWF
+Flaco López, CF, 76.27, true, Standard, CF SS AMF,
+Joaquín Panichelli, CF, 75.97, false, Standard, CF, SS AMF
+Santiago Castro, CF, 75.35, true, Standard, CF, LWF RWF SS LMF
+Joaquín Correa, SS, 74.42, false, Standard, SS LWF RWF LMF AMF, CF RMF
+Alejandro Garnacho, LWF, 75.02, false, Standard, LWF LMF RWF RMF AMF,
+Matías Vargas, LWF, 74.15, false, Standard, LWF AMF CMF, CF SS RWF RMF LMF DMF
+Benja Domínguez, LWF, 73.25, false, Standard, LWF LMF, SS AMF CMF RMF
+Ángel Correa, RWF, 77.17, false, Standard, RWF LWF CF SS AMF RMF, LMF
+Nico González, RWF, 77.05, false, Standard, RWF LWF CF LMF, SS AMF RMF
+Gianluca Prestianni, RWF, 73.62, true, Standard, RWF LWF RMF, SS AMF LMF
+Franco Mastantuono, RWF, 73.60, true, Standard, RWF AMF RMF, SS CMF
+Cristian Pavón, RWF, 73.37, false, Standard, RWF LWF LMF RMF, CF SS AMF
+Emiliano Rigoni, RWF, 73.20, false, Standard, RWF LWF LMF RMF, SS AMF
+Thiago Almada, AMF, 77.06, true, Standard, AMF, LWF RWF LMF RMF SS CMF
+Franco Vázquez, AMF, 75.14, false, Standard, AMF SS CMF, LWF CF RWF LMF RMF
+Eduardo Salvio, RMF, 74.18, false, Standard, RMF LWF SS RWF LMF, CF AMF
+Exequiel Palacios, CMF, 77.89, true, Standard, CMF DMF, AMF
+Nicolás Domínguez, CMF, 76.01, false, Standard, CMF DMF, LMF AMF RMF
+Valentín Barco, CMF, 75.36, true, Standard, LWF LMF LB CMF, AMF DMF
+Éver Banega, CMF, 74.17, false, Standard, CMF AMF DMF, SS CB
+José Sosa, CMF, 72.96, false, Standard, CMF SS LMF AMF RMF DMF, LWF RWF
+Santiago Ascacíbar, DMF, 76.14, false, Standard, CMF DMF, AMF RMF
+Guido Rodríguez, DMF, 75.60, false, Standard, CMF DMF,
+Aníbal Moreno, DMF, 75.13, false, Standard, CMF DMF, AMF
+Equi Fernández, DMF, 74.94, false, Standard, DMF CMF, CB
+Enzo Barrenechea, DMF, 74.57, false, Standard, DMF, CMF
+Rodrigo Battaglia, DMF, 74.03, false, Standard, DMF CMF CB, AMF
+Marcos Senesi, CB, 77.24, false, Standard, CB,
+Facundo Medina, CB, 76.78, true, Standard, CB LB, DMF LMF
+Kevin Mac Allister, CB, 76.31, false, Standard, CB RB, RMF LB
+Leonardo Balerdi, CB, 76.01, true, Standard, CB,
+Kevin Lomónaco, CB, 75.53, false, Standard, CB,
+Tomás Palacios, CB, 75.46, false, Standard, CB,
+Lisandro López, CB, 75.42, false, Standard, CB, DMF
+Emanuel Mammana, CB, 75.33, false, Standard, CB RB, DMF
+Lucas Martínez Quarta, CB, 75.30, false, Standard, CB,
+Walter Kannemann, CB, 74.76, false, Standard, CB, LB
+Gabriel Mercado, CB, 74.56, false, Standard, CB RB, RMF LB
+Marcos Rojo, CB, 74.19, false, Standard, CB LB,
+Lautaro Rivero, CB, 74.03, false, Standard, CB,
+Mariano Troilo, CB, 73.43, true, Standard, CB,
+Aarón Anselmino, CB, 73.40, true, Standard, CB,
+Nicolás Figal, CB, 73.39, false, Standard, CB RB, LB
+Julio Soler, LB, 74.35, false, Standard, LB, LMF
+Milton Casco, LB, 72.77, false, Standard, LB RB LMF RMF,
+Jonathan Silva, LB, 71.46, false, Standard, LB LMF,
+Nahuel Molina, RB, 76.96, false, Standard, RB RMF, RWF LB
+Fabricio Bustos, RB, 73.32, false, Standard, RB, RMF
+Leonel Di Plácido, RB, 72.88, false, Standard, RB, RMF DMF
+Damián Martínez, RB, 71.47, false, Standard, RB LB CB, LMF RMF
+Gerónimo Rulli, GK, 78.58, false, Standard, GK,
+Facundo Cambeses, GK, 76.55, false, Standard, GK,
+Agustín Marchesín, GK, 76.46, false, Standard, GK,
+Walter Benítez, GK, 76.19, false, Standard, GK,
+Guido Herrera, GK, 75.67, false, Standard, GK,
+Santiago Beltrán, GK, 72.73, true, Standard, GK,

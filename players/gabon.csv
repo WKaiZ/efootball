@@ -1,0 +1,36 @@
+name, position, rating, recent, card, proficient, semiproficient
+Pierre-Emerick Aubameyang, CF, 99.13, false, BigTime, LWF CF, SS RWF
+Malick Evouna, CF, 69.81, false, Standard, CF RWF, SS
+Edlin Randy Essang-Matouti, CF, 67.55, true, Standard, CF, SS
+Eric Bocoum, CF, 67.28, false, Standard, CF, SS AMF CMF
+Axel Méyé, CF, 66.65, false, Standard, CF, LWF SS RWF
+Henrick Do Marcolino, CF, 62.88, true, Standard, CF SS, LWF
+Denis Bouanga, LWF, 77.52, true, Standard, LWF LMF, CF RWF RMF
+Royce Openda, LWF, 62.01, false, Standard, LWF, RWF LMF
+Jim Allevinah, RWF, 71.18, true, Standard, LWF RWF LMF RMF, LB RB
+Shavy Babicka, RWF, 70.58, true, Standard, RWF, CF SS AMF LWF RMF
+Guélor Kanga, AMF, 72.48, true, Standard, AMF CMF, SS DMF
+David Sambissa, RMF, 71.24, false, Standard, RWF RMF LB, LWF LMF RB
+Jim Allevinah, RMF, 70.45, true, Standard, RMF LWF RWF LMF, CF SS AMF CMF LB RB
+Teddy Averlant, RMF, 68.02, true, Standard, RMF RWF, CF SS AMF CMF RB
+Samaké Nzé Bagnama, CMF, 64.68, false, Standard, CMF DMF, AMF
+Mario Lemina, DMF, 76.18, true, Standard, CMF DMF, CB
+Didier Ndong, DMF, 71.24, true, Standard, CMF DMF, AMF CB RMF
+André Poko, DMF, 70.41, true, Standard, DMF CMF, LMF AMF RMF RB
+Clench Loufilou, DMF, 68.03, false, Standard, DMF, CMF
+Serge-Junior Ngouali, DMF, 67.23, false, Standard, DMF CMF,
+Bruno Ecuele Manga, CB, 71.27, false, Standard, CB RB, LB RMF
+Aaron Appindangoyé, CB, 70.66, false, Standard, CB, RB
+Michel Mboula, CB, 70.24, true, Standard, CB,
+Jonathan Do Marcolino, CB, 67.72, true, Standard, CB,
+Alex Moucketou-Moussounda, CB, 67.62, false, Standard, CB,
+Yannis M'Bemba, CB, 67.39, false, Standard, CB, DMF
+Mick Omfia, CB, 66.66, false, Standard, CB,
+Jacques Ekomié, LB, 71.17, true, Standard, LB, LMF CB
+Johann Obiang, LB, 67.40, true, Standard, LB LWF LMF, RMF CB RB
+Anthony Oyono, RB, 70.23, true, Standard, LB RB, LMF RMF CB
+Jérémy Oyono, RB, 68.34, true, Standard, RB CB, RMF
+Loyce Mbaba, GK, 68.82, true, Standard, GK,
+François Bekale, GK, 65.98, false, Standard, GK,
+Junior Noubi, GK, 65.69, false, Standard, GK,
+Anse Ngoubi Demba, GK, 65.47, false, Standard, GK,

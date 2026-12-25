@@ -1,0 +1,29 @@
+name, position, rating, recent, card, proficient, semiproficient
+Alonso Martínez, CF, 74.47, false, Standard, CF RWF RMF, LWF LMF SS
+Manfred Ugalde, CF, 72.65, true, Standard, CF, SS AMF
+Warren Madrigal, CF, 70.96, false, Standard, CF, LWF RWF SS
+Kenneth Vargas, CF, 68.60, false, Standard, CF RWF RMF, LWF SS LMF
+Álvaro Zamora, LWF, 71.19, false, Standard, LWF LMF SS, CF RWF RMF AMF
+Ariel Lassiter, LWF, 70.36, false, Standard, LWF LMF, CF SS RWF RMF LB
+Andy Rojas, LWF, 67.15, false, Standard, LWF SS RWF LMF, CF RMF
+Joel Campbell, RWF, 72.90, false, Standard, RWF CF SS RMF LWF, LMF AMF CMF
+Josimar Alcócer, RWF, 67.90, true, Standard, RWF LWF, LMF AMF RMF
+Brandon Aguilera, AMF, 69.23, false, Standard, AMF, SS CMF
+Carlos Mora, RMF, 70.89, true, Standard, LWF RWF RMF RB, LMF
+Celso Borges, CMF, 69.99, true, Standard, CMF DMF, AMF CB RMF
+Aarón Murillo, CMF, 65.40, false, Standard, CMF DMF, AMF
+Orlando Galo, DMF, 68.31, false, Standard, DMF RB, CMF CB LB
+Alejandro Bran, DMF, 68.24, false, Standard, CMF DMF, AMF
+Juan Pablo Vargas, CB, 73.97, true, Standard, CB, LB
+Francisco Calvo, CB, 71.99, true, Standard, CB LB, LMF
+Jeyland Mitchell, CB, 71.80, false, Standard, CB, RB
+Kendall Waston, CB, 71.13, false, Standard, CB, LB
+Julio Cascante, CB, 70.74, false, Standard, CB, RB
+Alexis Gamboa, CB, 69.06, false, Standard, CB, LB
+Joseph Mora, LB, 70.07, true, Standard, LB, LMF
+Haxzel Quirós, RB, 68.78, false, Standard, RB, RMF
+Kenay Myrie, RB, 66.48, true, Standard, RB, RMF CB
+Keylor Navas, GK, 76.23, false, Standard, GK,
+Patrick Sequeira, GK, 71.55, true, Standard, GK,
+Kevin Chamorro, GK, 68.32, false, Standard, GK,
+Alexandre Lezcano, GK, 67.79, false, Standard, GK,

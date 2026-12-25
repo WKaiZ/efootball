@@ -1,0 +1,128 @@
+name, position, rating, recent, card, proficient, semiproficient
+Christian Pulisic, CF, 96.09, false, Highlight, LWF CF RWF SS, LMF RMF AMF CMF
+Folarin Balogun, CF, 93.92, false, Highlight, CF, LWF RWF SS LMF
+Christian Pulisic, SS, 95.26, false, Highlight, LWF RWF SS, AMF LMF RMF CMF CF
+Christian Pulisic, LWF, 95.31, false, Highlight, LWF RWF, AMF LMF RMF SS CMF
+Christian Pulisic, RWF, 96.98, false, Highlight, LWF RWF SS AMF, LMF RMF CMF
+Christian Pulisic, AMF, 96.31, false, Highlight, LWF AMF RWF, LMF RMF SS CMF
+Malik Tillman, AMF, 93.99, false, Highlight, AMF CMF SS CF, LWF LMF
+Christian Pulisic, LMF, 93.25, false, Highlight, LWF AMF RWF LMF, RMF SS CMF CF
+Weston McKennie, RMF, 93.98, false, Highlight, LMF AMF CMF DMF RMF RB, CB RWF
+Weston McKennie, CMF, 95.00, false, Highlight, LMF AMF CMF DMF RMF RB LB RWF LWF CF SS, CB
+Johnny Cardoso, CMF, 94.23, false, Highlight, DMF CMF AMF, SS RMF
+Johnny Cardoso, DMF, 93.98, false, Highlight, DMF CMF AMF, SS RMF
+Chris Richards, CB, 94.20, false, Highlight, CB, DMF RB
+Alex Freeman, CB, 93.99, false, Highlight, CB RB, RMF
+Auston Trusty, CB, 93.77, false, Highlight, CB, LB
+Antonee Robinson, LB, 95.01, false, Highlight, LB LMF,
+Timothy Weah, RB, 94.42, false, Highlight, CF LWF RWF RMF RB, SS LMF LB
+Sergiño Dest, RB, 94.37, false, Highlight, LB RB RMF RWF,
+Brian White, CF, 76.59, false, Standard, CF, SS RWF
+Ricardo Pepi, CF, 75.97, false, Standard, CF, SS RMF
+Josh Sargent, CF, 75.03, false, Standard, CF SS, LWF RWF AMF
+Brandon Vazquez, CF, 74.84, false, Standard, CF, RWF SS
+Haji Wright, CF, 74.61, false, Standard, LWF CF, SS RWF LMF
+Jordan Morris, CF, 73.13, false, Standard, CF LWF RWF LMF, SS RMF
+Julian Hall, CF, 72.85, true, Standard, CF LWF LMF, SS RWF RMF
+Jeremy Ebobisse, CF, 72.83, false, Standard, CF, LWF SS RMF
+Duncan McGuire, CF, 72.48, false, Standard, CF, SS
+Jesús Ferreira, SS, 73.71, false, Standard, CF SS AMF RWF,
+Justin Ellis, SS, 69.96, true, Standard, SS CF AMF,
+Milan Iloski, LWF, 73.65, true, Standard, LWF CF SS, RWF LMF AMF RMF
+Cade Cowell, LWF, 73.23, true, Standard, LWF LMF CF RWF, SS AMF
+Indiana Vassilev, LWF, 72.19, false, Standard, AMF CMF RWF RMF LWF, SS LMF
+Konrad de la Fuente, LWF, 68.53, false, Standard, LWF, LMF RWF
+Mathis Albert, LWF, 62.99, false, Standard, LWF LMF, RWF RMF
+Zavier Gozo, RWF, 73.18, false, Standard, LWF RWF RMF, CF RB
+Emmanuel Sabbi, RWF, 72.28, false, Standard, RWF CF, SS AMF LWF LMF RMF
+Paul Arriola, RWF, 72.16, false, Standard, RWF RMF SS LWF, CF LMF AMF RB LB
+Tyler Boyd, RWF, 69.68, false, Standard, RWF LWF CF RMF, SS LMF AMF
+Taylor Booth, RWF, 69.61, false, Standard, RWF RMF CMF DMF RB, LWF LMF AMF
+Benji Michel, RWF, 65.73, false, Standard, RWF LWF CF LMF RMF,
+Djordje Mihailovic, AMF, 75.91, false, Standard, AMF, LWF SS CMF
+Matko Miljevic, AMF, 75.18, false, Standard, AMF LMF, LWF SS CMF RMF
+Brenden Aaronson, AMF, 73.14, false, Standard, AMF SS, LWF CF RWF LMF RMF CMF
+Paxten Aaronson, AMF, 72.92, true, Standard, AMF CMF, LMF DMF SS CF
+Giovanni Reyna, AMF, 72.82, false, Standard, LWF RWF LMF RMF AMF, SS CMF
+Quinn Sullivan, AMF, 72.40, false, Standard, CF SS AMF RWF RMF CMF,
+Cole Bassett, AMF, 72.32, false, Standard, AMF CMF, SS DMF RMF
+Alan Soñora, AMF, 71.51, false, Standard, AMF, SS LMF RMF CMF
+AZ Jackson, AMF, 71.29, false, Standard, AMF CF SS, LWF RWF LMF RMF CMF
+Cavan Sullivan, AMF, 71.18, true, Standard, AMF CMF LWF RWF, LMF SS
+Caden Clark, AMF, 71.00, false, Standard, AMF, LWF SS RWF LMF RMF CMF
+Diego Luna, LMF, 76.32, false, Standard, LWF LMF AMF, SS CMF RWF RMF
+Max Arfsten, LMF, 73.67, false, Standard, LWF LMF LB RWF RMF, CF SS AMF
+Álex Zendejas, RMF, 75.10, false, Standard, LWF LMF RWF RMF, AMF
+Timothy Weah, RMF, 75.09, false, Standard, CF LWF RWF RMF RB, SS LMF LB
+Julian Gressel, RMF, 72.72, false, Standard, RMF CMF RB, RWF
+Cristian Roldán, CMF, 74.62, false, Standard, DMF RMF RB CMF, AMF RWF
+Yunus Musah, CMF, 74.52, false, Standard, CMF RMF, SS AMF DMF LMF RWF
+Sebastian Berhalter, CMF, 74.19, false, Standard, CMF DMF, RB AMF RMF
+Jack McGlynn, CMF, 74.18, false, Standard, CMF, AMF DMF
+Owen Wolff, CMF, 73.78, true, Standard, CMF LMF RMF DMF, AMF
+Luca de la Torre, CMF, 73.16, false, Standard, CMF LWF RWF LMF RMF, AMF DMF
+Gianluca Busio, CMF, 73.02, false, Standard, CMF DMF, SS AMF
+Niko Tsakiris, CMF, 72.27, true, Standard, CMF AMF, DMF
+Taha Habroune, CMF, 72.25, true, Standard, CMF, AMF DMF
+Matthew Corcoran, CMF, 71.29, true, Standard, CMF DMF, AMF
+Snyder Brunell, CMF, 68.60, true, Standard, CMF DMF, AMF
+Tyler Adams, DMF, 76.37, false, Standard, DMF RB, CMF LB
+Tanner Tessmann, DMF, 74.46, false, Standard, CMF DMF, AMF
+Wil Trapp, DMF, 73.02, false, Standard, DMF CMF, AMF CB
+James Sands, DMF, 72.63, true, Standard, DMF CB, CMF
+Emeka Eneli, DMF, 72.53, false, Standard, DMF CMF RB, RMF
+Keaton Parks, DMF, 72.36, false, Standard, DMF CMF,
+Beau Leroux, DMF, 72.35, true, Standard, DMF CMF, AMF
+Matt Polster, DMF, 71.94, false, Standard, DMF RB, RMF CMF
+Andrés Perea, DMF, 71.42, false, Standard, DMF CMF, AMF
+Mauricio Pineda, DMF, 71.07, false, Standard, DMF CMF CB,
+Adri Mehmeti, DMF, 69.34, true, Standard, CMF DMF, AMF
+Cameron Carter-Vickers, CB, 75.44, false, Standard, CB,
+Tim Ream, CB, 74.59, false, Standard, CB LB,
+Miles Robinson, CB, 74.55, false, Standard, CB,
+Walker Zimmerman, CB, 73.93, false, Standard, CB,
+Justen Glad, CB, 73.82, false, Standard, CB, LB RB
+Mark McKenzie, CB, 73.73, false, Standard, CB, LB
+Matt Miazga, CB, 73.07, false, Standard, CB,
+Nkosi Tafari, CB, 73.03, false, Standard, CB,
+Tristan Blackmon, CB, 72.81, false, Standard, CB, RB
+Aaron Long, CB, 72.54, false, Standard, CB, LB
+Sean Zawadzki, CB, 72.52, false, Standard, CB CMF DMF, AMF
+Tim Parker, CB, 71.73, false, Standard, CB,
+Henry Kessler, CB, 71.62, false, Standard, CB,
+George Campbell, CB, 71.58, false, Standard, CB,
+Ian Murphy, CB, 70.21, false, Standard, CB LB,
+Sam Rogers, CB, 70.17, false, Standard, CB,
+Jalen Neal, CB, 69.39, false, Standard, CB,
+Joshua Wynder, CB, 69.02, false, Standard, CB,
+Reid Roberts, CB, 68.85, true, Standard, CB,
+Neil Pierre, CB, 68.43, true, Standard, CB,
+Stuart Hawkins, CB, 65.62, true, Standard, CB,
+DeJuan Jones, LB, 73.86, false, Standard, LB, LWF LMF RB
+Anthony Markanich Jr., LB, 73.24, true, Standard, LB, LMF
+Peyton Miller, LB, 71.47, false, Standard, LB LMF LWF,
+Daniel Lovitz, LB, 71.44, false, Standard, LB, LMF RMF
+Kristoffer Lund, LB, 71.18, false, Standard, LMF LB, CB RB
+Sam Vines, LB, 70.70, false, Standard, LB, LMF
+Reed Baker-Whiting, LB, 69.89, true, Standard, LWF LMF LB RB, AMF CMF DMF
+Caleb Wiley, LB, 69.15, false, Standard, LMF LB, LWF
+Nolan Norris, LB, 69.11, true, Standard, LB, LMF CB
+DeAndre Yedlin, RB, 74.31, false, Standard, RB RMF,
+Joe Scally, RB, 73.74, false, Standard, RB RMF, LB LMF
+Alex Freeman, RB, 73.02, false, Standard, RB, RMF
+Nathan Harriel, RB, 72.25, true, Standard, RB CB, RMF LB
+Bryan Reynolds, RB, 72.02, false, Standard, RMF RB, LB
+Shaq Moore, RB, 71.93, false, Standard, RB CB, RMF LB
+Brooks Lennon, RB, 71.82, false, Standard, RB RWF RMF, LB
+Marlon Fossey, RB, 71.41, false, Standard, RB RMF,
+Frankie Westfield, RB, 71.40, false, Standard, RB LB, LMF RMF
+Zack Steffen, GK, 74.77, false, Standard, GK,
+Matt Turner, GK, 74.74, false, Standard, GK,
+Matt Freese, GK, 74.12, true, Standard, GK,
+Chris Brady, GK, 73.84, true, Standard, GK,
+Roman Celentano, GK, 73.73, false, Standard, GK,
+Gabriel Slonina, GK, 73.63, false, Standard, GK,
+Patrick Schulte, GK, 73.56, false, Standard, GK,
+Sean Johnson, GK, 73.47, false, Standard, GK,
+Brian Schwake, GK, 73.04, true, Standard, GK,
+Andrew Thomas, GK, 72.92, true, Standard, GK,

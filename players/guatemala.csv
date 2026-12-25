@@ -1,0 +1,27 @@
+name, position, rating, recent, card, proficient, semiproficient
+Rubio Rubín, CF, 71.29, true, Standard, CF SS, RWF AMF
+Darwin Lom, CF, 68.07, false, Standard, CF, SS
+Arquímides Ordóñez, CF, 66.93, false, Standard, CF, LWF RWF SS
+Nathaniel Méndez-Laing, RWF, 69.64, false, Standard, RWF LWF RMF, CF SS AMF LMF
+Erick Lemus, RWF, 64.13, true, Standard, RWF CF, SS RMF
+Olger Escobar, AMF, 69.01, true, Standard, AMF RMF LWF RWF, SS CMF
+Antonio López, AMF, 66.79, true, Standard, AMF SS LWF LMF, LB CMF
+Pedro Altán, AMF, 65.86, false, Standard, AMF CMF, SS DMF
+Matt Evans, AMF, 64.90, true, Standard, AMF, SS RMF CMF
+Rudy Muñoz, LMF, 64.92, false, Standard, LMF LWF,
+Óscar Santis, RMF, 67.70, true, Standard, RWF RMF, AMF LMF
+Stheven Robles, CMF, 65.77, false, Standard, CMF RMF RB, AMF DMF
+Óscar Castellanos, CMF, 64.53, true, Standard, CMF DMF CB, AMF
+Rodrigo Saravia, CMF, 62.75, true, Standard, CMF, AMF DMF
+Jonathan Franco, DMF, 64.25, false, Standard, CMF DMF, AMF
+José Rosales, DMF, 63.28, true, Standard, DMF, CMF
+José Carlos Pinto, CB, 68.32, false, Standard, CB,
+Nicolás Samayoa, CB, 68.18, true, Standard, CB,
+José Ardón, CB, 65.59, true, Standard, CB LB RB,
+José Morales, LB, 65.55, true, Standard, LB RB, LMF
+Kevin Ramírez, LB, 62.93, false, Standard, LB CMF, LMF AMF DMF
+Aarón Herrera, RB, 70.98, true, Standard, RB, RMF LB CB
+Allen Yanes, RB, 65.99, true, Standard, LB RB, RMF
+Nicholas Hagen, GK, 70.54, true, Standard, GK,
+Luis Morán, GK, 66.26, true, Standard, GK,
+Kenderson Navarro, GK, 64.17, true, Standard, GK,

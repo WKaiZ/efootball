@@ -1,0 +1,42 @@
+name, position, rating, recent, card, proficient, semiproficient
+Lyle Foster, CF, 73.00, true, Standard, CF SS, LMF
+Tshegofatso Mabasa, CF, 70.62, false, Standard, CF, SS
+Iqraam Rayners, CF, 69.98, true, Standard, LWF CF, SS RWF
+Evidence Makgopa, CF, 69.60, false, Standard, CF, SS
+Relebohile Mofokeng, LWF, 70.02, true, Standard, LWF LMF, AMF RWF RMF
+Puso Dithejane, LWF, 69.31, true, Standard, LWF LMF AMF RWF RMF,
+Shandre Campbell, LWF, 68.89, false, Standard, LWF RWF, CF SS LMF RMF
+Tshepang Moremi, LWF, 68.66, true, Standard, LWF RWF, SS LMF RMF
+Thapelo Maseko, LWF, 67.19, false, Standard, LWF RWF, CF SS LMF AMF
+Bongokuhle Hlongwane, RWF, 71.33, false, Standard, CF RWF RMF, LWF LMF RB
+Mohau Nkota, RWF, 69.28, false, Standard, RWF, RMF
+Devin Titus, RWF, 69.26, false, Standard, RWF RMF, LWF LMF
+Elias Mokwana, RWF, 67.62, false, Standard, RWF, RMF
+Themba Zwane, AMF, 69.33, false, Standard, AMF, CF CMF LWF RWF RMF SS
+Patrick Maswanganyi, AMF, 69.28, false, Standard, LWF RWF AMF, CMF CF SS
+Sipho Mbule, AMF, 68.27, false, Standard, AMF CMF, SS LMF DMF
+Mduduzi Shabalala, AMF, 60.63, false, Standard, AMF, SS RWF CMF
+Gift Links, LMF, 73.16, false, Standard, LWF LMF LB RWF RMF,
+Oswin Appollis, LMF, 70.01, true, Standard, LWF LMF AMF, SS CMF
+Teboho Mokoena, CMF, 71.28, true, Standard, CMF DMF, AMF
+Luke Le Roux, CMF, 69.24, false, Standard, CMF DMF, AMF
+Yaya Sithole, CMF, 68.33, true, Standard, CMF, AMF DMF RMF
+Bathusi Aubaas, DMF, 68.43, true, Standard, CMF DMF, AMF CB
+Thalente Mbatha, DMF, 66.45, true, Standard, DMF, CMF
+Mbekezeli Mbokazi, CB, 73.35, true, Standard, CB,
+Olwethu Makhanya, CB, 73.04, true, Standard, CB,
+Siyabonga Ngezana, CB, 71.54, false, Standard, CB,
+Ime Okon, CB, 70.18, true, Standard, CB,
+Khulumani Ndamane, CB, 68.87, false, Standard, CB,
+Nkosinathi Sibisi, CB, 68.62, false, Standard, CB, RB
+Tylon Smith, CB, 64.02, false, Standard, CB,
+Thabo Moloisane, CB, 62.53, false, Standard, CB, RB
+Aubrey Modiba, LB, 71.10, true, Standard, LMF LB, LWF
+Samukele Kabini, LB, 68.75, true, Standard, LB, LMF CB
+Bradley Cross, LB, 67.52, false, Standard, LB CB, LMF
+Khuliso Mudau, RB, 70.54, false, Standard, RB, RMF
+Kamogelo Sebelebele, RB, 67.51, false, Standard, RB RMF, RWF
+Thabang Matuludi, RB, 66.78, true, Standard, RB, RMF
+Ronwen Williams, GK, 73.57, true, Standard, GK,
+Sipho Chaine, GK, 70.54, true, Standard, GK,
+Ricardo Goss, GK, 68.76, true, Standard, GK,

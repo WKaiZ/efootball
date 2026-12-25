@@ -1,0 +1,25 @@
+name, position, rating, recent, card, proficient, semiproficient
+El Fardou Ben, CF, 69.41, false, Standard, CF, LWF RWF SS AMF LMF
+Abdelmajid Djae, CF, 63.43, false, Standard, CF LWF, SS RWF
+Rafiki Saïd, LWF, 72.30, true, Standard, LWF CF LMF, RWF RMF SS AMF
+Myziane Maolida, LWF, 71.49, false, Standard, LWF CF SS RWF, LMF
+Zaïd Amir, LWF, 61.02, true, Standard, LWF CF, SS RWF LMF
+Faïz Selemani, AMF, 72.70, false, Standard, AMF LWF LMF RWF RMF, CF SS CMF RB
+Rayan Lutin, AMF, 66.83, true, Standard, AMF LWF LMF, CF SS RWF RMF CMF
+Aymeric Ahmed, AMF, 66.11, true, Standard, AMF, SS CMF
+Zaydou Youssouf, CMF, 75.11, false, Standard, CMF DMF, AMF LMF LWF RWF RMF
+Youssouf M'Changama, CMF, 68.52, false, Standard, CMF AMF, LWF CF SS RWF LMF RMF DMF
+Raouf Mroivili, CMF, 65.91, false, Standard, CMF DMF, AMF
+Yacine Bourhane, DMF, 68.84, true, Standard, CMF DMF, AMF
+Iyad Mohamed, DMF, 66.35, false, Standard, DMF, CMF
+Ahmed Soilihi, CB, 67.57, false, Standard, CB, DMF LB RB
+Kassim M'Dahoma, CB, 67.31, false, Standard, CB,
+Idris Mohamed, CB, 65.69, true, Standard, CB,
+Yannis Kari, CB, 63.87, true, Standard, CB,
+Ismaël Boura, LB, 69.83, true, Standard, LB, RB LMF
+Rémy Vita, LB, 69.00, false, Standard, LB CB, LMF
+Akim Abdallah, LB, 68.55, true, Standard, LB LMF, DMF
+Saïd Bakari, RB, 70.68, false, Standard, RB RMF RWF LWF LMF LB AMF, CMF
+Bendjaloud Youssouf, RB, 68.69, false, Standard, RB CMF DMF CB, RWF LMF AMF RMF LB
+Yannick Pandor, GK, 67.24, true, Standard, GK,
+Salim Ben Boina, GK, 66.28, false, Standard, GK,

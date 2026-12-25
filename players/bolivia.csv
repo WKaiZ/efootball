@@ -1,0 +1,30 @@
+name, position, rating, recent, card, proficient, semiproficient
+Carmelo Algarañaz, CF, 71.49, false, Standard, CF, SS RWF RMF
+Enzo Monteiro, CF, 69.25, false, Standard, CF, SS
+Daniel Ribera, CF, 64.88, false, Standard, CF, SS
+Lucas Chávez, SS, 67.97, false, Standard, SS LWF, CF RWF LMF AMF
+Moisés Paniagua, LWF, 66.80, true, Standard, LWF SS, CF AMF LMF
+Fernando Nava, LWF, 65.60, false, Standard, LWF LMF, RWF RMF
+Ramiro Vaca, AMF, 70.44, true, Standard, AMF CMF, LWF SS DMF RMF
+Carlos Melgar, AMF, 70.10, true, Standard, AMF, SS CMF RMF
+Miguelito, AMF, 69.29, true, Standard, AMF RWF RMF, SS CMF
+Moisés Villarroel, CMF, 69.51, false, Standard, CMF DMF, AMF LB
+Gabriel Villamíl, CMF, 69.23, false, Standard, CMF, AMF DMF RMF
+Robson Matheus, CMF, 68.46, false, Standard, CMF AMF, DMF
+Boris Céspedes, DMF, 69.01, false, Standard, CMF DMF, AMF
+Héctor Cuellar, DMF, 67.84, true, Standard, DMF LB RB, LMF RMF CMF
+Ervin Vaca, DMF, 65.64, false, Standard, DMF CMF LB, AMF
+Óscar López, DMF, 64.56, true, Standard, DMF CMF, AMF
+Efraín Morales, CB, 71.99, true, Standard, CB, DMF
+José Sagredo, CB, 70.92, false, Standard, LB CB, LMF
+Luis Haquín, CB, 69.90, false, Standard, CB,
+Leonardo Zabala, CB, 67.52, false, Standard, CB,
+Diego Arroyo, CB, 66.17, true, Standard, CB,
+Leonardo Justiniano, CB, 64.00, false, Standard, CB, DMF
+Roberto Fernández, LB, 70.84, true, Standard, LB LMF, CB LWF
+Luis Paz, LB, 66.40, false, Standard, LB LMF RMF RB,
+Diego Medina, RB, 68.68, false, Standard, RMF RB,
+Yomar Rocha, RB, 67.29, true, Standard, RB, RMF
+Carlos Lampe, GK, 72.58, true, Standard, GK,
+Guillermo Viscarra, GK, 72.26, false, Standard, GK,
+Rodrigo Banegas, GK, 69.85, false, Standard, GK,

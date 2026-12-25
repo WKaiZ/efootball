@@ -1,0 +1,49 @@
+name, position, rating, recent, card, proficient, semiproficient
+John Yeboah, SS, 93.07, true, Highlight, SS CF RWF, LWF AMF RMF
+Keny Arroyo, RWF, 93.18, true, Highlight, LWF RWF CMF, AMF LMF RMF DMF
+Pervis Estupiñán, LMF, 94.18, true, Highlight, LMF LB, LWF
+Nilson Angulo, LMF, 92.84, true, Highlight, LMF LWF CF SS AMF, CMF RWF
+Moisés Caicedo, DMF, 97.32, true, Showtime, CMF DMF, RB
+Willian Pacho, CB, 95.72, true, Highlight, CB,
+Piero Hincapié, CB, 95.55, true, Highlight, CB LB, LMF
+Joel Ordóñez, CB, 95.06, false, Highlight, CB, RB
+Piero Hincapié, LB, 96.15, true, Highlight, CB LB, LMF
+Pervis Estupiñán, LB, 94.02, true, Highlight, LB, LMF
+Moisés Caicedo, RB, 95.25, true, Highlight, CMF DMF RB, AMF RMF
+Anderson Julio, CF, 74.43, false, Standard, CF, LWF LMF SS RWF RMF
+Jordy Caicedo, CF, 74.04, true, Standard, CF, SS AMF
+Leonardo Campana, CF, 73.61, false, Standard, CF, SS
+Enner Valencia, CF, 72.53, false, Standard, CF SS RWF RMF, LWF LMF
+Kevin Rodríguez, CF, 71.31, true, Standard, CF SS AMF, LWF
+Allen Obando, CF, 68.55, false, Standard, CF, SS
+Snayder Porozo, CF, 65.36, true, Standard, CF, LWF SS RWF
+Juan Riquelme Angulo, CF, 63.53, true, Standard, CF, SS
+Alan Minda, SS, 70.53, false, Standard, LWF RWF LMF RMF SS, CF AMF
+Bruno Caicedo, LWF, 68.98, false, Standard, LWF LMF RWF RMF, CF
+Gonzalo Plata, RWF, 74.52, false, Standard, RWF RMF SS LWF, CF AMF LMF
+Jeremy Sarmiento, RWF, 71.27, true, Standard, RWF LWF, LMF AMF RMF
+Anthony Valencia, RWF, 70.44, true, Standard, RWF, AMF RMF
+Jeremy Arévalo, RWF, 69.75, false, Standard, RWF CF SS, AMF RMF
+Elías Legendre Quiñónez, RWF, 64.98, false, Standard, RWF, AMF RMF
+Kendry Páez, AMF, 71.65, true, Standard, AMF CMF RWF RMF, SS
+Bryan Ramírez, LMF, 72.88, true, Standard, LMF LWF RWF RMF LB,
+Alan Franco, CMF, 73.43, false, Standard, CMF AMF DMF RB, LMF RMF
+Pedro Vite, CMF, 73.19, true, Standard, CMF RMF, LWF RWF SS AMF LMF DMF
+Patrickson Delgado, CMF, 72.33, false, Standard, AMF CMF DMF,
+Denil Castillo, CMF, 71.88, false, Standard, AMF CMF DMF, RMF
+Jordy Alcívar, DMF, 72.40, true, Standard, CMF DMF, AMF
+Joao Ortiz, DMF, 70.61, false, Standard, DMF CMF, CB
+Óscar Zambrano, DMF, 70.24, true, Standard, DMF CMF,
+Robert Arboleda, CB, 76.36, false, Standard, CB,
+Jackson Porozo, CB, 73.57, true, Standard, CB,
+Félix Torres, CB, 72.52, true, Standard, CB,
+Léo Realpe, CB, 69.90, false, Standard, CB,
+Fricio Caicedo, CB, 64.08, false, Standard, CB LB,
+Jhoanner Chávez, LB, 71.58, false, Standard, LB LMF,
+Yaimar Medina, LB, 71.03, false, Standard, LB LMF, LWF
+Angelo Preciado, RB, 72.77, true, Standard, RB RMF, RWF
+José Andrés Hurtado, RB, 71.68, false, Standard, RB, RMF
+Hernán Galíndez, GK, 74.73, true, Standard, GK,
+Javier Burrai, GK, 74.56, false, Standard, GK,
+Gonzalo Valle, GK, 73.40, true, Standard, GK,
+Moisés Ramírez, GK, 71.43, true, Standard, GK,

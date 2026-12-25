@@ -1,0 +1,36 @@
+name, position, rating, recent, card, proficient, semiproficient
+Vangelis Pavlidis, CF, 94.75, true, Highlight, LWF CF, SS AMF LMF
+Charalampos Kostoulas, CF, 94.07, true, Highlight, CF SS AMF,
+Anastasios Douvikas, CF, 94.00, true, Highlight, CF, SS RWF
+Christos Tzolis, LWF, 94.46, true, Highlight, LWF LMF, CF RMF RWF
+Konstantinos Karetsas, AMF, 94.23, true, Highlight, AMF RMF, SS CMF DMF RWF
+Konstantinos Mavropanos, CB, 95.39, true, Highlight, CB,
+Georgios Giakoumakis, CF, 74.34, false, Standard, CF, SS
+Fotis Ioannidis, CF, 72.54, false, Standard, CF, SS
+Georgios Masouras, LWF, 74.03, true, Standard, LWF RWF, CF SS AMF LMF RMF
+Alexandros Kyziridis, LWF, 73.21, false, Standard, LWF LMF, RWF RMF
+Giannis Konstantelias, LWF, 72.52, false, Standard, LWF AMF CMF, SS LMF DMF
+Marios Vrousai, RWF, 73.53, false, Standard, LWF AMF RWF, SS CMF LMF RMF
+Anastasios Bakasetas, AMF, 74.16, true, Standard, AMF CMF CF SS, LMF DMF RMF RWF
+Dimitrios Pelkas, AMF, 72.44, false, Standard, AMF LWF CF SS RWF, LMF CMF RMF
+Petros Mantalos, AMF, 72.17, false, Standard, AMF LMF CMF, LWF CF SS RMF DMF
+Christos Zafeiris, CMF, 71.73, true, Standard, CMF, AMF DMF
+Christos Mouzakitis, CMF, 70.57, false, Standard, CMF DMF, AMF
+Ilias Koutsoupias, CMF, 69.88, true, Standard, CMF, AMF RMF DMF RB
+Nectarios Triantis, DMF, 73.31, true, Standard, CMF DMF, CB
+Dimitrios Kourbelis, DMF, 72.51, false, Standard, DMF, LMF RMF CMF CB
+Manolis Siopis, DMF, 71.41, false, Standard, DMF, CMF
+Panagiotis Retsos, CB, 73.62, true, Standard, CB RB, LB
+Pantelis Hatzidiakos, CB, 73.42, true, Standard, CB, RB
+Dimitrios Goutas, CB, 72.71, false, Standard, CB,
+Konstantinos Koulierakis, CB, 72.08, true, Standard, CB, LMF LB
+Andreas Ntoi, CB, 69.49, false, Standard, CB DMF, CMF
+Konstantinos Tsimikas, LB, 74.95, true, Standard, LB LMF, CB
+Dimitrios Giannoulis, LB, 73.19, true, Standard, LB, LMF
+Georgios Vagiannidis, RB, 70.49, true, Standard, RB RMF, RWF
+Lazaros Rota, RB, 70.00, true, Standard, RB, DMF CB RMF
+Odysseas Vlachodimos, GK, 75.59, true, Standard, GK,
+Vasilios Barkas, GK, 74.62, false, Standard, GK,
+Chrīstos Mandas, GK, 73.54, true, Standard, GK,
+Andreas Gianniotis, GK, 71.92, false, Standard, GK,
+Konstantinos Tzolakis, GK, 71.34, true, Standard, GK,

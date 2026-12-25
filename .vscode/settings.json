@@ -1,0 +1,10 @@
+{
+  "emeraldwalk.runonsave": {
+    "commands": [
+      {
+        "match": "/players/[^/]+\\.csv$",
+        "cmd": "python3 \"${workspaceFolder}/engine/scripts/sort_players.py\" \"${file}\""
+      }
+    ]
+  }
+}

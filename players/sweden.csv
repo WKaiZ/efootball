@@ -1,0 +1,62 @@
+name, position, rating, recent, card, proficient, semiproficient
+Zlatan Ibrahimović, CF, 100.82, false, Epic, CF, SS
+Alexander Isak, CF, 96.84, true, Highlight, CF, LWF SS
+Viktor Gyökeres, CF, 94.54, true, Highlight, CF, SS
+Williot Swedberg, LWF, 94.20, false, Highlight, LWF LMF AMF CMF, DMF
+Dejan Kulusevski, RWF, 96.43, true, Highlight, RWF RMF SS AMF, LWF LMF CF CMF
+Anthony Elanga, RWF, 93.93, true, Highlight, LWF LMF CF RWF RMF,
+Roony Bardghji, RWF, 91.44, false, Highlight, RWF, RMF AMF
+Dejan Kulusevski, AMF, 96.17, true, Highlight, RWF RMF SS AMF, LWF LMF CF CMF
+Sebastian Nanasi, LMF, 93.10, true, Highlight, LMF CMF, AMF DMF LWF
+Dejan Kulusevski, RMF, 94.24, true, Highlight, RWF RMF SS AMF, LWF LMF CF CMF
+Anthony Elanga, RMF, 93.14, true, Highlight, LWF LMF CF RWF RMF,
+Roony Bardghji, RMF, 92.90, false, Highlight, RWF RMF, AMF
+Lucas Bergvall, CMF, 93.99, false, Highlight, CMF AMF DMF,
+Yasin Ayari, CMF, 93.83, true, Highlight, CMF DMF, AMF
+Mattias Svanberg, CMF, 93.18, false, Highlight, AMF CMF DMF LMF, RMF
+Jesper Karlström, DMF, 93.15, true, Highlight, DMF CMF,
+Isak Hien, CB, 93.44, false, Highlight, CB,
+Victor Lindelöf, CB, 91.56, true, Highlight, CB, LB RB
+Daniel Svensson, LB, 94.43, true, Highlight, LB LMF CMF, DMF RB
+Gustaf Nilsson, CF, 72.11, false, Standard, CF, SS
+Victor Edvardsen, SS, 70.22, false, Standard, SS CF, LWF RWF AMF
+Emil Forsberg, LWF, 74.71, false, Standard, LWF LMF AMF, CF SS CMF RWF RMF
+Jesper Karlsson, LWF, 72.67, false, Standard, LWF LMF CF RWF, SS RMF
+Kristoffer Peterson, LWF, 69.65, false, Standard, LWF RWF LMF, CF SS AMF RMF CMF
+Momodou Sonko, LWF, 67.71, false, Standard, LWF, SS LMF RMF
+Alieu Njie, LWF, 65.47, true, Standard, LWF CF, SS RWF LMF
+Taha Ali, RWF, 70.55, false, Standard, RWF LWF LMF RMF, CF
+Benjamin Nygren, AMF, 75.97, false, Standard, RWF RMF AMF CMF SS, LWF LMF CF
+Rami Al Hajj, AMF, 69.11, false, Standard, AMF CMF, LWF LMF SS DMF
+Jacob Ondrejka, LMF, 72.10, false, Standard, LMF LWF RWF, AMF RMF
+Ken Sema, LMF, 71.73, false, Standard, LMF LWF LB, RWF RMF
+Elliot Stroud, LMF, 71.69, true, Standard, LMF LWF LB, RWF RMF
+Niclas Eliasson, RMF, 73.11, false, Standard, RMF LWF RWF LMF,
+Alexander Bernhardsson, RMF, 72.88, true, Standard, RMF RWF LMF, LWF CF SS AMF LB RB
+Hugo Larsson, CMF, 76.63, true, Standard, CMF DMF, AMF
+Anton Salétros, CMF, 73.17, false, Standard, CMF LMF DMF, AMF
+Besfort Zeneli, CMF, 71.67, false, Standard, CMF AMF, DMF
+Darijan Bojanic, CMF, 70.31, false, Standard, CMF DMF, AMF
+Melker Widell, CMF, 69.66, false, Standard, CMF, LWF LMF AMF DMF
+Jens Cajuste, DMF, 74.18, false, Standard, CMF DMF, LMF RMF
+Samuel Gustafson, DMF, 71.45, false, Standard, DMF CMF, AMF
+Carl Starfelt, CB, 75.03, false, Standard, CB,
+Gustaf Lagerbielke, CB, 74.90, true, Standard, CB,
+Robin Jansson, CB, 73.65, false, Standard, CB,
+Hjalmar Ekdal, CB, 72.42, true, Standard, CB,
+Eric Smith, CB, 72.39, true, Standard, CB DMF,
+Jesper Tolinsson, CB, 69.42, false, Standard, CB RB, RMF
+Gabriel Gudmundsson, LB, 74.56, true, Standard, LB LMF CB,
+Ludwig Augustinsson, LB, 72.15, false, Standard, LB, LMF
+Samuel Dahl, LB, 71.50, false, Standard, LB CB, LMF
+Felix Beijmo, RB, 73.22, true, Standard, RMF RB CB, LB
+Emil Holm, RB, 72.88, false, Standard, RMF RB, LMF RWF CB
+Joe Mendes, RB, 72.36, false, Standard, RB, RMF RWF CMF
+Herman Johansson, RB, 72.13, false, Standard, RWF RMF RB, LB
+Genesis Antwi, RB, 69.43, true, Standard, LB RB, RMF
+Viktor Johansson, GK, 74.42, true, Standard, GK,
+Noel Törnqvist, GK, 73.61, true, Standard, GK,
+Jacob Widell Zetterström, GK, 72.75, true, Standard, GK,
+Kristoffer Nordfeldt, GK, 72.01, false, Standard, GK,
+Patrik Carlgren, GK, 71.56, false, Standard, GK,
+Melker Ellborg, GK, 69.94, false, Standard, GK,

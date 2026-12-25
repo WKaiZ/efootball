@@ -1,0 +1,22 @@
+name: Probe Transfermarkt reachability
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Route Transfermarkt requests around the runner IP block
+        uses: ./.github/actions/warp-proxy
+
+      - name: Report usable fetch strategies
+        env:
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: python3 engine/scripts/tmfetch.py

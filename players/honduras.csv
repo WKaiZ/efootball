@@ -1,0 +1,30 @@
+name, position, rating, recent, card, proficient, semiproficient
+Choco Lozano, CF, 73.42, false, Standard, CF SS LWF, RWF RMF LMF AMF
+Romell Quioto, CF, 71.59, false, Standard, CF LWF, RWF SS LMF
+Yustin Arboleda, CF, 69.15, false, Standard, CF, SS
+Jorge Benguché, CF, 68.93, false, Standard, CF, SS
+Luis Palma, LWF, 72.30, true, Standard, LWF LMF AMF, CF SS CMF RMF
+José Pinto, LWF, 68.68, false, Standard, LWF LMF,
+Rigoberto Rivas, RWF, 69.40, true, Standard, LWF RWF LMF RMF, CF LB RB
+Edwin Rodríguez, RWF, 68.87, true, Standard, RWF LMF AMF RMF, LWF
+Dereck Moncada, RWF, 67.82, true, Standard, RWF CF, SS AMF RMF CMF
+Alexy Vega, RWF, 67.28, false, Standard, RWF, RMF
+Alexander López, AMF, 69.64, false, Standard, AMF CMF, LMF SS RMF
+Bryan Acosta, CMF, 72.19, false, Standard, CMF DMF, AMF RMF
+David Ruíz, CMF, 71.19, true, Standard, CMF DMF, AMF
+Jorge Álvarez, CMF, 67.41, false, Standard, CMF AMF DMF,
+Carlos Pineda, CMF, 66.97, false, Standard, CMF DMF, AMF
+Kervin Arriaga, DMF, 71.36, false, Standard, CMF DMF, CB
+Deybi Flores, DMF, 70.50, true, Standard, CMF DMF,
+Denil Maldonado, CB, 70.48, true, Standard, CB, RB
+Marcelo Santos, CB, 68.45, false, Standard, DMF CB RB, RMF
+Luis Vega, CB, 68.14, false, Standard, CB LB, DMF
+Julián Martínez, CB, 67.31, true, Standard, CB,
+Getsel Montes, CB, 66.85, false, Standard, CB,
+Joseph Rosales, LB, 71.31, true, Standard, LMF LB CMF, AMF DMF
+Franklin Flores, LB, 67.68, false, Standard, LB, LMF
+Andy Nájar, RB, 72.47, false, Standard, RWF RMF RB, LMF LB DMF CB
+Luis Crisanto, RB, 65.56, false, Standard, RB, RMF
+Edrick Menjívar, GK, 69.01, true, Standard, GK,
+Luis López, GK, 68.16, false, Standard, GK,
+Luis Ortiz, GK, 66.33, false, Standard, GK,

@@ -1,0 +1,10 @@
+name, position, rating, recent, card, proficient, semiproficient
+Aboubakar Kamara, CF, 71.35, false, Standard, CF, SS
+Dawda Camara, CF, 66.71, true, Standard, CF, SS
+Beyatt Lekoueiry, SS, 70.14, false, Standard, SS AMF CMF, CF DMF LWF LMF
+Djeidi Gassama, LWF, 73.25, true, Standard, LWF LMF RWF RMF, CF
+Oumar Ngom, CMF, 69.40, true, Standard, CMF DMF, AMF
+Moctar El Hacen, DMF, 69.71, false, Standard, CMF DMF,
+Jordan Lefort, CB, 72.45, true, Standard, LB CB, LMF
+Babacar Niasse, GK, 70.57, true, Standard, GK,
+Mamadou Diop, GK, 70.48, true, Standard, GK,

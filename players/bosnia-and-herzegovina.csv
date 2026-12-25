@@ -1,0 +1,29 @@
+name, position, rating, recent, card, proficient, semiproficient
+Kerim Alajbegovic, LWF, 93.35, true, Highlight, LWF LMF AMF, CF SS RWF RMF
+Kerim Alajbegovic, LMF, 93.26, true, Highlight, LWF LMF AMF SS, CF RWF RMF
+Sead Kolasinac, CB, 94.44, true, Highlight, LMF LB CB, CMF DMF
+Milan Djuric, CF, 72.68, false, Standard, CF, SS AMF
+Samed Bazdar, CF, 69.28, true, Standard, CF, SS
+Luka Menalo, LWF, 71.05, false, Standard, LWF, CF RWF RMF LMF
+Nail Omerovic, LWF, 68.89, false, Standard, LWF LMF, RWF RMF RB
+Edin Visca, RWF, 73.10, false, Standard, RWF RMF, LWF LMF
+Esmir Bajraktarevic, RWF, 72.12, true, Standard, RWF RMF, LWF LMF CF SS AMF
+Enver Kulasin, RWF, 68.13, false, Standard, RWF CF RMF, LWF SS LMF
+Haris Hajradinovic, AMF, 72.99, false, Standard, AMF CMF, SS RWF RMF
+Ermin Mahmić, AMF, 70.55, true, Standard, AMF, LWF SS RWF LMF RMF CMF
+Dal Varesanovic, AMF, 68.39, false, Standard, AMF, SS RWF RMF CMF
+Miroslav Stevanovic, LMF, 72.84, false, Standard, LWF LMF RWF RMF, RB CF SS AMF CMF
+Armin Gigovic, CMF, 71.24, true, Standard, CMF DMF, AMF LMF
+Denis Huseinbasic, CMF, 71.23, false, Standard, CMF DMF, AMF LMF RMF
+Benjamin Tahirović, DMF, 71.34, true, Standard, CMF DMF, AMF
+Vladan Danilović, DMF, 70.24, false, Standard, CMF DMF,
+Anel Ahmedhodzic, CB, 74.36, false, Standard, CB,
+Tarik Muharemović, CB, 72.97, true, Standard, CB,
+Adrian Barisic, CB, 71.74, false, Standard, CB, LB RB
+Nihad Mujakic, CB, 71.00, true, Standard, CB, DMF LB
+Eman Košpo, CB, 69.39, false, Standard, CB,
+Nidal Celik, CB, 69.24, false, Standard, CB,
+Emir Karić, LB, 69.89, false, Standard, LB, LMF
+Amar Dedic, RB, 74.78, true, Standard, LB RB, LMF RMF CB
+Vladan Kovacevic, GK, 73.61, false, Standard, GK,
+Belmin Dizdarevic, GK, 65.83, false, Standard, GK,

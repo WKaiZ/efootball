@@ -1,0 +1,14 @@
+name, position, rating, recent, card, proficient, semiproficient
+Kévin Denkey, CF, 76.97, true, Standard, CF SS,
+Thibault Klidjé, CF, 70.37, true, Standard, CF, LWF SS RWF
+David Henen, RWF, 68.79, false, Standard, LWF CF RWF, SS AMF LMF RMF
+Dermane Karim, CMF, 69.53, true, Standard, CMF, AMF DMF LMF SS
+Jean Claude, CMF, 69.50, true, Standard, CMF DMF, AMF CB RB
+Dikeni Salifou, CMF, 65.58, false, Standard, CMF DMF, AMF
+Sadik Fofana, DMF, 68.81, true, Standard, DMF CB, CMF
+Lilian Brassier, CB, 74.97, true, Standard, CB LB, LMF
+Dakonam Djené, CB, 74.21, true, Standard, CMF DMF CB RB, RMF LB
+Josué Homawoo, CB, 70.01, false, Standard, CB,
+Steven Nador, CB, 68.05, false, Standard, CB,
+Koffi Holete, CB, 64.35, false, Standard, CB,
+Malcolm Barcola, GK, 65.61, true, Standard, GK,

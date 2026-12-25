@@ -1,0 +1,38 @@
+name, position, rating, recent, card, proficient, semiproficient
+Benjamin Šeško, CF, 97.70, false, Showtime, CF, SS RWF
+Jan Oblak, GK, 95.94, true, Highlight, GK,
+Zan Vipotnik, CF, 74.46, true, Standard, CF, SS
+Andraz Sporar, CF, 73.78, true, Standard, CF, SS RWF
+Zan Celar, CF, 72.40, true, Standard, CF, LWF SS
+Andrés Vombergar, CF, 72.14, false, Standard, RWF CF, SS
+Blaz Kramer, CF, 70.98, false, Standard, CF, SS
+Jan Mlakar, CF, 69.33, false, Standard, CF LWF, SS LMF RMF
+Benjamin Verbic, LWF, 71.09, true, Standard, LWF LMF CMF, CF SS AMF DMF RWF RMF
+Danijel Sturm, LWF, 69.57, true, Standard, LWF CF RWF SS, LMF AMF RMF
+Tjas Begic, LWF, 66.63, true, Standard, LWF RWF, LMF
+Tomi Horvat, AMF, 70.37, true, Standard, AMF CMF, SS DMF
+Tian Nai Koren, AMF, 64.86, false, Standard, AMF LWF, SS RWF LMF RMF CMF
+Sandi Lovrić, CMF, 72.15, true, Standard, AMF CMF DMF, SS RMF
+Adam Gnezda Cerin, CMF, 71.94, true, Standard, CMF DMF, AMF RWF
+Timi Max Elsnik, CMF, 71.23, false, Standard, CMF, AMF DMF RMF RWF
+Dejan Petrovic, CMF, 71.17, false, Standard, CMF DMF, AMF
+Tamar Svetlin, CMF, 70.35, false, Standard, CMF LMF AMF DMF, LWF RWF RMF LB RB
+Jon Gorenc Stankovic, DMF, 71.61, false, Standard, DMF CB, CMF
+Adrian Zeljkovic, DMF, 71.17, true, Standard, CMF DMF,
+Jaka Bijol, CB, 75.78, false, Standard, CB, DMF
+David Brekalo, CB, 72.57, false, Standard, LB CB,
+Vanja Drkusic, CB, 72.09, true, Standard, CB, DMF
+Kenan Bajric, CB, 70.18, false, Standard, CB, DMF
+David Zec, CB, 69.81, true, Standard, CB,
+Relja Obrić, CB, 69.59, true, Standard, CB, LB
+Žan Zaletel, CB, 68.93, true, Standard, CB, DMF
+Marcel Ratnik, CB, 67.89, false, Standard, CB RB,
+Žan Kolmanič, LB, 70.56, false, Standard, LB, LMF
+Jure Balkovec, LB, 70.42, false, Standard, LB CB, LMF RB
+Erik Janza, LB, 69.44, true, Standard, LB, LMF
+Srdjan Kuzmic, LB, 69.24, true, Standard, LB RB, LMF RMF
+Petar Stojanović, RB, 71.23, false, Standard, RMF RB, LMF LB CB
+Mitja Ilenic, RB, 71.13, false, Standard, RMF RB,
+Zan Karnicnik, RB, 70.94, true, Standard, LB RB, RMF
+Igor Vekic, GK, 69.36, true, Standard, GK,
+Martin Turk, GK, 68.70, false, Standard, GK,
