@@ -1,5 +1,4 @@
 name, position, rating, card, proficient, semiproficient
-Odsonne Edouard, CF, 94.38, Highlight, CF, LWF LMF SS
 Stefano Tzimas, CF, 94.32, Highlight, CF, SS
 Thierno Barry, CF, 94.30, Highlight, CF, SS RWF LMF
 Hugo Duro, CF, 94.16, Highlight, CF LWF CMF, SS AMF LMF
@@ -10,6 +9,7 @@ Sven Mijnans, CF, 93.55, Highlight, CF SS AMF CMF RMF, RWF DMF
 Nicolo Tresoldi, CF, 93.52, Highlight, CF, SS
 Borja Mayoral, CF, 93.26, Highlight, CF RWF, LWF SS
 Gonzalo Garcia, CF, 93.20, Highlight, CF RWF RMF, LWF SS
+Odsonne Edouard, CF, 93.18, Highlight, CF, LWF LMF SS
 Lorenzo Colombo, CF, 93.16, Highlight, CF, LWF RWF SS
 Cameron Archer, CF, 93.11, Highlight, CF SS LWF, LMF AMF RWF
 Alerrandro, CF, 93.07, Highlight, CF, SS
@@ -155,7 +155,7 @@ Kawano Takashi, CB, 90.17, Highlight, CB,
 Sergi Cardona, LB, 95.42, Highlight, LB CB, LMF
 Alvaro Carreras, LB, 94.99, Highlight, LB LMF,
 Yuri Berchiche, LB, 94.99, Highlight, LB, LWF LMF CB
-Gerard Martin, LB, 94.38, Highlight, LB CB, LMF
+Gerard Martin, LB, 94.39, Highlight, LB CB, LMF
 Miguel Gutierrez, LB, 94.22, Highlight, LB LMF,
 Keane Lewis-Potter, LB, 94.08, Highlight, LWF LMF LB, CF RWF RMF
 Gonzalo Escobar, LB, 93.96, Highlight, LB CB, LMF RB

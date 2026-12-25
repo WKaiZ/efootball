@@ -595,10 +595,10 @@
    "type": "Highlight",
    "ovr": 81,
    "max": 94,
-   "rating": "94.38",
+   "rating": "94.39",
    "status": "confirmed",
    "t": "2026-12-19",
-   "asof": "2026-12-19"
+   "asof": "2026-12-25"
   },
   "_reserve|german valera|LMF|Highlight|93": {
    "id": "55070339239525",
@@ -1380,15 +1380,15 @@
    "t": "2026-12-19",
    "asof": "2026-12-19"
   },
-  "_reserve|odsonne edouard|CF|Highlight|94": {
+  "_reserve|odsonne edouard|CF|Highlight|93": {
    "id": "105819941218745",
    "type": "Highlight",
    "ovr": 79,
    "max": 93,
-   "rating": "94.38",
+   "rating": "93.18",
    "status": "confirmed",
    "t": "2026-12-19",
-   "asof": "2026-12-19"
+   "asof": "2026-12-25"
   },
   "_reserve|oka teppei|CB|Highlight|91": {
    "id": "105885976365317",
@@ -21442,7 +21442,7 @@
    "rating": "98.49",
    "status": "likely",
    "t": "2026-12-25",
-   "asof": "2026-12-24"
+   "asof": "2026-12-25"
   },
   "germany|lothar matthaus|CMF|EpicBigTime|": {
    "asof": "2026-03-18",
