@@ -82,7 +82,7 @@
     .nation-flag { --flag-width:1.333333em; width:var(--flag-width);
                    width:round(nearest, var(--flag-width), var(--flag-pixel-step, 3px));
                    height:auto; aspect-ratio:4 / 3; object-fit:contain; vertical-align:-.12em; }
-    .nation-name .flag { font-size:1.7rem; line-height:1; }
+    .nation-name .flag { display:flex; flex:none; align-items:center; font-size:1.7rem; line-height:1; }
     .tier { font-family:var(--mono); font-size:.66rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase;
             padding:.18rem .45rem; border:1px solid currentColor; border-radius:3px; color:var(--muted); }
     .tier[data-tier="contender"] { color:var(--group-contender); }
@@ -779,7 +779,7 @@
       code = [...emoji].map(char => String.fromCharCode(char.codePointAt(0) - 0x1F1E6 + 97)).join("");
     }
     if (!code) return country.id === RESERVE ? '<span aria-hidden="true">⚐</span>' : "";
-    const src = code === "fr" ? "icons/fr.svg" : `https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.9.0/flags/4x3/${code}.svg`;
+    const src = code === "fr" || code === "it" ? `icons/${code}.svg` : `https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.9.0/flags/4x3/${code}.svg`;
     return `<img class="nation-flag" src="${src}" alt="" width="20" height="15">`;
   }
   const fold = (str) => [...String(str)].map(ch =>
@@ -1042,7 +1042,7 @@
     const width = (v) => v <= 0 ? 0 : max === min ? 100 : 8 + 92 * (v - min) / (max - min);
     return rows.map(({ c, avg, count }, i) => `
       <a class="rank-row has-move" href="#${esc(c.id)}" data-id="${esc(c.id)}" data-tier="${esc(c.group || "")}" title="${esc(`${c.name} · ${avg.toFixed(1)} ${strengthLabel} · ${count}/${FIRST_SQUAD_SIZE} squad slots filled; empty slots count as 0`)}">
-        <span class="rank-n">${String(i + 1).padStart(2, "0")}</span>
+        <span class="rank-n">${count ? String(i + 1).padStart(2, "0") : "–"}</span>
         <span class="rank-move"></span>
         <span class="rank-nation"><span class="rank-flag">${flagHTML(c)}</span><span class="nm">${esc(c.name)}</span>${tierLabel(c)}</span>
         <span class="bar"><i style="width:${width(avg).toFixed(1)}%"></i></span>
@@ -1906,18 +1906,16 @@
         avg: squadAverage(x.ratings),
         listed: x.ratings.length > 0,
       }));
-      const ranked = scores.sort((a, b) => b.avg - a.avg ||
+      // Missing first-squad records are unranked; zero padding applies only within a recorded squad.
+      const ranked = scores.filter(x => x.listed).sort((a, b) => b.avg - a.avg ||
         (nameOf.get(a.id) || a.id).localeCompare(nameOf.get(b.id) || b.id));
       const rankOf = new Map(ranked.map((x, i) => [x.id, i + 1]));
       for (const x of scores) {
-        const point = { d, rank: rankOf.get(x.id), total: ranked.length, avg: x.avg, listed: x.listed };
+        const point = { d, rank: rankOf.get(x.id) ?? null, total: ranked.length, avg: x.avg, listed: x.listed };
         const pts = series[x.id], last = pts[pts.length - 1];
+        if (!x.listed && (!last || last.rank == null)) continue;
         if (!last || last.rank !== point.rank || last.total !== point.total || last.avg !== point.avg) pts.push(point);
       }
-    }
-    for (const id in series) {
-      const pts = series[id];
-      while (pts.length && pts[0].rank == null) pts.shift();
     }
     return series;
   }
