@@ -22,6 +22,8 @@ usage() {
   echo "  ./run_workflow.sh belgium france germany"
   echo "  ./run_workflow.sh backup"
   echo "  ./run_workflow.sh --lineup-only challenger"
+  echo
+  echo "Drafting runs also rebuild the local site and refresh manager recommendations."
 }
 
 REFETCH_FLAG=""
@@ -154,3 +156,12 @@ while read -r country group <&3; do
   python scripts/print_squad_changes.py "$old_squad" "$squad_path"
   rm -f "$old_squad" "$EFOOTBALL_WORKFLOW_REPORT"
 done 3<<< "$selected"
+
+if [ -z "$LINEUP_ONLY_FLAG" ] && [ "${EFOOTBALL_SKIP_SITE_BUILD:-0}" != "1" ]; then
+  running="Site and manager refresh"
+  printf '\nUpdating the local site and manager recommendations. See %s for progress.\n' "$WORKFLOW_LOG"
+  python scripts/efootball_build.py >> "$WORKFLOW_LOG" 2>&1
+  python scripts/squad_managers.py --refresh 85 --starter-details 85 >> "$WORKFLOW_LOG" 2>&1
+  running=""
+  printf 'Updated the local site, formations, and manager recommendations.\n'
+fi

@@ -2,6 +2,7 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -70,8 +71,9 @@ class SquadManagerTests(unittest.TestCase):
 
 
     def test_catalog_reads_two_rules_and_preserves_cached_cards(self):
+        first = str(squad_managers.FIRST_LINK_UP_CARD_ID)
         coach = {
-            "id": 5, "name": "New manager",
+            "id": int(first), "name": "New manager",
             "skills": {key: 90 for key, _ in squad_managers.PLAYSTYLES},
             "linkup": {"name": PASS["name"], "centerPiecePositions": [10], "keyManPositions": [12]},
             "linkup2": {"name": PRESS["name"], "centerPiecePositions": [5], "keyManPositions": [5]},
@@ -88,14 +90,37 @@ class SquadManagerTests(unittest.TestCase):
 
         def fetch(url):
             if url.endswith("sitemap.xml"):
-                return "<loc>https://efhub.com/managers/5</loc>"
-            self.assertTrue(url.endswith("/5"))
+                return "".join(f"<loc>https://efhub.com/managers/{card}</loc>" for card in ("3", "4", first, "17609374406360"))
+            self.assertTrue(url.endswith(f"/{first}"))
             return page
 
         with tempfile.TemporaryDirectory() as tmp:
             cache_path = Path(tmp) / "manager_cards.json"
             cache_path.write_text('{"4": null}', encoding="utf-8")
-            catalog = squad_managers.refresh(1, cache_path, fetch, log=lambda _: None)
+            messages = []
+            catalog = squad_managers.refresh(85, cache_path, fetch, log=messages.append)
+            self.assertNotIn("3", catalog)
+            self.assertNotIn("17609374406360", catalog)
             self.assertIsNone(catalog["4"])
-            self.assertEqual(catalog["5"]["links"], [PASS, PRESS])
+            self.assertIn("Link-Up-era manager cards checked: 1/1", messages)
+            self.assertEqual(catalog[first]["links"], [PASS, PRESS])
             self.assertEqual(json.loads(cache_path.read_text(encoding="utf-8")), catalog)
+
+    def test_manager_discovery_runs_once_per_thursday_cache_week(self):
+        requests = []
+
+        def fetch(url):
+            requests.append(url)
+            return f"<loc>https://efhub.com/managers/{squad_managers.FIRST_LINK_UP_CARD_ID}</loc>"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_path = Path(tmp) / "manager_cards.json"
+            cache_path.write_text(json.dumps({str(squad_managers.FIRST_LINK_UP_CARD_ID): None}), encoding="utf-8")
+
+            for day in (17, 18, 23):
+                squad_managers.refresh(85, cache_path, fetch, log=lambda _: None,
+                                       now=datetime(2026, 12, day, 12).timestamp())
+            self.assertEqual(requests, ["https://efhub.com/sitemap.xml"])
+            squad_managers.refresh(85, cache_path, fetch, log=lambda _: None,
+                                   now=datetime(2026, 12, 24, 12).timestamp())
+            self.assertEqual(requests, ["https://efhub.com/sitemap.xml"] * 2)

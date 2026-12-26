@@ -48,10 +48,11 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python3 engine/scripts/update_card_details.py 23
 
-      - name: Refresh managers and match them to squad starters
-        env:
-          PYTHONUNBUFFERED: "1"
-        run: python3 engine/scripts/squad_managers.py --refresh 85 --starter-details 85
+      - name: Check eFHUB for new manager cards
+        run: python3 -u engine/scripts/squad_managers.py --refresh 85 --catalog-only
+
+      - name: Refresh starter cards and publish squad recommendations
+        run: python3 -u engine/scripts/squad_managers.py --starter-details 85
 
       - name: Stage the site and card updates
         run: |

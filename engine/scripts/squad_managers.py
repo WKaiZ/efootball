@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT))
 
 import carddetails
 import efhub
+import gamever
 import defensive_formation
 import squad_tactics
 from common.files import read_optional_json, write_atomic
@@ -27,6 +28,8 @@ PLAYSTYLES = (
     ("longBall", "Long Ball"),
     ("outWide", "Out Wide"),
 )
+FIRST_LINK_UP_CARD_ID = 17601044514701
+EXCLUDED_MANAGER_IDS = {"17609374406360"}
 MANAGER_URL = re.compile(r"https://efhub\.com/managers/(\d+)</loc>")
 COACH = re.compile(r'"coach":\s*(\{"id":\d+,)')
 TEXT = re.compile(r'<(?:p|span)\b[^>]*>([^<>]+)</(?:p|span)>')
@@ -78,22 +81,33 @@ def parse_manager(page, card_id):
             "links": links}
 
 
-def refresh(limit, cache_path=CACHE_PATH, fetch=efhub._fetch, log=print):
+def refresh(limit, cache_path=CACHE_PATH, fetch=efhub._fetch, log=print, now=None):
+    cache_path = Path(cache_path)
     cache = read_optional_json(cache_path)
+    state_path = cache_path.with_name(f"{cache_path.stem}_refresh.json")
+    week = date.fromtimestamp(gamever.weekly_cutoff(now)).isoformat()
+    if cache and read_optional_json(state_path).get("week") == week:
+        log(f"Using the cached manager catalog for the week of {week}.")
+        return cache
+    log("Reading the eFHUB manager sitemap.")
     try:
-        ids = list(dict.fromkeys(MANAGER_URL.findall(fetch(f"{SITE}/sitemap.xml"))))
-        if not ids:
+        sitemap_ids = set(MANAGER_URL.findall(fetch(f"{SITE}/sitemap.xml")))
+        if not sitemap_ids:
             raise ValueError("no manager URLs in sitemap")
     except (efhub.EfhubError, ValueError) as exc:
         log(f"Manager discovery unavailable: {exc}")
         return cache
 
+    ids = {card_id for card_id in sitemap_ids - EXCLUDED_MANAGER_IDS if int(card_id) >= FIRST_LINK_UP_CARD_ID}
+    log(f"Found {len(ids)} manager cards from the Link-Up era in the sitemap.")
     required = {key for key, _ in PLAYSTYLES}
     pending = sorted((card_id for card_id in ids if card_id not in cache
                       or (cache[card_id] and (not required <= cache[card_id]["proficiency"].keys()
                           or "boosters" not in cache[card_id]))),
                      key=int, reverse=True)
-    for index, card_id in enumerate(pending[:limit], start=1):
+    batch = pending[:limit]
+    for index, card_id in enumerate(batch, start=1):
+        log(f"Checking eFHUB manager {index}/{len(batch)}: {card_id}")
         try:
             cache[card_id] = parse_manager(fetch(f"{SITE}/managers/{card_id}"), card_id)
         except efhub.Blocked:
@@ -103,10 +117,11 @@ def refresh(limit, cache_path=CACHE_PATH, fetch=efhub._fetch, log=print):
             log(f"Could not read manager {card_id}: {exc}")
         if index % 25 == 0:
             write_atomic(cache_path, json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
-            log(f"Manager cards checked: {len(cache)}/{len(ids)}")
+            log(f"Link-Up-era manager cards checked: {len(ids & cache.keys())}/{len(ids)}")
     if cache:
         write_atomic(cache_path, json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
-    log(f"Manager cards checked: {len(cache)}/{len(ids)}")
+        write_atomic(state_path, json.dumps({"week": week}) + "\n")
+    log(f"Link-Up-era manager cards checked: {len(ids & cache.keys())}/{len(ids)}")
     return cache
 
 
@@ -211,17 +226,20 @@ def publish(squads_path=SQUADS_PATH, cache_path=CACHE_PATH, style_limit=0):
     data = read_optional_json(squads_path)
     details = carddetails.load()
     if style_limit:
+        print("Checking for missing starter card details.")
         updated = refresh_starter_details(data["countries"], details, style_limit)
         if updated != details:
             carddetails.publish(carddetails.site_cards(), updated)
         details = updated
+    print("Recalculating squad managers and formations.")
     attach_recommendations(data["countries"], details, read_optional_json(cache_path))
     write_atomic(squads_path, json.dumps(data, ensure_ascii=False, indent=1))
+    print(f"Updated recommendations for {len(data['countries'])} nations.")
 
 
 def main():
     parser = argparse.ArgumentParser(description='Refresh eFHUB manager cards and recommend one for each published squad.')
-    parser.add_argument("--refresh", type=int, metavar="LIMIT", help="check this many new manager cards")
+    parser.add_argument("--refresh", type=int, metavar="LIMIT", help="check this many new manager cards when the weekly catalog cache expires")
     parser.add_argument("--starter-details", "--starter-styles", dest="starter_details", type=int, default=0,
                         help="read full details for up to this many starter cards")
     parser.add_argument("--catalog-only", action="store_true", help="skip updating the published squads")

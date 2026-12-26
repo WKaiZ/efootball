@@ -91,6 +91,7 @@ jobs:
         shell: bash -el {0}
         env:
           NATIONS: ${{ steps.due.outputs.nations }}
+          EFOOTBALL_SKIP_SITE_BUILD: "1"
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
         run: |
           read -ra list <<< "$NATIONS"
