@@ -12,6 +12,8 @@ sys.path.insert(0, str(ROOT))
 
 import carddetails
 import efhub
+import defensive_formation
+import squad_tactics
 from common.files import read_optional_json, write_atomic
 
 CACHE_PATH = ROOT / "data" / "manager_cards.json"
@@ -58,8 +60,20 @@ def parse_manager(page, card_id):
                 or len(key_slots) != len(rule["keyManPositions"])
                 or not set(center_slots + key_slots) <= POSITIONS):
             raise ValueError(f"invalid roles for {name}")
-        links.append({"name": name, "center": [center_style, center_slots], "key": [key_style, key_slots]})
-    return {"name": coach.get("accentedName") or coach["name"],
+        link = {"name": name, "center": [center_style, center_slots], "key": [key_style, key_slots]}
+        if rule.get("defensive"):
+            link["defensive"] = True
+        links.append(link)
+    booster_sections = page.split(">Manager Booster</h2>", 1)
+    boosters = {}
+    if len(booster_sections) == 2:
+        stat_names = {label: key for key, label, _ in carddetails.STATS}
+        section = booster_sections[1].split("</section>", 1)[0]
+        for label in TEXT.findall(section):
+            match = re.fullmatch(r"(.+?)\s*\+(\d+)", html.unescape(label).strip())
+            if match and match[1] in stat_names:
+                boosters[stat_names[match[1]]] = int(match[2])
+    return {"name": coach.get("accentedName") or coach["name"], "boosters": boosters,
             "proficiency": {key: coach["skills"][key] for key, _ in PLAYSTYLES},
             "links": links}
 
@@ -76,7 +90,8 @@ def refresh(limit, cache_path=CACHE_PATH, fetch=efhub._fetch, log=print):
 
     required = {key for key, _ in PLAYSTYLES}
     pending = sorted((card_id for card_id in ids if card_id not in cache
-                      or (cache[card_id] and not required <= cache[card_id]["proficiency"].keys())),
+                      or (cache[card_id] and (not required <= cache[card_id]["proficiency"].keys()
+                          or "boosters" not in cache[card_id]))),
                      key=int, reverse=True)
     for index, card_id in enumerate(pending[:limit], start=1):
         try:
@@ -143,19 +158,29 @@ def recommend(starters, managers):
         if best_score is None or score > best_score:
             best_score = score
             best = {"id": card_id, "name": manager["name"], "playstyle": label,
-                    "proficiency": proficiency, "links": links}
+                    "proficiency": proficiency, "links": links, "boosters": manager.get("boosters", {})}
     return best
 
 
+def defensive_rule(rule):
+    return rule.get("defensive", rule["name"].startswith("2-Man Press"))
+
+
 def attach_recommendations(countries, details, catalog):
-    managers = [(card_id, data) for card_id, data in catalog.items() if data]
+    managers = [(card_id, {**data, "links": [rule for rule in data["links"] if not defensive_rule(rule)]})
+                for card_id, data in catalog.items() if data]
+    caps_inputs = squad_tactics.caps_context()
     for country in countries:
         starters, unresolved = {}, Counter()
         for player in country["players"]:
             if player["section"] != "starters":
                 continue
             card_id = carddetails.card_in(player.get("card"))
-            card_styles = details.get(card_id, {}).get("styles")
+            card = details.get(card_id, {})
+            card_styles = card.get("styles")
+            phases = card.get("phaseStyles")
+            if phases is not None:
+                card_styles = [phases[0]] if phases and phases[0] else []
             squad = player["squad"]
             if card_styles is None:
                 unresolved[squad] += 1
@@ -167,6 +192,19 @@ def attach_recommendations(countries, details, catalog):
             if manager:
                 recommendations[squad] = {**manager, "unknownStarters": unresolved[squad]}
         country["managers"] = recommendations
+        squad_tactics.attach(country, details, caps_inputs)
+        pool = defensive_formation.position_pool(country["id"])
+        for squad, starters in squad_tactics.starter_groups(country).items():
+            if len(starters) != 11:
+                continue
+            manager = recommendations.get(squad)
+            rules = [rule for rule in catalog[manager["id"]]["links"] if defensive_rule(rule)] if manager else []
+            tactics = country["tactics"][squad]
+            roles = defensive_formation.lineup(starters, tactics["attackSides"], details, pool, style_key)
+            defense = defensive_formation.recommend(
+                roles, lambda mapped: active_links({"links": rules}, mapped), tactics["attackBase"])
+            if defense:
+                tactics["defense"] = defense
 
 
 def publish(squads_path=SQUADS_PATH, cache_path=CACHE_PATH, style_limit=0):

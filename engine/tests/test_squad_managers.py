@@ -57,7 +57,7 @@ class SquadManagerTests(unittest.TestCase):
                   "pos": "AMF", "card": "/player_cards/1_l.png"}
         striker = {"name": "Striker", "squad": "first", "section": "substitutes", "slot": "CF",
                    "pos": "CF", "card": "/player_cards/2_l.png"}
-        countries = [{"players": [winger, striker]}]
+        countries = [{"id": "test-nation", "players": [winger, striker]}]
         catalog = {"1": manager("Manager", [PASS], quickCounter=90)}
         details = {"1": {"styles": ["Creative Playmaker"]}, "2": {"styles": ["Goal Poacher"]}}
         squad_managers.attach_recommendations(countries, details, catalog)

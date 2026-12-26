@@ -91,6 +91,7 @@ def import_details(bundle, starters, cache):
             "usage": label("weak_foot_usage"), "accuracy": label("weak_foot_accuracy"),
             "form": label("form"), "injury": label("injury_resistance"),
             "styles": cache.get(card, {}).get("styles", styles),
+            "phaseStyles": [STYLE_NAMES.get(style, style) if style != "---" else "" for style in default_styles],
             "skills": [skill for j, skill in enumerate(header["skillOrder"]) if skills >> j & 1],
             "ai": [style for j, style in enumerate(header["aiStyleOrder"]) if ai >> j & 1],
             "boosters": boosts, "body": [(body >> (j * 4)) & 15 for j in body_indices],

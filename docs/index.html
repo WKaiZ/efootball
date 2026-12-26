@@ -167,7 +167,13 @@
     .pitch .pm.circle { left:50%; top:50%; width:22%; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%); }
     .pitch .pm.box-left { top:25%; bottom:25%; left:0; width:15%; border-left:0; }
     .pitch .pm.box-right { top:25%; bottom:25%; right:0; width:15%; border-right:0; }
-    .pitch-with-links { --portrait-radius:26px; }
+    .pitch-with-links { --portrait-radius:25px; }
+    .pitch-with-links .xi-photo { width:75px; height:50px; }
+    .pitch-with-links .xi-photo img.is-card { object-fit:contain; object-position:center; }
+    @media (max-width:520px) {
+      .pitch-with-links { --portrait-radius:21px; }
+      .pitch-with-links .xi-photo { width:63px; height:42px; }
+    }
     .pitch-links { position:absolute; inset:0; pointer-events:none; container-type:size; }
     .pitch-link { position:absolute; height:2px; color:var(--link-color); background:currentColor;
                   width:max(0px, calc(hypot(var(--dx) * 1cqw, var(--dy) * 1cqh) - 2 * var(--portrait-radius) - 8px));
@@ -176,7 +182,6 @@
                             translateX(calc(var(--portrait-radius) + 4px));
                   opacity:.75; }
     .pitch-with-links .xi-node { transform:translate(-50%, calc(-1 * var(--portrait-radius))); }
-    @media (max-width:520px) { .pitch-with-links { --portrait-radius:20px; } }
     .pitch-link::after, .manager-arrow::after { content:""; position:absolute; right:0; top:50%;
                                                 border-left:8px solid currentColor; border-block:5px solid transparent;
                                                 transform:translate(50%,-50%); }
@@ -300,8 +305,6 @@
                      width:32px; height:32px; background:var(--panel-2); border-radius:var(--radius-sm); }
     .card-portrait img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 22%; }
     .card-portrait .ef-initials { color:var(--muted); font:.7rem var(--mono); }
-    .xi-photo.card-portrait { width:52px; height:52px; }
-    @media (max-width:520px) { .xi-photo.card-portrait { width:40px; height:40px; } }
     .manager-role strong { display:block; color:var(--ink); font-size:.72rem; line-height:1.2; overflow-wrap:anywhere; }
     .manager-role-label { margin-bottom:.16rem; }
     .manager-arrow { width:19px; height:2px; background:currentColor; color:var(--link-color); position:relative; }
@@ -310,6 +313,10 @@
     @media (max-width:650px) {
       .squad-manager { grid-template-columns:minmax(0, 1fr); }
     }
+    .captain-badge { display:inline-grid; place-items:center; flex:none; width:1.1rem; height:1.1rem;
+                     border:1px solid #ffce7270; border-radius:3px; color:#ffce72;
+                     background:var(--panel-2); font:700 .66rem var(--mono); vertical-align:middle; }
+    .ef-name .captain-badge, .xi-meta .captain-badge { margin-left:.3rem; }
     .nation-tools { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem; margin:.8rem 0 1rem; }
     .nation-tools label { display:flex; align-items:center; gap:.4rem; padding:.35rem .5rem; border:1px solid var(--line-2);
                           background:var(--panel); color:var(--dim); font-family:var(--mono); font-size:.64rem;
@@ -860,6 +867,14 @@
   const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? "" : "s"}`;
   const nth = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
   const daysSince = (iso) => Math.max(0, Math.floor((Date.now() - new Date(iso+"T00:00:00Z"))/86400000));
+  function formationPhotoHTML(player) {
+    const id = cardIdOf(player.card);
+    if (!id) return photoHTML(player);
+    return `<img loading="lazy" class="is-card" src="https://efimg.com/efootballhub22/images/mini-cards/mini-cards/${esc(id)}_l.png" alt="${esc(player.name)}"
+      data-full-card="${esc(player.card)}" ${player.img ? `data-alt-src="${esc(player.img)}"` : ""}
+      data-fallback="${esc(initials(player.name))}">`;
+  }
+
   const photoHTML = (p) => p.card
     ? `<img loading="lazy" class="is-card" src="${esc(p.card)}" alt="${esc(p.name)}"
          ${p.img ? `data-alt-src="${esc(p.img)}"` : ""} data-fallback="${esc(initials(p.name))}">`
@@ -873,6 +888,12 @@
     if (!(img instanceof HTMLImageElement)) return;
     if (img.classList.contains("fx-crest")) { img.style.visibility = "hidden"; return; }
     if (!img.hasAttribute("data-fallback")) return;
+    if (img.dataset.fullCard) {
+      const full = img.dataset.fullCard;
+      img.removeAttribute("data-full-card");
+      img.src = full;
+      return;
+    }
     if (img.dataset.altSrc) {
       img.classList.remove("is-card");
       img.src = img.dataset.altSrc;
@@ -893,6 +914,13 @@
       : `<span class="ef-initials" aria-hidden="true">${text}</span>`;
   }
 
+  function captainBadge(p, country) {
+    const tactics = country.tactics?.[p.squad || "first"];
+    if (p.section !== "starters" || tactics?.captain !== p.name) return "";
+    const label = esc(`Captain · ${tactics.captainBasis}`);
+    return `<span class="captain-badge" title="${label}" aria-label="${label}">C</span>`;
+  }
+
   function card(p, c, showCountry) {
     const medal = p.tenureRank ? `<span class="ef-medal">${MEDAL[p.tenureRank]}</span>` : "";
     const tip = `${p.name} · ${p.pos} · ${p.card_type || "Standard"} · rating ${Math.floor(p.rating)}${p.since ? ` · in squad since ${p.since}` : p.note ? ` · ${p.note}` : ""}`;
@@ -903,7 +931,7 @@
         ${p.number != null ? `<span class="ef-num">#${p.number}</span>` : ""}
         <span class="ef-rating">${Math.floor(p.rating)}</span>
       </div>
-      <div class="ef-name">${esc(p.name)}</div>
+      <div class="ef-name">${esc(p.name)}${captainBadge(p, c)}</div>
       ${showCountry ? `<div class="ef-country">${flagHTML(c)} ${esc(c.name)}</div>` : ""}
       <div class="ef-meta-row">
         <span class="ef-pos" data-line="${lineOf(p.pos)}">${esc(p.pos)}</span>
@@ -927,7 +955,7 @@
   function squadHref(id, { squad, view } = {}) {
     const query = new URLSearchParams();
     if (squad) query.set("squad", squad);
-    if (view === "formation" || view === "cards") query.set("view", view);
+    if (["formation", "defense", "cards"].includes(view)) query.set("view", view);
     return `#${id}${query.size ? `?${query}` : ""}`;
   }
 
@@ -936,6 +964,8 @@
     const hasSecond = squadKeys.length > 1;
     const squad = squadKeys.includes(selectedSquad) ? selectedSquad : "first";
     const players = c.players.filter(p => (p.squad || "first") === squad);
+    const defense = c.tactics?.[squad]?.defense;
+    if (selectedView === "defense" && !defense) selectedView = "formation";
     const byS = (s) => players.filter(p => p.section === s);
     const picker = hasSecond ? `<div class="ef-squad-switch" role="group" aria-label="Choose squad">
       ${squadKeys.map(k => `<button class="ef-squad-choice${squad === k ? " active" : ""}" data-squad="${k}">${SQUAD_NAME[k].replace(/ s/, " S")}</button>`).join("")}
@@ -954,7 +984,8 @@
     const tools = `<div class="nation-tools" role="group" aria-label="Filter squad players">
       <label>Position <select data-filter="position"><option value="">All</option>${positions}</select></label>
       <label>Card <select data-filter="card"><option value="">All</option><option>Epic</option><option>BigTime</option><option>Showtime</option><option>Highlight</option><option>Standard</option></select></label>
-      <button type="button" class="${selectedView === "formation" ? "active" : ""}" aria-pressed="${selectedView === "formation"}" data-view-toggle="formation">Formation</button>
+      <button type="button" class="${selectedView === "formation" ? "active" : ""}" aria-pressed="${selectedView === "formation"}" data-view-toggle="formation">${defense ? "Attack" : "Formation"}</button>
+      ${defense ? `<button type="button" class="${selectedView === "defense" ? "active" : ""}" aria-pressed="${selectedView === "defense"}" data-view-toggle="defense">Defense</button>` : ""}
       <button type="button" class="${selectedView === "cards" ? "active" : ""}" aria-pressed="${selectedView === "cards"}" data-view-toggle="cards">Cards</button>
       <span class="tool-count" aria-live="polite"></span>
     </div>`;
@@ -989,7 +1020,8 @@
       </div>
     </section>` : "";
     root.innerHTML = head + managerHTML + tools +
-      `<div data-formation-view ${selectedView === "formation" ? "" : "hidden"}>${pitchHTML(c, squad, true)}</div>` +
+      `<div data-formation-view ${selectedView === "formation" ? "" : "hidden"}>${pitchHTML(c, squad)}</div>` +
+      (defense ? `<div data-defense-view ${selectedView === "defense" ? "" : "hidden"}>${pitchHTML(c, squad, defense)}</div>` : "") +
       `<div data-cards-view ${selectedView === "cards" ? "" : "hidden"}>` +
       section("Starters", byS("starters"), c) +
       section("Substitutes", byS("substitutes"), c) +
@@ -1014,10 +1046,12 @@
         item.classList.toggle("ef-filter-hidden", !show);
         if (show && item.matches(".ef-card")) visible++;
       });
-      const visibleOnPitch = new Set(Array.from(
-        root.querySelectorAll(".xi-node[data-player]:not(.ef-filter-hidden)"), node => node.dataset.player));
-      root.querySelectorAll(".pitch-link").forEach(link => {
-        link.hidden = !visibleOnPitch.has(link.dataset.center) || !visibleOnPitch.has(link.dataset.key);
+      root.querySelectorAll(".pitch").forEach(pitch => {
+        const visible = new Set(Array.from(
+          pitch.querySelectorAll(".xi-node[data-player]:not(.ef-filter-hidden)"), node => node.dataset.player));
+        pitch.querySelectorAll(".pitch-link").forEach(link => {
+          link.hidden = !visible.has(link.dataset.center) || !visible.has(link.dataset.key);
+        });
       });
       root.querySelectorAll("[data-squad-section]").forEach(section => {
         section.hidden = !section.querySelector(".ef-card[data-pos]:not(.ef-filter-hidden)");
@@ -1031,6 +1065,8 @@
       activeView = view;
       remember();
       root.querySelector("[data-formation-view]").hidden = view !== "formation";
+      const defenseView = root.querySelector("[data-defense-view]");
+      if (defenseView) defenseView.hidden = view !== "defense";
       root.querySelector("[data-cards-view]").hidden = view !== "cards";
       root.querySelectorAll("[data-view-toggle]").forEach(item => {
         const active = item === button;
@@ -1076,12 +1112,6 @@
       <div class="panel-head"><span class="title">${title}</span>${aside ? `<span class="aside">${aside}</span>` : ""}</div>
       ${body}</div>`;
 
-  const PITCH_LINES = [
-    ["GK", 11, ["GK"]],
-    ["DEF", 31, ["LB", "LWB", "CB", "RB", "RWB"]],
-    ["MID", 57, ["LMF", "CMF", "DMF", "AMF", "RMF"]],
-    ["FWD", 84, ["LWF", "CF", "SS", "RWF"]],
-  ];
   const firstSquadPlayers = (c) => c.players.filter(p => (p.squad || "first") === "first");
   const firstStarters = (c) => firstSquadPlayers(c).filter(p => p.section === "starters");
   const hasCompleteStarterSquad = (c) => firstStarters(c).length === 11;
@@ -1094,16 +1124,48 @@
   }
 
   const slotOf = (p) => p.slot || p.pos;
-  function pitchHTML(c, squad = "first", showLinks = false) {
+  function attackSpots(starters, sides, base) {
+    const is4231 = base === "4-2-3-1";
+    const slots = {
+      CF: [50, 9], LWF: [20, 17], RWF: [80, 17], AMF: [50, 30],
+      LMF: [16, is4231 ? 33 : 29], RMF: [84, is4231 ? 33 : 29],
+      CMF: [35, 44], DMF: [65, is4231 ? 51 : 53],
+      LB: [12, 65], LWB: [12, 59], CB: [38, 73], RB: [88, 65], RWB: [88, 59], GK: [50, 88]
+    };
+    const backs = starters.filter(p => slotOf(p) === "CB")
+      .sort((a, b) => Number(sides[b.name] === "left") - Number(sides[a.name] === "left")
+        || Number(sides[a.name] === "right") - Number(sides[b.name] === "right"));
+    const secondStrikers = starters.filter(p => slotOf(p) === "SS");
+    const hasCF = starters.some(p => slotOf(p) === "CF");
+    const hasAMF = starters.some(p => slotOf(p) === "AMF");
+    const firstWide = starters.findIndex(p => ["LWF", "LMF", "RWF", "RMF"].includes(slotOf(p)) && !p.vacant);
+    return starters.map((p, i) => {
+      const slot = slotOf(p);
+      let [x, y] = slots[slot] || slots.AMF;
+      if (slot === "CB") x = backs.length === 1 ? 50 : 38 + 24 * backs.indexOf(p);
+      if (["CMF", "DMF"].includes(slot) && sides[p.name]) x = sides[p.name] === "left" ? 35 : 65;
+      if (slot === "SS") {
+        const forward = !hasCF && (hasAMF || secondStrikers.length > 1 && secondStrikers[0] === p
+          || firstWide >= 0 && i < firstWide);
+        [x, y] = forward ? [50, 13] : [50, 26];
+      }
+      return { p, x, y };
+    });
+  }
+
+  function pitchHTML(c, squad = "first", defense = null) {
     const starters = c.players.filter(p => (p.squad || "first") === squad && p.section === "starters")
       .concat(((c.vacant || {})[squad] || []).map(pos => ({ pos, vacant: true, rating: 0, name: "" })));
-    const spots = PITCH_LINES.flatMap(([line, x, order]) => {
-      const players = starters.filter(p => lineOf(slotOf(p)) === line)
-        .sort((a, b) => order.indexOf(slotOf(a)) - order.indexOf(slotOf(b)) || b.rating - a.rating || a.name.localeCompare(b.name));
-      return players.map((p, i) => ({ p, x, y: 100 * (i + 1) / (players.length + 1) }));
-    });
+    const tactics = c.tactics?.[squad];
+    const sides = tactics?.attackSides || {};
+    const starterByName = new Map(starters.map(p => [p.name, p]));
+    const layout = defense ? defense.players.map(({ name, slot, x, y }) => {
+      const player = starterByName.get(name);
+      return { p: { ...player, slot }, x, y };
+    }) : attackSpots(starters, sides, tactics?.attackBase);
+    const spots = layout.map(({ x, y, ...spot }) => ({ ...spot, x: 100 - y, y: x }));
     const byName = new Map(spots.filter(({ p }) => !p.vacant).map(spot => [spot.p.name, spot]));
-    const connections = (showLinks ? c.managers?.[squad]?.links || [] : []).flatMap((link, i) => {
+    const connections = (defense ? defense.links : c.managers?.[squad]?.links || []).flatMap((link, i) => {
       const from = byName.get(link.center), to = byName.get(link.key);
       return from && to ? [{ ...link, from, to, tone: linkTone(i) }] : [];
     });
@@ -1123,15 +1185,15 @@
         return role ? [{ ...link, role }] : [];
       });
       const dots = roles.map(({ tone }) => `<i data-link-tone="${tone}"></i>`).join("");
-      const inner = `<div class="xi-photo ${showLinks ? "card-portrait " : ""}${ctClass(p.card_type)}">${showLinks ? cardPortrait(p) : photoHTML(p)}</div>
+      const inner = `<div class="xi-photo ${ctClass(p.card_type)}">${formationPhotoHTML(p)}</div>
         <div class="xi-name">${esc(p.name)}</div>
-        <div class="xi-meta">${esc(slotOf(p))} · <b>${Math.floor(p.rating)}</b></div>${dots ? `<div class="xi-link-dots" aria-hidden="true">${dots}</div>` : ""}`;
+        <div class="xi-meta">${esc(slotOf(p))} · <b>${Math.floor(p.rating)}</b>${captainBadge(p, c)}</div>${dots ? `<div class="xi-link-dots" aria-hidden="true">${dots}</div>` : ""}`;
       const style = `left:${x}%;top:${y}%`;
       const tip = esc([`${p.name} · ${c.name} · ${p.pos} · rating ${Math.floor(p.rating)}`,
         ...roles.map(({ name, role }) => `${name}: ${role}`)].join(" · "));
       return `<a class="xi-node" data-player="${esc(p.name)}" data-pos="${esc(p.pos)}" data-card="${esc(p.card_type || "Standard")}" style="${style}" href="${esc(playerHref(c, p))}" title="${tip}">${inner}</a>`;
     }).join("");
-    return `<div class="pitch-scroll"><div class="pitch${showLinks ? " pitch-with-links" : ""}"><div class="pm half"></div><div class="pm circle"></div>
+    return `<div class="pitch-scroll"><div class="pitch pitch-with-links"><div class="pm half"></div><div class="pm circle"></div>
       <div class="pm box-left"></div><div class="pm box-right"></div>${lines ? `<div class="pitch-links" aria-hidden="true">${lines}</div>` : ""}${nodes}</div></div>`;
   }
 
@@ -2182,7 +2244,10 @@
     return Object.keys(cards).sort((a, b) => (b === current) - (a === current) || latest(cards[b]) - latest(cards[a]));
   }
 
-  const goCard = (entry, pos) => location.replace(`#/player/${entry.key}/${pos}`);
+  const goCard = (entry, pos) => {
+    const query = location.hash.split("?")[1];
+    location.replace(`#/player/${entry.key}/${pos}${query ? `?${query}` : ""}`);
+  };
 
   const tenureText = (since, how) =>
     `<b>${plural(daysSince(since), "day")}</b> ${how} since ${niceDate(since)}`;
@@ -2244,14 +2309,17 @@
   const cardIdOf = (card) => (/player_cards\/(\d+)_/.exec(card || "") || [])[1] || null;
   const efhubURL = (card) => cardIdOf(card) ? `https://efhub.com/players/${cardIdOf(card)}` : null;
 
-  function cardInfo(entry, pos) {
+  function cardInfo(entry, pos, fromSquad) {
     const listings = entry.apps.filter(a => a.pos === pos);
-    const row = entry.pool && entry.pool.rows.find(r => r[0] === pos);
-    if (!listings.length && !row) return droppedCard(entry, pos);
-    const rating = listings.length ? Math.max(...listings.map(a => a.rating)) : row[1];
-    const type = (listings[0] && listings[0].card_type) || (row && row[2]) || "Standard";
-    const card = (listings[0] && listings[0].card) || (row && row[6]) || (row && row === entry.dropRow && entry.drop.card) || null;
-    return { key: pos, pos, rating, type, card, recent: !!(row && row[5]), listing: listings[0] || null, drop: null,
+    const selected = listings.find(a => a.squad === fromSquad);
+    const listing = selected || listings[0];
+    const row = entry.pool && (entry.pool.rows.find(r => listing?.card && r[0] === pos && r[6] === listing.card)
+      || entry.pool.rows.find(r => r[0] === pos));
+    if (!listing && !row) return droppedCard(entry, pos);
+    const rating = selected ? selected.rating : listing ? Math.max(...listings.map(a => a.rating)) : row[1];
+    const type = listing?.card_type || row?.[2] || "Standard";
+    const card = listing?.card || row?.[6] || (row && row === entry.dropRow && entry.drop.card) || null;
+    return { key: pos, pos, rating, type, card, recent: !!row?.[5], listing: listing || null, drop: null,
              club: row ? row[7] || "" : null, prof: row && row[3], semi: row && row[4] };
   }
 
@@ -2277,8 +2345,8 @@
         <dd${at(level).length ? "" : ` class="none"`}>${at(level).join(" ") || "none"}</dd></div>`).join("")}</dl>`;
   }
 
-  function playerCards(entry) {
-    const cards = [...new Set(cardsOf(entry).map(([pos]) => pos))].map(pos => cardInfo(entry, pos));
+  function playerCards(entry, fromSquad) {
+    const cards = [...new Set(cardsOf(entry).map(([pos]) => pos))].map(pos => cardInfo(entry, pos, fromSquad));
     if (entry.drop && !entry.dropRow && !cards.some(x => x.drop)) cards.push(droppedCard(entry, `${entry.drop.pos}/dropped`));
     return cards.sort((a, b) => b.rating - a.rating);
   }
@@ -2301,10 +2369,10 @@
     return { rows, rank: rows[at].rank, listed: rows.filter(x => !x.extra).length };
   }
 
-  function renderPlayer(entry, index, wantCard, clubs) {
+  function renderPlayer(entry, index, wantCard, clubs, fromSquad) {
     const { c, p, status } = entry;
     const inSquad = status === "squad";
-    const cards = playerCards(entry).map(info => ({ ...info, ladder: cardLadder(index, entry, info) }));
+    const cards = playerCards(entry, fromSquad).map(info => ({ ...info, ladder: cardLadder(index, entry, info) }));
     const pick = (key) => cards.find(x => x.key === key) || cards.find(x => x.key === String(key).split("/")[0]);
     const cur = (wantCard && pick(wantCard)) || pick(status === "dropped" ? `${p.pos}/dropped` : p.pos) || cards[0];
     const { pos } = cur;
@@ -2421,7 +2489,9 @@
     root().querySelectorAll("button.card-tile").forEach(el =>
       el.addEventListener("click", () => goCard(entry, el.dataset.pos)));
     centreLadder();
-    fillDetails(cur);
+    const fromStarter = c.players.find(player => player.squad === fromSquad && player.section === "starters"
+      && player.name === p.name && player.card && cur.card === player.card && player.rating === cur.rating);
+    fillDetails(cur, fromStarter ? c.managers?.[fromSquad] : null);
     if (!entry.reserve) fillHistory(entry, pos, inSquad ? listing : null);
   }
 
@@ -2453,12 +2523,23 @@
     return result + playStylesHTML(card.styles) + training;
   }
 
-  function detailsHTML(card, data, pos) {
+  function matchAttribute(card, index, stat, manager) {
+    const [value, boost] = card.stats[index];
+    if (!manager || !stat) return [value, boost];
+    const base = value - boost;
+    const p = manager.proficiency;
+    const factor = (p < 90 ? 104 - 38 * (p - 99) ** 2 / 99 ** 2 : 99.253 + .0485 * p) / 100;
+    const adjusted = Math.min(99, Math.max(40, base + Math.trunc(base * (factor - 1))));
+    const total = Math.min(120, adjusted + (card.kickoffBoosts?.[index] ?? boost) + (manager.boosters?.[stat] || 0));
+    return [total, total - base];
+  }
+
+  function detailsHTML(card, data, pos, manager) {
     const facts = [["Height", `${card.height} cm`], ["Weight", `${card.weight} kg`], ["Age", card.age], ["Foot", card.foot],
       ["Weak foot usage", card.usage], ["Weak foot accuracy", card.accuracy], ["Form", card.form], ["Injury resistance", card.injury]];
     const statList = (group) => `<div class="cd-block"><h4>${group}</h4>${data.stats.map(([label, its], s) => {
-      const [value, boost] = card.stats[s];
-      return its !== group ? "" : `<div class="cd-stat ${statTier(value)}"><span>${label}</span>${boost ? `<i>+${boost}</i>` : ""}<b>${value}</b></div>`;
+      const [value, boost] = matchAttribute(card, s, data.statKeys?.[s], manager);
+      return its !== group ? "" : `<div class="cd-stat ${statTier(value)}"><span>${label}</span>${boost ? `<i>${boost > 0 ? "+" : ""}${boost}</i>` : ""}<b>${value}</b></div>`;
     }).join("")}</div>`;
     const chips = (title, names) => `<div class="cd-block"><h4>${title}</h4>${names.length
       ? `<div class="cd-chips">${names.map(name => `<span>${esc(name)}</span>`).join("")}</div>` : `<p class="cd-none">none</p>`}</div>`;
@@ -2479,14 +2560,14 @@
       </div>`;
   }
 
-  function fillDetails(cur) {
+  function fillDetails(cur, manager) {
     const box = document.getElementById("pl-details");
     loadCardDetails().then(data => {
       if (!box.isConnected) return;
       const card = data && data.cards[`${cardIdOf(cur.card)}/${cur.rating.toFixed(2)}`];
       if (!card) return;
       box.hidden = false;
-      box.innerHTML = panel("Card details", esc(card.pack || ""), detailsHTML(card, data, cur.pos));
+      box.innerHTML = panel("Card details", esc(card.pack || ""), detailsHTML(card, data, cur.pos, manager));
       if (card.zones) document.querySelectorAll(".pl-positions .pos-map .pos-zone").forEach(el => {
         el.innerHTML = `${el.textContent}<b>${card.zones[el.textContent]}</b>`;
       });
@@ -2602,12 +2683,12 @@
           }
           const saved = squadViews.get(lastNation.id);
           renderSquad(lastNation, params.get("squad") || saved?.squad,
-            params.get("view") === "formation" ? "formation" : query ? "cards" : saved?.view);
+            ["formation", "defense"].includes(params.get("view")) ? params.get("view") : query ? "cards" : saved?.view);
         } else if (view === "player") {
           if (SQUAD_ORDER.includes(params.get("squad"))) {
             squadViews.set(pid, { squad: params.get("squad"), view: params.get("view") });
           }
-          renderPlayer(player, index, cardKey.join("/"), clubNames);
+          renderPlayer(player, index, cardKey.join("/"), clubNames, params.get("squad"));
         }
         else if (view === "records") renderRecords(countries);
         else if (view === "players") renderPlayers(countries, cards, clubNames, query);

@@ -192,6 +192,7 @@ def parse(page, card_id, boosts):
         "form": _pick(FORM, player.get("form")),
         "injury": _pick(INJURY_RESISTANCE, player.get("injuryResistance")),
         "styles": [s for s in (_word(props.get("playingStyle")), _word(props.get("playingStyleDefensive"))) if s],
+        "phaseStyles": [_word(props.get("playingStyle")), _word(props.get("playingStyleDefensive"))],
         "skills": [skill_name(s) for s in json.loads(skills[1])],
         "ai": [skill_name(s) for s in player.get("comSkills") or []],
         "boosters": [b for b in chosen if b],
@@ -282,6 +283,9 @@ def _result(entry, levels):
     plain = trained(base, levels or [0] * len(TRAINING))
     boost = {key: sum(stats.get(key, 0) for _, stats, _ in entry["boosters"]) for key in STAT_KEYS}
     out = {"stats": [[plain[key] + boost[key], boost[key]] for key in STAT_KEYS]}
+    if any(kind for _, _, kind in entry["boosters"]):
+        out["kickoffBoosts"] = [sum(stats.get(key, 0) for _, stats, kind in entry["boosters"] if not kind)
+                                for key in STAT_KEYS]
     if levels is not None:
         out.update({
             "rating": rate(entry, plain), "boosted": rate(entry, {key: plain[key] + boost[key] for key in STAT_KEYS}),
@@ -309,7 +313,7 @@ def published(rows, cache):
             cards[key(card, rating)] = {**{name: entry[name] for name in SHOWN}, **_result(entry, levels)}
             if default_build and any(levels):
                 cards[key(card, rating)]["defaultBuild"] = True
-    return {"stats": [[label, group] for _, label, group in STATS], "training": [label for _, label, _ in TRAINING],
+    return {"statKeys": STAT_KEYS, "stats": [[label, group] for _, label, group in STATS], "training": [label for _, label, _ in TRAINING],
             "body": [label for _, label in BODY], "physics": [[label, *span] for _, label, *span in PHYSICS],
             "cards": cards}
 

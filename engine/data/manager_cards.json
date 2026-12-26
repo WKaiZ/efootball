@@ -95,6 +95,10 @@
  "17600507543553": null,
  "17600776082342": null,
  "17601044514701": {
+  "boosters": {
+   "physicalContact": 1,
+   "stamina": 1
+  },
   "links": [
    {
     "center": [
@@ -124,6 +128,10 @@
   }
  },
  "17601312850052": {
+  "boosters": {
+   "defensiveAwareness": 1,
+   "finishing": 1
+  },
   "links": [
    {
     "center": [
@@ -152,6 +160,10 @@
   }
  },
  "17601581388990": {
+  "boosters": {
+   "balance": 1,
+   "tightPossession": 1
+  },
   "links": [
    {
     "center": [
@@ -181,6 +193,10 @@
   }
  },
  "17601849721048": {
+  "boosters": {
+   "aggression": 1,
+   "kickingPower": 1
+  },
   "links": [
    {
     "center": [
@@ -211,6 +227,10 @@
   }
  },
  "17602118258602": {
+  "boosters": {
+   "loftedPass": 1,
+   "physicalContact": 1
+  },
   "links": [
    {
     "center": [
@@ -240,6 +260,10 @@
   }
  },
  "17602386693824": {
+  "boosters": {
+   "dribbling": 1,
+   "lowPass": 1
+  },
   "links": [
    {
     "center": [
@@ -269,6 +293,10 @@
   }
  },
  "17602655027637": {
+  "boosters": {
+   "ballControl": 1,
+   "offensiveAwareness": 1
+  },
   "links": [
    {
     "center": [
@@ -298,6 +326,10 @@
   }
  },
  "17602923564765": {
+  "boosters": {
+   "acceleration": 1,
+   "setPieceTaking": 1
+  },
   "links": [
    {
     "center": [
@@ -327,6 +359,10 @@
   }
  },
  "17603460437385": {
+  "boosters": {
+   "speed": 1,
+   "stamina": 1
+  },
   "links": [
    {
     "center": [
@@ -356,6 +392,10 @@
   }
  },
  "17603728769159": {
+  "boosters": {
+   "kickingPower": 1,
+   "tightPossession": 1
+  },
   "links": [
    {
     "center": [
@@ -384,6 +424,10 @@
   }
  },
  "17603997307931": {
+  "boosters": {
+   "defensiveEngagement": 1,
+   "loftedPass": 1
+  },
   "links": [
    {
     "center": [
@@ -412,6 +456,10 @@
   }
  },
  "17604534075742": {
+  "boosters": {
+   "heading": 1,
+   "lowPass": 1
+  },
   "links": [
    {
     "center": [
@@ -441,6 +489,10 @@
   }
  },
  "17604802510874": {
+  "boosters": {
+   "ballWinning": 1,
+   "loftedPass": 1
+  },
   "links": [
    {
     "center": [
@@ -470,6 +522,10 @@
   }
  },
  "17605071047055": {
+  "boosters": {
+   "aggression": 1,
+   "speed": 1
+  },
   "links": [
    {
     "center": [
@@ -499,6 +555,10 @@
   }
  },
  "17605339484373": {
+  "boosters": {
+   "ballControl": 1,
+   "finishing": 1
+  },
   "links": [
    {
     "center": [
@@ -527,6 +587,10 @@
   }
  },
  "17605607920019": {
+  "boosters": {
+   "defensiveAwareness": 1,
+   "dribbling": 1
+  },
   "links": [
    {
     "center": [
@@ -555,6 +619,10 @@
   }
  },
  "17605876354558": {
+  "boosters": {
+   "acceleration": 1,
+   "balance": 1
+  },
   "links": [
    {
     "center": [
@@ -584,6 +652,10 @@
   }
  },
  "17606144688129": {
+  "boosters": {
+   "finishing": 1,
+   "offensiveAwareness": 1
+  },
   "links": [
    {
     "center": [
@@ -614,6 +686,10 @@
   }
  },
  "17606413224402": {
+  "boosters": {
+   "lowPass": 1,
+   "stamina": 1
+  },
   "links": [
    {
     "center": [
@@ -642,6 +718,10 @@
   }
  },
  "17606681559180": {
+  "boosters": {
+   "ballControl": 1,
+   "speed": 1
+  },
   "links": [
    {
     "center": [
@@ -670,6 +750,10 @@
   }
  },
  "17606950096730": {
+  "boosters": {
+   "dribbling": 1,
+   "physicalContact": 1
+  },
   "links": [
    {
     "center": [
@@ -699,6 +783,10 @@
   }
  },
  "17607218430302": {
+  "boosters": {
+   "jump": 1,
+   "kickingPower": 1
+  },
   "links": [
    {
     "center": [
@@ -728,6 +816,10 @@
   }
  },
  "17607755300893": {
+  "boosters": {
+   "acceleration": 1,
+   "tightPossession": 1
+  },
   "links": [
    {
     "center": [
@@ -756,6 +848,10 @@
   }
  },
  "17608292273375": {
+  "boosters": {
+   "defensiveEngagement": 1,
+   "lowPass": 1
+  },
   "links": [
    {
     "center": [
@@ -785,6 +881,10 @@
   }
  },
  "17608560707469": {
+  "boosters": {
+   "aggression": 1,
+   "finishing": 1
+  },
   "links": [
    {
     "center": [
@@ -829,6 +929,10 @@
   }
  },
  "17608829042904": {
+  "boosters": {
+   "ballControl": 1,
+   "tightPossession": 1
+  },
   "links": [
    {
     "center": [
@@ -874,6 +978,10 @@
   }
  },
  "17609097478250": {
+  "boosters": {
+   "defensiveAwareness": 1,
+   "kickingPower": 1
+  },
   "links": [
    {
     "center": [
@@ -920,6 +1028,10 @@
  },
  "17609374406360": null,
  "17609634349155": {
+  "boosters": {
+   "kickingPower": 1,
+   "lowPass": 1
+  },
   "links": [
    {
     "center": [
@@ -963,6 +1075,10 @@
   }
  },
  "17609902885263": {
+  "boosters": {
+   "defensiveAwareness": 1,
+   "stamina": 1
+  },
   "links": [
    {
     "center": [
@@ -1007,6 +1123,10 @@
   }
  },
  "17610171323785": {
+  "boosters": {
+   "loftedPass": 1,
+   "lowPass": 1
+  },
   "links": [
    {
     "center": [
@@ -1052,6 +1172,10 @@
   }
  },
  "17610439655559": {
+  "boosters": {
+   "ballControl": 1,
+   "defensiveEngagement": 1
+  },
   "links": [
    {
     "center": [
@@ -1096,6 +1220,10 @@
   }
  },
  "17610708192989": {
+  "boosters": {
+   "dribbling": 1,
+   "offensiveAwareness": 1
+  },
   "links": [
    {
     "center": [
@@ -1141,6 +1269,10 @@
   }
  },
  "17610976628416": {
+  "boosters": {
+   "finishing": 1,
+   "offensiveAwareness": 1
+  },
   "links": [
    {
     "center": [
@@ -1186,6 +1318,10 @@
   }
  },
  "17611781833056": {
+  "boosters": {
+   "defensiveEngagement": 1,
+   "physicalContact": 1
+  },
   "links": [
    {
     "center": [
@@ -1232,6 +1368,10 @@
   }
  },
  "17612050370230": {
+  "boosters": {
+   "kickingPower": 1,
+   "loftedPass": 1
+  },
   "links": [
    {
     "center": [
@@ -1277,6 +1417,10 @@
   }
  },
  "17612318806425": {
+  "boosters": {
+   "defensiveAwareness": 1,
+   "offensiveAwareness": 1
+  },
   "links": [
    {
     "center": [
@@ -1321,6 +1465,10 @@
   }
  },
  "17612587240688": {
+  "boosters": {
+   "ballWinning": 1,
+   "lowPass": 1
+  },
   "links": [
    {
     "center": [
@@ -1366,6 +1514,10 @@
   }
  },
  "17612855678093": {
+  "boosters": {
+   "physicalContact": 1,
+   "stamina": 1
+  },
   "links": [
    {
     "center": [
@@ -1411,6 +1563,10 @@
   }
  },
  "17613124114064": {
+  "boosters": {
+   "aggression": 1,
+   "finishing": 1
+  },
   "links": [
    {
     "center": [
@@ -1455,6 +1611,10 @@
   }
  },
  "17613392545968": {
+  "boosters": {
+   "balance": 1,
+   "tightPossession": 1
+  },
   "links": [
    {
     "center": [
@@ -1498,6 +1658,10 @@
   }
  },
  "17613660984975": {
+  "boosters": {
+   "ballWinning": 1,
+   "offensiveAwareness": 1
+  },
   "links": [
    {
     "center": [

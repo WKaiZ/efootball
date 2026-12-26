@@ -121,11 +121,27 @@ FIRST SQUAD ══════════════════════�
 
 When the root commit includes the `eFootball-History-Baseline: 1` trailer, the build reads the original `docs/history.json` from that commit. It preserves those card snapshots and adds changes from the current Git history. Keep the root commit available in build checkouts. The build uses `data/squad_history_baseline.json.gz` for dated squad and player-file versions captured before the reset. It combines those exact source versions with newer Git changes to calculate tenure and former-player details.
 
+### Formation card artwork
+
+The formation view loads eFHUB's landscape mini card for each starter directly from the image CDN. It falls back to the full card artwork when the mini card is unavailable.
+
+### Defensive formations
+
+The site build checks 15 [default formation layouts](https://thewinningxi.com/en/link-up-play/) for each complete starting XI. It requires full position proficiency for every starter and ranks valid mappings by defensive Link-Ups for the selected manager, then by the number of changed positions. Each preset uses a fixed attacking-slot mapping. Proficiency is checked after mapping, and unsuitable presets are skipped. For a 4-2-1-3 attacking base, a winger manually moved to LMF or RMF keeps their original winger slot for defensive mapping and change counts. When both wide starters are midfielders, the attacking base is 4-2-3-1. Preset mappings beyond the observed examples are inferred from the starting and target slots.
+
 ### Squad managers
 
 Each squad page shows a manager recommendation based on the published starters and their assigned slots. The selector ranks manager cards by compatible Link-Up Plays, then by their highest proficiency among the preferred team playstyles. Equal proficiencies favor Quick Counter, Overload, Possession Game, Long Ball Counter, Long Ball, then Out Wide. Both roles of a Link-Up need different starters with the required card playstyle and slot. The page reports starter playstyles still pending, so recommendations can improve as more card data comes in.
 
 After builds triggered by pushes to `main` or manual runs, the site workflow checks eFHUB's manager sitemap, reads missing starter card details, and refreshes the recommendations. It caches previously checked manager cards in `data/manager_cards.json` and starter playstyles in `data/card_details.json`. Manager cards and starter card details are read in batches. The initial bulk backfill used exact card IDs from [The Winning XI’s December 24, 2026 snapshot](https://thewinningxi.com/en/scout/). Reimport a downloaded card bundle with `python engine/scripts/import_starter_details.py <bundle>`. If the saved rating has no matching build, imported special cards with progression points show a labeled default build. Run `python engine/scripts/squad_managers.py --refresh 85 --starter-details 85` to refresh the published squad recommendations locally.
+
+### Squad captains and match stats
+
+The manager refresh publishes the caps-based captain and left/right placement for the attacking formation. Player details opened from a squad apply the selected Team Playstyle proficiency before named manager and unconditional player boosters. [Manager stat mechanics](https://efootballexplained.com/playing-styles/manager-team-playstyle-proficiency/)
+
+`data/national_caps.json` stores senior international appearances by nation and Transfermarkt player ID. The captain is the starter with the most known caps. A squad rating breaks a caps tie. A squad with no verified positive caps leaves the role unassigned. The [caps snapshot](https://github.com/salimt/football-datasets) and the locally cached Transfermarkt careers provide initial coverage.
+
+The senior caps workflow runs after the men's international windows in April, July, October, and November, with manual dispatch for tournaments outside those dates. It checks up to 650 due starters, prioritizing players in the latest senior squad and those missing caps, then publishes only cap totals and captain choices. The manager and site refresh still runs on push or manual dispatch.
 
 ### Player search
 
