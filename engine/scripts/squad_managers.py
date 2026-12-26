@@ -1,0 +1,198 @@
+import argparse
+import html
+import json
+import re
+import sys
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import carddetails
+import efhub
+from common.files import read_optional_json, write_atomic
+
+CACHE_PATH = ROOT / "data" / "manager_cards.json"
+SQUADS_PATH = ROOT.parent / "docs" / "squads.json"
+SITE = "https://efhub.com"
+PLAYSTYLES = (
+    ("quickCounter", "Quick Counter"),
+    ("overload", "Overload"),
+    ("possessionGame", "Possession Game"),
+    ("longBallCounter", "Long Ball Counter"),
+    ("longBall", "Long Ball"),
+    ("outWide", "Out Wide"),
+)
+MANAGER_URL = re.compile(r"https://efhub\.com/managers/(\d+)</loc>")
+COACH = re.compile(r'"coach":\s*(\{"id":\d+,)')
+TEXT = re.compile(r'<(?:p|span)\b[^>]*>([^<>]+)</(?:p|span)>')
+POSITIONS = set(efhub.POSITION_ORDER)
+
+
+def parse_manager(page, card_id):
+    payload = "".join(json.loads(chunk) for chunk in efhub._PUSH_RE.findall(page))
+    match = COACH.search(payload)
+    if not match:
+        raise ValueError("manager data is missing")
+    coach, _ = json.JSONDecoder().raw_decode(payload[match.start(1):])
+    if str(coach["id"]) != card_id:
+        raise ValueError("manager ID does not match")
+    rules = [coach[key] for key in ("linkup", "linkup2") if coach.get(key)]
+    if not rules:
+        return None
+
+    section = page.split(">Link-up</h2>", 1)[1].split("<svg", 1)[0]
+    labels = [html.unescape(label).strip() for label in TEXT.findall(section)]
+    links = []
+    for rule in rules:
+        name = rule["name"]
+        start = labels.index(name)
+        center, center_style = labels[start + 1:start + 3]
+        key_index = labels.index("Key Man", start + 3)
+        center_slots = labels[start + 3:key_index]
+        key_style = labels[key_index + 1]
+        key_slots = labels[key_index + 2:key_index + 2 + len(rule["keyManPositions"])]
+        if (center != "Center Piece" or len(center_slots) != len(rule["centerPiecePositions"])
+                or len(key_slots) != len(rule["keyManPositions"])
+                or not set(center_slots + key_slots) <= POSITIONS):
+            raise ValueError(f"invalid roles for {name}")
+        links.append({"name": name, "center": [center_style, center_slots], "key": [key_style, key_slots]})
+    return {"name": coach.get("accentedName") or coach["name"],
+            "proficiency": {key: coach["skills"][key] for key, _ in PLAYSTYLES},
+            "links": links}
+
+
+def refresh(limit, cache_path=CACHE_PATH, fetch=efhub._fetch, log=print):
+    cache = read_optional_json(cache_path)
+    try:
+        ids = list(dict.fromkeys(MANAGER_URL.findall(fetch(f"{SITE}/sitemap.xml"))))
+        if not ids:
+            raise ValueError("no manager URLs in sitemap")
+    except (efhub.EfhubError, ValueError) as exc:
+        log(f"Manager discovery unavailable: {exc}")
+        return cache
+
+    required = {key for key, _ in PLAYSTYLES}
+    pending = sorted((card_id for card_id in ids if card_id not in cache
+                      or (cache[card_id] and not required <= cache[card_id]["proficiency"].keys())),
+                     key=int, reverse=True)
+    for index, card_id in enumerate(pending[:limit], start=1):
+        try:
+            cache[card_id] = parse_manager(fetch(f"{SITE}/managers/{card_id}"), card_id)
+        except efhub.Blocked:
+            log(f"eFHUB blocked manager requests at card {card_id}")
+            break
+        except (efhub.EfhubError, ValueError, KeyError, IndexError, TypeError) as exc:
+            log(f"Could not read manager {card_id}: {exc}")
+        if index % 25 == 0:
+            write_atomic(cache_path, json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+            log(f"Manager cards checked: {len(cache)}/{len(ids)}")
+    if cache:
+        write_atomic(cache_path, json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    log(f"Manager cards checked: {len(cache)}/{len(ids)}")
+    return cache
+
+
+def refresh_starter_details(countries, details, limit):
+    missing = []
+    seen = set()
+    for country in countries:
+        for player in country["players"]:
+            card = carddetails.card_in(player.get("card"))
+            if (player["section"] == "starters" and card and card not in seen
+                    and not carddetails.has_full_details(details.get(card))):
+                missing.append((card, player["rating"], player["card_type"]))
+                seen.add(card)
+    return carddetails.refresh(missing, date.today(), print, limit) if missing else details
+
+
+def style_key(style):
+    words = re.sub(r"[^a-z0-9]", "", style.lower())
+    return {
+        "offensivewingback": "attackingfullback",
+        "thedestroyer": "destroyer",
+    }.get(words, words)
+
+
+def active_links(manager, starters):
+    links = []
+    for rule in manager["links"]:
+        center_style, center_slots = rule["center"]
+        key_style, key_slots = rule["key"]
+        center_style, key_style = style_key(center_style), style_key(key_style)
+        centers = [name for name, slot, styles in starters if slot in center_slots and center_style in styles]
+        keys = [name for name, slot, styles in starters if slot in key_slots and key_style in styles]
+        pair = next(((center, key) for center in centers for key in keys if center != key), None)
+        if pair:
+            links.append({"name": rule["name"], "center": pair[0], "key": pair[1]})
+    return links
+
+
+def recommend(starters, managers):
+    if not starters or not managers:
+        return None
+    best, best_score = None, None
+    for card_id, manager in managers:
+        links = active_links(manager, starters)
+        index, (playstyle, label) = max(enumerate(PLAYSTYLES),
+                                        key=lambda item: manager["proficiency"].get(item[1][0], -1))
+        proficiency = manager["proficiency"][playstyle]
+        score = (len(links), proficiency, -index, int(card_id))
+        if best_score is None or score > best_score:
+            best_score = score
+            best = {"id": card_id, "name": manager["name"], "playstyle": label,
+                    "proficiency": proficiency, "links": links}
+    return best
+
+
+def attach_recommendations(countries, details, catalog):
+    managers = [(card_id, data) for card_id, data in catalog.items() if data]
+    for country in countries:
+        starters, unresolved = {}, Counter()
+        for player in country["players"]:
+            if player["section"] != "starters":
+                continue
+            card_id = carddetails.card_in(player.get("card"))
+            card_styles = details.get(card_id, {}).get("styles")
+            squad = player["squad"]
+            if card_styles is None:
+                unresolved[squad] += 1
+            normalized = {style_key(style) for style in card_styles or []}
+            starters.setdefault(squad, []).append((player["name"], player["slot"], normalized))
+        recommendations = {}
+        for squad, lineup in starters.items():
+            manager = recommend(lineup, managers)
+            if manager:
+                recommendations[squad] = {**manager, "unknownStarters": unresolved[squad]}
+        country["managers"] = recommendations
+
+
+def publish(squads_path=SQUADS_PATH, cache_path=CACHE_PATH, style_limit=0):
+    data = read_optional_json(squads_path)
+    details = carddetails.load()
+    if style_limit:
+        updated = refresh_starter_details(data["countries"], details, style_limit)
+        if updated != details:
+            carddetails.publish(carddetails.site_cards(), updated)
+        details = updated
+    attach_recommendations(data["countries"], details, read_optional_json(cache_path))
+    write_atomic(squads_path, json.dumps(data, ensure_ascii=False, indent=1))
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Refresh eFHUB manager cards and recommend one for each published squad.')
+    parser.add_argument("--refresh", type=int, metavar="LIMIT", help="check this many new manager cards")
+    parser.add_argument("--starter-details", "--starter-styles", dest="starter_details", type=int, default=0,
+                        help="read full details for up to this many starter cards")
+    parser.add_argument("--catalog-only", action="store_true", help="skip updating the published squads")
+    args = parser.parse_args()
+    if args.refresh:
+        refresh(args.refresh)
+    if not args.catalog_only:
+        publish(style_limit=args.starter_details)
+
+
+if __name__ == "__main__":
+    main()

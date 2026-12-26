@@ -28,6 +28,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Check out current main
+        run: |
+          git fetch origin main
+          git checkout --detach FETCH_HEAD
+
       - name: Route Transfermarkt requests around the runner IP block
         uses: ./.github/actions/warp-proxy
 
@@ -36,14 +41,17 @@ jobs:
           EFOOTBALL_TM_LIMIT: ${{ inputs.tm_limit }}
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
         run: |
-          git fetch origin main
-          git checkout --detach FETCH_HEAD
           python3 engine/scripts/efootball_build.py
 
       - name: Read the next 23 cards on efHUB
         env:
           PYTHONUNBUFFERED: "1"
         run: python3 engine/scripts/update_card_details.py 23
+
+      - name: Refresh managers and match them to squad starters
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python3 engine/scripts/squad_managers.py --refresh 85 --starter-details 85
 
       - name: Stage the site and card updates
         run: |

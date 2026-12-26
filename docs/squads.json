@@ -43,6 +43,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -543,6 +553,36 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17601581388990",
+     "name": "Frank Rijkaard",
+     "playstyle": "Quick Counter",
+     "proficiency": 89,
+     "links": [
+      {
+       "name": "Over-the-Top Pass B",
+       "center": "Qazim Laci",
+       "key": "Anis Mehmeti"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Valon Ahmedi",
+       "key": "Jasir Asani"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -1720,6 +1760,50 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Ramy Bensebaini",
+       "key": "Riyad Mahrez"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Farès Chaïbi",
+       "key": "Mohamed Amoura"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "1-2 Cut-in C",
+       "center": "Billal Brahimi",
+       "key": "Ibrahim Maza"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -1743,7 +1827,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "andorra",
@@ -1786,6 +1871,16 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -2522,6 +2617,36 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "David Carmo",
+       "key": "André Vidigal"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "1-2 Cut-in C",
+       "center": "Capita",
+       "key": "Fabio Abreu"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -2545,7 +2670,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "antigua-and-barbuda",
@@ -2568,7 +2694,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "argentina",
@@ -4473,7 +4600,65 @@
      "card": "https://efimg.com/efootballhub22/images/player_cards/141112_l.png"
     }
    ],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Emiliano Buendía",
+       "key": "Sergio Agüero"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Valentín Gómez",
+       "key": "Giuliano Simeone"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Cristian Pavón",
+       "key": "Milton Casco"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17610439655559",
+     "name": "Niko Kovač",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Aggressive Centring B",
+       "center": "Julio Soler",
+       "key": "Lucas Boyé"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "armenia",
@@ -4612,6 +4797,22 @@
      "CB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610439655559",
+     "name": "Niko Kovač",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Aggressive Centring B",
+       "center": "Jordy Monroy",
+       "key": "Grant-Leon Ranos"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -4655,6 +4856,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -5850,6 +6061,60 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17613392545968",
+     "name": "R. Rodríguez",
+     "playstyle": "Possession Game",
+     "proficiency": 88,
+     "links": [
+      {
+       "name": "Over-the-Top Pass A",
+       "center": "Kai Trewin",
+       "key": "Martin Boyle"
+      },
+      {
+       "name": "Breakthrough Pass A",
+       "center": "Anthony Cáceres",
+       "key": "Martin Boyle"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Milos Degenek",
+       "key": "Mathew Leckie"
+      },
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Cristian Volpato",
+       "key": "Ante Suto"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17608560707469",
+     "name": "José Mourinho",
+     "playstyle": "Long Ball Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Shadow Link A",
+       "center": "John Iredale",
+       "key": "Stefan Mauk"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -6751,6 +7016,44 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "David Alaba",
+       "key": "Patrick Wimmer"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Hannes Wolf",
+       "key": "Adrian Grbic"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -6851,6 +7154,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -6874,7 +7187,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "bahrain",
@@ -7336,6 +7650,35 @@
      "CB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Amine Benaddi",
+       "key": "Mahdi Al-Humaidan"
+      },
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Ahmed Al-Sherooqi",
+       "key": "Mohamed Al-Romaihi"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -7379,6 +7722,16 @@
      "CB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -7422,6 +7775,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -7478,6 +7841,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -8919,6 +9292,63 @@
      "LB",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Kevin De Bruyne",
+       "key": "Eden Hazard"
+      },
+      {
+       "name": "1-2 Cut-in C",
+       "center": "Eden Hazard",
+       "key": "Charles De Ketelaere"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Matte Smets",
+       "key": "Malick Fofana"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Jorne Spileers",
+       "key": "Leandro Trossard"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -8942,7 +9372,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "benin",
@@ -9581,6 +10012,24 @@
      "CB",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -9604,7 +10053,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "bhutan",
@@ -9627,7 +10077,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "bolivia",
@@ -10225,6 +10676,36 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Moisés Paniagua",
+       "key": "Diego Medina"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Diego Arroyo",
+       "key": "Fernando Nava"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -10805,6 +11286,36 @@
      "DMF",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Sead Kolasinac",
+       "key": "Kerim Alajbegovic"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Kerim Alajbegovic",
+       "key": "Emir Karić"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -11275,7 +11786,23 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Thatayaone Ditlhokwe",
+       "key": "Kabelo Seakanyeng"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "brazil",
@@ -13270,7 +13797,70 @@
      "card": null
     }
    ],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Marquinhos",
+       "key": "Ronaldinho"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Zico",
+       "key": "Neymar"
+      },
+      {
+       "name": "1-2 Cut-in C",
+       "center": "Neymar",
+       "key": "Pelé"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Léo Pereira",
+       "key": "Savinho"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Andrey Santos",
+       "key": "Raphinha"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "british-virgin-islands",
@@ -13293,7 +13883,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "brunei",
@@ -13530,6 +14121,22 @@
      "DMF",
      "LB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Yura Indera Putera",
+       "key": "Hakeme Yazid Said"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -14129,6 +14736,30 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Valentin Antov",
+       "key": "Radoslav Kirilov"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -14904,6 +15535,41 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Edmond Tapsoba",
+       "key": "Dango Ouattara"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Dango Ouattara",
+       "key": "Lassina Traoré"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Saïdou Simporé",
+       "key": "Cyriaque Irié"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -14966,6 +15632,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -15430,6 +16106,30 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Logan Costa",
+       "key": "Ryan Mendes"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -15800,7 +16500,23 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Ratanak Min",
+       "key": "Nick Taylor"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "cameroon",
@@ -17153,6 +17869,50 @@
     "third": [
      "LB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Enzo Boyomo",
+       "key": "Nicolas Moumi Ngamaleu"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Olivier Kemen",
+       "key": "Bryan Mbeumo"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Stephane Keller",
+       "key": "Clinton N'Jie"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -18271,6 +19031,43 @@
      "DMF",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17613124114064",
+     "name": "Funakoshi Yuzo",
+     "playstyle": "Long Ball Counter",
+     "proficiency": 88,
+     "links": [
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Liam Millar",
+       "key": "Tani Oluwaseyi"
+      },
+      {
+       "name": "Over-the-Top Pass A",
+       "center": "Ralph Priso",
+       "key": "Tani Oluwaseyi"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -18294,7 +19091,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "central-african-republic",
@@ -18451,6 +19249,22 @@
      "CMF",
      "LB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610439655559",
+     "name": "Niko Kovač",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Aggressive Centring B",
+       "center": "Junior Sambia",
+       "key": "Louis Mafouta"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -18532,6 +19346,22 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Franky Tchaouna",
+       "key": "Franck Tchaouna"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -19499,7 +20329,42 @@
      "card": null
     }
    ],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Paulo Díaz",
+       "key": "Darío Osorio"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Matías Catalán",
+       "key": "Ben Brereton Díaz"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Ben Brereton Díaz",
+       "key": "Felipe Mora"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "china-pr",
@@ -20233,6 +21098,36 @@
     "second": [
      "CF"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Tyias Browning",
+       "key": "Zhurun Liu"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Linpeng Zhang",
+       "key": "Ruofan Liu"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -20256,7 +21151,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "colombia",
@@ -22269,7 +23165,70 @@
      "card": null
     }
    ],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Jhon Lucumí",
+       "key": "Luis Díaz"
+      },
+      {
+       "name": "Breakthrough Pass D",
+       "center": "James Rodríguez",
+       "key": "Kevin Viveros"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Eduard Atuesta",
+       "key": "Camilo Durán"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Yeimar Gomez Andrade",
+       "key": "Santiago Moreno"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Diego Chará",
+       "key": "Luis Muriel"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "comoros",
@@ -22739,7 +23698,17 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "congo",
@@ -23035,6 +24004,22 @@
      "AMF",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Gaius Makouta",
+       "key": "Mons Bassouamina"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -23996,6 +24981,44 @@
      "CB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Noah Sadiki",
+       "key": "Yoane Wissa"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Grady Diangana",
+       "key": "Junior Kadile"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -24019,7 +25042,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "costa-rica",
@@ -24598,6 +25622,41 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17613392545968",
+     "name": "R. Rodríguez",
+     "playstyle": "Possession Game",
+     "proficiency": 88,
+     "links": [
+      {
+       "name": "Over-the-Top Pass A",
+       "center": "Orlando Galo",
+       "key": "Alonso Martínez"
+      },
+      {
+       "name": "Breakthrough Pass A",
+       "center": "Brandon Aguilera",
+       "key": "Alonso Martínez"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "1-2 Cut-in C",
+       "center": "Josimar Alcócer",
+       "key": "Manfred Ugalde"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -24644,7 +25703,7 @@
      "numberSince": "2026-03-22",
      "img": "https://img.a.transfermarkt.technology/portrait/big/580451-1716240952.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/580451",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/52897354230359_l.png"
+     "card": "https://efimg.com/efootballhub22/images/player_cards/52902454504023_l.png"
     },
     {
      "squad": "first",
@@ -25553,6 +26612,52 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610439655559",
+     "name": "Niko Kovač",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Aggressive Centring B",
+       "center": "Ivan Perisic",
+       "key": "Ante Budimir"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17605339484373",
+     "name": "Xabi Alonso",
+     "playstyle": "Quick Counter",
+     "proficiency": 89,
+     "links": [
+      {
+       "name": "Breakthrough Pass A",
+       "center": "Petar Sučić",
+       "key": "Matija Frigan"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -25596,6 +26701,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -25922,6 +27037,30 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Armando Obispo",
+       "key": "Jearl Margaritha"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -26392,7 +27531,23 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Konstantinos Laifis",
+       "key": "Marinos Tzionis"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "czechia",
@@ -27188,6 +28343,30 @@
      "LB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Tomas Holes",
+       "key": "Vaclav Cerny"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -28444,6 +29623,55 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Odilon Kossounou",
+       "key": "Yan Diomande"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Yan Diomande",
+       "key": "Didier Drogba"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Ousmane Diomande",
+       "key": "Amad Diallo"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Malick Yalcouyé",
+       "key": "Jean-Philippe Krasso"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -29780,6 +31008,44 @@
      "AMF",
      "LB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Oliver Provstgaard",
+       "key": "Jacob Bruun Larsen"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Mikkel Damsgaard",
+       "key": "Mathias Kvistgaarden"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -29803,7 +31069,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "dominica",
@@ -29826,7 +31093,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "dominican-republic",
@@ -29965,6 +31233,16 @@
      "CB",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -30008,6 +31286,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -30988,6 +32276,49 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Joel Ordóñez",
+       "key": "Keny Arroyo"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Piero Hincapié",
+       "key": "Bruno Caicedo"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Bruno Caicedo",
+       "key": "Leonardo Campana"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -31873,6 +33204,49 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17612855678093",
+     "name": "Mori Naoki",
+     "playstyle": "Long Ball Counter",
+     "proficiency": 88,
+     "links": [
+      {
+       "name": "1-2 Cut-in A",
+       "center": "Omar Marmoush",
+       "key": "Mostafa Mohamed"
+      },
+      {
+       "name": "Aggressive Centring B",
+       "center": "Mohamed Hamdi",
+       "key": "Mostafa Mohamed"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Mohamed Ismail",
+       "key": "Trezeguet"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -31954,6 +33328,16 @@
      "CB",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -33895,7 +35279,65 @@
      "card": null
     }
    ],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Declan Rice",
+       "key": "Michael Owen"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Jarrad Branthwaite",
+       "key": "Anthony Gordon"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Phil Foden",
+       "key": "Lewis Hall"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Eric Dier",
+       "key": "Jack Grealish"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "equatorial-guinea",
@@ -34365,7 +35807,23 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Saúl Coco",
+       "key": "Josete Miranda"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "eritrea",
@@ -34388,7 +35846,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "estonia",
@@ -34526,6 +35985,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -34549,7 +36018,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "ethiopia",
@@ -34572,7 +36042,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "faroe-islands",
@@ -34653,6 +36124,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -34676,7 +36157,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "finland",
@@ -35392,6 +36874,41 @@
      "CB",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17608829042904",
+     "name": "Pep Guardiola",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Onni Valakari",
+       "key": "Robert Taylor"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Robert Taylor",
+       "key": "Joel Pohjanpalo"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Oiva Jukkola",
+       "key": "Benjamin Källman"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -37182,7 +38699,69 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Michel Platini",
+       "key": "Franck Ribéry"
+      },
+      {
+       "name": "1-2 Cut-in C",
+       "center": "Franck Ribéry",
+       "key": "Thierry Henry"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Raphaël Varane",
+       "key": "Ousmane Dembélé"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Leny Yoro",
+       "key": "Michael Olise"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Michael Olise",
+       "key": "Éric Cantona"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "gabon",
@@ -37879,6 +39458,30 @@
      "LB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Bruno Ecuele Manga",
+       "key": "Denis Bouanga"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -38340,6 +39943,30 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Saba Goglichidze",
+       "key": "Khvicha Kvaratskhelia"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -40090,6 +41717,69 @@
      "LB",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Franz Beckenbauer",
+       "key": "Karim Adeyemi"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Felix Nmecha",
+       "key": "Miroslav Klose"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Robin Koch",
+       "key": "Kevin Schade"
+      },
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Serge Gnabry",
+       "key": "Jonathan Burkardt"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Shadow Link C",
+       "center": "Nick Woltemade",
+       "key": "Deniz Undav"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -41025,6 +42715,36 @@
      "AMF",
      "LB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Alidu Seidu",
+       "key": "Mohammed Kudus"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Derrick Luckassen",
+       "key": "Iñaki Williams"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -41048,7 +42768,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "greece",
@@ -41776,6 +43497,43 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17608829042904",
+     "name": "Pep Guardiola",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Konstantinos Karetsas",
+       "key": "Christos Tzolis"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Christos Tzolis",
+       "key": "Vangelis Pavlidis"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -41838,6 +43596,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -41861,7 +43629,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "guatemala",
@@ -42402,6 +44171,30 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Antonio López",
+       "key": "Rubio Rubín"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -42882,6 +44675,36 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Ilaix Moriba",
+       "key": "Serhou Guirassy"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Cheick Condé",
+       "key": "Mohamed Bayo"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -43235,6 +45058,22 @@
     "first": [
      "LB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Opa Sangante",
+       "key": "Álvaro Djaló"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -43297,6 +45136,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -43565,6 +45414,22 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Jean-Ricner Bellegarde",
+       "key": "Wilson Isidor"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -44164,6 +46029,30 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Marcelo Santos",
+       "key": "Luis Palma"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -44494,7 +46383,23 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Dudu",
+       "key": "Juninho"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "hungary",
@@ -45298,6 +47203,44 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Dániel Sallói",
+       "key": "Ferenc Puskás"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610439655559",
+     "name": "Niko Kovač",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Aggressive Centring B",
+       "center": "Loïc Nego",
+       "key": "Donát Bárány"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -45837,6 +47780,30 @@
      "CB",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Daníel Leó Grétarsson",
+       "key": "Mikael Anderson"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -46307,7 +48274,28 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Anwar Ali",
+       "key": "Lallianzuala Chhangte"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Lallianzuala Chhangte",
+       "key": "Rahim Ali"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "indonesia",
@@ -46777,7 +48765,23 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Ragnar Oratmangoen",
+       "key": "Dean James"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "ir-iran",
@@ -47679,6 +49683,44 @@
      "CB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Morteza Pouraliganji",
+       "key": "Mehdi Torabi"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Mehdi Hashemnejad",
+       "key": "Shahab Zahedi"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -48200,6 +50242,36 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Ahmed Qasem",
+       "key": "Mohanad Jeahze"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Haydeer Abdulkareem",
+       "key": "Marko Farji"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -48897,6 +50969,30 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Raz Shlomo",
+       "key": "Manor Solomon"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -50820,7 +52916,80 @@
      "card": "https://efimg.com/efootballhub22/images/player_cards/172021_l.png"
     }
    ],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17613392545968",
+     "name": "R. Rodríguez",
+     "playstyle": "Possession Game",
+     "proficiency": 88,
+     "links": [
+      {
+       "name": "Over-the-Top Pass A",
+       "center": "Andrea Pirlo",
+       "key": "Alessandro Del Piero"
+      },
+      {
+       "name": "Breakthrough Pass A",
+       "center": "Francesco Totti",
+       "key": "Alessandro Del Piero"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Riccardo Ferri",
+       "key": "Federico Bernardeschi"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Nicolò Zaniolo",
+       "key": "Mattia Zaccagni"
+      },
+      {
+       "name": "1-2 Cut-in C",
+       "center": "Mattia Zaccagni",
+       "key": "Roberto Baggio"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Riccardo Calafiori",
+       "key": "Stephan El Shaarawy"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Stephan El Shaarawy",
+       "key": "Pio Esposito"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "jamaica",
@@ -51302,6 +53471,36 @@
      "DMF",
      "LB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Ethan Pinnock",
+       "key": "Demarai Gray"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Mason Holgate",
+       "key": "Ephron Mason-Clark"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -53243,7 +55442,64 @@
      "card": "https://efimg.com/efootballhub22/images/player_cards/121871_l.png"
     }
    ],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Hiroki Ito",
+       "key": "Kensuke Nagai"
+      },
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Takashi Inui",
+       "key": "Ayase Ueda"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Daichi Kamada",
+       "key": "Yu Kobayashi"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Yuki Soma",
+       "key": "Kashif Bangnagande"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "jordan",
@@ -53921,6 +56177,30 @@
      "LB",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Yazan Al-Arab",
+       "key": "Mohammad Abu Zrayq"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -53964,6 +56244,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -54434,7 +56724,28 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Zak Vyner",
+       "key": "Eric Omondi"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Eric Omondi",
+       "key": "Michael Olunga"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "korea-republic",
@@ -55824,7 +58135,56 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Kang-in Lee",
+       "key": "Heung-min Son"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Gi-hyuk Lee",
+       "key": "Heung-min Son"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Heung-min Son",
+       "key": "Hyeon-gyu Oh"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Kyung-won Kwon",
+       "key": "Dong-jun Lee"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "kosovo",
@@ -56304,6 +58664,36 @@
      "LB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Amir Rrahmani",
+       "key": "Ermal Krasniqi"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Ibrahim Dresevic",
+       "key": "Edon Zhegrova"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -56637,6 +59027,27 @@
     "first": [
      "RWF"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Hassan Al-Enezi",
+       "key": "Mohammad Daham"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Mohammad Daham",
+       "key": "Yousef Nasser"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -56660,7 +59071,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "laos",
@@ -56683,7 +59095,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "latvia",
@@ -56802,6 +59215,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -56865,6 +59288,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -56888,7 +59321,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "liberia",
@@ -56969,6 +59403,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -56992,7 +59436,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "liechtenstein",
@@ -57074,6 +59519,16 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -57174,6 +59629,16 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -57371,6 +59836,16 @@
      "LB",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -57394,7 +59869,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "madagascar",
@@ -57571,6 +60047,22 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Ylan El Hadary",
+       "key": "Warren Caddy"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -57594,7 +60086,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "malaysia",
@@ -58064,7 +60557,17 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "maldives",
@@ -58087,7 +60590,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "mali",
@@ -59249,6 +61753,49 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17608560707469",
+     "name": "José Mourinho",
+     "playstyle": "Long Ball Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Shadow Link A",
+       "center": "Lassine Sinayoko",
+       "key": "Kamory Doumbia"
+      },
+      {
+       "name": "1-2 Cut-in C",
+       "center": "Gaoussou Diarra",
+       "key": "Lassine Sinayoko"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Adama Camara",
+       "key": "Mamadou Camara"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -59719,7 +62266,23 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Zach Muscat",
+       "key": "Trent Buhagiar"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "mauritania",
@@ -59916,6 +62479,22 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Jordan Lefort",
+       "key": "Djeidi Gassama"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -59939,7 +62518,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "mexico",
@@ -60833,6 +63413,68 @@
      "CB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Rafa Márquez",
+       "key": "Hirving Lozano"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Hirving Lozano",
+       "key": "Raúl Jiménez"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Luis Gabriel Rey",
+       "key": "Hugo Camberos"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Hugo Camberos",
+       "key": "Santiago Gimenez"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610439655559",
+     "name": "Niko Kovač",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Aggressive Centring B",
+       "center": "Dagoberto Espinoza",
+       "key": "Rogelio Funes Mori"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -60972,6 +63614,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -61015,6 +63667,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -61751,6 +64413,36 @@
      "AMF",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Vladimir Jovovic",
+       "key": "Adam Marusic"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Driton Camaj",
+       "key": "Andrej Kostić"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -61774,7 +64466,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "morocco",
@@ -63679,7 +66372,70 @@
      "card": null
     }
    ],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17613392545968",
+     "name": "R. Rodríguez",
+     "playstyle": "Possession Game",
+     "proficiency": 88,
+     "links": [
+      {
+       "name": "Over-the-Top Pass A",
+       "center": "Ayyoub Bouaddi",
+       "key": "Ismael Saibari"
+      },
+      {
+       "name": "Breakthrough Pass A",
+       "center": "Brahim Díaz",
+       "key": "Ismael Saibari"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Brahim Díaz",
+       "key": "Oussama Lamlioui"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Adam Masina",
+       "key": "Abde Ezzalzouli"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Brahim Díaz",
+       "key": "Hamza El Moussaoui"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "mozambique",
@@ -64259,6 +67015,24 @@
      "CB",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -64321,6 +67095,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -64383,6 +67167,16 @@
      "CB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -64406,7 +67200,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "netherlands",
@@ -66293,7 +69088,70 @@
      "card": "https://efimg.com/efootballhub22/images/player_cards/40870_l.png"
     }
    ],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Jaap Stam",
+       "key": "Cody Gakpo"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Cody Gakpo",
+       "key": "Ruud Gullit"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Shadow Link C",
+       "center": "Johan Cruyff",
+       "key": "Ruud Gullit"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Steven Berghuis",
+       "key": "Quilindschy Hartman"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Youri Baas",
+       "key": "Noa Lang"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "new-caledonia",
@@ -66316,7 +69174,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "new-zealand",
@@ -66953,6 +69812,35 @@
      "CMF",
      "DMF"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17611781833056",
+     "name": "Michael Skibbe",
+     "playstyle": "Long Ball Counter",
+     "proficiency": 88,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Jesse Randall",
+       "key": "Liberato Cacace"
+      },
+      {
+       "name": "Over-the-Top Pass B",
+       "center": "Ryan Thomas",
+       "key": "Logan Rogerson"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -66976,7 +69864,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "niger",
@@ -67076,6 +69965,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -68253,6 +71152,49 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Jay-Jay Okocha",
+       "key": "Tijani Babangida"
+      },
+      {
+       "name": "1-2 Cut-in C",
+       "center": "Tijani Babangida",
+       "key": "Nwankwo Kanu"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Alex Iwobi",
+       "key": "Ademola Lookman"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -68832,6 +71774,35 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Darko Velkovski",
+       "key": "Darko Churlinov"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Darko Churlinov",
+       "key": "Danny Musovski"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -69354,6 +72325,35 @@
      "LB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Isaac Price",
+       "key": "George Best"
+      },
+      {
+       "name": "1-2 Cut-in C",
+       "center": "George Best",
+       "key": "Braiden Graham"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -70408,6 +73408,63 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Kristoffer Ajer",
+       "key": "Andreas Schjelderup"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Andreas Schjelderup",
+       "key": "Erling Haaland"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Jens Petter Hauge",
+       "key": "Jørgen Strand Larsen"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Ulrik Yttergård Jenssen",
+       "key": "Dennis Johnsen"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -71144,6 +74201,35 @@
      "RWF",
      "AMF"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Mohammed Al-Musalami",
+       "key": "Ahmed Al-Riyami"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Ahmed Al-Riyami",
+       "key": "Abdul Aziz Al-Muqbali"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -71167,7 +74253,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "palestine",
@@ -71281,6 +74368,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -71990,6 +75087,38 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Ismael Díaz",
+       "key": "Cecilio Waterman"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -72013,7 +75142,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "paraguay",
@@ -72975,6 +76105,49 @@
      "LB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Kaku",
+       "key": "Miguel Almirón"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Saúl Salcedo",
+       "key": "Ángel Romero"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Ángel Romero",
+       "key": "Ronaldo Martínez"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -73535,6 +76708,35 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17608829042904",
+     "name": "Pep Guardiola",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Piero Quispe",
+       "key": "Bryan Reyna"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Bryan Reyna",
+       "key": "Álex Valera"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -73830,6 +77032,22 @@
      "LWF",
      "LB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Manuel Ott",
+       "key": "Jarvey Gayoso"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -74734,6 +77952,44 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Przemyslaw Frankowski",
+       "key": "Robert Lewandowski"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17601581388990",
+     "name": "Frank Rijkaard",
+     "playstyle": "Quick Counter",
+     "proficiency": 89,
+     "links": [
+      {
+       "name": "Over-the-Top Pass B",
+       "center": "Jakub Moder",
+       "key": "Przemysław Płacheta"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -76349,6 +79605,69 @@
      "DMF",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17613392545968",
+     "name": "R. Rodríguez",
+     "playstyle": "Possession Game",
+     "proficiency": 88,
+     "links": [
+      {
+       "name": "Over-the-Top Pass A",
+       "center": "Vitinha",
+       "key": "Gonçalo Ramos"
+      },
+      {
+       "name": "Breakthrough Pass A",
+       "center": "Bruno Fernandes",
+       "key": "Gonçalo Ramos"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Rúben Dias",
+       "key": "João Félix"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Toti",
+       "key": "Pedro Neto"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Diogo Leite",
+       "key": "Pedro Neto"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -76412,6 +79731,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -77031,6 +80360,35 @@
      "CB",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Tarek Salman",
+       "key": "Akram Afif"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Akram Afif",
+       "key": "Ahmed Alaaeldin"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -77960,7 +81318,37 @@
      "card": "https://efimg.com/efootballhub22/images/player_cards/152870_l.png"
     }
    ],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Finn Azaz",
+       "key": "Chiedozie Ogbene"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Andrew Omobamidele",
+       "key": "Rocco Vata"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "romania",
@@ -78716,6 +82104,41 @@
      "CMF",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17613392545968",
+     "name": "R. Rodríguez",
+     "playstyle": "Possession Game",
+     "proficiency": 88,
+     "links": [
+      {
+       "name": "Over-the-Top Pass A",
+       "center": "Răzvan Marin",
+       "key": "Louis Munteanu"
+      },
+      {
+       "name": "Breakthrough Pass A",
+       "center": "Nicolae Stanciu",
+       "key": "Louis Munteanu"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Mihai Popescu",
+       "key": "Ianis Stoica"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -78862,6 +82285,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -78905,6 +82338,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -78928,7 +82371,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "san-marino",
@@ -78951,7 +82395,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "saudi-arabia",
@@ -79900,7 +83345,37 @@
      "card": "https://efimg.com/efootballhub22/images/player_cards/16899797_l.png"
     }
    ],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Abdulelah Al-Amri",
+       "key": "Salem Al-Dawsari"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Jehad Thakri",
+       "key": "Ahmed Al-Ghamdi"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "scotland",
@@ -81234,6 +84709,50 @@
     "third": [
      "RWF"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Scott McKenna",
+       "key": "Ben Gannon-Doak"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Dominic Hyam",
+       "key": "Findlay Curtis"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610439655559",
+     "name": "Niko Kovač",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Aggressive Centring B",
+       "center": "Stephen Kingsley",
+       "key": "Ross Stewart"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -82815,6 +86334,64 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17601581388990",
+     "name": "Frank Rijkaard",
+     "playstyle": "Quick Counter",
+     "proficiency": 89,
+     "links": [
+      {
+       "name": "Over-the-Top Pass B",
+       "center": "Lamine Camara",
+       "key": "Sadio Mané"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Pape Gueye",
+       "key": "Boulaye Dia"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Habib Diarra",
+       "key": "Cherif Ndiaye"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Seyni Ndiaye",
+       "key": "Pathé Mboup"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -83763,6 +87340,38 @@
      "CB",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610439655559",
+     "name": "Niko Kovač",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Aggressive Centring B",
+       "center": "Aleksa Terzić",
+       "key": "Dušan Vlahović"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -83786,7 +87395,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "sierra-leone",
@@ -83868,6 +87478,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -84318,7 +87938,23 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Hariss Harun",
+       "key": "Faris Ramli"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "slovakia",
@@ -84699,6 +88335,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -85446,6 +89092,44 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Tomi Horvat",
+       "key": "Benjamin Verbic"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610439655559",
+     "name": "Niko Kovač",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Aggressive Centring B",
+       "center": "Žan Kolmanič",
+       "key": "Zan Vipotnik"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -85469,7 +89153,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "somalia",
@@ -85492,7 +89177,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "south-africa",
@@ -86335,6 +90021,44 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Mbekezeli Mbokazi",
+       "key": "Relebohile Mofokeng"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Luke Le Roux",
+       "key": "Iqraam Rayners"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -86378,6 +90102,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -88355,7 +92089,70 @@
      "card": "https://efimg.com/efootballhub22/images/player_cards/52877221530057_l.png"
     }
    ],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Gerard Piqué",
+       "key": "David Villa"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610439655559",
+     "name": "Niko Kovač",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Aggressive Centring B",
+       "center": "Jordi Alba",
+       "key": "Diego Costa"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17609097478250",
+     "name": "Antonio Conte",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Marc Pubill",
+       "key": "Ferran Torres"
+      },
+      {
+       "name": "1-2 Cut-in B",
+       "center": "Ferran Torres",
+       "key": "Fernando Morientes"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Andrés Iniesta",
+       "key": "Fran García"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "sri-lanka",
@@ -88378,7 +92175,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "st-kitts-and-nevis",
@@ -88440,6 +92238,16 @@
      "CB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -88521,6 +92329,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -88564,6 +92382,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -89034,7 +92862,23 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Abdelrazig Omer",
+       "key": "Aamir Abdallah"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "suriname",
@@ -89349,6 +93193,27 @@
      "DMF",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17608560707469",
+     "name": "José Mourinho",
+     "playstyle": "Long Ball Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Shadow Link A",
+       "center": "Joël Piroe",
+       "key": "Tjaronn Chery"
+      },
+      {
+       "name": "1-2 Cut-in C",
+       "center": "Gyrano Kerk",
+       "key": "Joël Piroe"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -90546,6 +94411,44 @@
      "CB",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Williot Swedberg",
+       "key": "Daniel Svensson"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Carl Starfelt",
+       "key": "Roony Bardghji"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -91970,6 +95873,58 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17606413224402",
+     "name": "Thomas Tuchel",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass A",
+       "center": "Ardon Jashari",
+       "key": "Noah Okafor"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Renato Steffen",
+       "key": "Miro Muheim"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Christian Witzig",
+       "key": "Zachary Athekame"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -92218,6 +96173,24 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -92261,6 +96234,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -92284,7 +96267,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "tajikistan",
@@ -92320,7 +96304,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "tanzania",
@@ -92809,7 +96794,28 @@
      "card": "https://efimg.com/efootballhub22/images/player_cards/84005774_l.png"
     }
    ],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17613392545968",
+     "name": "R. Rodríguez",
+     "playstyle": "Possession Game",
+     "proficiency": 88,
+     "links": [
+      {
+       "name": "Over-the-Top Pass A",
+       "center": "Yusuph Kagoma",
+       "key": "Simon Msuva"
+      },
+      {
+       "name": "Breakthrough Pass A",
+       "center": "Feisal Salum",
+       "key": "Simon Msuva"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "thailand",
@@ -93739,7 +97745,42 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17613392545968",
+     "name": "R. Rodríguez",
+     "playstyle": "Possession Game",
+     "proficiency": 88,
+     "links": [
+      {
+       "name": "Over-the-Top Pass A",
+       "center": "Weerathep Pomphun",
+       "key": "Kiatisuk Senamuang"
+      },
+      {
+       "name": "Breakthrough Pass A",
+       "center": "Chanathip Songkrasin",
+       "key": "Kiatisuk Senamuang"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Shinnaphat Leeaoh",
+       "key": "Bordin Phala"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "gambia",
@@ -94056,6 +98097,22 @@
      "LB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Abubacarr Sedi Kinteh",
+       "key": "Yankuba Minteh"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -94099,6 +98156,16 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -94356,6 +98423,16 @@
      "LB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -94379,7 +98456,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "trinidad-and-tobago",
@@ -94536,6 +98614,16 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -95311,6 +99399,41 @@
      "RWF",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17611781833056",
+     "name": "Michael Skibbe",
+     "playstyle": "Long Ball Counter",
+     "proficiency": 88,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Naïm Sliti",
+       "key": "Yan Valery"
+      },
+      {
+       "name": "Over-the-Top Pass B",
+       "center": "Ferjani Sassi",
+       "key": "Khalil Ayari"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Ismaël Gharbi",
+       "key": "Seifeddine Jaziri"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -95781,7 +99904,23 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17606413224402",
+     "name": "Thomas Tuchel",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass A",
+       "center": "Resul Khozhaev",
+       "key": "Altymurad Annadurdyev"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "turks-and-caicos-islands",
@@ -95804,7 +99943,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "turkiye",
@@ -97194,7 +101334,51 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Kenan Yıldız",
+       "key": "Ferdi Kadıoğlu"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Çağlar Söyüncü",
+       "key": "Barış Alper Yılmaz"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Kaan Ayhan",
+       "key": "Aral Şimşir"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "uganda",
@@ -97777,6 +101961,30 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Allan Okello",
+       "key": "Melvyn Lorenzen"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -98526,6 +102734,36 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Ilya Zabarnyi",
+       "key": "Mykhaylo Mudryk"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Maksym Taloverov",
+       "key": "Andriy Yarmolenko"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -99124,6 +103362,36 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Lucas Pimenta",
+       "key": "Ali Saleh"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Gastón Álvarez Suarez",
+       "key": "Jonatas Santos"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -100664,6 +104932,52 @@
      "LB",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass D",
+       "center": "Facundo Torres",
+       "key": "Luis Suárez"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Juan Rodríguez Vega",
+       "key": "Joaquín Lavega"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -100687,7 +105001,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "usa",
@@ -102610,7 +106925,65 @@
      "card": "https://efimg.com/efootballhub22/images/player_cards/128459_l.png"
     }
    ],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Alex Freeman",
+       "key": "Cade Cowell"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Miles Robinson",
+       "key": "Milan Iloski"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Matt Miazga",
+       "key": "Konrad de la Fuente"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "fourth": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Justen Glad",
+       "key": "Christian Pulisic"
+      }
+     ],
+     "unknownStarters": 0
+    }
+   }
   },
   {
    "id": "uzbekistan",
@@ -103405,6 +107778,30 @@
      "CF",
      "RWF"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Rustam Ashurmatov",
+       "key": "Alisher Odilov"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -103428,7 +107825,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "venezuela",
@@ -104276,6 +108674,44 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17606144688129",
+     "name": "R. Martínez",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Diagonal Long Pass B",
+       "center": "Yeferson Soteldo",
+       "key": "Miguel Navarro"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass B",
+       "center": "Cristian Cásseres",
+       "key": "Josef Martínez"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "third": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -104739,6 +109175,30 @@
      "LB",
      "CB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Hoang Viet Anh Bui",
+       "key": "Dinh Bac Nguyen"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -105547,6 +110007,36 @@
      "RB",
      "GK"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Over-the-Top Pass C",
+       "center": "Joe Rodon",
+       "key": "Gareth Bale"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Cameron Congreve",
+       "key": "Isaak Davies"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -105570,7 +110060,8 @@
      "RB",
      "GK"
     ]
-   }
+   },
+   "managers": {}
   },
   {
    "id": "zambia",
@@ -106187,6 +110678,36 @@
      "CB",
      "RB"
     ]
+   },
+   "managers": {
+    "first": {
+     "id": "17610708192989",
+     "name": "Mikel Arteta",
+     "playstyle": "Overload",
+     "proficiency": 90,
+     "links": [
+      {
+       "name": "Breakthrough Pass C",
+       "center": "Wilson Chisala",
+       "key": "Lameck Banda"
+      }
+     ],
+     "unknownStarters": 0
+    },
+    "second": {
+     "id": "17605339484373",
+     "name": "Xabi Alonso",
+     "playstyle": "Quick Counter",
+     "proficiency": 89,
+     "links": [
+      {
+       "name": "Breakthrough Pass A",
+       "center": "Given Kalusa",
+       "key": "Kingstone Mutandwa"
+      }
+     ],
+     "unknownStarters": 0
+    }
    }
   },
   {
@@ -106657,7 +111178,17 @@
     }
    ],
    "dropouts": [],
-   "vacant": {}
+   "vacant": {},
+   "managers": {
+    "first": {
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
+     "links": [],
+     "unknownStarters": 0
+    }
+   }
   }
  ]
 }

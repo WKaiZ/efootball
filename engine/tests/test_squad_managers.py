@@ -1,0 +1,101 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+import squad_managers
+
+
+def manager(name, links, **proficiency):
+    return {"name": name, "links": links,
+            "proficiency": {style: proficiency.get(style, 50)
+                            for style, _ in squad_managers.PLAYSTYLES}}
+
+
+PASS = {"name": "Breakthrough Pass D", "center": ["Creative Playmaker", ["RWF"]],
+        "key": ["Goal Poacher", ["CF"]]}
+PRESS = {"name": "2-Man Press", "center": ["The Destroyer", ["CMF"]],
+         "key": ["Destroyer", ["CMF"]]}
+
+
+class SquadManagerTests(unittest.TestCase):
+    def test_links_win_before_proficiency_and_need_distinct_starters(self):
+        starters = [
+            ("Winger", "RWF", {"creativeplaymaker"}),
+            ("Striker", "CF", {"goalpoacher"}),
+            ("First midfielder", "CMF", {"destroyer"}),
+            ("Second midfielder", "CMF", {"destroyer"}),
+        ]
+        choices = [("1", manager("Single", [PASS], quickCounter=90)),
+                   ("2", manager("Double", [PASS, PRESS], overload=89))]
+        result = squad_managers.recommend(starters, choices)
+        self.assertEqual(result["name"], "Double")
+        self.assertEqual(len(result["links"]), 2)
+        self.assertEqual(squad_managers.recommend(starters[:-1], choices)["name"], "Single")
+
+    def test_equal_proficiency_favors_quick_counter(self):
+        starters = [("Winger", "RWF", {"creativeplaymaker"}), ("Striker", "CF", {"goalpoacher"})]
+        choices = [("1", manager("Quick Counter", [PASS], quickCounter=90, overload=90)),
+                   ("2", manager("Overload", [PASS], overload=90))]
+        result = squad_managers.recommend(starters, choices)
+        self.assertEqual((result["name"], result["playstyle"]), ("Quick Counter", "Quick Counter"))
+
+    def test_possession_ranks_between_overload_and_long_ball_counter(self):
+        starters = [("Winger", "RWF", {"creativeplaymaker"}), ("Striker", "CF", {"goalpoacher"})]
+        possession = ("1", manager("Possession", [PASS], quickCounter=89, possessionGame=90))
+        counter = ("2", manager("Long Ball Counter", [PASS], longBallCounter=90))
+        overload = ("3", manager("Overload", [PASS], overload=90))
+        result = squad_managers.recommend(starters, [possession, counter])
+        self.assertEqual((result["playstyle"], result["proficiency"]), ("Possession Game", 90))
+        self.assertEqual(squad_managers.recommend(starters, [possession, overload])["playstyle"], "Overload")
+
+    def test_starter_uses_lineup_slot_and_card_styles(self):
+        winger = {"name": "Winger", "squad": "first", "section": "starters", "slot": "RWF",
+                  "pos": "AMF", "card": "/player_cards/1_l.png"}
+        striker = {"name": "Striker", "squad": "first", "section": "substitutes", "slot": "CF",
+                   "pos": "CF", "card": "/player_cards/2_l.png"}
+        countries = [{"players": [winger, striker]}]
+        catalog = {"1": manager("Manager", [PASS], quickCounter=90)}
+        details = {"1": {"styles": ["Creative Playmaker"]}, "2": {"styles": ["Goal Poacher"]}}
+        squad_managers.attach_recommendations(countries, details, catalog)
+        self.assertEqual(countries[0]["managers"]["first"]["links"], [])
+        striker["section"] = "starters"
+        squad_managers.attach_recommendations(countries, details, catalog)
+        self.assertEqual(countries[0]["managers"]["first"]["links"][0]["center"], "Winger")
+        squad_managers.attach_recommendations(countries, {}, catalog)
+        self.assertEqual(countries[0]["managers"]["first"]["unknownStarters"], 2)
+
+
+    def test_catalog_reads_two_rules_and_preserves_cached_cards(self):
+        coach = {
+            "id": 5, "name": "New manager",
+            "skills": {key: 90 for key, _ in squad_managers.PLAYSTYLES},
+            "linkup": {"name": PASS["name"], "centerPiecePositions": [10], "keyManPositions": [12]},
+            "linkup2": {"name": PRESS["name"], "centerPiecePositions": [5], "keyManPositions": [5]},
+        }
+        labels = [
+            PASS["name"], "Center Piece", "Creative Playmaker", "RWF", "Key Man", "Goal Poacher", "CF",
+            PRESS["name"], "Center Piece", "The Destroyer", "CMF", "Key Man", "Destroyer", "CMF",
+        ]
+        payload = json.dumps({"coach": coach}, separators=(",", ":"))
+        page = (
+            f'<script>self.__next_f.push([1,{json.dumps(payload)}])</script>'
+            '<h2>Link-up</h2>' + "".join(f"<p>{label}</p>" for label in labels) + "<svg>"
+        )
+
+        def fetch(url):
+            if url.endswith("sitemap.xml"):
+                return "<loc>https://efhub.com/managers/5</loc>"
+            self.assertTrue(url.endswith("/5"))
+            return page
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_path = Path(tmp) / "manager_cards.json"
+            cache_path.write_text('{"4": null}', encoding="utf-8")
+            catalog = squad_managers.refresh(1, cache_path, fetch, log=lambda _: None)
+            self.assertIsNone(catalog["4"])
+            self.assertEqual(catalog["5"]["links"], [PASS, PRESS])
+            self.assertEqual(json.loads(cache_path.read_text(encoding="utf-8")), catalog)

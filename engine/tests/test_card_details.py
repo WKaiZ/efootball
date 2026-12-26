@@ -77,6 +77,12 @@ class CardDetailsTest(CardTestCase):
         self.refresh([CARD], [page()])
         self.assertEqual(self.refresh([CARD, CARD], [])[1], 0)
 
+    def test_style_only_entry_still_needs_full_details(self):
+        rows = [(CARD, 90.0, "Epic")]
+        cache = {CARD: {"styles": ["Goal Poacher"]}}
+        self.assertEqual(carddetails.due(rows, cache, TODAY), [(CARD, "Epic")])
+        self.assertEqual(carddetails.published(rows, cache)["cards"], {})
+
     def test_a_card_without_a_level_cap_is_read_again_after_a_week(self):
         cache = {CARD: {"cap": 1, "t": "2026-12-14"}}
         self.assertEqual(carddetails.due([(CARD, 90.0, "Epic")], cache, TODAY), [])

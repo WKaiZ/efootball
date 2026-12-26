@@ -211,6 +211,10 @@ def save(cache, path=CACHE_PATH):
     os.replace(tmp, path)
 
 
+def has_full_details(entry):
+    return bool(entry and "stats" in entry)
+
+
 def due(rows, cache, today):
     def outdated(entry, rating, kind):
         if (today - date.fromisoformat(entry["t"])).days < RECHECK_DAYS:
@@ -219,7 +223,7 @@ def due(rows, cache, today):
 
     found = {}
     for card, rating, kind in sorted(rows, key=lambda row: (ORDER.index(row[2]), -row[1])):
-        if card not in cache or outdated(cache[card], rating, kind):
+        if "cap" not in cache.get(card, {}) or outdated(cache[card], rating, kind):
             found.setdefault(card, kind)
     return list(found.items())
 
@@ -266,7 +270,7 @@ def same_card(entry):
 def builds(cache, path=BUILDS_PATH):
     found = defaultdict(list)
     for row in _rows(path):
-        if row["card_id"] in cache:
+        if has_full_details(cache.get(row["card_id"])):
             known = found[same_card(cache[row["card_id"]])]
             if _levels(row) not in known:
                 known.append(_levels(row))
@@ -297,9 +301,14 @@ def published(rows, cache):
     known, cards = builds(cache), {}
     for card, rating, kind in sorted(set(rows), key=lambda row: (int(row[0]), row[1])):
         entry = cache.get(card)
-        if entry:
+        if has_full_details(entry):
             levels = levels_for(entry, rating, known.get(same_card(entry), []), kind)
+            default_build = levels is None and entry.get("bulk") and kind != "Standard" and entry["cap"] > 1
+            if default_build:
+                levels = max_levels(entry)
             cards[key(card, rating)] = {**{name: entry[name] for name in SHOWN}, **_result(entry, levels)}
+            if default_build and any(levels):
+                cards[key(card, rating)]["defaultBuild"] = True
     return {"stats": [[label, group] for _, label, group in STATS], "training": [label for _, label, _ in TRAINING],
             "body": [label for _, label in BODY], "physics": [[label, *span] for _, label, *span in PHYSICS],
             "cards": cards}

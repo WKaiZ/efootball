@@ -12,7 +12,7 @@ players/_reserve.csv         cards of players no nation has called up yet (by ha
 squads/<country>.txt         a nation's drafted squads (generated)
 docs/                        static site: index.html, squads.json, players.json, history.json, cards.json (card details), icons/ (efHUB and Transfermarkt logos for the player page links)
 .github/README.md            the README GitHub shows on the repo page
-.github/workflows/           site.yml (build on push to main), matchday.yml (hourly: ESPN schedule, refetch nations whose match ended or group changed), ranking.yml (daily: FIFA ranking), tm-probe.yml (diagnostic)
+.github/workflows/           site.yml (build and manager refresh on push to main), matchday.yml (hourly: ESPN schedule, refetch nations whose match ended or group changed), ranking.yml (daily: FIFA ranking), tm-probe.yml (diagnostic)
 run_workflow.sh              local workflow wrapper
 engine/                      everything below:
   scripts/                     command-line entry points and site build
@@ -121,6 +121,12 @@ FIRST SQUAD ══════════════════════�
 
 When the root commit includes the `eFootball-History-Baseline: 1` trailer, the build reads the original `docs/history.json` from that commit. It preserves those card snapshots and adds changes from the current Git history. Keep the root commit available in build checkouts. The build uses `data/squad_history_baseline.json.gz` for dated squad and player-file versions captured before the reset. It combines those exact source versions with newer Git changes to calculate tenure and former-player details.
 
+### Squad managers
+
+Each squad page shows a manager recommendation based on the published starters and their assigned slots. The selector ranks manager cards by compatible Link-Up Plays, then by their highest proficiency among the preferred team playstyles. Equal proficiencies favor Quick Counter, Overload, Possession Game, Long Ball Counter, Long Ball, then Out Wide. Both roles of a Link-Up need different starters with the required card playstyle and slot. The page reports starter playstyles still pending, so recommendations can improve as more card data comes in.
+
+After builds triggered by pushes to `main` or manual runs, the site workflow checks eFHUB's manager sitemap, reads missing starter card details, and refreshes the recommendations. It caches previously checked manager cards in `data/manager_cards.json` and starter playstyles in `data/card_details.json`. Manager cards and starter card details are read in batches. The initial bulk backfill used exact card IDs from [The Winning XI’s December 24, 2026 snapshot](https://thewinningxi.com/en/scout/). Reimport a downloaded card bundle with `python engine/scripts/import_starter_details.py <bundle>`. If the saved rating has no matching build, imported special cards with progression points show a labeled default build. Run `python engine/scripts/squad_managers.py --refresh 85 --starter-details 85` to refresh the published squad recommendations locally.
+
 ### Player search
 
 The Players page filters by main position (`pos` in the address), proficient positions (`alt`, without the main one) and semi-proficient positions (`semi`). A card must have every position picked under `alt` and `semi`. Several main positions or card types find cards with any of them, and different filters must all fit. Only one club and one nation can be picked at a time. Cards of the [reserve list](#reserve-list) are found too, under the nation on the card.
@@ -166,7 +172,7 @@ A card's page has a section with its build and exact stats once its details have
 - The numbers on the pitch map are the rating at each position with the build, without boosters, so the main position agrees with the rating in the header.
 - Cards with two playing styles have one for attack and one for defence, in that order in efHUB's data.
 
-Every run of `site.yml` builds the site and then runs `scripts/update_card_details.py 23` to read the next 23 cards on efHUB and correct Highlight ratings. Card progress is printed as it runs. The order is Epic, BigTime, Showtime, Highlight, Standard, and the highest rating first within each. The cards are kept in `data/card_details.json`. After `EFOOTBALL_SITE_DETAIL_TTL_DAYS`, an Epic, BigTime or Showtime card without a level cap and a Standard card whose rating no longer agrees with its stats are read again. The condition letter is left out because it changes every week.
+A site build in `site.yml` runs `scripts/update_card_details.py 23` to read the next 23 cards on efHUB and correct Highlight ratings. Card progress is printed as it runs. The order is Epic, BigTime, Showtime, Highlight, Standard, and the highest rating first within each. The cards are kept in `data/card_details.json`. After `EFOOTBALL_SITE_DETAIL_TTL_DAYS`, an Epic, BigTime or Showtime card without a level cap and a Standard card whose rating no longer agrees with its stats are read again. The condition letter is left out because it changes every week.
 
 Builds are added to `data/builds.csv` by hand, under the card's number: the levels, `points_available` and `rating` are enough.
 

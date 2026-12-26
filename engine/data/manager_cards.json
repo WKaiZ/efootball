@@ -1,0 +1,1568 @@
+{
+ "17592186144611": null,
+ "17592186146302": null,
+ "17592186147465": null,
+ "17592454480088": null,
+ "17592991451474": null,
+ "17592991452893": null,
+ "17592991452928": null,
+ "17593259786612": null,
+ "17593259887057": null,
+ "17593259887058": null,
+ "17593528325190": null,
+ "17593796657368": null,
+ "17593796759765": null,
+ "17594065092609": null,
+ "17594065092637": null,
+ "17594065092748": null,
+ "17594065193592": null,
+ "17594065194415": null,
+ "17594073481737": null,
+ "17594333629521": null,
+ "17594333631255": null,
+ "17594870501085": null,
+ "17595138936066": null,
+ "17595407371499": null,
+ "17595675705641": null,
+ "17595944242399": null,
+ "17596212679870": null,
+ "17596481012062": null,
+ "17596749549482": null,
+ "17597017982861": null,
+ "17597286420066": null,
+ "17597554855616": null,
+ "17597823189022": null,
+ "17598091725265": null,
+ "17598360161790": null,
+ "17598897033429": null,
+ "17599165366362": null,
+ "17599433801745": null,
+ "17599702337955": null,
+ "17599970775443": null,
+ "17600239209395": null,
+ "17600507543553": null,
+ "17600776082342": null,
+ "17601044514701": {
+  "links": [
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "AMF"
+     ]
+    ],
+    "key": [
+     "Hole Player",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "name": "Diagonal Long Pass A"
+   }
+  ],
+  "name": "José Mourinho",
+  "proficiency": {
+   "longBall": 80,
+   "longBallCounter": 62,
+   "outWide": 68,
+   "overload": 59,
+   "possessionGame": 59,
+   "quickCounter": 89
+  }
+ },
+ "17601312850052": {
+  "links": [
+   {
+    "center": [
+     "Orchestrator",
+     [
+      "DMF"
+     ]
+    ],
+    "key": [
+     "Goal Poacher",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Over-the-Top Pass A"
+   }
+  ],
+  "name": "Fabio Capello",
+  "proficiency": {
+   "longBall": 89,
+   "longBallCounter": 89,
+   "outWide": 64,
+   "overload": 46,
+   "possessionGame": 46,
+   "quickCounter": 57
+  }
+ },
+ "17601581388990": {
+  "links": [
+   {
+    "center": [
+     "Orchestrator",
+     [
+      "CMF"
+     ]
+    ],
+    "key": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "name": "Over-the-Top Pass B"
+   }
+  ],
+  "name": "Frank Rijkaard",
+  "proficiency": {
+   "longBall": 46,
+   "longBallCounter": 48,
+   "outWide": 89,
+   "overload": 46,
+   "possessionGame": 70,
+   "quickCounter": 89
+  }
+ },
+ "17601849721048": {
+  "links": [
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "key": [
+     "Attacking Full-back",
+     [
+      "LB",
+      "RB"
+     ]
+    ],
+    "name": "Diagonal Long Pass B"
+   }
+  ],
+  "name": "Pep Guardiola",
+  "proficiency": {
+   "longBall": 51,
+   "longBallCounter": 54,
+   "outWide": 89,
+   "overload": 51,
+   "possessionGame": 89,
+   "quickCounter": 63
+  }
+ },
+ "17602118258602": {
+  "links": [
+   {
+    "center": [
+     "Cross Specialist",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Aggressive Centring A"
+   }
+  ],
+  "name": "Ruben Amorim",
+  "proficiency": {
+   "longBall": 46,
+   "longBallCounter": 54,
+   "outWide": 89,
+   "overload": 46,
+   "possessionGame": 62,
+   "quickCounter": 81
+  }
+ },
+ "17602386693824": {
+  "links": [
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "AMF"
+     ]
+    ],
+    "key": [
+     "Hole Player",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "name": "Diagonal Long Pass A"
+   }
+  ],
+  "name": "Hansi Flick",
+  "proficiency": {
+   "longBall": 45,
+   "longBallCounter": 69,
+   "outWide": 57,
+   "overload": 45,
+   "possessionGame": 89,
+   "quickCounter": 88
+  }
+ },
+ "17602655027637": {
+  "links": [
+   {
+    "center": [
+     "Cross Specialist",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Aggressive Centring A"
+   }
+  ],
+  "name": "M. Allegri",
+  "proficiency": {
+   "longBall": 89,
+   "longBallCounter": 89,
+   "outWide": 63,
+   "overload": 58,
+   "possessionGame": 58,
+   "quickCounter": 67
+  }
+ },
+ "17602923564765": {
+  "links": [
+   {
+    "center": [
+     "Orchestrator",
+     [
+      "CMF"
+     ]
+    ],
+    "key": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "name": "Over-the-Top Pass B"
+   }
+  ],
+  "name": "Mikel Arteta",
+  "proficiency": {
+   "longBall": 54,
+   "longBallCounter": 88,
+   "outWide": 57,
+   "overload": 54,
+   "possessionGame": 89,
+   "quickCounter": 64
+  }
+ },
+ "17603460437385": {
+  "links": [
+   {
+    "center": [
+     "Cross Specialist",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Aggressive Centring A"
+   }
+  ],
+  "name": "Cristian Chivu",
+  "proficiency": {
+   "longBall": 55,
+   "longBallCounter": 62,
+   "outWide": 89,
+   "overload": 55,
+   "possessionGame": 58,
+   "quickCounter": 89
+  }
+ },
+ "17603728769159": {
+  "links": [
+   {
+    "center": [
+     "Orchestrator",
+     [
+      "DMF"
+     ]
+    ],
+    "key": [
+     "Goal Poacher",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Over-the-Top Pass A"
+   }
+  ],
+  "name": "Niko Kovač",
+  "proficiency": {
+   "longBall": 56,
+   "longBallCounter": 89,
+   "outWide": 89,
+   "overload": 56,
+   "possessionGame": 65,
+   "quickCounter": 63
+  }
+ },
+ "17603997307931": {
+  "links": [
+   {
+    "center": [
+     "Orchestrator",
+     [
+      "DMF"
+     ]
+    ],
+    "key": [
+     "Goal Poacher",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Over-the-Top Pass A"
+   }
+  ],
+  "name": "Cesc Fàbregas",
+  "proficiency": {
+   "longBall": 57,
+   "longBallCounter": 56,
+   "outWide": 68,
+   "overload": 56,
+   "possessionGame": 89,
+   "quickCounter": 65
+  }
+ },
+ "17604534075742": {
+  "links": [
+   {
+    "center": [
+     "Cross Specialist",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Aggressive Centring A"
+   }
+  ],
+  "name": "Ronald Koeman",
+  "proficiency": {
+   "longBall": 61,
+   "longBallCounter": 55,
+   "outWide": 68,
+   "overload": 55,
+   "possessionGame": 89,
+   "quickCounter": 88
+  }
+ },
+ "17604802510874": {
+  "links": [
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "AMF"
+     ]
+    ],
+    "key": [
+     "Hole Player",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "name": "Diagonal Long Pass A"
+   }
+  ],
+  "name": "Gennaro Gattuso",
+  "proficiency": {
+   "longBall": 71,
+   "longBallCounter": 57,
+   "outWide": 89,
+   "overload": 53,
+   "possessionGame": 53,
+   "quickCounter": 65
+  }
+ },
+ "17605071047055": {
+  "links": [
+   {
+    "center": [
+     "Build Up",
+     [
+      "CB"
+     ]
+    ],
+    "key": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "name": "Over-the-Top Pass C"
+   }
+  ],
+  "name": "Jürgen Klopp",
+  "proficiency": {
+   "longBall": 57,
+   "longBallCounter": 59,
+   "outWide": 70,
+   "overload": 57,
+   "possessionGame": 89,
+   "quickCounter": 89
+  }
+ },
+ "17605339484373": {
+  "links": [
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "AMF"
+     ]
+    ],
+    "key": [
+     "Goal Poacher",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Breakthrough Pass A"
+   }
+  ],
+  "name": "Xabi Alonso",
+  "proficiency": {
+   "longBall": 56,
+   "longBallCounter": 54,
+   "outWide": 89,
+   "overload": 54,
+   "possessionGame": 71,
+   "quickCounter": 89
+  }
+ },
+ "17605607920019": {
+  "links": [
+   {
+    "center": [
+     "Box-to-Box",
+     [
+      "CMF"
+     ]
+    ],
+    "key": [
+     "Goal Poacher",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Breakthrough Pass B"
+   }
+  ],
+  "name": "F. Beckenbauer",
+  "proficiency": {
+   "longBall": 89,
+   "longBallCounter": 89,
+   "outWide": 60,
+   "overload": 57,
+   "possessionGame": 65,
+   "quickCounter": 57
+  }
+ },
+ "17605876354558": {
+  "links": [
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "1-2 Cut-in A"
+   }
+  ],
+  "name": "Johan Cruyff",
+  "proficiency": {
+   "longBall": 54,
+   "longBallCounter": 54,
+   "outWide": 89,
+   "overload": 54,
+   "possessionGame": 89,
+   "quickCounter": 65
+  }
+ },
+ "17606144688129": {
+  "links": [
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "key": [
+     "Attacking Full-back",
+     [
+      "LB",
+      "RB"
+     ]
+    ],
+    "name": "Diagonal Long Pass B"
+   }
+  ],
+  "name": "R. Martínez",
+  "proficiency": {
+   "longBall": 89,
+   "longBallCounter": 70,
+   "outWide": 64,
+   "overload": 58,
+   "possessionGame": 58,
+   "quickCounter": 90
+  }
+ },
+ "17606413224402": {
+  "links": [
+   {
+    "center": [
+     "Orchestrator",
+     [
+      "DMF"
+     ]
+    ],
+    "key": [
+     "Goal Poacher",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Over-the-Top Pass A"
+   }
+  ],
+  "name": "Thomas Tuchel",
+  "proficiency": {
+   "longBall": 58,
+   "longBallCounter": 59,
+   "outWide": 70,
+   "overload": 58,
+   "possessionGame": 90,
+   "quickCounter": 89
+  }
+ },
+ "17606681559180": {
+  "links": [
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "AMF"
+     ]
+    ],
+    "key": [
+     "Goal Poacher",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Breakthrough Pass A"
+   }
+  ],
+  "name": "D. Deschamps",
+  "proficiency": {
+   "longBall": 63,
+   "longBallCounter": 89,
+   "outWide": 59,
+   "overload": 59,
+   "possessionGame": 89,
+   "quickCounter": 68
+  }
+ },
+ "17606950096730": {
+  "links": [
+   {
+    "center": [
+     "Build Up",
+     [
+      "CB"
+     ]
+    ],
+    "key": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "name": "Over-the-Top Pass C"
+   }
+  ],
+  "name": "J. Nagelsmann",
+  "proficiency": {
+   "longBall": 89,
+   "longBallCounter": 89,
+   "outWide": 59,
+   "overload": 59,
+   "possessionGame": 62,
+   "quickCounter": 68
+  }
+ },
+ "17607218430302": {
+  "links": [
+   {
+    "center": [
+     "Orchestrator",
+     [
+      "CMF"
+     ]
+    ],
+    "key": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "name": "Over-the-Top Pass B"
+   }
+  ],
+  "name": "Ronald Koeman",
+  "proficiency": {
+   "longBall": 69,
+   "longBallCounter": 89,
+   "outWide": 89,
+   "overload": 60,
+   "possessionGame": 60,
+   "quickCounter": 65
+  }
+ },
+ "17607755300893": {
+  "links": [
+   {
+    "center": [
+     "Box-to-Box",
+     [
+      "CMF"
+     ]
+    ],
+    "key": [
+     "Goal Poacher",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Breakthrough Pass B"
+   }
+  ],
+  "name": "V. Montella",
+  "proficiency": {
+   "longBall": 68,
+   "longBallCounter": 58,
+   "outWide": 89,
+   "overload": 58,
+   "possessionGame": 61,
+   "quickCounter": 89
+  }
+ },
+ "17608292273375": {
+  "links": [
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "1-2 Cut-in A"
+   }
+  ],
+  "name": "Frank Lampard",
+  "proficiency": {
+   "longBall": 89,
+   "longBallCounter": 58,
+   "outWide": 69,
+   "overload": 89,
+   "possessionGame": 75,
+   "quickCounter": 60
+  }
+ },
+ "17608560707469": {
+  "links": [
+   {
+    "center": [
+     "Deep-lying Forward",
+     [
+      "CF"
+     ]
+    ],
+    "key": [
+     "Classic No. 10",
+     [
+      "AMF"
+     ]
+    ],
+    "name": "Shadow Link A"
+   },
+   {
+    "center": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "key": [
+     "Deep-lying Forward",
+     [
+      "CF"
+     ]
+    ],
+    "name": "1-2 Cut-in C"
+   }
+  ],
+  "name": "José Mourinho",
+  "proficiency": {
+   "longBall": 75,
+   "longBallCounter": 90,
+   "outWide": 67,
+   "overload": 59,
+   "possessionGame": 62,
+   "quickCounter": 82
+  }
+ },
+ "17608829042904": {
+  "links": [
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "AMF"
+     ]
+    ],
+    "key": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "name": "Breakthrough Pass C"
+   },
+   {
+    "center": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "1-2 Cut-in B"
+   }
+  ],
+  "name": "Pep Guardiola",
+  "proficiency": {
+   "longBall": 52,
+   "longBallCounter": 55,
+   "outWide": 90,
+   "overload": 90,
+   "possessionGame": 71,
+   "quickCounter": 68
+  }
+ },
+ "17609097478250": {
+  "links": [
+   {
+    "center": [
+     "Build Up",
+     [
+      "CB"
+     ]
+    ],
+    "key": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "name": "Over-the-Top Pass C"
+   },
+   {
+    "center": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "1-2 Cut-in B"
+   }
+  ],
+  "name": "Antonio Conte",
+  "proficiency": {
+   "longBall": 68,
+   "longBallCounter": 73,
+   "outWide": 89,
+   "overload": 69,
+   "possessionGame": 68,
+   "quickCounter": 90
+  }
+ },
+ "17609374406360": null,
+ "17609634349155": {
+  "links": [
+   {
+    "center": [
+     "Box-to-Box",
+     [
+      "CMF"
+     ]
+    ],
+    "key": [
+     "Goal Poacher",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Breakthrough Pass B"
+   },
+   {
+    "center": [
+     "Deep-lying Forward",
+     [
+      "CF"
+     ]
+    ],
+    "key": [
+     "Hole Player",
+     [
+      "AMF"
+     ]
+    ],
+    "name": "Shadow Link C"
+   }
+  ],
+  "name": "Arsène Wenger",
+  "proficiency": {
+   "longBall": 57,
+   "longBallCounter": 66,
+   "outWide": 63,
+   "overload": 79,
+   "possessionGame": 90,
+   "quickCounter": 89
+  }
+ },
+ "17609902885263": {
+  "links": [
+   {
+    "center": [
+     "The Destroyer",
+     [
+      "CMF"
+     ]
+    ],
+    "key": [
+     "The Destroyer",
+     [
+      "CMF"
+     ]
+    ],
+    "name": "2-Man Press A"
+   },
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "key": [
+     "Goal Poacher",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Breakthrough Pass D"
+   }
+  ],
+  "name": "Jürgen Klopp",
+  "proficiency": {
+   "longBall": 60,
+   "longBallCounter": 72,
+   "outWide": 57,
+   "overload": 83,
+   "possessionGame": 63,
+   "quickCounter": 90
+  }
+ },
+ "17610171323785": {
+  "links": [
+   {
+    "center": [
+     "Cross Specialist",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Aggressive Centring A"
+   },
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "1-2 Cut-in A"
+   }
+  ],
+  "name": "Cristian Chivu",
+  "proficiency": {
+   "longBall": 90,
+   "longBallCounter": 70,
+   "outWide": 90,
+   "overload": 56,
+   "possessionGame": 51,
+   "quickCounter": 55
+  }
+ },
+ "17610439655559": {
+  "links": [
+   {
+    "center": [
+     "Attacking Full-back",
+     [
+      "LB",
+      "RB"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Aggressive Centring B"
+   },
+   {
+    "center": [
+     "Deep-lying Forward",
+     [
+      "SS"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Shadow Link B"
+   }
+  ],
+  "name": "Niko Kovač",
+  "proficiency": {
+   "longBall": 53,
+   "longBallCounter": 59,
+   "outWide": 89,
+   "overload": 57,
+   "possessionGame": 90,
+   "quickCounter": 67
+  }
+ },
+ "17610708192989": {
+  "links": [
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "AMF"
+     ]
+    ],
+    "key": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "name": "Breakthrough Pass C"
+   },
+   {
+    "center": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "key": [
+     "Deep-lying Forward",
+     [
+      "CF"
+     ]
+    ],
+    "name": "1-2 Cut-in C"
+   }
+  ],
+  "name": "Mikel Arteta",
+  "proficiency": {
+   "longBall": 58,
+   "longBallCounter": 90,
+   "outWide": 67,
+   "overload": 90,
+   "possessionGame": 75,
+   "quickCounter": 65
+  }
+ },
+ "17610976628416": {
+  "links": [
+   {
+    "center": [
+     "Build Up",
+     [
+      "CB"
+     ]
+    ],
+    "key": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "name": "Over-the-Top Pass C"
+   },
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "key": [
+     "Goal Poacher",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Breakthrough Pass D"
+   }
+  ],
+  "name": "Hansi Flick",
+  "proficiency": {
+   "longBall": 51,
+   "longBallCounter": 65,
+   "outWide": 60,
+   "overload": 70,
+   "possessionGame": 90,
+   "quickCounter": 90
+  }
+ },
+ "17611781833056": {
+  "links": [
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "key": [
+     "Attacking Full-back",
+     [
+      "LB",
+      "RB"
+     ]
+    ],
+    "name": "Diagonal Long Pass B"
+   },
+   {
+    "center": [
+     "Orchestrator",
+     [
+      "CMF"
+     ]
+    ],
+    "key": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "name": "Over-the-Top Pass B"
+   }
+  ],
+  "name": "Michael Skibbe",
+  "proficiency": {
+   "longBall": 85,
+   "longBallCounter": 88,
+   "outWide": 64,
+   "overload": 74,
+   "possessionGame": 66,
+   "quickCounter": 78
+  }
+ },
+ "17612050370230": {
+  "links": [
+   {
+    "center": [
+     "Cross Specialist",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Aggressive Centring A"
+   },
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "1-2 Cut-in A"
+   }
+  ],
+  "name": "Adachi Ryo",
+  "proficiency": {
+   "longBall": 60,
+   "longBallCounter": 64,
+   "outWide": 88,
+   "overload": 75,
+   "possessionGame": 68,
+   "quickCounter": 85
+  }
+ },
+ "17612318806425": {
+  "links": [
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "1-2 Cut-in A"
+   },
+   {
+    "center": [
+     "Deep-lying Forward",
+     [
+      "SS"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Shadow Link B"
+   }
+  ],
+  "name": "Matsuhashi R.",
+  "proficiency": {
+   "longBall": 58,
+   "longBallCounter": 69,
+   "outWide": 64,
+   "overload": 80,
+   "possessionGame": 86,
+   "quickCounter": 88
+  }
+ },
+ "17612587240688": {
+  "links": [
+   {
+    "center": [
+     "Orchestrator",
+     [
+      "CMF"
+     ]
+    ],
+    "key": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "name": "Over-the-Top Pass B"
+   },
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "AMF"
+     ]
+    ],
+    "key": [
+     "Hole Player",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "name": "Diagonal Long Pass A"
+   }
+  ],
+  "name": "Kawai Kenta",
+  "proficiency": {
+   "longBall": 63,
+   "longBallCounter": 70,
+   "outWide": 79,
+   "overload": 88,
+   "possessionGame": 75,
+   "quickCounter": 85
+  }
+ },
+ "17612855678093": {
+  "links": [
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "LMF",
+      "RMF"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "1-2 Cut-in A"
+   },
+   {
+    "center": [
+     "Attacking Full-back",
+     [
+      "LB",
+      "RB"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Aggressive Centring B"
+   }
+  ],
+  "name": "Mori Naoki",
+  "proficiency": {
+   "longBall": 88,
+   "longBallCounter": 88,
+   "outWide": 73,
+   "overload": 66,
+   "possessionGame": 61,
+   "quickCounter": 70
+  }
+ },
+ "17613124114064": {
+  "links": [
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "key": [
+     "Goal Poacher",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Breakthrough Pass D"
+   },
+   {
+    "center": [
+     "Orchestrator",
+     [
+      "DMF"
+     ]
+    ],
+    "key": [
+     "Goal Poacher",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Over-the-Top Pass A"
+   }
+  ],
+  "name": "Funakoshi Yuzo",
+  "proficiency": {
+   "longBall": 70,
+   "longBallCounter": 88,
+   "outWide": 64,
+   "overload": 72,
+   "possessionGame": 72,
+   "quickCounter": 85
+  }
+ },
+ "17613392545968": {
+  "links": [
+   {
+    "center": [
+     "Orchestrator",
+     [
+      "DMF"
+     ]
+    ],
+    "key": [
+     "Goal Poacher",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Over-the-Top Pass A"
+   },
+   {
+    "center": [
+     "Creative Playmaker",
+     [
+      "AMF"
+     ]
+    ],
+    "key": [
+     "Goal Poacher",
+     [
+      "CF"
+     ]
+    ],
+    "name": "Breakthrough Pass A"
+   }
+  ],
+  "name": "R. Rodríguez",
+  "proficiency": {
+   "longBall": 58,
+   "longBallCounter": 67,
+   "outWide": 64,
+   "overload": 85,
+   "possessionGame": 88,
+   "quickCounter": 74
+  }
+ },
+ "17613660984975": {
+  "links": [
+   {
+    "center": [
+     "Build Up",
+     [
+      "CB"
+     ]
+    ],
+    "key": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "name": "Over-the-Top Pass C"
+   },
+   {
+    "center": [
+     "Prolific Winger",
+     [
+      "LWF",
+      "RWF"
+     ]
+    ],
+    "key": [
+     "Fox in the Box",
+     [
+      "CF"
+     ]
+    ],
+    "name": "1-2 Cut-in B"
+   }
+  ],
+  "name": "Makino Tomoaki",
+  "proficiency": {
+   "longBall": 59,
+   "longBallCounter": 76,
+   "outWide": 64,
+   "overload": 88,
+   "possessionGame": 65,
+   "quickCounter": 85
+  }
+ },
+ "25169848": null,
+ "25169849": null,
+ "25169850": null,
+ "25169851": null,
+ "25169859": null,
+ "25169860": null,
+ "25169862": null,
+ "25169863": null,
+ "25169864": null,
+ "25169927": null,
+ "54525990": null,
+ "54526033": null,
+ "54526075": null,
+ "54526086": null,
+ "54526292": null,
+ "54526296": null,
+ "54526447": null,
+ "54626151": null,
+ "54626758": null,
+ "54626994": null,
+ "54627137": null,
+ "54627448": null,
+ "54627497": null,
+ "54629147": null,
+ "54629337": null,
+ "54629442": null,
+ "54629632": null,
+ "54629633": null,
+ "62914598": null,
+ "62914641": null,
+ "62914683": null,
+ "62914694": null,
+ "62914900": null,
+ "62914904": null,
+ "62915055": null,
+ "63014759": null,
+ "63015366": null,
+ "63015602": null,
+ "63015745": null,
+ "63016056": null,
+ "63016105": null,
+ "63017755": null,
+ "63017945": null,
+ "63018050": null,
+ "63018240": null,
+ "63018241": null,
+ "88080431": null,
+ "88080479": null,
+ "88080525": null,
+ "88080714": null,
+ "88080730": null,
+ "88180618": null,
+ "88180783": null,
+ "88181239": null,
+ "88182038": null,
+ "88182526": null,
+ "88182677": null,
+ "88183409": null,
+ "88183587": null,
+ "88183992": null,
+ "88183994": null,
+ "88184043": null,
+ "88184132": null,
+ "88184133": null,
+ "88184134": null,
+ "88184270": null,
+ "88184344": null,
+ "88184346": null,
+ "88184349": null,
+ "88184351": null,
+ "88184353": null,
+ "88184424": null,
+ "88184425": null,
+ "88184426": null,
+ "88184428": null
+}

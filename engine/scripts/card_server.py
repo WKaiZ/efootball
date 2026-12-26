@@ -13,8 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import carddetails
 import cardfetch
 import reserve_store
+import squad_managers
 from common import runlock
 from common.nations import RESERVE
 from common.paths import CARD_CACHE_PATH, CARD_NAMES_PATH
@@ -102,10 +104,18 @@ def patch_site(country, name, pos, card_type, rating, url):
         for c in squads["countries"]:
             if c["id"] != country:
                 continue
+            changed_starter = False
             for p in c["players"]:
                 if p["name"] == name and same(p["pos"], p["card_type"], p["rating"]):
                     p["card"] = url
                     patched += 1
+                    changed_starter |= p["section"] == "starters"
+            if changed_starter:
+                details = carddetails.load()
+                card_id = carddetails.card_in(url)
+                if card_id and not carddetails.has_full_details(details.get(card_id)):
+                    details = carddetails.refresh([(card_id, float(rating), card_type)], date.today(), print, 1)
+                squad_managers.attach_recommendations([c], details, read_json(squad_managers.CACHE_PATH, {}))
         write_json(SQUADS, squads)
     players = read_json(PLAYERS, None)
     if players:
@@ -190,6 +200,8 @@ def pick(body):
         if country == RESERVE:
             reserve_store.use_card(name, pos, card_type, rating, card)
         patched = patch_site(country, name, pos, card_type, rating, cardfetch.card_image(card["id"]))
+        if patched and country != RESERVE and SQUADS.exists() and PLAYERS.exists():
+            carddetails.publish(carddetails.site_cards(DOCS), carddetails.load(), DOCS)
     return {"key": key, "patched": patched, "img": cardfetch.card_image(card["id"])}
 
 

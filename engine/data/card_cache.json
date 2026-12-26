@@ -14861,13 +14861,12 @@
    "rating": "93.17"
   },
   "croatia|martin baturina|LMF|Highlight|94": {
-   "id": "52897354230359",
-   "type": "Pinned",
-   "ovr": null,
-   "max": null,
+   "id": "52902454504023",
+   "type": "Trending",
+   "ovr": 93,
+   "max": 95,
    "status": "confirmed",
-   "t": "2026-11-23",
-   "asof": "2026-09-03",
+   "t": "2026-12-25",
    "rating": "94.00"
   },
   "croatia|martin erlic|CB|Highlight|93": {

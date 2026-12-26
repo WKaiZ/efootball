@@ -13,6 +13,7 @@ ROOT = os.path.dirname(HERE)
 REPO = os.path.dirname(ROOT)
 sys.path.insert(0, ROOT)
 
+from common.files import read_optional_json
 from common.nations import GROUPS, RESERVE, groups, players_path, squad_path as squad_file
 from common.paths import CARD_CACHE_PATH, CARD_NAMES_PATH
 from jersey_fetch.names import normalize_name as norm
@@ -26,6 +27,7 @@ import history_files
 import imgcache
 import reserve_store
 import siteclubs
+import squad_managers
 import tmfetch
 
 REPO_URL = "https://github.com/WKaiZ/efootball"
@@ -908,6 +910,11 @@ def build():
             d["img"] = photo(c["id"], d["name"], d["tm_id"])
             d["tm"] = tm_link(d.pop("tm_id"))
         add_dropped_cards(c["id"], c["dropouts"], histories[c["id"]], art, card_img)
+
+    squad_managers.attach_recommendations(
+        out_countries, carddetails.load(),
+        read_optional_json(squad_managers.CACHE_PATH),
+    )
 
     out = {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),

@@ -24,7 +24,7 @@ def corrections(countries, cache, log=print):
         for player in players:
             for pos, rating, kind, _, _, _, image, _ in player["rows"]:
                 entry = cache.get(carddetails.card_in(image))
-                if kind != "Highlight" or not entry:
+                if kind != "Highlight" or not carddetails.has_full_details(entry) or entry.get("bulk"):
                     continue
                 if carddetails.levels_for(entry, rating, known.get(carddetails.same_card(entry), []), kind) is not None:
                     continue
