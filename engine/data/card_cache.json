@@ -755,10 +755,10 @@
    "type": "Highlight",
    "ovr": 80,
    "max": 94,
-   "rating": "94.10",
+   "rating": "94.56",
    "status": "confirmed",
    "t": "2026-12-19",
-   "asof": "2026-12-19"
+   "asof": "2026-12-26"
   },
   "_reserve|iino nanasei|RWF|Highlight|91": {
    "id": "105905840589450",
@@ -14867,7 +14867,8 @@
    "max": 95,
    "status": "confirmed",
    "t": "2026-12-25",
-   "rating": "94.00"
+   "rating": "94.00",
+   "asof": "2026-12-25"
   },
   "croatia|martin erlic|CB|Highlight|93": {
    "asof": "2026-06-14",
