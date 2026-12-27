@@ -128,7 +128,7 @@ When the root commit includes the `eFootball-History-Baseline: 1` trailer, the b
 
 ### Formation card artwork
 
-The formation view loads eFHUB's landscape mini card for each starter directly from the image CDN. It falls back to the full card artwork when the mini card is unavailable.
+The formation view and every card grid except the Players page load eFHUB's landscape mini card for each player directly from the image CDN. When the mini card is missing or not landscape, the full card artwork is cropped to fit. `LOCAL_MINI_CARDS` in `docs/index.html` lists the card ids whose mini card is blank, square or missing on eFHUB; those load a replacement from `docs/mini-cards/`, made from the player on the full card in the usual mini card layout.
 
 ### Defensive formations
 
@@ -159,7 +159,7 @@ The senior caps workflow runs after the men's international windows in April, Ju
 
 ### Player search
 
-The Players page filters by main position (`pos` in the address), proficient positions (`alt`, without the main one) and semi-proficient positions (`semi`). A card must have every position picked under `alt` and `semi`. Several main positions or card types find cards with any of them, and different filters must all fit. Only one club and one nation can be picked at a time. Cards of the [reserve list](#reserve-list) are found too, under the nation on the card.
+The Players page filters by main position (`pos` in the address), proficient positions (`alt`, without the main one) and semi-proficient positions (`semi`). A card must have every position picked under `alt` and `semi`. Several main positions or card types find cards with any of them, and different filters must all fit. The Skill filter (`skill`) lists the skills found only on Epic, BigTime and Showtime cards, such as Phenomenal Finishing. The page works the list out from `docs/cards.json`, so new ones appear without a change, and puts the skills most cards have first. A card must have every skill picked. Only one club and one nation can be picked at a time. Cards of the [reserve list](#reserve-list) are found too, under the nation on the card.
 
 ### Clubs
 
@@ -189,6 +189,14 @@ A player's page shows the selected card's positions as a map of the pitch, laid 
 ### Player page
 
 The days in the header count from the day the player took the selected card's position in any of the nation's squads (`posSince`), with the day the player joined the squad beside it (`joined`) when that is earlier. "Longest serving" on the Records page uses the same date for positions, and the day the player took the shirt number (`numberSince`) for numbers. The strip below shows the spells of the selected card; for a card outside the squads it shows every spell the player had, whose number equals `callups` in `docs/squads.json`. It starts at the first day in `docs/history.json`. Picking a card switches the header, rank chart, ladder and history together. In the history, joining one squad and leaving another on the same day reads as one move, and the rating is dimmed where it did not change.
+
+### Attribute records
+
+"Highest by attribute" on the Records page names the squad player with the highest value of each stat, as shown on the card's page: with its build and default boosters, without a manager. Tied players are all listed. Hovering a row, or clicking the attribute name, opens the top 10 for that attribute, with each player once by their best card. It reads `docs/cards.json`, so a card counts once its details have been read.
+
+### Player previews
+
+Hovering any link to a player with the mouse, or focusing one with the keyboard, opens a summary: card, rating, club, squad role and number, rank at the position, days in the squad and, on the pitch, Link-Up roles. Cards with [details](#card-details) also show playing styles, the four best attributes and special skills. A row of the attribute table opens its top 10 instead, whose players have the summary.
 
 ### Card details
 

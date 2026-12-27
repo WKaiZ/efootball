@@ -116,7 +116,7 @@
                 background:#15191e; overflow:hidden; display:flex; align-items:center; justify-content:center; }
     .ef-photo img { width:100%; height:100%; object-fit:cover; object-position:top center; }
     .ef-photo img.is-card, .pl-photo img.is-card { object-fit:contain; object-position:center; }
-    .xi-photo img.is-card, .ps-thumb img.is-card { object-position:50% 22%; }
+    .xi-photo img.is-card { object-position:50% 22%; }
     .ef-photo .ef-initials { font-family:var(--mono); font-size:1.5rem; font-weight:500; color:var(--dim); }
     .ef-num { position:absolute; top:.35rem; left:.35rem; z-index:2; font-family:var(--mono); font-size:.68rem; font-weight:500;
               color:var(--ink); background:rgba(8,9,11,.78); border:1px solid var(--line-2); border-radius:2px; padding:0 .3rem; }
@@ -299,6 +299,8 @@
     .manager-link { background:var(--panel-2); border:1px solid var(--line-2); border-radius:var(--radius-sm); padding:.45rem .55rem; }
     .manager-link-title { color:var(--ink); font-size:.75rem; font-weight:700; margin-bottom:.36rem; }
     .manager-pair { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:.4rem; align-items:center; }
+    a.manager-role { color:inherit; text-decoration:none; }
+    a.manager-role:hover strong { color:var(--accent); }
     .manager-role { display:flex; align-items:center; gap:.4rem; min-width:0; padding:.35rem .42rem;
                     border-radius:var(--radius-sm); background:var(--panel); }
     .card-portrait { display:grid; place-items:center; position:relative; flex:none; overflow:hidden;
@@ -356,6 +358,7 @@
                        color:var(--muted); font-family:var(--mono); font-size:.7rem; }
     .fx-chips button:hover { color:var(--ink); border-color:var(--line-2); }
     .fx-chips button[aria-pressed="true"] { color:var(--bg); background:var(--accent); border-color:var(--accent); font-weight:600; }
+    .fx-note { margin:0; font-size:.8rem; color:var(--muted); }
     .fx-find { width:100%; margin-bottom:.5rem; padding:.55rem .7rem; border:1px solid var(--line-2); border-radius:var(--radius-sm);
                background:var(--bg); color:var(--ink); font-family:var(--mono); font-size:.8rem; }
     .fx-list { max-height:280px; overflow-y:auto; margin:0 -.4rem; scrollbar-width:thin; scrollbar-color:var(--line-2) transparent; }
@@ -407,12 +410,12 @@
     .ps-results { position:absolute; left:-1px; right:-1px; top:calc(100% + 4px); z-index:60; background:var(--panel);
                   border:1px solid var(--line-2); box-shadow:0 18px 40px rgba(0,0,0,.55); max-height:70vh; overflow-y:auto; }
     .ps-results[hidden] { display:none; }
-    .ps-item { display:grid; grid-template-columns:32px minmax(0,1fr) auto; gap:.6rem; align-items:center;
+    .ps-item { display:grid; grid-template-columns:48px minmax(0,1fr) auto; gap:.6rem; align-items:center;
                padding:.45rem .7rem; color:inherit; border-bottom:1px solid var(--line); }
     .ps-item:last-child { border-bottom:0; }
     .ps-item:hover, .ps-item.sel { background:var(--panel-2); text-decoration:none; }
     .ps-item.sel { box-shadow:inset 2px 0 0 var(--accent); }
-    .ps-thumb { width:32px; height:32px; background:#15191e; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+    .ps-thumb { width:48px; height:32px; background:#15191e; overflow:hidden; display:flex; align-items:center; justify-content:center; }
     .ps-thumb img { width:100%; height:100%; object-fit:cover; object-position:top center; }
     .ps-thumb .ef-initials { font-family:var(--mono); font-size:.65rem; color:var(--dim); }
     .ps-name { font-size:.85rem; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -545,6 +548,57 @@
     .seg button.active { background:var(--panel-2); color:var(--accent); box-shadow:inset 0 -2px 0 var(--accent); }
     .tab-view[hidden] { display:none; }
     .record-grid { padding:1rem; }
+    .ef-photo.mini { aspect-ratio:3/2; }
+    .ef-photo.mini + .ef-name { min-height:0; }
+    .attr-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem 2rem; padding:.75rem 1rem; }
+    .attr-grid .cd-block + .cd-block { margin-top:.6rem; }
+    .attr-grid h4 { margin-bottom:.15rem; }
+    .attr-note { margin:0; padding:1rem; color:var(--muted); font-size:.84rem; }
+    .attr-row { display:grid; grid-template-columns:8.4rem minmax(0,1fr) auto; align-items:start; gap:.5rem; padding:.2rem 0; border-bottom:1px solid var(--line); font-size:.8rem; line-height:1.2rem; }
+    .attr-row:last-child { border-bottom:0; }
+    .attr-name { padding:0; border:0; background:none; color:var(--muted); font:inherit; font-size:.76rem; text-align:left; white-space:nowrap; cursor:pointer; }
+    .attr-row:hover .attr-name, .attr-name[aria-expanded="true"] { color:var(--accent); }
+    .attr-row a { display:flex; align-items:center; gap:.4rem; color:var(--ink); }
+    .attr-row a:hover b { color:var(--accent); }
+    .attr-row a b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; }
+    .attr-row a span { color:var(--dim); font-family:var(--mono); font-size:.66rem; }
+    .attr-row .nation-flag { flex:none; }
+    .attr-value { color:var(--accent); font-family:var(--mono); }
+    #attribute-records { position:relative; }
+    .pv { position:fixed; z-index:70; width:330px; max-width:calc(100vw - 16px); padding:.8rem; border:1px solid var(--line-2); border-radius:var(--radius-sm); background:var(--panel); box-shadow:0 14px 34px rgba(0,0,0,.55); pointer-events:none; }
+    .pv[hidden] { display:none; }
+    .pv-head { display:grid; grid-template-columns:108px minmax(0,1fr) auto; gap:.7rem; }
+    .pv-photo { display:flex; align-items:center; justify-content:center; height:72px; overflow:hidden; border-radius:4px; background:var(--panel-2); }
+    .pv-photo img { width:100%; height:100%; object-fit:cover; object-position:top center; }
+    .pv-photo img.is-card { object-fit:contain; object-position:center; }
+    .pv-who { display:grid; align-content:center; gap:.15rem; font-size:.74rem; color:var(--muted); }
+    .pv-who > b { color:var(--ink); font-size:.9rem; line-height:1.2; }
+    .pv-who .fx-club { margin-top:0; font-size:inherit; }
+    .pv-rating { color:var(--accent); font-family:var(--mono); font-size:.95rem; font-weight:600; }
+    .pv-facts { margin:.7rem 0 0; padding-top:.55rem; border-top:1px solid var(--line); font-size:.78rem; }
+    .pv-facts div, .pv-line { display:flex; justify-content:space-between; gap:1rem; padding:.1rem 0; }
+    .pv-facts dt, .pv-line span { color:var(--muted); }
+    .pv-facts dd { margin:0; text-align:right; }
+    .pv-line { font-size:.78rem; }
+    .pv-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 1rem; margin-top:.5rem; padding-top:.45rem; border-top:1px solid var(--line); }
+    .pv .cd-chips { margin-top:.5rem; }
+    .attr-top { position:absolute; z-index:20; width:340px; border:1px solid var(--line-2); border-radius:var(--radius-sm); background:var(--panel); box-shadow:0 14px 34px rgba(0,0,0,.5); overflow:hidden; }
+    .attr-top[hidden] { display:none; }
+    .attr-top.below { left:0; right:0; width:auto; }
+    .attr-top-head { display:flex; justify-content:space-between; padding:.55rem .8rem; border-bottom:1px solid var(--line); font-size:.82rem; font-weight:600; }
+    .attr-top-head span { color:var(--dim); font-family:var(--mono); font-size:.7rem; font-weight:400; }
+    .attr-top-list { max-height:360px; overflow-y:auto; overscroll-behavior:contain; outline:0; scrollbar-width:thin; scrollbar-color:var(--line-2) transparent; }
+    .attr-top-list a { display:grid; grid-template-columns:1.6rem 20px minmax(0,1fr) 2.2rem 1.6rem 2rem; align-items:center; gap:.45rem; padding:.28rem .8rem; color:var(--ink); font-size:.8rem; }
+    .attr-top-list a:hover, .attr-top-list a:focus-visible { background:var(--panel-2); text-decoration:none; }
+    .attr-top-list b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; }
+    .attr-top-list i, .attr-top-list span, .attr-top-list em { color:var(--dim); font-family:var(--mono); font-size:.68rem; font-style:normal; }
+    .attr-top-list em { text-align:right; color:var(--muted); }
+    .attr-top-list strong { text-align:right; color:var(--accent); font-family:var(--mono); }
+    @media (max-width:1220px) { .attr-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:760px) { .attr-grid { grid-template-columns:minmax(0,1fr); } }
+    @media (max-width:480px) { .attr-row a span { display:none; } }
+    :is(.ef-photo, .xi-photo, .pv-photo, .ps-thumb) img.is-card.cropped { object-fit:cover; object-position:50% 8%; }
+    .pitch-with-links .xi-photo img.is-card.cropped { object-fit:cover; object-position:50% 8%; }
     .jersey-table-wrap { max-height:460px; overflow:auto; }
     .jersey-table { width:100%; border-collapse:collapse; font-size:.84rem; }
     .jersey-table th { position:sticky; top:0; z-index:1; background:var(--panel-2); color:var(--dim);
@@ -867,10 +921,18 @@
   const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? "" : "s"}`;
   const nth = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
   const daysSince = (iso) => Math.max(0, Math.floor((Date.now() - new Date(iso+"T00:00:00Z"))/86400000));
+  const LOCAL_MINI_CARDS = new Set([
+    "52881784962319", "52882590199545", "52882590261075", "52883395582736",
+    "52883395597644", "52883932419146", "52883932442165", "52885006097408",
+    "52885006189858", "52885543076333", "52886079860180", "52886079910746",
+    "105854569331106", "105854569418342", "105855643147250", "105855643149509",
+    "105855643160674", "105855643177615"]);
   function formationPhotoHTML(player) {
     const id = cardIdOf(player.card);
     if (!id) return photoHTML(player);
-    return `<img loading="lazy" class="is-card" src="https://efimg.com/efootballhub22/images/mini-cards/mini-cards/${esc(id)}_l.png" alt="${esc(player.name)}"
+    const src = LOCAL_MINI_CARDS.has(id) ? `mini-cards/${id}.webp`
+      : `https://efimg.com/efootballhub22/images/mini-cards/mini-cards/${esc(id)}_l.png`;
+    return `<img loading="lazy" class="is-card" src="${src}" alt="${esc(player.name)}"
       data-full-card="${esc(player.card)}" ${player.img ? `data-alt-src="${esc(player.img)}"` : ""}
       data-fallback="${esc(initials(player.name))}">`;
   }
@@ -883,19 +945,25 @@
          data-fallback="${esc(initials(p.name))}">`
     : `<span class="ef-initials">${esc(initials(p.name))}</span>`;
 
+  const useFullCard = (img) => {
+    const full = img.dataset.fullCard;
+    img.removeAttribute("data-full-card");
+    img.classList.add("cropped");
+    img.src = full;
+  };
+  document.addEventListener("load", e => {
+    const img = e.target;
+    if (img instanceof HTMLImageElement && img.dataset.fullCard && img.naturalWidth < 1.3 * img.naturalHeight) useFullCard(img);
+  }, true);
+
   document.addEventListener("error", e => {
     const img = e.target;
     if (!(img instanceof HTMLImageElement)) return;
     if (img.classList.contains("fx-crest")) { img.style.visibility = "hidden"; return; }
     if (!img.hasAttribute("data-fallback")) return;
-    if (img.dataset.fullCard) {
-      const full = img.dataset.fullCard;
-      img.removeAttribute("data-full-card");
-      img.src = full;
-      return;
-    }
+    if (img.dataset.fullCard) return useFullCard(img);
     if (img.dataset.altSrc) {
-      img.classList.remove("is-card");
+      img.classList.remove("is-card", "cropped");
       img.src = img.dataset.altSrc;
       img.removeAttribute("data-alt-src");
       return;
@@ -926,8 +994,8 @@
     const tip = `${p.name} · ${p.pos} · ${p.card_type || "Standard"} · rating ${Math.floor(p.rating)}${p.since ? ` · in squad since ${p.since}` : p.note ? ` · ${p.note}` : ""}`;
     const cls = `ef-card ${ctClass(p.card_type)}${p.tenureRank ? " ef-ranked" : ""}`;
     const inner = `
-      <div class="ef-photo">
-        ${photoHTML(p)}
+      <div class="ef-photo mini">
+        ${formationPhotoHTML(p)}
         ${p.number != null ? `<span class="ef-num">#${p.number}</span>` : ""}
         <span class="ef-rating">${Math.floor(p.rating)}</span>
       </div>
@@ -991,10 +1059,13 @@
     </div>`;
     const manager = c.managers?.[squad];
     const starterByName = new Map(byS("starters").map(player => [player.name, player]));
-    const linkRole = (label, name) => `<div class="manager-role">
-      <span class="card-portrait">${cardPortrait(starterByName.get(name) || { name })}</span>
-      <div><span class="manager-role-label">${label}</span><strong>${esc(name)}</strong></div>
-    </div>`;
+    const linkRole = (label, name) => {
+      const starter = starterByName.get(name), tag = starter ? "a" : "div";
+      return `<${tag} class="manager-role"${starter ? ` href="${esc(playerHref(c, starter))}"` : ""}>
+        <span class="card-portrait">${cardPortrait(starter || { name })}</span>
+        <div><span class="manager-role-label">${label}</span><strong>${esc(name)}</strong></div>
+      </${tag}>`;
+    };
     const managerHTML = manager ? `<section class="squad-manager" aria-label="Recommended manager">
       <div class="manager-profile">
         <div class="manager-art">
@@ -1032,7 +1103,7 @@
       squadViews.set(c.id, state);
       history.replaceState(history.state, "", squadHref(c.id, state));
       const query = new URLSearchParams({ squad, view: activeView });
-      root.querySelectorAll(".ef-grid .ef-card, .xi-node[href]").forEach(link => {
+      root.querySelectorAll(".ef-grid .ef-card, .xi-node[href], .manager-role[href]").forEach(link => {
         link.setAttribute("href", `${link.getAttribute("href").split("?")[0]}?${query}`);
       });
     };
@@ -1191,7 +1262,7 @@
       const style = `left:${x}%;top:${y}%`;
       const tip = esc([`${p.name} · ${c.name} · ${p.pos} · rating ${Math.floor(p.rating)}`,
         ...roles.map(({ name, role }) => `${name}: ${role}`)].join(" · "));
-      return `<a class="xi-node" data-player="${esc(p.name)}" data-pos="${esc(p.pos)}" data-card="${esc(p.card_type || "Standard")}" style="${style}" href="${esc(playerHref(c, p))}" title="${tip}">${inner}</a>`;
+      return `<a class="xi-node" data-player="${esc(p.name)}" data-links="${esc(roles.map(({ name, role }) => `${name}: ${role}`).join(" · "))}" data-pos="${esc(p.pos)}" data-card="${esc(p.card_type || "Standard")}" style="${style}" href="${esc(playerHref(c, p))}" title="${tip}">${inner}</a>`;
     }).join("");
     return `<div class="pitch-scroll"><div class="pitch pitch-with-links"><div class="pm half"></div><div class="pm circle"></div>
       <div class="pm box-left"></div><div class="pm box-right"></div>${lines ? `<div class="pitch-links" aria-hidden="true">${lines}</div>` : ""}${nodes}</div></div>`;
@@ -1360,9 +1431,10 @@
 
   const CARD_TYPES = ["Epic", "BigTime", "Showtime", "Highlight", "Standard"];
   const PLAYERS_PER_PAGE = 48;
-  const SEARCH_LISTS = ["pos", "alt", "semi", "club", "nation", "type"];
+  const SPECIAL_TYPES = ["Epic", "BigTime", "Showtime"];
+  const SEARCH_LISTS = ["pos", "alt", "semi", "club", "nation", "type", "skill"];
   const SINGLE_LISTS = ["club", "nation"];
-  let playersReturn = null;
+  let playersReturn = null, specialSkills = null;
 
   const PLAIN_LETTERS = { "ø":"o", "ł":"l", "ı":"i", "đ":"d", "æ":"ae", "œ":"oe", "ß":"ss" };
   const searchText = (str) => String(str).normalize("NFD").replace(/[\u0300-\u036f'’`]/g, "").toLowerCase()
@@ -1379,6 +1451,17 @@
       }
     }
     return out.sort((a, b) => b.rating - a.rating || a.e.p.name.localeCompare(b.e.p.name));
+  }
+
+  function findSpecialSkills(cards, details) {
+    const special = new Map(), common = new Set();
+    for (const x of cards) {
+      const card = details.cards[`${cardIdOf(x.image)}/${x.rating.toFixed(2)}`];
+      x.skills = new Set(card ? card.skills : []);
+      x.skills.forEach(skill => SPECIAL_TYPES.includes(x.type) ? special.set(skill, (special.get(skill) || 0) + 1) : common.add(skill));
+    }
+    return [...special.keys()].filter(skill => !common.has(skill))
+      .sort((a, b) => special.get(b) - special.get(a) || a.localeCompare(b));
   }
 
   function readSearch(query) {
@@ -1404,6 +1487,7 @@
       && (!state.club.size || state.club.has(x.club))
       && (!state.nation.size || state.nation.has(x.e.c.id))
       && (!state.type.size || state.type.has(x.type))
+      && [...state.skill].every(skill => x.skills.has(skill))
       && terms.every(t => x.name.includes(t)));
   }
 
@@ -1456,7 +1540,7 @@
       nation: [...countries, NO_NATION].filter(c => playersIn.has(c.id)).map(c => ({ id: c.id, name: c.name, icon: `<span>${flagHTML(c)}</span>` })).sort(byPlayers),
     };
     const names = { club: clubs, nation: Object.fromEntries(options.nation.map(o => [o.id, o.name])) };
-    SEARCH_LISTS.forEach(k => {
+    SEARCH_LISTS.filter(k => k !== "skill").forEach(k => {
       const valid = { pos: new Set(POSITION_ORDER), alt: new Set(POSITION_ORDER), semi: new Set(POSITION_ORDER), type: new Set(CARD_TYPES) }[k];
       state[k] = new Set([...state[k]].filter(v => valid ? valid.has(v) : names[k][v]));
     });
@@ -1478,6 +1562,7 @@
         ${filter("club", "Club", finder("club", "clubs"))}
         ${filter("nation", "Nation", finder("nation", "nations"))}
         ${filter("type", "Card type", chips("type", CARD_TYPES, true))}
+        ${filter("skill", "Skill", `<div data-skills><p class="fx-note">Loading skills…</p></div>`)}
       </div>
       <div class="fx-status" aria-live="polite"></div>
       <div data-results></div>`;
@@ -1492,10 +1577,12 @@
         : `<div class="no-match">nothing matches.</div>`;
     };
     const tagText = (k, v) => k === "alt" ? `proficient ${v}` : k === "semi" ? `semi-proficient ${v}` : names[k] ? names[k][v] : v;
+    let skillsNote = "Loading skills…";
     const draw = () => {
-      const found = matchCards(cards, state);
+      const waiting = state.skill.size > 0 && !specialSkills;
+      const found = waiting ? [] : matchCards(cards, state);
       const pages = Math.max(1, Math.ceil(found.length / PLAYERS_PER_PAGE));
-      state.page = Math.min(state.page, pages);
+      if (!waiting) state.page = Math.min(state.page, pages);
       history.replaceState(null, "", searchHash(state));
       bar.querySelectorAll(".fx-toggle").forEach(button => {
         const keys = button.dataset.keys.split(" "), badge = button.querySelector("b");
@@ -1512,10 +1599,10 @@
         button.setAttribute("aria-pressed", String(state[button.dataset.set].has(button.dataset.value))));
       const tags = SEARCH_LISTS.flatMap(k => [...state[k]].map(v =>
         `<button type="button" class="fx-tag" data-drop="${k}" data-value="${esc(v)}" aria-label="Remove ${esc(tagText(k, v))}">${esc(tagText(k, v))}</button>`));
-      status.innerHTML = `<span class="fx-count">${found.length.toLocaleString()} card${found.length === 1 ? "" : "s"}</span>${tags.join("")}` +
+      status.innerHTML = `<span class="fx-count">${waiting ? skillsNote : plural(found.length, "card")}</span>${tags.join("")}` +
         (tags.length || state.q.trim() ? `<button type="button" class="fx-clear" data-clear>Clear all</button>` : "");
       const start = (state.page - 1) * PLAYERS_PER_PAGE;
-      results.innerHTML = !found.length ? `<div class="ef-error">No cards match these filters.</div>`
+      results.innerHTML = waiting ? "" : !found.length ? `<div class="ef-error">No cards match these filters.</div>`
         : `<div class="ef-grid">${found.slice(start, start + PLAYERS_PER_PAGE).map(x => searchTile(x, clubs)).join("")}</div>` +
           (pages > 1 ? `<nav class="fx-pages" aria-label="Pages">
             <button type="button" data-page="${state.page - 1}" aria-label="Previous page" ${state.page === 1 ? "disabled" : ""}>‹</button>
@@ -1532,7 +1619,11 @@
         const open = toggle.getAttribute("aria-expanded") !== "true";
         closeFilters(toggle);
         toggle.setAttribute("aria-expanded", String(open));
-        toggle.nextElementSibling.hidden = !open;
+        const panel = toggle.nextElementSibling;
+        panel.hidden = !open;
+        panel.style.left = "";
+        const spill = panel.getBoundingClientRect().right + 16 - document.documentElement.clientWidth;
+        if (open && spill > 0) panel.style.left = `${panel.offsetLeft - spill}px`;
         const find = toggle.nextElementSibling.querySelector("[data-find]");
         if (open && find) { find.value = ""; fillList(find.dataset.find); find.focus(); }
       } else if (option) {
@@ -1564,6 +1655,18 @@
         draw();
         window.scrollTo({ top: 0 });
       } else if (e.target.closest(".ef-card")) playersReturn = { hash: location.hash, top: window.scrollY };
+    });
+    const showSkills = () => {
+      state.skill = new Set([...state.skill].filter(skill => specialSkills.includes(skill)));
+      bar.querySelector("[data-skills]").innerHTML = chips("skill", specialSkills, true);
+    };
+    if (specialSkills) showSkills();
+    else loadCardDetails().then(details => {
+      if (details) specialSkills = findSpecialSkills(cards, details);
+      if (!bar.isConnected) return;
+      if (details) showSkills();
+      else bar.querySelector("[data-skills] .fx-note").textContent = skillsNote = "Skills could not be loaded.";
+      if (new URLSearchParams(location.hash.split("?")[1]).has("skill")) draw();
     });
     draw();
   }
@@ -1612,6 +1715,107 @@
     </table></div>`;
   }
 
+  const ATTRIBUTE_CANDIDATES = 10;
+
+  function attributeLeaders(countries, data) {
+    const listed = everyListing(countries).sort((a, b) => byRating(a, b))
+      .map(x => ({ ...x, key: playerKey(x.country, x.player), card: data.cards[`${cardIdOf(x.player.card)}/${x.player.rating.toFixed(2)}`] }))
+      .filter(x => x.card);
+    return data.stats.map(([label, group], i) => {
+      const best = new Map();
+      for (const x of listed) {
+        const [value, boost] = x.card.stats[i];
+        if (!best.has(x.key) || best.get(x.key).value < value) best.set(x.key, { ...x, value, boost });
+      }
+      const ranked = [...best.values()].sort((a, b) => b.value - a.value || byRating(a, b)).slice(0, ATTRIBUTE_CANDIDATES);
+      ranked.forEach((x, n) => { x.rank = n && ranked[n - 1].value === x.value ? ranked[n - 1].rank : n + 1; });
+      return { label, group, ranked };
+    });
+  }
+
+  const attributePlayer = ({ player: p, country: c }) => `${flagHTML(c)}<b>${esc(p.name)}</b><span>${esc(p.pos)}</span>`;
+
+  function attributeHTML(leaders) {
+    const block = (group) => `<div class="cd-block"><h4>${group}</h4>${leaders.map((x, i) => x.group !== group ? "" : `
+      <div class="attr-row" data-attribute="${i}"><button type="button" class="attr-name" aria-expanded="false" aria-label="${x.label}, top ${x.ranked.length}">${x.label}</button>
+        <div>${x.ranked.filter(y => y.rank === 1).map(y => `<a href="${esc(playerHref(y.country, y.player))}">${attributePlayer(y)}</a>`).join("")}</div>
+        <b class="attr-value">${x.ranked[0].value}</b></div>`).join("")}</div>`;
+    return `<div class="attr-grid">${block("Attacking")}<div>${block("Defending")}${block("Goalkeeping")}</div>${block("Athleticism")}</div>`;
+  }
+
+  function attributeTopHTML({ label, ranked }) {
+    return `<div class="attr-top-head">${label}<span>top ${ranked.length}</span></div>
+      <div class="attr-top-list" tabindex="-1">${ranked.map(x => `<a href="${esc(playerHref(x.country, x.player))}" title="${esc(`${x.player.name} · ${x.country.name}`)}">
+        <i>${x.rank}</i>${attributePlayer(x)}<em>${x.boost ? `${x.boost > 0 ? "+" : ""}${x.boost}` : ""}</em><strong>${x.value}</strong></a>`).join("")}</div>`;
+  }
+
+  function attachAttributeTops(box, leaders) {
+    const top = document.createElement("div");
+    top.className = "attr-top";
+    top.hidden = true;
+    box.append(top);
+    let shown = null, timer = 0;
+    const nameOf = (row) => row.querySelector(".attr-name");
+    const close = () => {
+      clearTimeout(timer);
+      if (shown) nameOf(shown).setAttribute("aria-expanded", "false");
+      shown = null;
+      top.hidden = true;
+    };
+    const open = (row) => {
+      clearTimeout(timer);
+      if (row === shown) return;
+      close();
+      shown = row;
+      nameOf(row).setAttribute("aria-expanded", "true");
+      top.setAttribute("role", "group");
+      top.setAttribute("aria-label", nameOf(row).getAttribute("aria-label"));
+      top.innerHTML = attributeTopHTML(leaders[row.dataset.attribute]);
+      top.hidden = false;
+      top.classList.remove("below");
+      const at = row.getBoundingClientRect(), outer = box.getBoundingClientRect();
+      const width = top.offsetWidth, height = top.offsetHeight;
+      const right = at.right + width <= outer.right, left = at.left - width >= outer.left;
+      if (right || left) {
+        const y = Math.max(80, Math.min(at.top, window.innerHeight - height - 12));
+        top.style.left = `${(right ? at.right : at.left - width) - outer.left}px`;
+        top.style.top = `${y - outer.top}px`;
+      } else {
+        top.classList.add("below");
+        top.style.left = "";
+        top.style.top = `${at.bottom - outer.top}px`;
+      }
+    };
+    box.addEventListener("pointerover", e => {
+      if (e.pointerType !== "mouse") return;
+      const row = e.target.closest(".attr-row");
+      clearTimeout(timer);
+      if (row && row !== shown) timer = setTimeout(() => open(row), 150);
+      else if (!row && !top.contains(e.target)) timer = setTimeout(close, 250);
+    });
+    box.addEventListener("pointerleave", e => {
+      if (e.pointerType !== "mouse") return;
+      clearTimeout(timer);
+      timer = setTimeout(close, 250);
+    });
+    box.addEventListener("click", e => {
+      const name = e.target.closest(".attr-name"), row = name && name.closest(".attr-row");
+      if (!row) {
+        if (!top.contains(e.target)) close();
+      } else if (row === shown && e.pointerType !== "mouse") close();
+      else {
+        open(row);
+        if (!e.detail) top.querySelector(".attr-top-list").focus();
+      }
+    });
+    box.addEventListener("keydown", e => {
+      if (e.key !== "Escape" || !shown) return;
+      const name = nameOf(shown);
+      close();
+      name.focus();
+    });
+  }
+
   function renderRecords(countries) {
     const numberCount = new Set(countries.flatMap(c => c.players.map(p => p.number))).size;
     const rated = bestByPosition(countries, byRating);
@@ -1624,6 +1828,7 @@
           <button type="button" role="tab" data-position-record="tenure" aria-controls="position-tenure" aria-selected="false">Longest serving</button></div>
           <div id="position-rating" class="tab-view" role="tabpanel">${recordCards(rated)}</div>
           <div id="position-tenure" class="tab-view" role="tabpanel" hidden>${recordCards(serving, true)}</div>`) +
+      `<div id="attribute-records">${panel("Highest by attribute", "", `<p class="attr-note">Loading attributes…</p>`)}</div>` +
       `<div class="ov-grid ov-even">
         ${panel("Highest rating by jersey number", `${numberCount} numbers worn`, jerseyTable(countries, "rating"))}
         ${panel("Longest serving by jersey number", `${numberCount} numbers worn`, jerseyTable(countries, "tenure"))}
@@ -1640,6 +1845,16 @@
                 <span class="num">${Math.floor(p.rating)}</span>
               </a>`)) : `<div class="feed-more">Nobody has been called up twice yet.</div>`)}
       </div>`;
+    const attributes = document.getElementById("attribute-records");
+    loadCardDetails().then(data => {
+      if (!attributes.isConnected) return;
+      const note = attributes.querySelector(".attr-note");
+      if (data) {
+        const leaders = attributeLeaders(countries, data);
+        note.outerHTML = attributeHTML(leaders);
+        attachAttributeTops(attributes, leaders);
+      } else note.textContent = "Attributes could not be loaded.";
+    });
     document.getElementById("position-tabs").addEventListener("click", e => {
       const button = e.target.closest("button[data-position-record]");
       if (!button) return;
@@ -1819,7 +2034,7 @@
       const more = res.total > hits.length ? `<div class="ps-empty">${res.total - hits.length} more · keep typing to narrow</div>` : "";
       out.innerHTML = hits.length ? head + hits.map(({ e, pos, card }, i) => `
         <a class="ps-item" role="option" href="#/player/${esc(e.key)}${card ? "/" + esc(card[0]) : ""}" data-i="${i}">
-          <span class="ps-thumb">${photoHTML(e.p)}</span>
+          <span class="ps-thumb">${formationPhotoHTML(e.p)}</span>
           <span><div class="ps-name">${highlight(e.p.name, pos)}</div>
                 <div class="ps-meta">${flagHTML(e.c)} ${esc(e.c.name)} · ${esc(card ? card[0] : e.p.pos)} · ${STATUS_TEXT[e.status]}</div></span>
           <span class="num">${Math.floor(card ? card[1] : e.p.rating)}</span>
@@ -2411,7 +2626,7 @@
     const gapMeter = () => {
       if (!weakest) return "";
       const gap = cur.rating - weakest.rating, size = Math.min(50, Math.abs(gap) * 5);
-      return meter(signed(gap), `vs lowest ${esc(pos)}, ${esc(weakest.name)}`,
+      return meter(signed(gap), `vs lowest ${esc(pos)}, <a href="${esc(playerHref(c, weakest))}">${esc(weakest.name)}</a>`,
         `<div class="track gap"><i style="left:${gap < 0 ? 50 - size : 50}%;width:${size.toFixed(1)}%"></i></div>`);
     };
     const positionMeter = listing ? rankMeter(lad.rank, ladderAll.length, `of ${plural(ladderAll.length, esc(pos))}`)
@@ -2496,6 +2711,99 @@
       && player.name === p.name && player.card && cur.card === player.card && player.rating === cur.rating);
     fillDetails(cur, fromStarter ? c.managers?.[fromSquad] : null);
     if (!entry.reserve) fillHistory(entry, pos, inSquad ? listing : null);
+  }
+
+  function previewHTML(entry, cur, clubs, links) {
+    const { c, p } = entry, { listing, ladder, pos } = cur;
+    const facts = [];
+    if (listing) {
+      facts.push(["Squad", `${roleText(listing)} · #${listing.number}`]);
+      facts.push(["In squad", `${plural(daysSince(joinedOf(listing)), "day")} · ${nth(listing.callups || 1)} call-up`]);
+    } else if (entry.status === "dropped") {
+      facts.push(["Squad", `left ${niceDate(entry.drop.dropped)} after ${plural(entry.drop.days, "day")}`]);
+    } else facts.push(["Squad", entry.status === "squad" ? `not in a squad at ${pos}` : "not called up"]);
+    facts.push([`${pos} rank`, listing ? `#${ladder.rank} of ${ladder.rows.length}` : `would be #${ladder.rank}`]);
+    if (links) facts.push(["Link-Up", links]);
+    return `<div class="pv-head ${ctClass(cur.type)}">
+        <div class="pv-photo">${formationPhotoHTML({ ...p, card: cur.card })}</div>
+        <div class="pv-who"><b>${esc(p.name)}</b><span>${flagHTML(c)} ${esc(c.name)}</span>
+          ${cur.club ? `<span class="fx-club">${clubHTML(cur.club, clubs)}</span>` : ""}
+          <span><span class="ef-pos" data-line="${lineOf(pos)}">${esc(pos)}</span> ${esc(cur.type)}</span></div>
+        <div class="pv-rating">${cur.rating.toFixed(2)}</div></div>
+      <dl class="pv-facts">${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
+      <div class="pv-more"></div>`;
+  }
+
+  function previewDetailsHTML(card, data) {
+    const best = data.stats.map(([label], i) => [label, card.stats[i][0]]).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    const special = card.skills.filter(skill => specialSkills.includes(skill));
+    const styles = [...new Set(card.styles.filter(Boolean))];
+    return `${styles.length ? `<div class="pv-line"><span>Style</span>${esc(styles.join(" / "))}</div>` : ""}
+      <div class="pv-stats">${best.map(([label, value]) => `<div class="cd-stat ${statTier(value)}"><span>${label}</span><b>${value}</b></div>`).join("")}</div>
+      ${special.length ? `<div class="cd-chips">${special.map(skill => `<span>${esc(skill)}</span>`).join("")}</div>` : ""}`;
+  }
+
+  function bindPlayerPreview(index, cards, clubs) {
+    const LINK = "a[href^='#/player/']";
+    const playerAt = (el) => el.closest?.(LINK) || el.closest?.(".jersey-table tbody tr");
+    const box = document.createElement("div");
+    box.className = "pv";
+    box.hidden = true;
+    box.setAttribute("aria-hidden", "true");
+    document.body.append(box);
+    let shown = null, timer = 0;
+    const hide = () => { clearTimeout(timer); shown = null; box.hidden = true; };
+    const place = (row) => {
+      const at = row.getBoundingClientRect(), wide = document.documentElement.clientWidth, gap = 8;
+      const width = box.offsetWidth, height = box.offsetHeight, header = 72;
+      const right = at.right + gap + width <= wide - gap, left = at.left - gap - width >= gap;
+      const fit = (y) => Math.max(header, Math.min(y, window.innerHeight - height - gap));
+      const under = at.bottom + gap + height <= window.innerHeight;
+      box.style.left = `${right ? at.right + gap : left ? at.left - gap - width : Math.max(gap, Math.min(at.left, wide - width - gap))}px`;
+      box.style.top = `${right || left ? fit(at.top - 20) : under ? at.bottom + gap : Math.max(gap, at.top - gap - height)}px`;
+    };
+    const show = (row) => {
+      clearTimeout(timer);
+      if (row === shown || !row.isConnected) return;
+      const link = row.matches(LINK) ? row : row.querySelector(LINK);
+      const [path, query] = (link ? link.getAttribute("href") : "").split("?");
+      const [nation, name, ...key] = decodeURIComponent(path).replace("#/player/", "").split("/");
+      const entry = index.get(`${nation}/${name}`);
+      if (!entry) return hide();
+      const infos = playerCards(entry, new URLSearchParams(query).get("squad")), wanted = key.join("/");
+      const info = infos.find(x => x.key === wanted) || infos.find(x => x.key === key[0]) || infos[0];
+      if (!info) return hide();
+      shown = row;
+      [row, ...row.querySelectorAll("td[title]")].forEach(el => el.removeAttribute("title"));
+      box.innerHTML = previewHTML(entry, { ...info, ladder: cardLadder(index, entry, info) }, clubs, row.dataset.links);
+      box.hidden = false;
+      place(row);
+      loadCardDetails().then(data => {
+        const card = data && data.cards[`${cardIdOf(info.card)}/${info.rating.toFixed(2)}`];
+        if (shown !== row || !card) return;
+        if (!specialSkills) specialSkills = findSpecialSkills(cards, data);
+        box.querySelector(".pv-more").innerHTML = previewDetailsHTML(card, data);
+        place(row);
+      });
+    };
+    document.addEventListener("pointerover", e => {
+      if (e.pointerType !== "mouse") return;
+      const row = e.target.closest(".attr-row") ? null : playerAt(e.target);
+      if (row && row === shown) return clearTimeout(timer);
+      hide();
+      if (row) timer = setTimeout(() => show(row), 180);
+    });
+    document.documentElement.addEventListener("pointerleave", hide);
+    document.addEventListener("focusin", e => {
+      const row = e.target.matches(":focus-visible") && playerAt(e.target);
+      if (row) show(row);
+      else hide();
+    });
+    document.addEventListener("keydown", hide);
+    document.addEventListener("input", hide);
+    document.addEventListener("pointerdown", hide);
+    document.addEventListener("scroll", () => { if (shown) hide(); }, true);
+    window.addEventListener("hashchange", hide);
   }
 
   const statTier = (value) => value >= 90 ? "top" : value >= 80 ? "high" : value >= 70 ? "mid" : "low";
@@ -2586,8 +2894,8 @@
   const VIEWS = {
     overview: ["Overview", "Where complete starter squads stand today."],
     nations: ["Nations", "Search or pick a nation to see its squad."],
-    players: ["Players", "Search every card by position, club and nation."],
-    records: ["Records", "Player records by position, jersey number, and squad tenure."],
+    players: ["Players", "Search every card by position, club, nation and skill."],
+    records: ["Records", "Player records by position, attribute, jersey number, and squad tenure."],
     player: ["Player", ""],
   };
 
@@ -2614,6 +2922,7 @@
       const index = buildIndex(countries, poolData && poolData.countries);
       bindPlayerSearch(index, countries);
       const cards = searchableCards(index), clubNames = (poolData && poolData.clubs) || {};
+      bindPlayerPreview(index, cards, clubNames);
 
       const known = GROUPS.map(([g]) => g);
       const groups = GROUPS
