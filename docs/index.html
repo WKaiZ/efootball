@@ -1688,9 +1688,12 @@
         e.apps.sort((a, b) => SQUAD_ORDER.indexOf(a.squad || "first") - SQUAD_ORDER.indexOf(b.squad || "first"));
         e.p = e.apps[0];
       } else if (e.status === "dropped") {
-        const row = e.pool && e.pool.rows.find(r => r[0] === e.drop.pos);
-        e.dropRow = row && row[2] === (e.drop.card_type || "Standard") ? row : null;
-        e.p = { ...e.drop, card_type: e.drop.card_type || "Standard", card: (e.dropRow && e.dropRow[6]) || e.drop.card || null,
+        const dropType = e.drop.card_type || "Standard";
+        const atPos = e.pool ? e.pool.rows.filter(r => r[0] === e.drop.pos) : [];
+        e.dropRow = atPos.find(r => r[2] === dropType) || atPos[0] || null;
+        e.dropReplaced = !!e.dropRow && e.dropRow[2] !== dropType;
+        e.p = { ...e.drop, card_type: e.dropRow ? e.dropRow[2] : dropType,
+                card: (e.dropRow && e.dropRow[6]) || (!e.dropReplaced && e.drop.card) || null,
                 img: e.drop.img || (e.pool && e.pool.img), tm: e.drop.tm || (e.pool && e.pool.tm) };
       } else {
         e.p = { name: e.pool.name, pos: best[0], rating: best[1], card_type: best[2], card: best[6],
@@ -2318,7 +2321,7 @@
     if (!listing && !row) return droppedCard(entry, pos);
     const rating = selected ? selected.rating : listing ? Math.max(...listings.map(a => a.rating)) : row[1];
     const type = listing?.card_type || row?.[2] || "Standard";
-    const card = listing?.card || row?.[6] || (row && row === entry.dropRow && entry.drop.card) || null;
+    const card = listing?.card || row?.[6] || (row && row === entry.dropRow && entry.p.card) || null;
     return { key: pos, pos, rating, type, card, recent: !!row?.[5], listing: listing || null, drop: null,
              club: row ? row[7] || "" : null, prof: row && row[3], semi: row && row[4] };
   }
@@ -2435,7 +2438,7 @@
       meters += gapMeter();
     }
 
-    const lastStint = (x) => entry.drop && (x.drop || (entry.dropRow && x.pos === entry.drop.pos)) ? entry.drop : null;
+    const lastStint = (x) => entry.drop && (x.drop || (entry.dropRow && !entry.dropReplaced && x.pos === entry.drop.pos)) ? entry.drop : null;
     const cardUse = (x) => {
       const used = entry.apps.filter(a => a.pos === x.pos);
       if (used.length) return used.map(a => `${roleText(a)}${slotName(a.slot) && a.slot !== a.pos ? ` at ${esc(a.slot)}` : ""}, #${a.number}, since ${niceDate(a.since)}`).join("<br>");

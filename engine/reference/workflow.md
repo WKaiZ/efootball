@@ -194,7 +194,7 @@ Builds are added to `data/builds.csv` by hand, under the card's number: the leve
 
 ### Drop-outs
 
-Every drop-out in `docs/squads.json` keeps the type (`card_type`), positions (`prof`, `semi`) and art (`card`) of the card the player left the squad with, also after the row leaves the players file. The type and positions come from the file's history, the art from `card_cache.json` or else the previously published `squads.json`. A current pool card of the same position and type replaces the historical card on the player page, using the current rating and art when available. A pool card of a different type at the same position is listed alongside the dropped card. The feed links to the drop-out view (`#/player/<nation>/<player>/<POS>/dropped`). Without saved art the page shows the player's photo.
+Every drop-out in `docs/squads.json` keeps the type (`card_type`), positions (`prof`, `semi`) and art (`card`) of the card the player left the squad with, also after the row leaves the players file. The type and positions come from the file's history, the art from `card_cache.json` or else the previously published `squads.json`. A current pool card of the same position replaces the historical card on the player page, whatever its type, using the current rating and art when available. A card of the same type is preferred. The historical card is shown only when the pool has no card at that position. The feed links to the drop-out view (`#/player/<nation>/<player>/<POS>/dropped`). Without saved art the page shows the player's photo.
 
 ## Match schedule
 
