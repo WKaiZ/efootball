@@ -21,9 +21,9 @@ def parse_args(argv):
     i = 1
     while i < len(argv):
         arg = argv[i]
-        if arg in ("--refetch", "--refresh", "--no-cache"):
+        if arg == "--refetch":
             force_refetch = True
-        elif arg in ("--lineup-only", "--espn-lineup"):
+        elif arg == "--lineup-only":
             lineup_only = True
         elif arg == "--rescrape":
             rescrape = True

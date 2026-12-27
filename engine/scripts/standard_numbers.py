@@ -312,10 +312,8 @@ def club_entry(pid):
 
 
 def _fresh(day):
-    try:
-        return (date.today() - date.fromisoformat(day or "")).days < CLUB_TTL_DAYS
-    except ValueError:
-        return False
+    age = _age_days(day)
+    return age is not None and age < CLUB_TTL_DAYS
 
 
 PROFILE_KEYS = ("loan_from", "name", "full_name", "age", "height", "pos")

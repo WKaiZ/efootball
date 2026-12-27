@@ -1183,7 +1183,7 @@ def _backfill_transfermarkt(all_players, cache):
     tm_null = cache.setdefault("tm_null", {})
     tm_err = cache.setdefault("tm_err", {})
     pending = {}
-    for c, p in all_players:
+    for _, p in all_players:
         tid = p["tm_id"]
         if not tid or tm_cache.get(tid):
             continue
@@ -1222,7 +1222,6 @@ def _backfill_transfermarkt(all_players, cache):
                 if blocked >= TM_BLOCK_ABORT:
                     log(f"Transfermarkt: still blocked after retries ({blocked} in a "
                         f"row) — stopping early, no retry counters touched.")
-                    break
                 break
             except Exception as e:
                 n = tm_err.get(tid, 0) + 1

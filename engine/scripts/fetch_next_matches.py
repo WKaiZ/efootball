@@ -45,13 +45,6 @@ def group_changed(nation):
     return sum(bool(squadfile.TITLE.match(line)) for line in lines) != squad_count(group_of(nation))
 
 
-def _kickoff(raw):
-    try:
-        return datetime.fromisoformat(raw.replace("Z", "+00:00")).astimezone(timezone.utc)
-    except (AttributeError, ValueError):
-        return None
-
-
 def _event(raw, team_id):
     comp = (raw.get("competitions") or [{}])[0]
     if not any(str((side.get("team") or {}).get("id")) == str(team_id) for side in comp.get("competitors", [])):
@@ -59,7 +52,7 @@ def _event(raw, team_id):
     league = raw.get("league") if isinstance(raw.get("league"), dict) else {}
     if any(is_womens_espn_competition(league.get(k)) for k in ("slug", "name", "abbreviation")):
         return None
-    when = _kickoff(raw.get("date") or comp.get("date") or "")
+    when = lineup.event_time(raw.get("date") or comp.get("date") or "")
     status = (comp.get("status") or raw.get("status") or {}).get("type") or {}
     if not raw.get("id") or when is None:
         return None
@@ -139,14 +132,14 @@ def refresh(nations, now, board_days=BOARD_DAYS):
 
 def ended(sched, now):
     for ev in (sched or {}).get("next") or []:
-        kickoff = _kickoff(ev.get("date") or "")
+        kickoff = lineup.event_time(ev.get("date") or "")
         if kickoff and kickoff + lineup.RESULT_DELAY <= now <= kickoff + ENDED_WINDOW:
             return True
     return False
 
 
 def next_due(nations, since, now):
-    kickoffs = [_kickoff(ev.get("date") or "") for slug in nations
+    kickoffs = [lineup.event_time(ev.get("date") or "") for slug in nations
                 for ev in (cachedb.get("espn_schedule", slug) or {}).get("next") or []]
     times = [kickoff + lineup.RESULT_DELAY for kickoff in kickoffs if kickoff]
     return min((t for t in times if since < t <= now + WAIT_HORIZON), default=None)
@@ -160,7 +153,7 @@ def full_refresh(nations, now):
 
 
 def full_due(now):
-    last = _kickoff((cachedb.get("espn_schedule", FULL_MARK) or {}).get("t") or "")
+    last = lineup.event_time((cachedb.get("espn_schedule", FULL_MARK) or {}).get("t") or "")
     return last is None or now - last >= FULL_EVERY
 
 

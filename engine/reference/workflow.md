@@ -12,7 +12,7 @@ players/_reserve.csv         cards of players no nation has called up yet (by ha
 squads/<country>.txt         a nation's drafted squads (generated)
 docs/                        static site: index.html, squads.json, players.json, history.json, cards.json (card details), icons/ (efHUB and Transfermarkt logos for the player page links)
 .github/README.md            the README GitHub shows on the repo page
-.github/workflows/           site.yml (build and manager refresh on push to main), matchday.yml (hourly: ESPN schedule, refetch nations whose match ended or group changed), ranking.yml (daily: FIFA ranking), tm-probe.yml (diagnostic)
+.github/workflows/           site.yml (build and manager refresh on push to main), matchday.yml (hourly: ESPN schedule, refetch nations whose match ended or group changed), ranking.yml (daily: FIFA ranking), national-caps.yml (after international windows: senior caps), tm-probe.yml (diagnostic)
 run_workflow.sh              local workflow wrapper
 engine/                      everything below:
   scripts/                     command-line entry points and site build
@@ -30,11 +30,15 @@ engine/                      everything below:
     site_clubs.json            club on each special card and current club of each player, for the site's Players page (written by CI)
     card_details.json          stats, skills, boosters and body of each card read so far, from efHUB (also written by CI)
     builds.csv                 builds of the special cards in the players files, one row per time vearwu shows one; rows without a video were added by hand
-    vearwu_cards.csv           efHUB data of every card in vearwu's videos, also those not in the players files; not read by any script
     overrides.json             hand-edited Transfermarkt id overrides for the site build, and for reserve-list cards (_reserve)
     card_names.json            hand-edited players-file name -> pesdb name
     club_aliases.json          made-up eFootball club names -> real clubs (auto-learned, reviewed)
     fifa_codes.json            Transfermarkt country id -> FIFA association code, for transfer deadlines
+    defensive_presets.json     slots and pitch coordinates of the 15 default formations, for the defensive formations
+    manager_cards.json         manager cards read from efHUB, null for an id already checked that is not used (also written by CI)
+    manager_cards_refresh.json week of the last check for new manager cards (also written by CI)
+    national_caps.json         senior caps by nation and Transfermarkt player id (written by national-caps.yml)
+    squad_history_baseline.json.gz   dated squad and players-file versions from before the history reset
   pes.db                       SQLite with the drafting data only: players, jersey history, game_data
   cache/                       scraper caches (scripts/cachedb.py), one JSON-lines file per kind, sorted by key
                                (writes append under cache/.lock; at exit each process re-reads the file and
@@ -52,6 +56,7 @@ engine/                      everything below:
     club_alias_candidate.jsonl votes for club aliases not yet saved to club_aliases.json
     espn_lineup.jsonl          each nation's latest ESPN match and squad (reused until a newer match has been played)
     espn_schedule.jsonl        each nation's ESPN team id, latest played match and scheduled matches (matchday.yml)
+    matchday.jsonl             event id and date of the last match each nation was refetched for (matchday.yml)
     standard_pending.jsonl     unfinished auto-fill searches, resumed on the next run
     highlight_club.jsonl       club on each Highlight card, club at a card's release, club names and transfer windows
     reserve.jsonl              pesdb card and Transfermarkt player of reserve-list cards, and birth dates of ESPN players compared with them
@@ -133,7 +138,16 @@ The site build checks 15 [default formation layouts](https://thewinningxi.com/en
 
 Each squad page shows a manager recommendation based on the published starters and their assigned slots. The selector ranks manager cards by compatible Link-Up Plays, then by their highest proficiency among the preferred team playstyles. Equal proficiencies favor Quick Counter, Overload, Possession Game, Long Ball Counter, Long Ball, then Out Wide. Both roles of a Link-Up need different starters with the required card playstyle and slot. The page reports starter playstyles still pending, so recommendations can improve as more card data comes in.
 
-After drafting, `./run_workflow.sh` rebuilds the local site once for the whole run, then refreshes managers, starter card details, and formations. The `--lineup-only` mode keeps its lineup scope. Matchday jobs rebuild the site through the site workflow after processing all due nations. After builds triggered by pushes to `main` or manual GitHub Actions runs, the site workflow reads missing starter card details and updates the recommendations. It checks eFHUB’s manager sitemap on the first run after the Thursday cache cutoff. Discovery only checks manager card IDs from the Link-Up era, starting at the [Inter Milan José Mourinho card](https://efhub.com/managers/17601044514701). The weekly refresh marker is saved in `data/manager_cards_refresh.json` alongside the catalog and committed by the site workflow. It caches previously checked manager cards in `data/manager_cards.json` and starter playstyles in `data/card_details.json`. Manager cards and starter card details are read in batches. The initial bulk backfill used exact card IDs from [The Winning XI’s December 24, 2026 snapshot](https://thewinningxi.com/en/scout/). Reimport a downloaded card bundle with `python engine/scripts/import_starter_details.py <bundle>`. If the saved rating has no matching build, imported special cards with progression points show a labeled default build. Run `python engine/scripts/squad_managers.py --refresh 85 --starter-details 85` to refresh the published squad recommendations locally.
+When the recommendations are refreshed:
+
+- **Locally.** After drafting, `./run_workflow.sh` rebuilds the site once for the whole run, then refreshes managers, starter card details and formations. `--lineup-only` skips this. To refresh by hand, run `python engine/scripts/squad_managers.py --refresh 85 --starter-details 85`.
+- **On GitHub.** After a push to `main` or a manual run, the site workflow reads missing starter card details and updates the recommendations. Matchday jobs start the site workflow after processing all due nations.
+
+Where the data comes from:
+
+- **Manager cards** are kept in `data/manager_cards.json`, including those already checked. efHUB's manager sitemap is checked on the first run after the Thursday cache cutoff, and the week is saved in `data/manager_cards_refresh.json`; the site workflow commits both. Only card IDs from the Link-Up era are checked, starting at the [Inter Milan José Mourinho card](https://efhub.com/managers/17601044514701).
+- **Starter playstyles** are kept in `data/card_details.json`. Like the manager cards, they are read in batches.
+- **The first bulk import** used exact card IDs from [The Winning XI's December 24, 2026 snapshot](https://thewinningxi.com/en/scout/). Reimport a downloaded card bundle with `python engine/scripts/import_starter_details.py <bundle>`. If no build gives the saved rating, imported special cards with progression points show a labeled default build.
 
 ### Squad captains and match stats
 
@@ -367,6 +381,9 @@ To preview the site, run `python3 -m http.server -d docs 8000` and open http://l
 | `EFOOTBALL_WINDOW_TTL_DAYS` | `14` | Days a FIFA association's transfer window dates are reused |
 | `EFOOTBALL_UNDATED_RETRY_DAYS` | `14` | Days before a Highlight card pesdb does not list is dated again |
 | `EFOOTBALL_WORKFLOW_REPORT` | set by `run_workflow.sh` | File that collects the removed and called-up cards shown in the terminal (`common/report.py`) |
+| `EFOOTBALL_SKIP_SITE_BUILD` | `0` | `1` makes `run_workflow.sh` skip the site and manager refresh at the end (set by `matchday.yml`) |
+| `EFOOTBALL_WORKFLOW_LOCK_HELD` | set by `run_workflow.sh` | Tells the scripts not to hold `.workflow.lock` until they end (see [Locks](#locks)) |
+| `JINA_API_KEY` | unset | Key for the r.jina.ai reader used for Transfermarkt profile pages (a repository secret on GitHub) |
 | `SQUAD_SIM_DB` | `pes.db` | Database used by `scripts/squad_sim.py` when run directly |
 
 ## Scripts
@@ -398,6 +415,11 @@ To preview the site, run `python3 -m http.server -d docs 8000` and open http://l
 - `scripts/siteclubs.py`: finds the club shown for each card on the site (the club on the card, else the player's current club).
 - `scripts/carddetails.py`: the stats, boosters and builds behind the site's [card details](#card-details).
 - `scripts/update_card_details.py <number>`: reads that many more cards, corrects Highlight ratings and rebuilds what changed.
+- `scripts/squad_managers.py`: reads manager cards and starter card details from efHUB and publishes the [manager](#squad-managers), formation and captain of each squad (`--refresh <limit>`, `--starter-details <limit>`, `--catalog-only`).
+- `scripts/defensive_formation.py`: picks the [defensive formation](#defensive-formations); used by `squad_managers.py`.
+- `scripts/squad_tactics.py`: the captain and the left/right placement of paired starters; used by `squad_managers.py` and `refresh_national_caps.py`.
+- `scripts/refresh_national_caps.py`: updates `data/national_caps.json` and the captains from Transfermarkt (`--limit`, 650 starters by default); run by `national-caps.yml`.
+- `scripts/import_starter_details.py <bundle>`: imports starter card details from a downloaded card bundle.
 - `scripts/sort_players.py`, `scripts/prune_db.py`, `scripts/merge_json_conflict.py`: maintenance (sort player files, drop orphaned DB rows, merge JSON conflicts).
 
 ## Code structure
@@ -483,3 +505,8 @@ Two workflow runs (for example `backup` and `contender` in two terminals) run at
 | `test_site_dropouts.py` | the card type, positions and art a drop-out keeps |
 | `test_site_photos.py` | photos from the JSON API, and profile pages only for players it leaves out |
 | `test_site_vacant.py` | empty starting places of every squad, and the same history rows from old and new files |
+| `test_site_serving.py` | the day a player took a position or shirt number |
+| `test_card_details.py` | card details: reading efHUB pages, choosing the build, corrected Highlight ratings, and the files CI commits |
+| `test_squad_managers.py` | the manager ranking and the weekly check for new manager cards |
+| `test_squad_tactics.py` | captains, left/right placement and defensive formation mappings |
+| `test_refresh_national_caps.py` | which careers are read for senior caps, and known caps kept when a career is unavailable |

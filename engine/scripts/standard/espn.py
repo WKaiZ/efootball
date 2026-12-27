@@ -139,7 +139,7 @@ def seed_espn_caches(country, added, out=print):
 
 def _seed_espn_caches(country, added, out=print):
     raw_cache, raw_names = read_bytes(CARD_CACHE_PATH), read_bytes(CARD_NAMES_PATH)
-    cache, stats, seeded = update_card_cache(country, [], added, raw_cache, date.today().isoformat())
+    cache, _, seeded = update_card_cache(country, [], added, raw_cache, date.today().isoformat())
     names, alias_added, notes = update_card_names(country, added, raw_names)
     write_atomic(CARD_CACHE_PATH, json_bytes(cache, bool(raw_cache) and raw_cache.endswith(b"\n")))
     if alias_added:

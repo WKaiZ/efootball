@@ -38,11 +38,11 @@ while [ $i -lt ${#args[@]} ]; do
   if [ "$arg" = "--help" ] || [ "$arg" = "-h" ]; then
     usage
     exit 0
-  elif [ "$arg" = "--refetch" ] || [ "$arg" = "--refresh" ] || [ "$arg" = "--no-cache" ]; then
+  elif [ "$arg" = "--refetch" ]; then
     REFETCH_FLAG="--refetch"
   elif [ "$arg" = "--rescrape" ]; then
     RESCRAPE_FLAG="--rescrape"
-  elif [ "$arg" = "--lineup-only" ] || [ "$arg" = "--espn-lineup" ]; then
+  elif [ "$arg" = "--lineup-only" ]; then
     LINEUP_ONLY_FLAG="--lineup-only"
   elif [ "$arg" = "--game-index" ]; then
     i=$((i + 1))

@@ -35,7 +35,7 @@ def _stamp():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
-def _when(text):
+def event_time(text):
     try:
         return datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone(timezone.utc)
     except (AttributeError, TypeError, ValueError):
@@ -56,12 +56,12 @@ def _stale(entry, sched):
     if not sched:
         return False
     now = datetime.now(timezone.utc)
-    fetched = _when(entry.get("t")) or datetime.min.replace(tzinfo=timezone.utc)
+    fetched = event_time(entry.get("t")) or datetime.min.replace(tzinfo=timezone.utc)
     last = sched.get("last")
-    if newer_match(last, entry) and fetched < (_when(sched.get("t")) or now):
+    if newer_match(last, entry) and fetched < (event_time(sched.get("t")) or now):
         return True
     for ev in sched.get("next") or []:
-        kickoff = _when(ev.get("date"))
+        kickoff = event_time(ev.get("date"))
         if kickoff and kickoff + RESULT_DELAY <= now and newer_match(ev, entry) and fetched < kickoff + RESULT_DELAY:
             return True
     return False
@@ -75,8 +75,8 @@ def needs_refetch(key):
 def _schedule_note(sched):
     if not sched:
         return "no schedule entry, run engine/scripts/fetch_next_matches.py"
-    upcoming = [ev for ev in sched.get("next") or [] if _when(ev.get("date")) and
-                _when(ev["date"]) + RESULT_DELAY > datetime.now(timezone.utc)]
+    upcoming = [ev for ev in sched.get("next") or [] if event_time(ev.get("date")) and
+                event_time(ev["date"]) + RESULT_DELAY > datetime.now(timezone.utc)]
     return f"next match {upcoming[0]['date'][:10]}" if upcoming else "no next match on ESPN yet"
 
 

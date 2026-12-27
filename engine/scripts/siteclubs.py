@@ -101,9 +101,12 @@ def refresh(pids, today, log, limit=CLUB_LIMIT, path=CACHE_PATH):
     return cache
 
 
-def club_of(cache, pid):
-    club = (cache["players"].get(str(pid)) or ("",))[0]
+def _known(cache, club):
     return club if club and not clubs.is_unknown(cache["clubs"].get(club)) else None
+
+
+def club_of(cache, pid):
+    return _known(cache, (cache["players"].get(str(pid)) or ("",))[0])
 
 
 def _flight(page):
@@ -228,8 +231,7 @@ def refresh_past(wanted, today, log, cache, limit=CARD_LIMIT, path=CACHE_PATH):
 
 
 def past_club(cache, card):
-    club = (cache["past"].get(card) or ("", ""))[1]
-    return club if club and not clubs.is_unknown(cache["clubs"].get(club)) else None
+    return _known(cache, (cache["past"].get(card) or ("", ""))[1])
 
 
 def refresh_released(rows, today, log, cache, limit=CARD_LIMIT, path=CACHE_PATH):
@@ -259,8 +261,7 @@ def refresh_released(rows, today, log, cache, limit=CARD_LIMIT, path=CACHE_PATH)
 
 
 def released_club(cache, card):
-    club = cache["released"].get(card)
-    return club if club and not clubs.is_unknown(cache["clubs"].get(club)) else None
+    return _known(cache, cache["released"].get(card))
 
 
 def _is_reserve(name):
