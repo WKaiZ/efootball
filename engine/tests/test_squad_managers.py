@@ -65,6 +65,11 @@ class SquadManagerTests(unittest.TestCase):
         self.assertEqual(best("1.5", "2"), "2")
         self.assertEqual(best("two halves", "1"), "1")
 
+    def test_manager_is_not_used_before_the_thursday_of_its_release(self):
+        catalog, releases = {"1": "Early", "2": "Released"}, {"1": "2026-12-31"}
+        for day, expected in ((datetime(2026, 12, 30, 12), {"2"}), (datetime(2027, 1, 1, 12), {"1", "2"})):
+            self.assertEqual(set(squad_managers.in_game(catalog, releases, day.timestamp())), expected)
+
     def test_equal_proficiency_favors_quick_counter(self):
         starters = [("Winger", "RWF", {"creativeplaymaker"}), ("Striker", "CF", {"goalpoacher"})]
         choices = [("1", manager("Quick Counter", [PASS], quickCounter=90, overload=90)),

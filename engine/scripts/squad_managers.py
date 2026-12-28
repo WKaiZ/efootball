@@ -18,6 +18,7 @@ import squad_tactics
 from common.files import read_optional_json, write_atomic
 
 CACHE_PATH = ROOT / "data" / "manager_cards.json"
+RELEASES_PATH = ROOT / "data" / "manager_releases.json"
 SQUADS_PATH = ROOT.parent / "docs" / "squads.json"
 SITE = "https://efhub.com"
 PLAYSTYLES = (
@@ -185,6 +186,11 @@ def defensive_rule(rule):
     return rule.get("defensive", rule["name"].startswith("2-Man Press"))
 
 
+def in_game(catalog, releases, now=None):
+    week = date.fromtimestamp(gamever.weekly_cutoff(now)).isoformat()
+    return {card_id: data for card_id, data in catalog.items() if releases.get(card_id, "") <= week}
+
+
 def attach_recommendations(countries, details, catalog):
     managers = [(card_id, {**data, "links": [rule for rule in data["links"] if not defensive_rule(rule)]})
                 for card_id, data in catalog.items() if data]
@@ -244,7 +250,7 @@ def publish(squads_path=SQUADS_PATH, cache_path=CACHE_PATH, style_limit=0, natio
             carddetails.publish(carddetails.site_cards(), updated)
         details = updated
     print("Recalculating squad managers and formations.")
-    attach_recommendations(countries, details, read_optional_json(cache_path))
+    attach_recommendations(countries, details, in_game(read_optional_json(cache_path), read_optional_json(RELEASES_PATH)))
     write_atomic(squads_path, json.dumps(data, ensure_ascii=False, indent=1))
     print(f"Updated recommendations for {len(countries)} nation(s).")
     return countries

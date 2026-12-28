@@ -5120,10 +5120,10 @@
    "vacant": {},
    "managers": {
     "first": {
-     "id": "17613124114064",
-     "name": "Funakoshi Yuzo",
-     "playstyle": "Long Ball Counter",
-     "proficiency": 88,
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
      "links": [
       {
        "name": "Breakthrough Pass D",
@@ -5132,19 +5132,19 @@
       }
      ],
      "boosters": {
-      "aggression": 1,
-      "finishing": 1
+      "finishing": 1,
+      "offensiveAwareness": 1
      },
      "unknownStarters": 0,
      "linkUps": [
       {
-       "name": "Breakthrough Pass D",
-       "center": "Emiliano Buendía",
-       "key": "Sergio Agüero"
+       "name": "Over-the-Top Pass C",
+       "center": null,
+       "key": null
       },
       {
-       "name": "Over-the-Top Pass A",
-       "center": null,
+       "name": "Breakthrough Pass D",
+       "center": "Emiliano Buendía",
        "key": "Sergio Agüero"
       }
      ]
@@ -22402,36 +22402,31 @@
      ]
     },
     "second": {
-     "id": "17613124114064",
-     "name": "Funakoshi Yuzo",
-     "playstyle": "Long Ball Counter",
-     "proficiency": 88,
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
      "links": [
       {
        "name": "Breakthrough Pass D",
        "center": "Liam Millar",
        "key": "Tani Oluwaseyi"
-      },
-      {
-       "name": "Over-the-Top Pass A",
-       "center": "Ralph Priso",
-       "key": "Tani Oluwaseyi"
       }
      ],
      "boosters": {
-      "aggression": 1,
-      "finishing": 1
+      "finishing": 1,
+      "offensiveAwareness": 1
      },
      "unknownStarters": 0,
      "linkUps": [
       {
-       "name": "Breakthrough Pass D",
-       "center": "Liam Millar",
-       "key": "Tani Oluwaseyi"
+       "name": "Over-the-Top Pass C",
+       "center": "Kyle Hiebert",
+       "key": null
       },
       {
-       "name": "Over-the-Top Pass A",
-       "center": "Ralph Priso",
+       "name": "Breakthrough Pass D",
+       "center": "Liam Millar",
        "key": "Tani Oluwaseyi"
       }
      ]
@@ -39160,16 +39155,11 @@
    },
    "managers": {
     "first": {
-     "id": "17612855678093",
-     "name": "Mori Naoki",
-     "playstyle": "Long Ball Counter",
-     "proficiency": 88,
+     "id": "17610439655559",
+     "name": "Niko Kovač",
+     "playstyle": "Possession Game",
+     "proficiency": 90,
      "links": [
-      {
-       "name": "1-2 Cut-in A",
-       "center": "Omar Marmoush",
-       "key": "Mostafa Mohamed"
-      },
       {
        "name": "Aggressive Centring B",
        "center": "Mohamed Hamdi",
@@ -39177,19 +39167,19 @@
       }
      ],
      "boosters": {
-      "physicalContact": 1,
-      "stamina": 1
+      "ballControl": 1,
+      "defensiveEngagement": 1
      },
      "unknownStarters": 0,
      "linkUps": [
       {
-       "name": "1-2 Cut-in A",
-       "center": "Omar Marmoush",
+       "name": "Aggressive Centring B",
+       "center": "Mohamed Hamdi",
        "key": "Mostafa Mohamed"
       },
       {
-       "name": "Aggressive Centring B",
-       "center": "Mohamed Hamdi",
+       "name": "Shadow Link B",
+       "center": null,
        "key": "Mostafa Mohamed"
       }
      ]
@@ -71032,10 +71022,10 @@
    },
    "managers": {
     "first": {
-     "id": "17613124114064",
-     "name": "Funakoshi Yuzo",
-     "playstyle": "Long Ball Counter",
-     "proficiency": 88,
+     "id": "17610976628416",
+     "name": "Hansi Flick",
+     "playstyle": "Quick Counter",
+     "proficiency": 90,
      "links": [
       {
        "name": "Breakthrough Pass D",
@@ -71044,19 +71034,19 @@
       }
      ],
      "boosters": {
-      "aggression": 1,
-      "finishing": 1
+      "finishing": 1,
+      "offensiveAwareness": 1
      },
      "unknownStarters": 0,
      "linkUps": [
       {
-       "name": "Breakthrough Pass D",
-       "center": "Ylan El Hadary",
-       "key": "Warren Caddy"
+       "name": "Over-the-Top Pass C",
+       "center": null,
+       "key": null
       },
       {
-       "name": "Over-the-Top Pass A",
-       "center": null,
+       "name": "Breakthrough Pass D",
+       "center": "Ylan El Hadary",
        "key": "Warren Caddy"
       }
      ]

@@ -37,6 +37,7 @@ engine/                      everything below:
     fifa_codes.json            Transfermarkt country id -> FIFA association code, for transfer deadlines
     defensive_presets.json     slots and pitch coordinates of the 15 default formations, for the defensive formations
     manager_cards.json         manager cards read from efHUB, null for an id already checked that is not used (also written by CI)
+    manager_releases.json      hand-edited release dates of manager cards that are not in the game yet
     manager_cards_refresh.json week of the last check for new manager cards (also written by CI)
     squad_history_baseline.json.gz   dated squad and players-file versions from before the history reset
   pes.db                       SQLite with the drafting data only: players, jersey history, game_data
@@ -153,6 +154,7 @@ When the recommendations are refreshed:
 Where the data comes from:
 
 - **Manager cards** are kept in `data/manager_cards.json`, including those already checked. efHUB's manager sitemap is checked on the first run after the Thursday cache cutoff, and the week is saved in `data/manager_cards_refresh.json`; the site workflow commits both. Only card IDs from the Link-Up era are checked, starting at the [Inter Milan José Mourinho card](https://efhub.com/managers/17601044514701).
+- **Managers not in the game yet.** efHUB can list a manager before the game has it. `data/manager_releases.json` maps such a card id to the Thursday it arrives (hand-edited); until that week's cutoff it is not recommended.
 - **Starter playstyles** are kept in `data/card_details.json`. Like the manager cards, they are read in batches.
 - **The first bulk import** used exact card IDs from [The Winning XI's December 24, 2026 snapshot](https://thewinningxi.com/en/scout/). Reimport a downloaded card bundle with `python engine/scripts/import_starter_details.py <bundle>`. If no build gives the saved rating, imported special cards with progression points show a labeled default build.
 
