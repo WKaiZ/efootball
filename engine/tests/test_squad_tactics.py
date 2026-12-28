@@ -179,6 +179,25 @@ class DefensiveFormationTests(unittest.TestCase):
             "Ismaïla Sarr": ("CF", 61.5), "El-Hadji Diouf": ("CF", 38.5),
         })
 
+    def test_midfielder_who_steps_up_keeps_their_side(self):
+        import defensive_formation as defense
+
+        slots = {slot for preset in defense.PRESETS.values() for slot, _, _ in preset}
+        attack = (("Mané", "LWF"), ("Diouf", "CF"), ("Sarr", "RWF"), ("Ndiaye", "AMF"), ("Mendy", "GK"),
+                  ("Malick", "LB"), ("Antoine", "RB"), ("Niakhaté", "CB"), ("Koulibaly", "CB"))
+        for camara, gueye in (("right", "left"), ("left", "right")):
+            starters = [{"name": name, "slot": slot, "pos": slot, "rating": 80}
+                        for name, slot in (*attack, ("Camara", "CMF"), ("Gueye", "DMF"))]
+            sides = {"Niakhaté": "left", "Koulibaly": "right", "Camara": camara, "Gueye": gueye}
+            roles = {role: (name, slot, slots, style) for role, (name, slot, _, style)
+                     in defense.lineup(starters, sides, {}, {}, str).items()}
+            for preset in ("4-1-2-3", "4-3-3", "4-1-4-1", "3-1-4-2", "5-3-2"):
+                with self.subTest(preset=preset, camara=camara):
+                    x = {name: x for name, _, _, x, _, _ in defense.map_preset(roles, preset)}
+                    self.assertEqual(x["Gueye"], 50)
+                    self.assertEqual(x["Camara"] > 50, camara == "right")
+                    self.assertEqual(x["Ndiaye"] > 50, camara == "left")
+
     def test_japan_4213_observed_preset_transitions(self):
         import defensive_formation as defense
 

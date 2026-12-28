@@ -14,11 +14,11 @@ SLOT_MAP = {
     "4-2-3-1": f"{BACK_FOUR} PR PL RW LW A F",
     "4-2-1-3": f"{BACK_FOUR} PR PL A RW LW F",
     "4-1-4-1": f"{BACK_FOUR} Q MR ML RW LW F",
-    "4-1-2-3": f"{BACK_FOUR} Q A P RW LW F",
+    "4-1-2-3": f"{BACK_FOUR} Q MR ML RW LW F",
     "3-2-4-1": "GK LCB RCB LB PR PL RB LW RW A F",
     "3-2-3-2": "GK LCB RCB LB PR PL RB LW A RW F",
     "3-1-4-2": "GK LCB RCB LB Q MR ML RB LW RW F",
-    "5-3-2": f"{BACK_FIVE} Q A P RW F",
+    "5-3-2": f"{BACK_FIVE} Q MR ML RW F",
     "5-2-2-1": "GK RCB PR LCB RB LB A PL RW LW F",
     "5-2-1-2": f"{BACK_FIVE} PR PL A RW F",
     "4-4-2": f"{BACK_FOUR} PR PL RW LW A F",
@@ -77,9 +77,9 @@ def lineup(starters, sides, details, pool, normalize):
         return {}
     left, right = roles["PL"], roles["PR"]
     if left[1] == "DMF" and right[1] != "DMF":
-        roles.update(P=right, Q=left, ML=roles["A"], MR=right)
+        roles.update(Q=left, ML=roles["A"], MR=right)
     else:
-        roles.update(P=left, Q=right, ML=left, MR=roles["A"])
+        roles.update(Q=right, ML=left, MR=roles["A"])
     return roles
 
 

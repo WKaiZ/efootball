@@ -132,7 +132,7 @@ The formation view and every card grid except the Players page load eFHUB's land
 
 ### Defensive formations
 
-The site build checks 15 [default formation layouts](https://thewinningxi.com/en/link-up-play/) for each complete starting XI. It requires full position proficiency for every starter and ranks valid mappings by defensive Link-Ups for the selected manager, then by the number of changed positions. Each preset uses a fixed attacking-slot mapping. Proficiency is checked after mapping, and unsuitable presets are skipped. For a 4-2-1-3 attacking base, a winger manually moved to LMF or RMF keeps their original winger slot for defensive mapping and change counts. When both wide starters are midfielders, the attacking base is 4-2-3-1. Preset mappings beyond the observed examples are inferred from the starting and target slots.
+The site build checks 15 [default formation layouts](https://thewinningxi.com/en/link-up-play/) for each complete starting XI. It requires full position proficiency for every starter and ranks valid mappings by defensive Link-Ups for the selected manager, then by the number of changed positions. Each preset uses a fixed attacking-slot mapping. When a preset has one DMF, the midfielder who steps up keeps their own side and the AMF takes the other. Proficiency is checked after mapping, and unsuitable presets are skipped. For a 4-2-1-3 attacking base, a winger manually moved to LMF or RMF keeps their original winger slot for defensive mapping and change counts. When both wide starters are midfielders, the attacking base is 4-2-3-1. Preset mappings beyond the observed examples are inferred from the starting and target slots.
 
 ### Squad managers
 

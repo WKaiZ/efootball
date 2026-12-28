@@ -5224,13 +5224,13 @@
         "y": 52.5
        },
        {
-        "name": "Lionel Messi",
+        "name": "Rodrigo De Paul",
         "slot": "AMF",
         "x": 65.4,
         "y": 28.7
        },
        {
-        "name": "Rodrigo De Paul",
+        "name": "Lionel Messi",
         "slot": "AMF",
         "x": 34.6,
         "y": 28.7
@@ -15919,13 +15919,13 @@
         "y": 52.5
        },
        {
-        "name": "Raphinha",
+        "name": "Andreas Pereira",
         "slot": "AMF",
         "x": 65.4,
         "y": 28.7
        },
        {
-        "name": "Andreas Pereira",
+        "name": "Raphinha",
         "slot": "AMF",
         "x": 34.6,
         "y": 28.7
@@ -41184,13 +41184,13 @@
         "y": 52.5
        },
        {
-        "name": "Iban Salvador",
+        "name": "Pepín Machín",
         "slot": "AMF",
         "x": 65.4,
         "y": 28.7
        },
        {
-        "name": "Pepín Machín",
+        "name": "Iban Salvador",
         "slot": "AMF",
         "x": 34.6,
         "y": 28.7
@@ -76017,13 +76017,13 @@
         "y": 52.5
        },
        {
-        "name": "Bilal El Khannouss",
+        "name": "Ayyoub Bouaddi",
         "slot": "AMF",
         "x": 65.4,
         "y": 28.7
        },
        {
-        "name": "Ayyoub Bouaddi",
+        "name": "Bilal El Khannouss",
         "slot": "AMF",
         "x": 34.6,
         "y": 28.7
@@ -98841,13 +98841,13 @@
         "y": 52.5
        },
        {
-        "name": "Iliman Ndiaye",
+        "name": "Lamine Camara",
         "slot": "AMF",
         "x": 65.4,
         "y": 28.7
        },
        {
-        "name": "Lamine Camara",
+        "name": "Iliman Ndiaye",
         "slot": "AMF",
         "x": 34.6,
         "y": 28.7
@@ -122247,7 +122247,7 @@
      "card_type": "Standard",
      "since": "2026-09-06",
      "days": 113,
-     "tenureRank": 2,
+     "tenureRank": 1,
      "callups": 1,
      "joined": "2026-09-06",
      "posSince": "2026-09-06",
@@ -122267,7 +122267,7 @@
      "card_type": "Standard",
      "since": "2026-09-06",
      "days": 113,
-     "tenureRank": 3,
+     "tenureRank": 2,
      "callups": 1,
      "joined": "2026-09-06",
      "posSince": "2026-09-06",
@@ -122307,7 +122307,7 @@
      "card_type": "Standard",
      "since": "2026-09-06",
      "days": 113,
-     "tenureRank": 0,
+     "tenureRank": 3,
      "callups": 1,
      "joined": "2026-09-06",
      "posSince": "2026-09-06",
@@ -122382,19 +122382,19 @@
      "slot": "CB",
      "name": "Abdukodir Khusanov",
      "pos": "CB",
-     "rating": 94.13,
+     "rating": 95.51,
      "number": 2,
      "card_type": "Highlight",
-     "since": "2026-09-06",
-     "days": 113,
-     "tenureRank": 1,
+     "since": "2026-12-28",
+     "days": 0,
+     "tenureRank": 0,
      "callups": 1,
      "joined": "2026-09-06",
      "posSince": "2026-09-06",
      "numberSince": "2026-09-06",
      "img": "https://img.a.transfermarkt.technology/portrait/big/763079-1740493347.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/763079",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/105750684926988_l.png"
+     "card": "https://efimg.com/efootballhub22/images/player_cards/105878191768588_l.png"
     },
     {
      "squad": "first",

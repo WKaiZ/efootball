@@ -54159,6 +54159,16 @@
    "rating": "66.02",
    "status": "confirmed",
    "t": "2026-12-12"
+  },
+  "uzbekistan|abdukodir khusanov|CB|Highlight|95": {
+   "id": "105878191768588",
+   "type": "Highlight",
+   "ovr": 82,
+   "max": 82,
+   "rating": "95.51",
+   "status": "likely",
+   "t": "2026-12-28",
+   "asof": "2026-12-28"
   }
  },
  "miss": {}
