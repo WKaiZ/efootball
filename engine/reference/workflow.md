@@ -128,7 +128,7 @@ When the root commit includes the `eFootball-History-Baseline: 1` trailer, the b
 
 ### Formation card artwork
 
-The formation view and every card grid except the Players page load eFHUB's landscape mini card for each player directly from the image CDN. When the mini card is missing or not landscape, the full card artwork is cropped to fit. `LOCAL_MINI_CARDS` in `docs/index.html` lists the card ids whose mini card is blank, square or missing on eFHUB; those load a replacement from `docs/mini-cards/`, made from the player on the full card in the usual mini card layout.
+The formation view and every card grid except the Players page load eFHUB's landscape mini card for each player directly from the image CDN. `PESDB_MINI_CARDS` in `docs/index.html` lists the card ids whose mini card is blank or missing on eFHUB; those load PESDB's mini card (`https://pesdb.net/assets/img/card/c<id>.png`). If a mini card fails to load, the full card artwork is cropped to fit. No card images are stored in the repo.
 
 ### Defensive formations
 

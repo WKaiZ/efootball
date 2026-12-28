@@ -921,16 +921,15 @@
   const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? "" : "s"}`;
   const nth = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
   const daysSince = (iso) => Math.max(0, Math.floor((Date.now() - new Date(iso+"T00:00:00Z"))/86400000));
-  const LOCAL_MINI_CARDS = new Set([
+  const PESDB_MINI_CARDS = new Set([
     "52881784962319", "52882590199545", "52882590261075", "52883395582736",
     "52883395597644", "52883932419146", "52883932442165", "52885006097408",
     "52885006189858", "52885543076333", "52886079860180", "52886079910746",
-    "105854569331106", "105854569418342", "105855643147250", "105855643149509",
-    "105855643160674", "105855643177615"]);
+    "105854569331106", "105854569418342"]);
   function formationPhotoHTML(player) {
     const id = cardIdOf(player.card);
     if (!id) return photoHTML(player);
-    const src = LOCAL_MINI_CARDS.has(id) ? `mini-cards/${id}.webp`
+    const src = PESDB_MINI_CARDS.has(id) ? `https://pesdb.net/assets/img/card/c${id}.png`
       : `https://efimg.com/efootballhub22/images/mini-cards/mini-cards/${esc(id)}_l.png`;
     return `<img loading="lazy" class="is-card" src="${src}" alt="${esc(player.name)}"
       data-full-card="${esc(player.card)}" ${player.img ? `data-alt-src="${esc(player.img)}"` : ""}
@@ -951,11 +950,6 @@
     img.classList.add("cropped");
     img.src = full;
   };
-  document.addEventListener("load", e => {
-    const img = e.target;
-    if (img instanceof HTMLImageElement && img.dataset.fullCard && img.naturalWidth < 1.3 * img.naturalHeight) useFullCard(img);
-  }, true);
-
   document.addEventListener("error", e => {
     const img = e.target;
     if (!(img instanceof HTMLImageElement)) return;
