@@ -215,10 +215,10 @@
    "type": "Highlight",
    "ovr": 79,
    "max": 93,
-   "rating": "93.26",
+   "rating": "93.04",
    "status": "confirmed",
    "t": "2026-12-19",
-   "asof": "2026-12-19"
+   "asof": "2026-12-28"
   },
   "_reserve|borja sainz|LWF|Highlight|93": {
    "id": "105931073521719",
@@ -445,10 +445,10 @@
    "type": "Highlight",
    "ovr": 79,
    "max": 93,
-   "rating": "93.18",
+   "rating": "93.19",
    "status": "confirmed",
    "t": "2026-12-19",
-   "asof": "2026-12-19"
+   "asof": "2026-12-28"
   },
   "_reserve|enzo le fee|CMF|Highlight|94": {
    "id": "105847053218316",
@@ -7038,7 +7038,7 @@
    "rating": "93.35",
    "status": "likely",
    "t": "2026-12-28",
-   "asof": "2026-12-28"
+   "asof": "2026-12-27"
   },
   "brazil|allan elias|RWF|Standard|72": {
    "id": "169070",
@@ -32834,16 +32834,7 @@
    "rating": "94.22",
    "status": "likely",
    "t": "2026-12-28",
-   "asof": "2026-12-28"
-  },
-  "morocco|ayyoub bouaddi|CMF|Standard|75": {
-   "id": "166254",
-   "type": "Standard",
-   "ovr": 75,
-   "max": 75,
-   "rating": "75.26",
-   "status": "confirmed",
-   "t": "2026-12-02"
+   "asof": "2026-12-27"
   },
   "morocco|ayyoub bouaddi|DMF|Showtime|": {
    "asof": "2026-08-02",
@@ -33209,15 +33200,6 @@
    "status": "confirmed",
    "t": "2026-12-09"
   },
-  "morocco|mohsine moutaouali|AMF|Standard|65": {
-   "id": "122611",
-   "type": "Standard",
-   "ovr": 65,
-   "max": 65,
-   "rating": "65.89",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
   "morocco|mounir chouiar|AMF|Highlight|93": {
    "asof": "2026-08-13",
    "id": "105861817154804",
@@ -33376,15 +33358,6 @@
    "rating": "71.72",
    "status": "confirmed",
    "t": "2026-12-02"
-  },
-  "morocco|sabir bougrine|AMF|Standard|66": {
-   "id": "122001",
-   "type": "Standard",
-   "ovr": 66,
-   "max": 66,
-   "rating": "66.36",
-   "status": "confirmed",
-   "t": "2026-12-17"
   },
   "morocco|salaheddine chihab|GK|Standard|71": {
    "id": "173750",
@@ -42208,7 +42181,7 @@
    "type": "Highlight",
    "ovr": 82,
    "max": 82,
-   "rating": "95.39",
+   "rating": "95.36",
    "status": "likely",
    "t": "2026-12-28",
    "asof": "2026-12-28"
@@ -45007,10 +44980,10 @@
    "type": "Highlight",
    "ovr": 80,
    "max": 93,
-   "rating": "93.17",
+   "rating": "93.21",
    "status": "confirmed",
    "t": "2026-12-10",
-   "asof": "2026-12-09"
+   "asof": "2026-12-28"
   },
   "spain|marco asensio|AMF|Showtime|": {
    "asof": "2026-06-18",
