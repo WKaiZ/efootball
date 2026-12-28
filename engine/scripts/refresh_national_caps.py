@@ -57,9 +57,9 @@ def refresh(pids, fetch=lambda pid: standard_numbers.national_career(pid, max_ag
 def add_births(pids, fetch=lambda batch: tmfetch.api_by_id("players", batch)):
     careers = cachedb.all_entries("tm_career")
     missing = [pid for pid in pids if pid in careers and not careers[pid].get("born")]
-    for i in range(0, len(missing), tmfetch.API_BATCH):
+    for batch in tmfetch.batches(missing):
         try:
-            found = fetch(missing[i:i + tmfetch.API_BATCH])
+            found = fetch(batch)
         except tmfetch.Blocked as exc:
             print(f"Birth dates unavailable: {exc}")
             return

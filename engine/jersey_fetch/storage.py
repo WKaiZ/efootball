@@ -96,8 +96,12 @@ def merge_jersey_entries(espn_entry, transfermarkt_entries):
     return [espn_entry] + entries
 
 
+def entry_key(entry):
+    return ((entry.get("season") or "").strip(), entry.get("country"), int(entry["number"]))
+
+
 def entry_keys(entries):
-    return [((e.get("season") or "").strip(), e.get("country"), int(e["number"])) for e in entries]
+    return [entry_key(entry) for entry in entries]
 
 
 def seed_jersey(conn, player_id, seed, nation_label, name=None):
@@ -143,10 +147,9 @@ def warn_jersey_entries_nation_mismatch(entries, expected_nation_label, player_n
 def warn_cached_jersey_nation_mismatch(conn, player_id, expected_nation_label):
     if not expected_nation_label:
         return
+    official = get_official_name(conn, player_id)
+    db_name = str(player_id) if official is None else official
     cur = conn.cursor()
-    cur.execute("SELECT name FROM players WHERE player_id = ?", (str(player_id),))
-    row = cur.fetchone()
-    db_name = row[0] if row else str(player_id)
     cur.execute("SELECT DISTINCT country FROM jersey WHERE player_id = ?", (str(player_id),))
     countries = [r[0] for r in cur.fetchall()]
     if not countries:
@@ -158,6 +161,11 @@ def warn_cached_jersey_nation_mismatch(conn, player_id, expected_nation_label):
         f"  Warning: Cached jersey rows for {db_name} ({player_id}) include no {expected_nation_label} entry; "
         f"nations present: {', '.join(sorted(countries))}"
     )
+
+
+def country_filter_values(country_filter):
+    names = nation_country_names_for_filter(country_filter)
+    return names, ", ".join("?" * len(names))
 
 
 def store_jersey_entries(conn, player_id, official_name, entries, cache_country_filter=None):
@@ -172,8 +180,7 @@ def store_jersey_entries(conn, player_id, official_name, entries, cache_country_
     )
     entries_to_store = list(entries)
     if cache_country_filter:
-        country_names = nation_country_names_for_filter(cache_country_filter)
-        placeholders = ", ".join("?" * len(country_names))
+        country_names, placeholders = country_filter_values(cache_country_filter)
         cur.execute(
             f"""
             SELECT season, country, number
@@ -187,12 +194,9 @@ def store_jersey_entries(conn, player_id, official_name, entries, cache_country_
             {"season": season, "country": country, "number": int(number)}
             for season, country, number in cur.fetchall()
         ]
-        seen = {
-            ((entry.get("season") or "").strip(), entry.get("country"), int(entry["number"]))
-            for entry in entries_to_store
-        }
+        seen = set(entry_keys(entries_to_store))
         for entry in retained_entries:
-            key = ((entry.get("season") or "").strip(), entry.get("country"), int(entry["number"]))
+            key = entry_key(entry)
             if key not in seen:
                 entries_to_store.append(entry)
                 seen.add(key)
@@ -221,8 +225,7 @@ def load_jersey_entries_for_player(conn, player_id):
 def load_cached_numbers_from_db(conn, player_id, country_filter=None):
     cur = conn.cursor()
     if country_filter:
-        country_names = nation_country_names_for_filter(country_filter)
-        placeholders = ", ".join("?" * len(country_names))
+        country_names, placeholders = country_filter_values(country_filter)
         cur.execute(
             f"""
             SELECT number, country

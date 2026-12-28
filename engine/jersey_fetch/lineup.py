@@ -1,4 +1,3 @@
-import json
 import os
 import sqlite3
 import sys
@@ -15,6 +14,7 @@ if str(ROOT / "scripts") not in sys.path:
 
 import cachedb
 
+from common.files import read_optional_json
 from common.paths import CARD_NAMES_PATH, DB_PATH
 from jersey_fetch import espn
 from jersey_fetch.constants import EXCLUDE_FROM_ESPN_RECENT
@@ -177,11 +177,7 @@ def _official_names(pids):
 
 
 def _card_names(country):
-    try:
-        with open(CARD_NAMES_PATH, encoding="utf-8") as fh:
-            table = json.load(fh).get(country) or {}
-    except (OSError, ValueError):
-        table = {}
+    table = read_optional_json(CARD_NAMES_PATH).get(country) or {}
     out = {}
     for file_name, pesdb_name in table.items():
         out.setdefault(normalize_name(file_name), set()).add(pesdb_name)

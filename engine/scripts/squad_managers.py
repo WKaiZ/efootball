@@ -15,7 +15,7 @@ import efhub
 import gamever
 import defensive_formation
 import squad_tactics
-from common.files import read_optional_json, write_atomic
+from common.files import read_optional_json, write_atomic, write_json
 
 CACHE_PATH = ROOT / "data" / "manager_cards.json"
 RELEASES_PATH = ROOT / "data" / "manager_releases.json"
@@ -38,7 +38,7 @@ POSITIONS = set(efhub.POSITION_ORDER)
 
 
 def parse_manager(page, card_id):
-    payload = "".join(json.loads(chunk) for chunk in efhub._PUSH_RE.findall(page))
+    payload = efhub.flight(page)
     match = COACH.search(payload)
     if not match:
         raise ValueError("manager data is missing")
@@ -82,6 +82,10 @@ def parse_manager(page, card_id):
             "links": links}
 
 
+def save_catalog(path, cache):
+    write_atomic(path, json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+
+
 def refresh(limit, cache_path=CACHE_PATH, fetch=efhub._fetch, log=print, now=None):
     cache_path = Path(cache_path)
     cache = read_optional_json(cache_path)
@@ -117,10 +121,10 @@ def refresh(limit, cache_path=CACHE_PATH, fetch=efhub._fetch, log=print, now=Non
         except (efhub.EfhubError, ValueError, KeyError, IndexError, TypeError) as exc:
             log(f"Could not read manager {card_id}: {exc}")
         if index % 25 == 0:
-            write_atomic(cache_path, json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+            save_catalog(cache_path, cache)
             log(f"Link-Up-era manager cards checked: {len(ids & cache.keys())}/{len(ids)}")
     if cache:
-        write_atomic(cache_path, json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+        save_catalog(cache_path, cache)
         write_atomic(state_path, json.dumps({"week": week}) + "\n")
     log(f"Link-Up-era manager cards checked: {len(ids & cache.keys())}/{len(ids)}")
     return cache
@@ -147,14 +151,21 @@ def style_key(style):
     }.get(words, words)
 
 
+def can_link(rule, center_slot, key_slot):
+    if not rule["name"].startswith("Diagonal Long Pass"):
+        return True
+    return not {center_slot[0], key_slot[0]} <= {"L", "R"} or center_slot[0] != key_slot[0]
+
+
 def link_up(rule, starters):
     (center_style, center_slots), (key_style, key_slots) = rule["center"], rule["key"]
     center_style, key_style = style_key(center_style), style_key(key_style)
-    centers = [name for name, slot, styles in starters if slot in center_slots and center_style in styles]
-    keys = [name for name, slot, styles in starters if slot in key_slots and key_style in styles]
-    center = centers[0] if centers else None
-    pair = next(((center, key) for center in centers for key in keys if center != key),
-                (center, None if center else next(iter(keys), None)))
+    centers = [(name, slot) for name, slot, styles in starters if slot in center_slots and center_style in styles]
+    keys = [(name, slot) for name, slot, styles in starters if slot in key_slots and key_style in styles]
+    center = centers[0][0] if centers else None
+    pair = next(((name, key) for name, slot in centers for key, key_slot in keys
+                 if name != key and can_link(rule, slot, key_slot)),
+                (center, None if center else next((name for name, _ in keys), None)))
     return {"name": rule["name"], "center": pair[0], "key": pair[1]}
 
 
@@ -163,12 +174,13 @@ def active_links(manager, starters):
     return [link for link in links if link["center"] and link["key"]]
 
 
-def recommend(starters, managers):
+def recommend(starters, managers, defensive_links=None):
     if not starters or not managers:
         return None
     best, best_score = None, None
     for card_id, manager in managers:
-        found = [link_up(rule, starters) for rule in manager["links"]]
+        found = [*({**link, "defensive": True} for link in (defensive_links or {}).get(card_id, ())),
+                 *(link_up(rule, starters) for rule in manager["links"])]
         links = [link for link in found if link["center"] and link["key"]]
         filled = sum(bool(link["center"]) + bool(link["key"]) for link in found) / 2
         index, (playstyle, label) = max(enumerate(PLAYSTYLES),
@@ -194,6 +206,8 @@ def in_game(catalog, releases, now=None):
 def attach_recommendations(countries, details, catalog):
     managers = [(card_id, {**data, "links": [rule for rule in data["links"] if not defensive_rule(rule)]})
                 for card_id, data in catalog.items() if data]
+    defensive_rules = {card_id: rules for card_id, data in catalog.items() if data
+                       if (rules := [rule for rule in data["links"] if defensive_rule(rule)])}
     caps_inputs = squad_tactics.caps_context()
     for country in countries:
         starters, unresolved = {}, Counter()
@@ -211,32 +225,33 @@ def attach_recommendations(countries, details, catalog):
                 unresolved[squad] += 1
             normalized = {style_key(style) for style in card_styles or []}
             starters.setdefault(squad, []).append((player["name"], player["slot"], normalized))
-        recommendations = {}
-        for squad, lineup in starters.items():
-            manager = recommend(lineup, managers)
-            if manager:
-                recommendations[squad] = {**manager, "unknownStarters": unresolved[squad],
-                                          "linkUps": [link_up(rule, [] if defensive_rule(rule) else lineup)
-                                                      for rule in catalog[manager["id"]]["links"]]}
-        country["managers"] = recommendations
         squad_tactics.attach(country, details, caps_inputs)
         pool = defensive_formation.position_pool(country["id"])
-        for squad, starters in squad_tactics.starter_groups(country).items():
-            if len(starters) != 11:
-                continue
-            manager = recommendations.get(squad)
-            rules = [rule for rule in catalog[manager["id"]]["links"] if defensive_rule(rule)] if manager else []
+        groups = squad_tactics.starter_groups(country)
+        recommendations = {}
+        for squad, lineup in starters.items():
             tactics = country["tactics"][squad]
-            roles = defensive_formation.lineup(starters, tactics["attackSides"], details, pool, style_key)
-            defense = defensive_formation.recommend(
-                roles, lambda mapped: active_links({"links": rules}, mapped), tactics["attackBase"])
+            roles = (defensive_formation.lineup(groups[squad], tactics["attackSides"], details, pool, style_key)
+                     if len(groups[squad]) == 11 else {})
+
+            def defend(rules):
+                return defensive_formation.recommend(
+                    roles, lambda mapped: active_links({"links": rules}, mapped), tactics["attackBase"])
+
+            defenses = {card_id: defense for card_id, rules in defensive_rules.items() if (defense := defend(rules))}
+            manager = recommend(lineup, managers, {card_id: defense["links"] for card_id, defense in defenses.items()})
+            defense = defenses.get(manager["id"]) if manager else None
+            defense = defense or defend([])
             if defense:
                 tactics["defense"] = defense
-            if defense and rules:
-                styles = {role[0]: {role[3]} for role in roles.values()}
-                mapped = [(p["name"], p["slot"], styles[p["name"]]) for p in defense["players"]]
-                manager["linkUps"] = [link_up(rule, mapped) if defensive_rule(rule) else link
-                                      for rule, link in zip(catalog[manager["id"]]["links"], manager["linkUps"])]
+            if not manager:
+                continue
+            styles = {role[0]: {role[3]} for role in roles.values()}
+            mapped = [(p["name"], p["slot"], styles[p["name"]]) for p in defense["players"]] if defense else []
+            recommendations[squad] = {**manager, "unknownStarters": unresolved[squad],
+                                      "linkUps": [link_up(rule, mapped if defensive_rule(rule) else lineup)
+                                                  for rule in catalog[manager["id"]]["links"]]}
+        country["managers"] = recommendations
 
 
 def publish(squads_path=SQUADS_PATH, cache_path=CACHE_PATH, style_limit=0, nations=()):
@@ -251,7 +266,7 @@ def publish(squads_path=SQUADS_PATH, cache_path=CACHE_PATH, style_limit=0, natio
         details = updated
     print("Recalculating squad managers and formations.")
     attach_recommendations(countries, details, in_game(read_optional_json(cache_path), read_optional_json(RELEASES_PATH)))
-    write_atomic(squads_path, json.dumps(data, ensure_ascii=False, indent=1))
+    write_json(squads_path, data)
     print(f"Updated recommendations for {len(countries)} nation(s).")
     return countries
 

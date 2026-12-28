@@ -2,7 +2,7 @@ import asyncio
 import json
 import re
 import sys
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 import requests
@@ -48,10 +48,6 @@ def card_label(row):
 
 def _key(row):
     return reserve_store.entry_key(row["name"], row["position"], row["card_type"], row["rating"])
-
-
-def _fresh(day, days):
-    return bool(day) and day > (date.today() - timedelta(days=days)).isoformat()
 
 
 def known(row):
@@ -101,7 +97,7 @@ async def identify(session, row):
     if override:
         if entry.get("pid") == override:
             return entry
-    elif entry.get("pid") or _fresh(entry.get("missed"), RETRY_DAYS):
+    elif entry.get("pid") or standard_numbers.fresh(entry.get("missed"), RETRY_DAYS):
         return entry
     card = entry.get("card")
     if not card:
@@ -152,7 +148,7 @@ def espn_born(athlete_id):
     if not athlete_id:
         return None
     entry = cachedb.get(STORE, f"espn|{athlete_id}")
-    if entry and (entry["born"] or _fresh(entry["t"], RETRY_DAYS)):
+    if entry and (entry["born"] or standard_numbers.fresh(entry["t"], RETRY_DAYS)):
         return entry["born"]
     try:
         athlete = espn_request_json(ATHLETE_URL.format(athlete_id)).get("athlete") or {}

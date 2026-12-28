@@ -912,7 +912,8 @@
   }
   const fold = (str) => [...String(str)].map(ch =>
     (ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "") || ch)[0].toLowerCase());
-  const slug = (str) => fold(str).join("").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const words = (str) => fold(str).join("").replace(/[^a-z0-9]+/g, " ").trim();
+  const slug = (str) => words(str).replace(/ /g, "-");
   const playerKey = (c, p) => `${c.id}/${slug(p.name)}`;
   const playerHref = (c, p) => `#/player/${playerKey(c, p)}${p.pos ? "/" + p.pos : ""}`;
   const initials = (n) => n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
@@ -1005,12 +1006,13 @@
   const SQUAD_NAME = { first: "First squad", second: "Second squad", third: "Third squad", fourth: "Fourth squad" };
   const SQUAD_ORDER = Object.keys(SQUAD_NAME);
 
-  function section(title, players, c, extra) {
-    if (!players.length) return "";
-    return `<div class="ef-section ${extra||''}" data-squad-section>
+  function gridSection(title, players, c, open = `<div class="ef-section">`) {
+    return `${open}
       <div class="ef-section-title">${title}<span class="count">${players.length}</span></div>
       <div class="ef-grid">${players.map(p => card(p, c)).join("")}</div></div>`;
   }
+  const section = (title, players, c, extra = "") => players.length
+    ? gridSection(title, players, c, `<div class="ef-section ${extra}" data-squad-section>`) : "";
 
   const squadViews = new Map();
   const linkTone = (index) => index ? "second" : "first";
@@ -1033,10 +1035,9 @@
       ${squadKeys.map(k => `<button class="ef-squad-choice${squad === k ? " active" : ""}" data-squad="${k}">${SQUAD_NAME[k].replace(/ s/, " S")}</button>`).join("")}
     </div>` : "";
     const root = document.getElementById("ef-squad");
-    const tier = GROUPS.find(([g]) => g === c.group);
     const head = `<div class="nation-head">
       <div class="nation-name"><span class="flag">${flagHTML(c)}</span>${esc(c.name)}
-        ${tier ? `<span class="tier" data-tier="${c.group}">${tier[1].replace(/s$/, "")}</span>` : ""}</div>
+        ${tierLabel(c)}</div>
       ${picker}</div>`;
     if (!players.length) {
       root.innerHTML = head + `<div class="ef-error">No players available for ${esc(c.name)}.</div>` + dropSection(c);
@@ -1231,6 +1232,7 @@
     const spots = layout.map(({ x, y, ...spot }) => ({ ...spot, x: 100 - y, y: x }));
     const byName = new Map(spots.filter(({ p }) => !p.vacant).map(spot => [spot.p.name, spot]));
     const connections = (defense ? defense.links : c.managers?.[squad]?.links || []).flatMap((link, i) => {
+      if (link.defensive && !defense) return [];
       const from = byName.get(link.center), to = byName.get(link.key);
       return from && to ? [{ ...link, from, to, tone: linkTone(i) }] : [];
     });
@@ -1264,6 +1266,13 @@
 
   const FEED_DAYS = 7;
   const scrollList = (rows) => `<div class="scroll-list">${rows.join("")}</div>`;
+  const playerRow = (p, c, lead, attrs = "") => `
+      <a class="feed-row" href="${esc(playerHref(c, p))}"${attrs}>
+        <span class="feed-date">${lead}</span>
+        <span class="feed-who"><b>${esc(p.name)}</b><span>${flagHTML(c)} ${esc(c.name)} · ${squadLabel(p)}</span></span>
+        <span class="ef-pos" data-line="${lineOf(p.pos)}">${esc(p.pos)}</span>
+        <span class="num">${Math.floor(p.rating)}</span>
+      </a>`;
   function feedHTML(countries) {
     const byPlayer = new Map();
     for (const country of countries) {
@@ -1279,13 +1288,8 @@
       .filter(e => daysSince(joinedOf(e.player)) < FEED_DAYS)
       .sort((a, b) => joinedOf(b.player).localeCompare(joinedOf(a.player)) || byRating(a, b));
     if (!recent.length) return `<div class="feed-more">No new call-ups in the last ${FEED_DAYS} days.</div>`;
-    return scrollList(recent.map(({ player: p, country: c }) => `
-      <a class="feed-row" href="${esc(playerHref(c, p))}" title="${esc(`${p.name} joined ${c.name} on ${joinedOf(p)}`)}">
-        <span class="feed-date">${esc(joinedOf(p).slice(5))}</span>
-        <span class="feed-who"><b>${esc(p.name)}</b><span>${flagHTML(c)} ${esc(c.name)} · ${squadLabel(p)}</span></span>
-        <span class="ef-pos" data-line="${lineOf(p.pos)}">${esc(p.pos)}</span>
-        <span class="num">${Math.floor(p.rating)}</span>
-      </a>`));
+    return scrollList(recent.map(({ player: p, country: c }) =>
+      playerRow(p, c, esc(joinedOf(p).slice(5)), ` title="${esc(`${p.name} joined ${c.name} on ${joinedOf(p)}`)}"`)));
   }
 
   const allDropouts = (countries) => countries.flatMap(c => (c.dropouts || []).map(d => ({ c, d })));
@@ -1338,6 +1342,21 @@
     catch (_) {}
   };
   let overviewActivity = readTabState("overview-activity", "callups");
+  function attachTabs(name, key, panels, onChange = () => {}) {
+    const tabs = document.getElementById(`${name}-tabs`);
+    tabs.addEventListener("click", e => {
+      const button = e.target.closest("button");
+      const active = button?.dataset[key];
+      if (active === undefined) return;
+      onChange(active);
+      tabs.querySelectorAll("button").forEach(b => {
+        b.classList.toggle("active", b === button);
+        b.setAttribute("aria-selected", String(b === button));
+      });
+      panels.forEach(panel => { document.getElementById(`${name}-${panel}`).hidden = active !== panel; });
+    });
+  }
+
   function renderOverview(countries) {
     const allCountries = countries;
     countries = countries.filter(hasCompleteStarterSquad);
@@ -1361,18 +1380,9 @@
           <div class="strength-chart" id="nation-chart"><div class="feed-more">loading history…</div></div>
         </div>`)}`;
 
-    document.getElementById("activity-tabs").addEventListener("click", e => {
-      const button = e.target.closest("button[data-activity]");
-      if (!button) return;
-      const active = button.dataset.activity;
+    attachTabs("activity", "activity", ["callups", "dropouts"], active => {
       overviewActivity = active;
       writeTabState("overview-activity", active);
-      document.querySelectorAll("#activity-tabs button").forEach(b => {
-        b.classList.toggle("active", b === button);
-        b.setAttribute("aria-selected", String(b === button));
-      });
-      document.getElementById("activity-callups").hidden = active !== "callups";
-      document.getElementById("activity-dropouts").hidden = active !== "dropouts";
     });
 
     let selected = rows.length ? rows[0].c.id : null;
@@ -1831,13 +1841,7 @@
         ${panel("Longest stints ended", "drop-outs by days in squad",
           scrollList(allDropouts(countries).sort((a, b) => b.d.days - a.d.days).map(x => dropRow(x))))}
         ${panel("Most call-ups", "current players with the most separate stints",
-          mostCalled.length ? scrollList(mostCalled.map(({ player: p, country: c }) => `
-              <a class="feed-row" href="${esc(playerHref(c, p))}">
-                <span class="feed-date">×${p.callups}</span>
-                <span class="feed-who"><b>${esc(p.name)}</b><span>${flagHTML(c)} ${esc(c.name)} · ${squadLabel(p)}</span></span>
-                <span class="ef-pos" data-line="${lineOf(p.pos)}">${esc(p.pos)}</span>
-                <span class="num">${Math.floor(p.rating)}</span>
-              </a>`)) : `<div class="feed-more">Nobody has been called up twice yet.</div>`)}
+          mostCalled.length ? scrollList(mostCalled.map(({ player: p, country: c }) => playerRow(p, c, `×${p.callups}`))) : `<div class="feed-more">Nobody has been called up twice yet.</div>`)}
       </div>`;
     const attributes = document.getElementById("attribute-records");
     loadCardDetails().then(data => {
@@ -1849,17 +1853,7 @@
         attachAttributeTops(attributes, leaders);
       } else note.textContent = "Attributes could not be loaded.";
     });
-    document.getElementById("position-tabs").addEventListener("click", e => {
-      const button = e.target.closest("button[data-position-record]");
-      if (!button) return;
-      const active = button.dataset.positionRecord;
-      document.querySelectorAll("#position-tabs button").forEach(b => {
-        b.classList.toggle("active", b === button);
-        b.setAttribute("aria-selected", String(b === button));
-      });
-      document.getElementById("position-rating").hidden = active !== "rating";
-      document.getElementById("position-tenure").hidden = active !== "tenure";
-    });
+    attachTabs("position", "positionRecord", ["rating", "tenure"]);
   }
 
   const statHTML = (value, label) => `<div class="stat"><span>${label}</span><b>${value}</b></div>`;
@@ -1941,7 +1935,6 @@
   };
 
   const POSITIONS = new Set(POSITION_ORDER.map(p => p.toLowerCase()));
-  const words = (str) => fold(str).join("").replace(/[^a-z0-9]+/g, " ").trim();
 
   function parseQuery(query, countries, minLen) {
     let text = ` ${words(query)} `;
@@ -2075,7 +2068,8 @@
 
   const moved = (from, to) => Math.abs(to - from) > 1;
 
-  const ratingOf = (snap) => snap.a.length ? Math.max(...snap.a.map(a => a[4])) : snap.p ? snap.p[0] : null;
+  const listedRating = (snap) => snap && snap.a.length ? Math.max(...snap.a.map(a => a[4])) : null;
+  const ratingOf = (snap) => listedRating(snap) ?? (snap.p ? snap.p[0] : null);
   function describeChange(prev, cur) {
     const events = [];
     const add = (tone, text, detail = "") => events.push({ tone, text, detail });
@@ -2181,7 +2175,6 @@
     const dates = [...new Set([...cards.flatMap(c => c.snaps), ...target].map(x => x.d))].sort();
     const ptr = new Array(cards.length).fill(-1);
     let tp = -1;
-    const listedRating = (snap) => snap && snap.a.length ? Math.max(...snap.a.map(a => a[4])) : null;
     const points = [];
     for (const d of dates) {
       while (tp + 1 < target.length && target[tp + 1].d <= d) tp++;
@@ -2696,8 +2689,8 @@
                                              : `where this card would sit among ${lad.listed} squad ${esc(pos)}s`, `<div class="ladder-list scroll-list">${ladderRows}</div>`)}</div>
       </div>
       ${entry.reserve ? "" : `<div id="pl-history" class="pl-history">${panel("Card history", "loading…", "")}</div>`}
-      ${nationAtPos.length ? gridSectionPlayers(`${listing ? "Other" : "Current"} ${esc(pos)}s in ${esc(c.name)}`, nationAtPos, c) : ""}
-      ${poolAtPos.length ? gridSectionPlayers(`${esc(pos)} cards in the ${esc(c.name)} pool, not in a squad at ${esc(pos)}`, poolAtPos, c) : ""}`;
+      ${nationAtPos.length ? gridSection(`${listing ? "Other" : "Current"} ${esc(pos)}s in ${esc(c.name)}`, nationAtPos, c) : ""}
+      ${poolAtPos.length ? gridSection(`${esc(pos)} cards in the ${esc(c.name)} pool, not in a squad at ${esc(pos)}`, poolAtPos, c) : ""}`;
     root().querySelectorAll("button.card-tile").forEach(el =>
       el.addEventListener("click", () => goCard(entry, el.dataset.pos)));
     centreLadder();
@@ -2877,12 +2870,6 @@
         el.innerHTML = `${el.textContent}<b>${card.zones[el.textContent]}</b>`;
       });
     });
-  }
-
-  function gridSectionPlayers(title, players, c) {
-    return `<div class="ef-section">
-      <div class="ef-section-title">${title}<span class="count">${players.length}</span></div>
-      <div class="ef-grid">${players.map(x => card(x, c)).join("")}</div></div>`;
   }
 
   const VIEWS = {

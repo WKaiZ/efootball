@@ -90,6 +90,11 @@ def replace_country_game_data(conn, country_name, rows):
         raise
 
 
+def game_data_values(country, player_id, row):
+    return (country, player_id, row["position"], row["rating"], 1 if row["recent"] else 0,
+            row["card_type"], row["proficient_positions"], row["semiproficient_positions"])
+
+
 def prepare_rows(conn, country, rows):
     name_map, ambiguous_names = load_player_id_map(conn)
     if not name_map:
@@ -106,8 +111,7 @@ def prepare_rows(conn, country, rows):
             errors.append(f"Lines {first_line[key]} and {row['line']} resolve to player {player_id} at {key[1]}")
             continue
         first_line[key] = row["line"]
-        prepared.append((country, player_id, row["position"], row["rating"], 1 if row["recent"] else 0,
-                         row["card_type"], row["proficient_positions"], row["semiproficient_positions"]))
+        prepared.append(game_data_values(country, player_id, row))
     return prepared, errors
 
 

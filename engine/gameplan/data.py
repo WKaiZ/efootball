@@ -1,6 +1,12 @@
 from gameplan.models import PlayerRole
 
 
+def split_positions(value):
+    if isinstance(value, str):
+        return sorted({p.strip().upper() for p in value.split(",") if p.strip()})
+    return sorted({p.strip().upper() for p in (value or ())})
+
+
 def load_roles(conn, country_name):
     cur = conn.cursor()
     cur.execute("PRAGMA table_info(game_data)")
@@ -24,12 +30,6 @@ def load_roles(conn, country_name):
     for pid, name, pos, rating, recent, card_type, profs, semis in cur.fetchall():
         main_pos = pos.strip().upper()
         recent_flag = bool(recent)
-        prof_list = []
-        if profs:
-            prof_list = [x.strip().upper() for x in profs.split(",") if x.strip()]
-        semi_list = []
-        if semis:
-            semi_list = [x.strip().upper() for x in semis.split(",") if x.strip()]
         role = PlayerRole(
             player_id=str(pid),
             name=name,
@@ -37,8 +37,8 @@ def load_roles(conn, country_name):
             rating=float(rating),
             recent=recent_flag,
             card_type=(card_type or "").strip(),
-            proficient_positions=set(prof_list),
-            semiproficient_positions=set(semi_list),
+            proficient_positions=set(split_positions(profs)),
+            semiproficient_positions=set(split_positions(semis)),
         )
         roles_by_pos.setdefault(main_pos, []).append(role)
     return roles_by_pos

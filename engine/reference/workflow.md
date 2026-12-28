@@ -140,11 +140,15 @@ The formation view and every card grid except the Players page load eFHUB's land
 
 ### Defensive formations
 
-The site build checks 15 [default formation layouts](https://thewinningxi.com/en/link-up-play/) for each complete starting XI. It requires full position proficiency for every starter and ranks valid mappings by defensive Link-Ups for the selected manager, then by the number of changed positions. Each preset uses a fixed attacking-slot mapping. When a preset has one DMF, the midfielder who steps up keeps their own side and the AMF takes the other. Proficiency is checked after mapping, and unsuitable presets are skipped. For a 4-2-1-3 attacking base, a winger manually moved to LMF or RMF keeps their original winger slot for defensive mapping and change counts. When both wide starters are midfielders, the attacking base is 4-2-3-1. Preset mappings beyond the observed examples are inferred from the starting and target slots.
+The site build checks 15 [default formation layouts](https://thewinningxi.com/en/link-up-play/) for each complete starting XI. It requires full position proficiency for every starter and ranks valid mappings by defensive Link-Ups for the manager being considered, then by the number of changed positions. Each preset uses a fixed attacking-slot mapping. When a preset has one DMF, the midfielder who steps up keeps their own side and the AMF takes the other. Proficiency is checked after mapping, and unsuitable presets are skipped. For a 4-2-1-3 attacking base, a winger manually moved to LMF or RMF keeps their original winger slot for defensive mapping and change counts. When both wide starters are midfielders, the attacking base is 4-2-3-1. Preset mappings beyond the observed examples are inferred from the starting and target slots.
 
 ### Squad managers
 
-Each squad page shows a manager recommendation based on the published starters and their assigned slots. The selector ranks manager cards by their Link-Up Plays: 1 when starters fill both ends, 0.5 when they fill one, so 1.5 beats 1. On equal totals, more complete Link-Up Plays win, then the highest proficiency among the preferred team playstyles. Equal proficiencies favor Quick Counter, Overload, Possession Game, Long Ball Counter, Long Ball, then Out Wide. Both roles of a Link-Up need different starters with the required card playstyle and slot. The page reports starter playstyles still pending, so recommendations can improve as more card data comes in.
+Each squad page shows a manager recommendation based on the published starters and their assigned slots. The selector ranks manager cards by their Link-Up Plays: 1 when starters fill both ends, 0.5 when they fill one, so 1.5 beats 1. On equal totals, more complete Link-Up Plays win, then the highest proficiency among the preferred team playstyles. Equal proficiencies favor Quick Counter, Overload, Possession Game, Long Ball Counter, Long Ball, then Out Wide. Both roles of a Link-Up need different starters with the required card playstyle and slot. A Diagonal Long Pass between two wide players must cross the pitch: LWF with RB, RWF with LB.
+
+Attacking Link-Ups are checked in the attacking formation. For every manager with a defensive Link-Up (such as 2-Man Press), the best [defensive formation](#defensive-formations) for the squad is worked out first. If it fills both ends, the Link-Up counts 1 in the ranking above, with no other priority; otherwise it counts nothing and the manager is ranked on the attacking Link-Ups alone.
+
+The page reports starter playstyles still pending, so recommendations can improve as more card data comes in.
 
 When the recommendations are refreshed:
 
@@ -378,7 +382,7 @@ With `--refetch` or `--rescrape`, ESPN squad players without a row are looked up
 
 To preview the site, run `python3 -m http.server -d docs 8000` and open http://localhost:8000.
 
-`--game-index N` uses the Nth most recent match. If Transfermarkt shows a bot check, rerun with `TRANSFERMARKT_INTERACTIVE=1` to verify in a browser window. Shell completion for nation names is in `completions/` (zsh and bash).
+`--game-index N` uses the Nth most recent match. If Transfermarkt shows a bot check, rerun with `TRANSFERMARKT_INTERACTIVE=1` to verify in a browser window. Shell completion for nation names is in `completions/run_workflow.zsh` (zsh).
 
 ## Environment variables
 
@@ -464,6 +468,7 @@ To preview the site, run `python3 -m http.server -d docs 8000` and open http://l
 - `scripts/cardfetch.py`: card lookup and matching against pesdb.net.
 - `scripts/cachedb.py`: the JSON-lines cache store under `cache/`.
 - `scripts/gamever.py`: the current game data version from pesdb's Updates page; pesdb lists and efHUB ratings fetched under an older version are refetched. A fetch on an update's release day counts as the older version.
+- `common/files.py`, `common/pace.py`: reading and writing JSON and other files safely, and the wait between requests to one site.
 - `common/runlock.py`: the workflow locks (see [Locks](#locks)).
 - `scripts/identity.py`: matches cards to Transfermarkt players from national squad pages and efHUB fingerprints.
 - `scripts/tmfetch.py`, `scripts/imgcache.py`: Transfermarkt photo fetching and cache.

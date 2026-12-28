@@ -13,7 +13,7 @@ ROOT = os.path.dirname(HERE)
 REPO = os.path.dirname(ROOT)
 sys.path.insert(0, ROOT)
 
-from common.files import read_optional_json
+from common.files import read_json, read_optional_json, write_json
 from common.nations import GROUPS, RESERVE, groups, players_path, squad_path as squad_file
 from common.paths import CARD_CACHE_PATH, CARD_NAMES_PATH
 from jersey_fetch.names import normalize_name as norm
@@ -424,6 +424,9 @@ def history_texts(repo, rel_path, related_paths=(), after=None):
     return [(d, git(repo, "show", f"{h}:{path}") if path else "")
             for d, (_, h, path) in sorted(latest.items(), reverse=True)]
 
+def write_history(updated, baseline, histories):
+    write_json(HISTORY_PATH, {"updated": updated, "countries": {**baseline, **histories}}, compact=True)
+
 def history_baseline(repo):
     root = git(repo, "log", "--first-parent", "--max-parents=0",
                "--format=%H", "--grep=^eFootball-History-Baseline: 1$").strip()
@@ -645,9 +648,9 @@ def find_tm_id(rows, player, override, country):
 
 
 def load_cache():
-    if not os.path.exists(CACHE_PATH):
+    data = read_json(CACHE_PATH, None)
+    if data is None:
         return {"fotmob": {}, "transfermarkt": {}, "tm_null": {}}
-    data = json.load(open(CACHE_PATH))
     if "fotmob" in data or "transfermarkt" in data:
         data.setdefault("fotmob", {})
         data.setdefault("transfermarkt", {})
@@ -764,10 +767,8 @@ def refresh_history():
             drop["img"], drop["tm"] = source.get("img"), source.get("tm")
         country["dropouts"] = dropouts
         add_dropped_cards(c, dropouts, histories[c], art)
-    json.dump(squads, open(SQUADS_PATH, "w"), ensure_ascii=False, indent=1)
-    json.dump({"updated": squads["updated"],
-               "countries": {**baseline, **histories}}, open(HISTORY_PATH, "w"),
-              ensure_ascii=False, separators=(",", ":"))
+    write_json(SQUADS_PATH, squads)
+    write_history(squads["updated"], baseline, histories)
     log(f"Refreshed squads.json and history.json: {len(histories)} nations.")
 
 def reserve_pool(rows):
@@ -800,7 +801,7 @@ def build(only=()):
     cache = load_cache()
     imgcache.merge_legacy(imgcache.load(), cache)
     fm_cache, tm_cache = cache["fotmob"], cache["transfermarkt"]
-    overrides = json.load(open(OVERRIDES_PATH)) if os.path.exists(OVERRIDES_PATH) else {}
+    overrides = read_json(OVERRIDES_PATH, {})
 
     previous, prev_ids, art = {}, set(), {}
     if os.path.exists(SQUADS_PATH):
@@ -932,7 +933,7 @@ def build(only=()):
     if only:
         kept = [c for c in previous.get("countries", []) if c["id"] not in curr_ids]
         previous["countries"] = sorted(kept + out_countries, key=lambda c: c["name"].lower())
-        json.dump(previous, open(SQUADS_PATH, "w"), ensure_ascii=False, indent=1)
+        write_json(SQUADS_PATH, previous)
         save_cache(cache)
         return
 
@@ -941,7 +942,7 @@ def build(only=()):
         "source": REPO_URL,
         "countries": out_countries,
     }
-    json.dump(out, open(SQUADS_PATH, "w"), ensure_ascii=False, indent=1)
+    write_json(SQUADS_PATH, out)
     def card_id(c, e, r):
         return str((card_cache["cards"].get(card_key(c, e["name"], r[0], r[2], r[1])) or {}).get("id") or "")
 
@@ -954,7 +955,7 @@ def build(only=()):
                 "query": aliases.get((c, norm(e["name"])), e["name"])}
 
     club_names = add_card_clubs(pools, card_id, club_cache, today, release_row)
-    json.dump({
+    write_json(PLAYERS_PATH, {
         "updated": out["updated"],
         "clubs": club_names,
         "countries": {c: [{"name": e["name"], "recent": e["recent"],
@@ -963,9 +964,8 @@ def build(only=()):
                            "img": photo(c, e["name"], e["tm_id"]), "tm": tm_link(e["tm_id"]),
                            **({"nation": e["nation"]} if c == RESERVE else {})}
                           for e in pool] for c, pool in pools.items()},
-    }, open(PLAYERS_PATH, "w"), ensure_ascii=False, separators=(",", ":"))
-    json.dump({"updated": out["updated"], "countries": {**baseline, **histories}},
-              open(HISTORY_PATH, "w"), ensure_ascii=False, separators=(",", ":"))
+    }, compact=True)
+    write_history(out["updated"], baseline, histories)
     save_cache(cache)
 
     carddetails.publish(carddetails.site_cards(), carddetails.load())
@@ -1034,15 +1034,15 @@ def card_rows_since(pool_texts, today):
         (norm(name), pos, cardfetch.card_group(card_type), f"{float(rating):.2f}"), today.isoformat())
 
 def load_card_cache():
-    data = json.load(open(CARD_CACHE_PATH)) if os.path.exists(CARD_CACHE_PATH) else {}
+    data = read_json(CARD_CACHE_PATH, {})
     data.setdefault("cards", {})
     data.setdefault("miss", {})
     return data
 
 def save_card_cache(data):
     os.makedirs(os.path.dirname(CARD_CACHE_PATH), exist_ok=True)
-    json.dump({"cards": dict(sorted(data["cards"].items())), "miss": dict(sorted(data["miss"].items()))},
-              open(CARD_CACHE_PATH, "w"), ensure_ascii=False, indent=1)
+    write_json(CARD_CACHE_PATH, {"cards": dict(sorted(data["cards"].items())),
+                                 "miss": dict(sorted(data["miss"].items()))})
 
 def _card_due(entry, today, ttl_days):
     if not entry:
@@ -1057,7 +1057,7 @@ def _wanted_type(card_type):
     return True
 
 def load_card_names():
-    data = json.load(open(CARD_NAMES_PATH)) if os.path.exists(CARD_NAMES_PATH) else {}
+    data = read_json(CARD_NAMES_PATH, {})
     return {(c, norm(k)): v for c, names in data.items() if not c.startswith("_")
             for k, v in names.items()}
 
@@ -1186,8 +1186,7 @@ def _record_photo(cache, tid, name, days, url):
 
 def _photos_from_api(queue, cache):
     answered = set()
-    for i in range(0, len(queue), tmfetch.API_BATCH):
-        batch = queue[i:i + tmfetch.API_BATCH]
+    for batch in tmfetch.batches(queue):
         try:
             found = tmfetch.api_portraits([tid for tid, _ in batch])
         except tmfetch.Blocked as e:

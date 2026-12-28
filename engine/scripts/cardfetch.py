@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import cachedb
 import gamever
+from common.pace import wait_until
 from jersey_fetch.text_utils import levenshtein
 
 SEARCH_URL = "https://pesdb.net/efootball/players/"
@@ -202,9 +203,7 @@ def _progress(text):
 
 def _pace(min_interval):
     if REQUEST_LOG:
-        wait = REQUEST_LOG[-1] + min_interval - time.time()
-        if wait > 0:
-            time.sleep(wait)
+        wait_until(REQUEST_LOG[-1] + min_interval)
 
 
 def list_entries(prefix=""):
@@ -213,6 +212,13 @@ def list_entries(prefix=""):
 
 def list_fresh(entry):
     return gamever.list_fresh(entry, LIST_TTL_HOURS * 3600)
+
+
+def add_new_cards(cards, seen, found):
+    for c in found:
+        if c["id"] not in seen:
+            seen.add(c["id"])
+            cards.append(c)
 
 
 def standard_cards(country, pos=None, availability="standard", min_interval=None, refresh=False):
@@ -243,10 +249,7 @@ def standard_cards(country, pos=None, availability="standard", min_interval=None
         found, has_next = search(None, pos, page, nation=nation, availability=availability)
         requests += 1
         _progress(f"{country} {availability} {pos} list, page {page}: {len(found)} card(s)")
-        for c in found:
-            if c["id"] not in seen:
-                seen.add(c["id"])
-                cards.append(c)
+        add_new_cards(cards, seen, found)
     entry = {"cards": cards, "pages": page, "truncated": has_next, "fetched_at": time.time(),
              "nation_id": nation, "gv": gamever.tag()}
     cachedb.pesdb_list_put(key, entry)
@@ -306,13 +309,21 @@ def _all_positions(country, availability, min_interval, refresh):
     for pos in POSITIONS:
         found, info = standard_cards(country, pos, availability, min_interval, refresh)
         infos.append(info)
-        for c in found:
-            if c["id"] not in seen:
-                seen.add(c["id"])
-                cards.append(c)
+        add_new_cards(cards, seen, found)
     return cards, {"pages": sum(i["pages"] for i in infos), "truncated": any(i["truncated"] for i in infos),
                    "fetched_at": min(i["fetched_at"] for i in infos), "nation_id": infos[0]["nation_id"],
                    "requests": sum(i["requests"] for i in infos), "cached": all(i["cached"] for i in infos)}
+
+
+def _saved_lists():
+    for key, hit in list_entries().items():
+        parts = key.split("|")
+        if not isinstance(hit, dict) or len(parts) < 3:
+            continue
+        if parts[0] in AVAILABILITY:
+            yield parts[0], parts[1], parts[2], hit
+        elif parts[0] == "search" and parts[1] in AVAILABILITY:
+            yield parts[1], None, None, hit
 
 
 _index = None
@@ -324,16 +335,7 @@ def _list_index():
     if _index and _index[0] == stamp:
         return _index[1]
     seen, nation_lists = {}, {}
-    for key, hit in list_entries().items():
-        parts = key.split("|")
-        if not isinstance(hit, dict) or len(parts) < 3:
-            continue
-        if parts[0] in AVAILABILITY:
-            availability, nation, pos = parts[0], parts[1], parts[2]
-        elif parts[0] == "search" and parts[1] in AVAILABILITY:
-            availability, nation, pos = parts[1], None, None
-        else:
-            continue
+    for availability, nation, pos, hit in _saved_lists():
         if not list_fresh(hit):
             continue
         at = hit.get("fetched_at", 0)
@@ -370,16 +372,7 @@ def cards_named(names, country):
     if not names:
         return []
     own, latest, homes, nations = norm(country), {}, {}, {}
-    for key, hit in list_entries().items():
-        parts = key.split("|")
-        if not isinstance(hit, dict) or len(parts) < 3:
-            continue
-        if parts[0] in AVAILABILITY:
-            availability, nation = parts[0], parts[1]
-        elif parts[0] == "search" and parts[1] in AVAILABILITY:
-            availability, nation = parts[1], None
-        else:
-            continue
+    for availability, nation, _pos, hit in _saved_lists():
         at = hit.get("fetched_at", 0)
         for c in hit.get("cards") or []:
             if norm(c["name"]) not in names or c.get("type", "Standard") != "Standard":
@@ -424,10 +417,7 @@ def cached_search(name, pos, availability="standard", min_interval=None, refresh
         found, has_next = search(name, pos, page, availability=availability)
         requests += 1
         _progress(f"search '{name}'{' ' + pos if pos else ''} ({availability}), page {page}: {len(found)} card(s)")
-        for c in found:
-            if c["id"] not in seen:
-                seen.add(c["id"])
-                cards.append(c)
+        add_new_cards(cards, seen, found)
     cachedb.pesdb_list_put(key, {"cards": cards, "pages": page, "truncated": has_next, "fetched_at": time.time(),
                                  "gv": gamever.tag()})
     return list(cards), {"pages": page, "truncated": has_next, "requests": requests, "cached": False}
@@ -461,7 +451,8 @@ def _first_names_alike(a, b):
             or difflib.SequenceMatcher(None, a, b).ratio() >= FIRST_NAME_SIMILARITY)
 
 
-def _tokens_match(short, long):
+def _tokens_match(a, b):
+    short, long = (a, b) if len(a) <= len(b) else (b, a)
     used = set()
     for tok in short:
         hit = next((i for i, t in enumerate(long) if i not in used and _token_match(tok, t)), None)
@@ -477,8 +468,7 @@ def name_score(want, got):
         return 0
     if a == b:
         return 3
-    short, long = (a, b) if len(a) <= len(b) else (b, a)
-    if _tokens_match(short, long):
+    if _tokens_match(a, b):
         return 2
     if len(a) == len(b) == 2 and a[1] == b[1] and a[0][0] == b[0][0] and _first_names_alike(a[0], b[0]):
         return 2
@@ -573,6 +563,10 @@ def loose_score(want, got):
     shared = sum(1 for t in a if len(t) >= 4 and any(
         t == u or (min(len(t), len(u)) >= 5 and (t.startswith(u) or u.startswith(t))) for u in b))
     return min(shared, 2)
+
+
+def names_match(want, got):
+    return name_score(want, got) >= 2 or loose_score(want, got) == 3
 
 
 def pick_loose(cards, name, card_type, rating, min_score=1, newest=False):

@@ -196,6 +196,12 @@ def _espn_event_team_lineup_datetime(team_id, event, now_utc):
             return dt
     return None
 
+def _keep_latest(event_times, event_id, moment):
+    known = event_times.get(event_id)
+    if known is None or moment > known:
+        event_times[event_id] = moment
+
+
 def _merge_scoreboard_day(team_id, day, now_utc, event_times, timeout):
     dates_param = day.strftime("%Y%m%d")
     board = espn_request_json(
@@ -210,9 +216,7 @@ def _merge_scoreboard_day(team_id, day, now_utc, event_times, timeout):
         eid = str(event.get("id") or "")
         if not eid:
             continue
-        prev = event_times.get(eid)
-        if prev is None or dt > prev:
-            event_times[eid] = dt
+        _keep_latest(event_times, eid, dt)
 
 
 def _scan_scoreboard_days(team_id, start_day, end_day, now_utc, event_times, timeout):
@@ -261,9 +265,7 @@ def completed_espn_events_for_team(team_id, max_days_back=120):
             if not eid:
                 continue
             eid = str(eid)
-            prev = event_times.get(eid)
-            if prev is None or dt > prev:
-                event_times[eid] = dt
+            _keep_latest(event_times, eid, dt)
             if latest_sched_dt is None or dt > latest_sched_dt:
                 latest_sched_dt = dt
     except requests.RequestException:
@@ -427,6 +429,10 @@ def map_recent_players_with_unmatched(player_profiles, latest_match):
     def local_match_names(key):
         return player_name_alias_variants(country_label, key) or {key}
 
+    def available(key, profile, role):
+        return (key not in taken and key not in EXCLUDE_FROM_ESPN_RECENT
+                and not espn_skip_mononym_role_mismatch(key, profile["roles"], role))
+
     for espn_player in latest_match["roster"]:
         matched_key = None
         aliases = espn_player["aliases"]
@@ -436,12 +442,10 @@ def map_recent_players_with_unmatched(player_profiles, latest_match):
             if (
                 not override_key
                 or override_key not in roster_by_key
-                or override_key in taken
-                or override_key in EXCLUDE_FROM_ESPN_RECENT
             ):
                 continue
             profile = roster_by_key[override_key]
-            if espn_skip_mononym_role_mismatch(override_key, profile["roles"], espn_role):
+            if not available(override_key, profile, espn_role):
                 continue
             if not espn_roster_role_compatible(profile["roles"], espn_role):
                 continue
@@ -450,9 +454,7 @@ def map_recent_players_with_unmatched(player_profiles, latest_match):
         candidates = []
         if matched_key is None:
             for key, profile in roster_names:
-                if key in taken or key in EXCLUDE_FROM_ESPN_RECENT:
-                    continue
-                if espn_skip_mononym_role_mismatch(key, profile["roles"], espn_role):
+                if not available(key, profile, espn_role):
                     continue
                 names = local_match_names(key)
                 if not any(
@@ -473,9 +475,7 @@ def map_recent_players_with_unmatched(player_profiles, latest_match):
                 )
         if matched_key is None:
             for key, profile in roster_names:
-                if key in taken or key in EXCLUDE_FROM_ESPN_RECENT:
-                    continue
-                if espn_skip_mononym_role_mismatch(key, profile["roles"], espn_role):
+                if not available(key, profile, espn_role):
                     continue
                 roster_tokens = [tok for tok in key.split() if tok]
                 if len(roster_tokens) == 1:

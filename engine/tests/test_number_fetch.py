@@ -9,9 +9,9 @@ from unittest import mock
 from playwright.async_api import Error as PlaywrightError
 
 import standard_numbers
-from common.db import create_tables
 from jersey_fetch import run
 from jersey_fetch.names import normalize_name
+from tests.support import create_tables
 
 
 def numbers_page(name, *entries):

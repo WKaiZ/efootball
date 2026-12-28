@@ -5,7 +5,7 @@ from datetime import date
 import cardfetch
 import fetch_game_data
 from common import nations, playerfile, runlock
-from common.files import read_bytes, restore, write_atomic
+from common.files import json_bytes, read_bytes, restore, write_atomic
 from common.paths import CARD_CACHE_PATH, CARD_NAMES_PATH, DB_PATH
 from efootball_build import card_key
 from fetch_game_data import load_player_id_map, resolve_row_id
@@ -23,8 +23,11 @@ class WriteFailed(Exception):
     pass
 
 
-def json_bytes(data, newline):
-    return (json.dumps(data, ensure_ascii=False, indent=1) + ("\n" if newline else "")).encode("utf-8")
+def report_cached(out, seeded, alias_added):
+    for key, entry, how in seeded:
+        out(f"  {'cache':<10} {how} {key} #{entry['id']} {entry['rating']}")
+    for a in alias_added:
+        out(f"  {'names':<10} added {a}")
 
 
 def new_row(p):
@@ -241,11 +244,7 @@ def _write_changes(country, plan, planned, pending_before, out=print, verbose=Fa
         out(f"  {'write':<10} ! failed ({reason}); restored {players_path.name}, "
             f"{CARD_CACHE_PATH.name}, {CARD_NAMES_PATH.name} and standard_pending")
         return 1
-    if verbose:
-        for key, entry, how in seeded:
-            out(f"  {'cache':<10} {how} {key} #{entry['id']} {entry['rating']}")
-    for a in alias_added:
-        out(f"  {'names':<10} added {a}")
+    report_cached(out, seeded if verbose else [], alias_added)
     out(f"  {'write':<10} {players_path.name}: +{len(added)} added, -{counts['removed']} removed, "
         f"{counts['updated']} rating(s) updated, {counts['positions']} position list(s) updated, "
         f"{counts['relinked']} relinked, {counts['moved']} position(s) moved, {counts['renamed']} renamed")

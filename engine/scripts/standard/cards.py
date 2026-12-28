@@ -1,3 +1,5 @@
+from datetime import date
+
 import cachedb
 import cardfetch
 import efhub
@@ -55,12 +57,19 @@ def split_csv(text):
     return [p for p in text.split(",") if p]
 
 
+def cached_efhub(card):
+    e = efhub.load_cache().get(str(int(card["id"])))
+    if not e or efhub._entry_due(e, card["ovr"], date.today(), card.get("pos")) or not efhub.has_positions(e):
+        return None
+    return e
+
+
 def main_position(prof, fallback):
     return prof[0] if isinstance(prof, list) and prof and prof[0] in cardfetch.POSITIONS else fallback
 
 
 def positions_change(row, entry):
-    if not (isinstance(entry.get("prof"), list) and isinstance(entry.get("semi"), list)):
+    if not efhub.has_positions(entry):
         return {}
     prof, semi = split_csv(row["proficient_positions"]), split_csv(row["semiproficient_positions"])
     if set(prof) == set(entry["prof"]) and set(semi) == set(entry["semi"]):
@@ -97,7 +106,7 @@ def cached_data_only(card):
 def outfield_gk_familiarity(conn):
     for entry in efhub.load_cache().values():
         prof, semi = entry.get("prof"), entry.get("semi")
-        if not isinstance(prof, list) or not isinstance(semi, list):
+        if not efhub.has_positions(entry):
             continue
         main = prof[0] if prof else entry.get("pesdb_pos")
         if main != "GK" and ("GK" in prof or "GK" in semi):

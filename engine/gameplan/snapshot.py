@@ -1,4 +1,4 @@
-from gameplan.models import Assignment, PlayerRole
+from gameplan.data import split_positions
 from gameplan.squads import SQUAD_NAMES, SQUADS_PER_GROUP
 from jersey_fetch.names import normalize_name
 
@@ -34,37 +34,6 @@ def snapshot_from_squads(country, group, squads):
             "wildcards": wildcards,
         })
     return {"country": country, "group": group, "squads": out}
-
-
-def assignment_from_occupant(slot, occ):
-    if occ is None:
-        return None
-    role = PlayerRole(
-        player_id=occ["player_id"], name=occ["name"], position=occ["position"],
-        rating=occ["rating"], recent=occ["recent"], card_type=occ["card_type"],
-        proficient_positions=set(occ["proficient_positions"]),
-        semiproficient_positions=set(occ["semiproficient_positions"]),
-    )
-    return Assignment(slot=slot, player=role, jersey=occ["jersey"])
-
-
-def snapshot_squads(sim):
-    squads = []
-    for sq in sim["squads"]:
-        st = [assignment_from_occupant(s["slot"], s["occupant"]) for s in sq["starters"]]
-        if sq["substitutes"] is None:
-            sb = [None] * len(st)
-        else:
-            sb = [assignment_from_occupant(s["slot"], s["occupant"]) for s in sq["substitutes"]]
-        wc = [assignment_from_occupant("WILD", o) for o in (sq["wildcards"] or [])]
-        squads.append((sq["formation"], st, sb, wc))
-    return squads
-
-
-def split_positions(value):
-    if isinstance(value, str):
-        return sorted({p.strip().upper() for p in value.split(",") if p.strip()})
-    return sorted({p.strip().upper() for p in (value or ())})
 
 
 def match_player_row(name, pos, rating, players_rows):

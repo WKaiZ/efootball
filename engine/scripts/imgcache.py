@@ -1,5 +1,6 @@
-import json
 import os
+
+from common.files import read_json, write_json
 
 KEYS = ("transfermarkt", "tm_null", "tm_err")
 
@@ -8,7 +9,7 @@ ROOT = os.path.dirname(HERE)
 SHARED_PATH = os.path.join(ROOT, "data", "tm_img_cache.json")
 
 def load():
-    data = json.load(open(SHARED_PATH)) if os.path.exists(SHARED_PATH) else {}
+    data = read_json(SHARED_PATH, {})
     for k in KEYS:
         data.setdefault(k, {})
     return data
@@ -26,4 +27,4 @@ def merge_legacy(shared, local):
 def save(shared):
     os.makedirs(os.path.dirname(SHARED_PATH), exist_ok=True)
     out = {k: shared[k] for k in KEYS}
-    json.dump(out, open(SHARED_PATH, "w"), ensure_ascii=False, indent=1)
+    write_json(SHARED_PATH, out)

@@ -10,6 +10,7 @@ from pathlib import Path
 from playwright.async_api import Error as PlaywrightError
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 
+from common.pace import wait_until
 from jersey_fetch.constants import (
     TRANSFERMARKT_PLAYWRIGHT_UA,
     _TRANSFERMARKT_STEALTH_JS,
@@ -232,9 +233,7 @@ async def tm_pace(extra=0.0):
 
 
 def tm_pace_sync():
-    wait = TM_LAST[0] + TM_MIN_INTERVAL - time.time()
-    if wait > 0:
-        time.sleep(wait)
+    wait_until(TM_LAST[0] + TM_MIN_INTERVAL)
     TM_LAST[0] = time.time()
 
 

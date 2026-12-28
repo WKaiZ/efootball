@@ -12,7 +12,7 @@ import standard_numbers
 from common import nations, playerfile
 from common.paths import DB_PATH
 from efootball_build import card_key
-from fetch_game_data import load_player_id_map, replace_country_game_data, resolve_row_id
+from fetch_game_data import game_data_values, load_player_id_map, replace_country_game_data, resolve_row_id
 from gameplan import compare
 from gameplan.constants import SUB_WING_SLOTS
 from jersey_fetch import lineup
@@ -20,8 +20,8 @@ from jersey_fetch.names import normalize_name
 from jersey_fetch.players_file import country_display_name
 from jersey_fetch.storage import seed_jersey
 from standard.cards import (
-    cached_data_only, current_iter, data_only_text, efhub_entry, main_position, outfield_gk_familiarity,
-    positions_change, split_csv
+    cached_data_only, cached_efhub, current_iter, data_only_text, efhub_entry, main_position,
+    outfield_gk_familiarity, positions_change, split_csv
 )
 from standard.data import load_aliases, load_card_cache, load_pending, save_pending
 from standard.matching import known_club, pick_new_name, tm_club
@@ -71,8 +71,7 @@ def load_memory_game_data(conn, country, rows):
     prepared = []
     for n, data in rows:
         pid = resolve_row_id(conn, country, data, name_map, ambiguous, n)
-        prepared.append((country, pid, data["position"], data["rating"], 1 if data["recent"] else 0,
-                         data["card_type"], data["proficient_positions"], data["semiproficient_positions"]))
+        prepared.append(game_data_values(country, pid, data))
     replace_country_game_data(conn, country, prepared)
     return {n: str(p[1]) for (n, _d), p in zip(rows, prepared)}
 
@@ -257,14 +256,13 @@ class Search:
 
     def row_is_card(self, r, pid, card):
         q = self.aliases.get(normalize_name(r["name"]), r["name"])
-        if not (cardfetch.name_score(q, card["name"]) >= 2 or cardfetch.loose_score(q, card["name"]) == 3):
+        if not cardfetch.names_match(q, card["name"]):
             return False
         if len(cardfetch.norm(q).split()) >= len(cardfetch.norm(card["name"]).split()):
             return True
         tm = (standard_numbers.club_entry(pid) if pid else None) or {}
         names = [n for n in (tm.get("name"), tm.get("full_name")) if n and len(cardfetch.norm(n).split()) > 1]
-        return any(cardfetch.name_score(n, card["name"]) >= 2
-                   or cardfetch.loose_score(n, card["name"]) == 3 for n in names)
+        return any(cardfetch.names_match(n, card["name"]) for n in names)
 
     def in_file(self, card):
         if card["id"] in self.file_ids:
@@ -298,6 +296,17 @@ class Search:
         self.ratings[(str(card["id"]), card["pos"], card["ovr"])] = e
         return float(e["rating"]), list(e["prof"]), list(e["semi"])
 
+    def rated_entry(self, card):
+        try:
+            entry = self.efhub_entry(card)
+        except efhub.Blocked:
+            raise
+        except efhub.EfhubError as exc:
+            self.efhub_skip(card, exc)
+            return None
+        card["_rating"] = entry[0]
+        return entry
+
     def efhub_skip(self, card, exc):
         if not isinstance(exc, efhub.DataOnly):
             self.log(card, "!", "skipped", f"efHUB error: {exc}")
@@ -319,9 +328,12 @@ class Search:
             "proficient_positions, semiproficient_positions) VALUES (?, ?, ?, ?, 0, 'Standard', ?, ?)",
             (self.country, pid, card["pos"], rating, ",".join(prof), ",".join(semi)))
 
-    def same_person(self, card):
+    def saved_tm_id(self, card):
         hit = standard_numbers.load_entry(card["id"]) or {}
-        tm_id = str(hit["tm_id"]) if hit.get("tm_id") and hit.get("nation") == self.country else None
+        return str(hit["tm_id"]) if hit.get("tm_id") and hit.get("nation") == self.country else None
+
+    def same_person(self, card):
+        tm_id = self.saved_tm_id(card)
         known = set(self.row_pids.values()) | {p["tm_id"] for p in self.planned}
         if tm_id and tm_id in known:
             return tm_id, f"same player as Transfermarkt {tm_id} in the players file"
@@ -361,8 +373,7 @@ class Search:
         for n, r in self.standard_rows():
             if self.row_card.get(n) == str(card["id"]):
                 return n, r, "same card"
-        hit = standard_numbers.load_entry(card["id"]) or {}
-        tm_id = str(hit["tm_id"]) if hit.get("tm_id") and hit.get("nation") == self.country else None
+        tm_id = self.saved_tm_id(card)
         if tm_id:
             return self.owner_by_pid(card, tm_id)
         named = []
@@ -394,14 +405,10 @@ class Search:
                 return "skip"
             return self.relink(n, card, t, f"card #{card['id']} is now a Standard {card['pos']} card (position "
                                            f"changed in an update)", forced=True)
-        try:
-            rating, _prof, _semi = self.efhub_entry(card)
-        except efhub.Blocked:
-            raise
-        except efhub.EfhubError as exc:
-            self.efhub_skip(card, exc)
+        entry = self.rated_entry(card)
+        if entry is None:
             return "skip"
-        card["_rating"] = rating
+        rating = entry[0]
         if round(rating, 2) <= round(float(r["rating"]), 2):
             self.log(card, "-", "skipped", f"lower-rated Standard card of {r['name']} ({r['position']} "
                      f"{float(r['rating']):.2f}{' #' + linked if linked else ''}); {how}")
@@ -409,14 +416,10 @@ class Search:
         return self.relink(n, card, t, f"higher-rated Standard card of the same player ({how})")
 
     def relink(self, n, card, t, why, forced=False):
-        try:
-            rating, prof, semi = self.efhub_entry(card)
-        except efhub.Blocked:
-            raise
-        except efhub.EfhubError as exc:
-            self.efhub_skip(card, exc)
+        entry = self.rated_entry(card)
+        if entry is None:
             return "skip"
-        card["_rating"] = rating
+        rating, prof, semi = entry
         card["pos"] = main_position(prof, card["pos"])
         i = self._row_index(n)
         r = self.rows[i][1]
@@ -657,13 +660,10 @@ class Search:
         return iters[0] if len(iters) == 1 else merge_by_ovr(iters)
 
     def known_positions(self, card):
-        cid = str(card["id"])
-        e = self.ratings.get((cid, card.get("pos"), card["ovr"]))
+        e = self.ratings.get((str(card["id"]), card.get("pos"), card["ovr"]))
         if e is None:
-            e = efhub.load_cache().get(str(int(cid)))
-            if efhub._entry_due(e, card["ovr"], date.today(), card.get("pos")):
-                return None
-        if not (isinstance(e.get("prof"), list) and isinstance(e.get("semi"), list)):
+            e = cached_efhub(card)
+        if e is None or not efhub.has_positions(e):
             return None
         return list(e["prof"]), list(e["semi"])
 
@@ -929,8 +929,7 @@ class Search:
         for w in worse:
             self.enqueue(make_target(w, base, "baseline"))
         before = len(self.queue)
-        for t in upgrade_targets(self.sim, [t for t in self.queue if not t.get("upgrade")]):
-            self.enqueue(t)
+        self.queue_upgrades()
         ups = len(self.queue) - before
         if self.queue or self.verbose:
             self.out(f"  {'search':<10} {len(worse)} slot(s) worse than the current squad, {ups} upgrade target(s)"
@@ -982,11 +981,14 @@ class Search:
             self.queue.pop(0)
         return None
 
+    def queue_upgrades(self):
+        for t in upgrade_targets(self.sim, [t for t in self.queue if not t.get("upgrade")]):
+            self.enqueue(t)
+
     def queue_round_targets(self, base, origin):
         for w in compare.worse_slots(base, self.sim):
             self.enqueue(make_target(w, base, origin))
-        for t in upgrade_targets(self.sim, [t for t in self.queue if not t.get("upgrade")]):
-            self.enqueue(t)
+        self.queue_upgrades()
 
     def update_pending(self, left, previous):
         data = load_pending()

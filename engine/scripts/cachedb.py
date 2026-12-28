@@ -224,6 +224,12 @@ EFHUB_KEYS = ("rating", "ovr", "t", "prof", "semi", "club", "pesdb_pos", "pesdb_
               "weight", "foot", "wf_usage", "wf_acc", "gp", "cap", "gv", "rating_rev")
 
 
+def _check_fields(label, entry, allowed):
+    unknown = set(entry) - set(allowed)
+    if unknown:
+        raise KeyError(f"{label}: no field for {sorted(unknown)}")
+
+
 def _rating_text(value):
     return f"{value:.2f}"
 
@@ -236,9 +242,7 @@ def efhub_put(card_id, entry):
     rating = entry.get("rating")
     if rating is not None and _rating_text(float(rating)) != rating:
         raise ValueError(f"efhub card {card_id}: rating {rating!r} is not a two-decimal string")
-    unknown = set(entry) - set(EFHUB_KEYS)
-    if unknown:
-        raise KeyError(f"efhub card {card_id}: no field for {sorted(unknown)}")
+    _check_fields(f"efhub card {card_id}", entry, EFHUB_KEYS)
     player = ("age", "height", "weight", "foot", "wf_usage", "wf_acc", "gp", "cap")
     _put("efhub", str(card_id), {k: v for k, v in entry.items() if v is not None or k in player})
 
@@ -256,9 +260,7 @@ def standard_tm_all():
 
 
 def standard_tm_put(card_id, entry):
-    unknown = set(entry) - set(STANDARD_TM_KEYS)
-    if unknown:
-        raise KeyError(f"standard_tm card {card_id}: no field for {sorted(unknown)}")
+    _check_fields(f"standard_tm card {card_id}", entry, STANDARD_TM_KEYS)
     _put("standard_tm", card_id, {k: v for k, v in entry.items() if v is not None})
 
 
@@ -277,9 +279,7 @@ def tm_club_get(tm_id):
 def tm_club_put(tm_id, entry):
     if (entry.get("history") is None) != (entry.get("history_t") is None):
         raise ValueError(f"tm_club {tm_id}: history and history_t must be saved together")
-    unknown = set(entry) - set(TM_CLUB_KEYS)
-    if unknown:
-        raise KeyError(f"tm_club {tm_id}: no field for {sorted(unknown)}")
+    _check_fields(f"tm_club {tm_id}", entry, TM_CLUB_KEYS)
     _put("tm_club", tm_id, {k: v for k, v in entry.items() if v is not None})
 
 
@@ -288,9 +288,7 @@ def tm_club_search_get(key):
 
 
 def tm_club_search_put(key, found):
-    unknown = set(found) - {"id", "name", "country", "reserve", "t"}
-    if unknown:
-        raise KeyError(f"tm_club_search {key}: no field for {sorted(unknown)}")
+    _check_fields(f"tm_club_search {key}", found, {"id", "name", "country", "reserve", "t"})
     _put("tm_club_search", key, {"id": found["id"], "name": found["name"], "country": found.get("country") or "",
                                  "reserve": found.get("reserve"), "t": found["t"]})
 

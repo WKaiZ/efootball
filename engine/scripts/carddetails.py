@@ -8,7 +8,7 @@ from datetime import date
 import cardfetch
 import efhub
 import siteclubs
-from common.files import read_optional_json
+from common.files import read_optional_json, write_atomic, write_json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
@@ -173,7 +173,7 @@ def booster(boost_id, boosts):
 
 def parse(page, card_id, boosts):
     props = efhub.parse_player_props(page, card_id)
-    flight = siteclubs._flight(page)
+    flight = efhub.flight(page)
     player = efhub._card_player(flight, card_id)
     skills = SKILLS_RE.search(flight)
     model = player.get("playerModel") or {}
@@ -205,11 +205,9 @@ def load(path=CACHE_PATH):
 
 
 def save(cache, path=CACHE_PATH):
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        f.write("{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(cache[k], ensure_ascii=False, separators=(',', ':'))}"
-                                   for k in sorted(cache, key=int)) + "\n}\n")
-    os.replace(tmp, path)
+    write_atomic(path, "{\n" + ",\n".join(
+        f"{json.dumps(k)}: {json.dumps(cache[k], ensure_ascii=False, separators=(',', ':'))}"
+        for k in sorted(cache, key=int)) + "\n}\n")
 
 
 def has_full_details(entry):
@@ -331,5 +329,4 @@ def site_cards(docs=DOCS_DIR):
 
 
 def publish(rows, cache, docs=DOCS_DIR):
-    with open(os.path.join(docs, "cards.json"), "w", encoding="utf-8") as f:
-        json.dump(published(rows, cache), f, ensure_ascii=False, separators=(",", ":"))
+    write_json(os.path.join(docs, "cards.json"), published(rows, cache), compact=True)

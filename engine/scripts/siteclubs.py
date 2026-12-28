@@ -10,6 +10,7 @@ import cardfetch
 import clubs
 import efhub
 import tmfetch
+from common.files import read_optional_json, write_atomic
 from common.nations import groups
 
 CACHE_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "site_clubs.json")
@@ -29,30 +30,26 @@ RESERVE_TEAM_RE = re.compile(r"\bU\d\d\b")
 
 
 def load(path=CACHE_PATH):
-    try:
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
-    except (OSError, ValueError):
-        data = {}
+    data = read_optional_json(path)
     return {k: data.get(k) or {} for k in ("clubs", "players", "cards", "nations", "released", "past")}
+
+
+def by_id(items):
+    return dict(sorted(items.items(), key=lambda kv: int(kv[0])))
 
 
 def save(cache, path=CACHE_PATH):
     used = {club for club, _ in cache["players"].values() if club} | {club for _, club in cache["past"].values() if club}
     used |= set(cache["released"].values())
     data = {
-        "clubs": {k: v for k, v in sorted(cache["clubs"].items(), key=lambda kv: int(kv[0])) if k in used},
-        "players": dict(sorted(cache["players"].items(), key=lambda kv: int(kv[0]))),
-        "cards": dict(sorted(cache["cards"].items(), key=lambda kv: int(kv[0]))),
-        "nations": dict(sorted(cache["nations"].items(), key=lambda kv: int(kv[0]))),
-        "released": dict(sorted(cache["released"].items(), key=lambda kv: int(kv[0]))),
-        "past": dict(sorted(cache["past"].items(), key=lambda kv: int(kv[0]))),
+        "clubs": {k: v for k, v in by_id(cache["clubs"]).items() if k in used},
+        "players": by_id(cache["players"]),
+        "cards": by_id(cache["cards"]),
+        "nations": by_id(cache["nations"]),
+        "released": by_id(cache["released"]),
+        "past": by_id(cache["past"]),
     }
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=0, separators=(",", ":"))
-        f.write("\n")
-    os.replace(tmp, path)
+    write_atomic(path, json.dumps(data, ensure_ascii=False, indent=0, separators=(",", ":")) + "\n")
 
 
 def current_club(player):
@@ -81,8 +78,7 @@ def refresh(pids, today, log, limit=CLUB_LIMIT, path=CACHE_PATH):
     log(f"Clubs: looking up {len(queue)} player(s).")
     done = 0
     try:
-        for i in range(0, len(queue), tmfetch.API_BATCH):
-            batch = queue[i:i + tmfetch.API_BATCH]
+        for batch in tmfetch.batches(queue):
             found = tmfetch.api_by_id("players", batch)
             current = {pid: current_club(found[pid]) if pid in found else "" for pid in batch}
             new = sorted({c for c in current.values() if c and c not in cache["clubs"]}, key=int)
@@ -109,16 +105,8 @@ def club_of(cache, pid):
     return _known(cache, (cache["players"].get(str(pid)) or ("",))[0])
 
 
-def _flight(page):
-    return "".join(json.loads(s) for s in efhub._PUSH_RE.findall(page))
-
-
 def parse_card_teams(page):
-    return {card: efhub.club_name(team) for card, team in CARD_TEAM_RE.findall(_flight(page))}
-
-
-def parse_card_nations(page):
-    return dict(CARD_NATION_RE.findall(_flight(page)))
+    return {card: efhub.club_name(team) for card, team in CARD_TEAM_RE.findall(efhub.flight(page))}
 
 
 def nations_by_id(log):
@@ -149,7 +137,7 @@ def refresh_cards(players, log, cache, limit=CARD_LIMIT, path=CACHE_PATH, need_n
     for n, ids in enumerate(queue, 1):
         try:
             page = efhub._fetch(efhub.PLAYER_URL.format(id=ids[0]))
-            teams, countries = parse_card_teams(page), parse_card_nations(page)
+            teams, countries = parse_card_teams(page), dict(CARD_NATION_RE.findall(efhub.flight(page)))
         except efhub.Blocked as e:
             log(f"Card clubs: efHUB did not answer ({e}). The rest are tried on the next build.")
             break

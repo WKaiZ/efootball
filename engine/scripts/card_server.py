@@ -1,8 +1,6 @@
 import argparse
 import json
-import os
 import sys
-import tempfile
 import threading
 from datetime import date
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -18,6 +16,7 @@ import cardfetch
 import reserve_store
 import squad_managers
 from common import runlock
+from common.files import read_json, write_json
 from common.nations import RESERVE
 from common.paths import CARD_CACHE_PATH, CARD_NAMES_PATH
 from efootball_build import card_key
@@ -28,23 +27,6 @@ SQUADS = DOCS / "squads.json"
 PLAYERS = DOCS / "players.json"
 PAGES_PER_TERM = 3
 SEARCH_LOCK = threading.Lock()
-
-
-def read_json(path, default):
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        return default
-
-
-def write_json(path, data, compact=False):
-    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name, suffix=".tmp")
-    with os.fdopen(fd, "w", encoding="utf-8") as fh:
-        if compact:
-            json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
-        else:
-            json.dump(data, fh, ensure_ascii=False, indent=1)
-    os.replace(tmp, path)
 
 
 def search_names(country, name):
@@ -227,7 +209,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
-        if path in ("/", "/review"):
+        if path == "/":
             return self.reply(200, REVIEW.read_bytes(), "text/html")
         if path == "/api/likely":
             selected_key = parse_qs(urlparse(self.path).query).get("key", [None])[0]

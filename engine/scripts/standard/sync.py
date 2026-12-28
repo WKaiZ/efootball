@@ -1,5 +1,4 @@
 import re
-from datetime import date
 
 import cardfetch
 import clubs
@@ -7,8 +6,9 @@ import efhub
 import identity
 import standard_numbers
 from efootball_build import card_key
+from jersey_fetch.lineup import name_variants
 from jersey_fetch.names import normalize_name
-from standard.cards import current_cards, efhub_rating, main_position, positions_change, split_csv
+from standard.cards import cached_efhub, current_cards, efhub_rating, main_position, positions_change, split_csv
 from standard.data import file_names, load_aliases, load_card_cache, load_standard_rows, set_player_name
 from standard.matching import (
     approx_check, club_check, identity_gate, identity_refused, match_card, pick_new_name, row_player, settle_by_club
@@ -19,11 +19,8 @@ ACTIONS = ("remove", "relink", "rating", "link", "unresolved", "ok")
 
 
 def clash_by_rating(country, row, cards, base):
-    seen, uniq = set(), []
-    for c in cards:
-        if c["id"] not in seen:
-            seen.add(c["id"])
-            uniq.append(c)
+    uniq = []
+    cardfetch.add_new_cards(uniq, set(), cards)
     level = int(float(row["rating"]))
     picks = [c for c in uniq if c["ovr"] == level]
     how = f"OVR {level}"
@@ -130,10 +127,7 @@ def tm_name_variants(country, row, query):
     for n in (tm.get("name"), tm.get("full_name")):
         if not n:
             continue
-        out.append(n)
-        toks = n.split()
-        if len(toks) > 2:
-            out += [f"{toks[0]} {t}" for t in toks[1:]]
+        out += [n, *name_variants(n)[1:]]
     seen = {normalize_name(query)}
     return [n for n in out if not (normalize_name(n) in seen or seen.add(normalize_name(n)))]
 
@@ -386,10 +380,30 @@ def _facts_conflict(fp, facts):
     return None
 
 
-def find_reissue(country, row, nation_cards, claimed, cache):
+def _close_cards(row, nation_cards, claimed):
     level = int(float(row["rating"]))
-    cands = [c for c in nation_cards if str(c["id"]) not in claimed and abs(c["ovr"] - level) <= REISSUE_OVR_GAP
-             and c.get("type", "Standard") == "Standard" and c["pos"] == row["position"]]
+    return [c for c in nation_cards if str(c["id"]) not in claimed and abs(c["ovr"] - level) <= REISSUE_OVR_GAP
+            and c.get("type", "Standard") == "Standard" and c["pos"] == row["position"]]
+
+
+def _is_data_only(card):
+    try:
+        return efhub.data_only(efhub.cached_entry(card["id"], ovr=card["ovr"], need_positions=True, pos=card["pos"],
+                                                  need_status=True))
+    except efhub.Blocked:
+        raise
+    except efhub.EfhubError:
+        return None
+
+
+def _fits_row(fp, row):
+    return (round(fp["rating"], 2) == round(float(row["rating"]), 2)
+            and set(fp["prof"]) == set(split_csv(row["proficient_positions"]))
+            and set(fp["semi"]) == set(split_csv(row["semiproficient_positions"])))
+
+
+def find_reissue(country, row, nation_cards, claimed, cache):
+    cands = _close_cards(row, nation_cards, claimed)
     if not cands:
         return None
     pid, facts = _row_facts(country, row)
@@ -400,16 +414,9 @@ def find_reissue(country, row, nation_cards, claimed, cache):
                 and parts[2] != row["position"]:
             others[str(e["id"])] = {"pid": pid, "name": parts[1], "pos": parts[2], "ovr": e.get("ovr"),
                                     "via": "another row of the player"}
-    prof, semi = set(split_csv(row["proficient_positions"])), set(split_csv(row["semiproficient_positions"]))
     found = []
     for c in cands:
-        try:
-            entry = efhub.cached_entry(c["id"], ovr=c["ovr"], need_positions=True, pos=c["pos"], need_status=True)
-        except efhub.Blocked:
-            raise
-        except efhub.EfhubError:
-            continue
-        if not efhub.data_only(entry):
+        if _is_data_only(c) is not True:
             continue
         fp = standard_numbers.card_fp(c)
         if fp is None:
@@ -417,8 +424,7 @@ def find_reissue(country, row, nation_cards, claimed, cache):
         conflict = _facts_conflict(fp, facts)
         if conflict:
             continue
-        exact = round(fp["rating"], 2) == round(float(row["rating"]), 2) and set(fp["prof"]) == prof \
-            and set(fp["semi"]) == semi
+        exact = _fits_row(fp, row)
         same = next((k for cid, k in others.items() if cid != str(c["id"])
                      and (kfp := standard_numbers._known_fp(cid, k, fp)) and identity.same_player(fp, kfp)), None)
         if exact:
@@ -429,31 +435,20 @@ def find_reissue(country, row, nation_cards, claimed, cache):
 
 
 def find_copy(country, row, nation_cards, claimed, refused):
-    level = int(float(row["rating"]))
-    cands = [c for c in nation_cards if str(c["id"]) not in claimed and c["id"] not in refused
-             and abs(c["ovr"] - level) <= REISSUE_OVR_GAP and c.get("type", "Standard") == "Standard"
-             and c["pos"] == row["position"]]
+    cands = [c for c in _close_cards(row, nation_cards, claimed) if c["id"] not in refused]
     if not cands:
         return None
     pid, facts = _row_facts(country, row)
     if not pid or (facts.get("by") is None and not facts.get("by_range")):
         return None
-    prof, semi = set(split_csv(row["proficient_positions"])), set(split_csv(row["semiproficient_positions"]))
     found = []
     for c in cands:
-        try:
-            entry = efhub.cached_entry(c["id"], ovr=c["ovr"], need_positions=True, pos=c["pos"], need_status=True)
-        except efhub.Blocked:
-            raise
-        except efhub.EfhubError:
-            continue
-        if efhub.data_only(entry):
+        if _is_data_only(c) is not False:
             continue
         fp = standard_numbers.card_fp(c)
         if fp is None or _facts_conflict(fp, facts):
             continue
-        if round(fp["rating"], 2) == round(float(row["rating"]), 2) and set(fp["prof"]) == prof \
-                and set(fp["semi"]) == semi:
+        if _fits_row(fp, row):
             found.append((c, f"same rating {fp['rating']:.2f} and positions as the row, and the card fits "
                              f"Transfermarkt {pid}: {identity.fp_text(fp)}"))
     return found[0] if len(found) == 1 else None
@@ -524,15 +519,6 @@ def _efhub_main(card_id):
     return main_position(entry.get("prof"), None)
 
 
-def _cached_efhub(card):
-    e = efhub.load_cache().get(str(int(card["id"])))
-    if not e or efhub._entry_due(e, card["ovr"], date.today(), card.get("pos")):
-        return None
-    if not (isinstance(e.get("prof"), list) and isinstance(e.get("semi"), list)):
-        return None
-    return e
-
-
 def _cached_tm_age(country, row):
     pid = row_player(country, row)
     if not pid or not str(pid).isdigit():
@@ -544,7 +530,7 @@ def _prefer_best(country, row, a, lists):
     card = a.get("card")
     if a["action"] == "unresolved" or not card or a.get("new_rating") is None:
         return a
-    mine = _cached_efhub(card)
+    mine = cached_efhub(card)
     if not mine:
         return a
     best, best_entry, tm_age = None, None, False
@@ -555,7 +541,7 @@ def _prefer_best(country, row, a, lists):
                     or cardfetch.norm(c["name"]) != cardfetch.norm(card["name"]):
                 continue
             seen.add(c["id"])
-            e = _cached_efhub(c)
+            e = cached_efhub(c)
             if not e or None in (e.get("age"), mine.get("age")) or not clubs.age_matches(e["age"], mine["age"]):
                 continue
             if tm_age is False:
@@ -573,9 +559,13 @@ def _prefer_best(country, row, a, lists):
     return b
 
 
+def _card_fields(old_id, new_id, card):
+    return {"old_id": old_id, "new_id": new_id, "ovr": card["ovr"], "max": card.get("max", card["ovr"]),
+            "type": card.get("type", "Standard")}
+
+
 def _relink_entry(row, card, old_id, entry, why):
-    common = {"old_id": old_id, "new_id": card["id"], "ovr": card["ovr"], "max": card.get("max", card["ovr"]),
-              "type": card.get("type", "Standard"), "new_rating": round(float(entry["rating"]), 2)}
+    common = {**_card_fields(old_id, card["id"], card), "new_rating": round(float(entry["rating"]), 2)}
     common.update(positions_change(row, entry))
     pos = main_position(entry.get("prof"), card["pos"])
     if pos != row["position"]:
@@ -613,8 +603,7 @@ def _name_note(query, card):
 
 def _rate(row, card, card_id, why, query):
     new, entry, err = efhub_rating(card)
-    common = {"old_id": card_id, "new_id": card_id, "ovr": card["ovr"], "max": card.get("max", card["ovr"]),
-              "type": card.get("type", "Standard")}
+    common = _card_fields(card_id, card_id, card)
     if isinstance(err, efhub.DataOnly):
         return _action("remove", row, old_id=card_id, brief=f"card #{card_id} is data-only (not selectable)",
                        reason=f"{err}; {why}")
@@ -636,8 +625,7 @@ def _rate(row, card, card_id, why, query):
 def _relink_or_link(row, card, old_id, where, club=None):
     new, entry, err = efhub_rating(card)
     where = f"{where}; {club}" if club else where
-    common = {"old_id": old_id, "new_id": card["id"], "ovr": card["ovr"], "max": card.get("max", card["ovr"]),
-              "type": card.get("type", "Standard")}
+    common = _card_fields(old_id, card["id"], card)
     if isinstance(err, efhub.DataOnly):
         return _action("remove", row, old_id=old_id, brief=f"only a data-only {row['position']} card "
                                                            f"(#{card['id']}, not selectable)",

@@ -19,6 +19,7 @@ import clubs
 import efhub
 import identity
 from common.files import read_optional_json
+from common.pace import wait_until
 from common.paths import CARD_CACHE_PATH, CARD_NAMES_PATH, DB_PATH
 from jersey_fetch import run as jf_run
 from jersey_fetch import transfermarkt as jf_tm
@@ -130,15 +131,11 @@ def _entry_valid(entry):
     if entry.get("status") == NO_ID or not entry.get("how", "").startswith(TRUSTED_HOW):
         return False
     if entry.get("status") == NOT_FOUND_STATUS:
-        age = _age_days(entry.get("t"))
-        return age is not None and age < NOT_FOUND_RETRY_DAYS
+        return fresh(entry.get("t"), NOT_FOUND_RETRY_DAYS)
     if entry.get("club_rejected"):
         if (entry.get("note") or "").startswith("club mismatch:"):
             return False
-        try:
-            return (date.today() - date.fromisoformat(entry.get("t", ""))).days < REJECT_RETRY_DAYS
-        except ValueError:
-            return False
+        return fresh(entry.get("t"), REJECT_RETRY_DAYS)
     return entry.get("note") != "from pes.db"
 
 
@@ -161,6 +158,13 @@ def clear_nation(country):
     return len(removed)
 
 
+def add_name_variants(out, country, names):
+    for n in names:
+        for v in [normalize_name(n), *sorted(player_name_alias_variants(country, n))]:
+            if v and v not in out:
+                out.append(v)
+
+
 def name_candidates(country, card):
     names = [card["name"]]
     prefix = f"{country}|"
@@ -171,10 +175,7 @@ def name_candidates(country, card):
         if cardfetch.norm(pesdb_name) == cardfetch.norm(card["name"]):
             names.append(file_name)
     out = []
-    for n in names:
-        for v in [normalize_name(n), *sorted(player_name_alias_variants(country, n))]:
-            if v and v not in out:
-                out.append(v)
+    add_name_variants(out, country, names)
     return out
 
 
@@ -297,7 +298,7 @@ def parse_tm_profile(html):
     if tall:
         m = re.search(r"(\d)[,.](\d{2})", _text(tall.group(1)))
         if m:
-            info["height"] = int(m.group(1)) * 100 + int(m.group(2))
+            info["height"] = identity.centimetres(m)
     role = re.search(r'class="data-header__label">\s*Position:\s*<span[^>]*>(.*?)</span>', html, re.S)
     if role and _text(role.group(1)):
         info["pos"] = _text(role.group(1))
@@ -311,9 +312,9 @@ def club_entry(pid):
     return cachedb.tm_club_get(pid)
 
 
-def _fresh(day):
+def fresh(day, days=CLUB_TTL_DAYS):
     age = _age_days(day)
-    return age is not None and age < CLUB_TTL_DAYS
+    return age is not None and age < days
 
 
 PROFILE_KEYS = ("loan_from", "name", "full_name", "age", "height", "pos")
@@ -328,7 +329,7 @@ def _save_club(pid, club, info=None):
         entry.update({k: v for k, v in info.items() if k in PROFILE_KEYS and v})
     else:
         entry.update({k: old[k] for k in PROFILE_KEYS if k != "loan_from" and old.get(k)})
-    if old.get("history") is not None and _fresh(old.get("history_t")):
+    if old.get("history") is not None and fresh(old.get("history_t")):
         entry["history"], entry["history_t"] = old["history"], old["history_t"]
     cachedb.tm_club_put(pid, entry)
 
@@ -341,7 +342,7 @@ def _save_history(pid, history):
 
 def cached_history(pid):
     hit = club_entry(pid) or {}
-    return hit["history"] if hit.get("history") is not None and _fresh(hit.get("history_t")) else None
+    return hit["history"] if hit.get("history") is not None and fresh(hit.get("history_t")) else None
 
 
 def parse_history(data):
@@ -633,7 +634,7 @@ def tm_club_sync(pid):
 
 def roster_club(pid):
     p = ROSTER_FACTS.get(str(pid))
-    if p and p.get("club") and not clubs.is_unknown(p["club"]) and _fresh_days(p.get("seen"), CLUB_TTL_DAYS):
+    if p and p.get("club") and not clubs.is_unknown(p["club"]) and fresh(p.get("seen"), CLUB_TTL_DAYS):
         return p["club"]
     return None
 
@@ -793,7 +794,7 @@ def parse_quick_search(html):
 async def quick_search(session, term):
     key = normalize_name(term)
     hit = cachedb.get("tm_quick", key)
-    if hit and _fresh_days(hit.get("t"), QUICK_TTL_DAYS):
+    if hit and fresh(hit.get("t"), QUICK_TTL_DAYS):
         results = hit["results"]
     else:
         STATS["tm_quick_searches"] += 1
@@ -821,7 +822,7 @@ def quick_terms(names):
 
 def _name_fits(names, tm_name, strict):
     for n in names:
-        if cardfetch.name_score(n, tm_name) >= 2 or cardfetch.loose_score(n, tm_name) == 3:
+        if cardfetch.names_match(n, tm_name):
             return True
         if not strict and cardfetch.loose_score(n, tm_name) >= 1:
             return True
@@ -835,9 +836,7 @@ def _initial_only(names, tm_name):
             return False
         if cardfetch.name_score(n, tm_name) < 2:
             continue
-        a, b = cardfetch.norm(n).split(), cardfetch.norm(tm_name).split()
-        short, long = (a, b) if len(a) <= len(b) else (b, a)
-        if cardfetch._tokens_match(short, long):
+        if cardfetch._tokens_match(cardfetch.norm(n).split(), cardfetch.norm(tm_name).split()):
             return False
         fit = True
     return fit
@@ -921,10 +920,7 @@ REJECT_MARKS = ("identity mismatch", "club mismatch", "age conflict", "position 
 async def find_tm_id(session, country, card, names=None, extra_names=(), skip_names=(), rejected=None):
     label = country_display_name(country)
     names = list(names or name_candidates(country, card))
-    for n in extra_names:
-        for v in [normalize_name(n), *sorted(player_name_alias_variants(country, n))]:
-            if v and v not in names:
-                names.append(v)
+    add_name_variants(names, country, extra_names)
     override, how = resolve_override(country, card, names)
     namesake = await override_namesake(session, card, override) if override else None
     if override and not namesake:
@@ -1256,7 +1252,7 @@ async def find_club(session, card_club, errors, label=None):
     key = clubs.fold(card_club)
     scoped = f"{key}|{normalize_name(label)}" if label else key
     hit = cachedb.tm_club_search_get(scoped)
-    if hit and _fresh(hit.get("t")):
+    if hit and fresh(hit.get("t")):
         return hit
     terms = club_search_terms(card_club)
     real = terms[:1] if terms and not (clubs.made_up(card_club) and terms[0] == clubs.place_part(card_club)) else []
@@ -1285,26 +1281,20 @@ async def find_club(session, card_club, errors, label=None):
 
 
 def parse_squad(html):
-    from bs4 import BeautifulSoup
-    table = BeautifulSoup(html or "", "html.parser").select_one("table.items")
-    body = table.find("tbody") if table else None
-    if body is None:
+    players = identity.player_rows(html)
+    if players is None:
         return None
     out = []
-    for tr in body.find_all("tr", recursive=False):
-        link = tr.select_one("td.hauptlink a[href*='/profil/spieler/']")
-        m = re.search(r"/spieler/(\d+)", link.get("href", "")) if link else None
-        if not m:
-            continue
-        p = {"pid": m.group(1), "name": link.get_text(" ", strip=True)}
+    for tr, link, pid in players:
+        p = {"pid": pid, "name": link.get_text(" ", strip=True)}
         for td in tr.find_all("td", recursive=False):
             text = td.get_text(" ", strip=True)
             born = re.match(r"^(.+?)\s*\((\d{1,2})\)$", text)
             if born and re.search(r"\d{4}", born.group(1)):
                 p["born"], p["age"] = born.group(1), int(born.group(2))
-            tall = re.fullmatch(r"(\d)[,.](\d{2})\s*m", text)
-            if tall:
-                p["height"] = int(tall.group(1)) * 100 + int(tall.group(2))
+            tall = identity.row_height(text)
+            if tall is not None:
+                p["height"] = tall
         pos = tr.select("table.inline-table tr")
         if len(pos) > 1:
             p["pos"] = pos[1].get_text(" ", strip=True)
@@ -1315,7 +1305,7 @@ def parse_squad(html):
 
 async def squad_players(session, team):
     hit = cachedb.tm_squad_get(team["id"])
-    if hit and _fresh(hit.get("t")):
+    if hit and fresh(hit.get("t")):
         return hit["players"]
     STATS["tm_squad_pages"] += 1
     html = await jf_tm.fetch_transfermarkt_paced(session.p, SQUAD_URL.format(cid=team["id"]),
@@ -1448,19 +1438,12 @@ _ROSTERS = {}
 _TMAPI_LAST = [0.0]
 
 
-def _fresh_days(day, ttl):
-    age = _age_days(day)
-    return age is not None and age < ttl
-
-
 def national_career(pid, max_age=CLUB_TTL_DAYS):
     pid = str(pid)
     hit = cachedb.get("tm_career", pid)
-    if hit and _fresh_days(hit.get("t"), max_age):
+    if hit and fresh(hit.get("t"), max_age):
         return hit["clubs"]
-    wait = _TMAPI_LAST[0] + TMAPI_MIN_INTERVAL - time.time()
-    if wait > 0:
-        time.sleep(wait)
+    wait_until(_TMAPI_LAST[0] + TMAPI_MIN_INTERVAL)
     STATS["tm_api"] += 1
     _progress(f"national career API [{pid}]")
     data = jf_tm.fetch_national_career_history(pid)
@@ -1482,7 +1465,7 @@ def _read_db():
 def nation_team(country):
     key = normalize_name(country)
     hit = cachedb.get("tm_nation", key)
-    if hit and _fresh_days(hit.get("t"), NATION_TTL_DAYS if hit.get("id") else 30):
+    if hit and fresh(hit.get("t"), NATION_TTL_DAYS if hit.get("id") else 30):
         return hit.get("id")
     label = country_display_name(key)
     db = _read_db()
@@ -1524,7 +1507,7 @@ async def national_roster(session, country):
             rkey = f"{team}|{season}"
             hit = cachedb.get("tm_roster", rkey)
             ttl = ROSTER_TTL_DAYS if season >= this_year - 1 else 365
-            if hit and _fresh_days(hit.get("t"), ttl):
+            if hit and fresh(hit.get("t"), ttl):
                 pages.append((season, [{**p, "seen": hit.get("t")} for p in hit["players"]]))
                 continue
             STATS["tm_roster_pages"] += 1
@@ -1612,8 +1595,12 @@ def known_cards(country, roster=()):
     return out
 
 
+def known_card_fp(cid, known, fetch):
+    return card_fp({"id": cid, "ovr": known.get("ovr"), "pos": known.get("pos")}, fetch=fetch)
+
+
 def _known_fp(cid, k, fp):
-    kfp = card_fp({"id": cid, "ovr": k.get("ovr"), "pos": k.get("pos")}, fetch=False)
+    kfp = known_card_fp(cid, k, fetch=False)
     if kfp is not None:
         return kfp
     e = efhub.load_cache().get(str(cid))
@@ -1627,7 +1614,7 @@ def _known_fp(cid, k, fp):
             return None
     else:
         return None
-    return card_fp({"id": cid, "ovr": k.get("ovr"), "pos": k.get("pos")}, fetch=True)
+    return known_card_fp(cid, k, fetch=True)
 
 
 def twin_of(card, fp, known):
@@ -1660,7 +1647,7 @@ def roster_fingerprint(card, fp, roster, known, rejected):
     for cid, k in known.items():
         if str(k["pid"]) != pick["pid"] or cid == str(card["id"]):
             continue
-        kfp = card_fp({"id": cid, "ovr": k.get("ovr"), "pos": k.get("pos")}, fetch=True)
+        kfp = known_card_fp(cid, k, fetch=True)
         if kfp and not identity.same_player(fp, kfp, strict=False):
             return None, (f"{identity.describe(pick)} fits the squad pages, but their card #{cid} '{k['name']}' "
                           f"is another player ({identity.fp_text(kfp)})")

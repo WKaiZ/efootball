@@ -154,6 +154,11 @@ def api_json(path):
     return payload.get("data") or []
 
 
+def batches(items):
+    for i in range(0, len(items), API_BATCH):
+        yield items[i:i + API_BATCH]
+
+
 def api_by_id(path, ids):
     rows = api_json(f"/{path}?" + "&".join(f"ids%5B%5D={i}" for i in ids))
     return {str(row["id"]): row for row in rows if row and row.get("id")}

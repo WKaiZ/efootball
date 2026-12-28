@@ -65,6 +65,50 @@ class SquadManagerTests(unittest.TestCase):
         self.assertEqual(best("1.5", "2"), "2")
         self.assertEqual(best("two halves", "1"), "1")
 
+    def test_diagonal_long_pass_needs_opposite_flanks(self):
+        rule = {"name": "Diagonal Long Pass B", "center": ["Creative Playmaker", ["LWF", "RWF"]],
+                "key": ["Attacking Full-back", ["LB", "RB"]]}
+        for wing in ("LWF", "RWF"):
+            for back in ("LB", "RB"):
+                with self.subTest(wing=wing, back=back):
+                    link = squad_managers.link_up(rule, [("Winger", wing, {"creativeplaymaker"}),
+                                                         ("Back", back, {"attackingfullback"})])
+                    self.assertEqual((link["center"], link["key"]), ("Winger", "Back" if wing[0] != back[0] else None))
+        both = [("Left", "LWF", {"creativeplaymaker"}), ("Right", "RWF", {"creativeplaymaker"}),
+                ("Back", "LB", {"attackingfullback"})]
+        self.assertEqual(squad_managers.link_up(rule, both)["center"], "Right")
+        central = {**rule, "name": "Diagonal Long Pass A", "center": ["Creative Playmaker", ["AMF"]]}
+        link = squad_managers.link_up(central, [("Ten", "AMF", {"creativeplaymaker"}), both[2]])
+        self.assertEqual((link["center"], link["key"]), ("Ten", "Back"))
+
+    def test_defensive_link_up_counts_only_when_the_defensive_formation_triggers_it(self):
+        slots = ("GK", "LB", "RB", "CB", "CB", "CMF", "DMF", "AMF", "LWF", "RWF", "CF")
+
+        def chosen(partner_style, partner_positions):
+            players, details = [], {}
+            for number, slot in enumerate(slots, start=1):
+                style = {"RWF": "Creative Playmaker", "CF": "Goal Poacher"}.get(slot, "")
+                defensive = {"CMF": "The Destroyer", "AMF": partner_style}.get(slot, "")
+                positions = {"CMF": ["CMF"], "DMF": ["DMF"], "AMF": partner_positions}.get(slot, [slot])
+                players.append({"name": f"P{number}", "squad": "first", "section": "starters", "slot": slot,
+                                "pos": slot, "rating": 90, "card": f"/player_cards/{number}_l.png"})
+                details[str(number)] = {"styles": [], "phaseStyles": [style, defensive], "pos": slot,
+                                        "prof": positions, "foot": "Left foot" if slot == "CMF" else "Right foot"}
+            half = {"name": "Half", "center": ["Goal Poacher", ["CF"]], "key": ["Other", ["AMF"]]}
+            catalog = {"1": manager("Klopp", [PRESS, PASS], quickCounter=80),
+                       "2": manager("Current", [PASS, half], quickCounter=90)}
+            country = {"id": "test-nation", "players": players}
+            squad_managers.attach_recommendations([country], details, catalog)
+            return country["managers"]["first"], country["tactics"]["first"].get("defense")
+
+        result, defense = chosen("The Destroyer", ["AMF", "CMF"])
+        self.assertEqual(result["name"], "Klopp")
+        self.assertEqual({result["linkUps"][0]["center"], result["linkUps"][0]["key"]}, {"P6", "P8"})
+        self.assertEqual([link.get("defensive", False) for link in result["links"]], [True, False])
+        self.assertEqual({p["name"] for p in defense["players"] if p["slot"] == "CMF"}, {"P6", "P8"})
+        self.assertEqual(chosen("Other", ["AMF", "CMF"])[0]["name"], "Current")
+        self.assertEqual(chosen("The Destroyer", ["AMF"])[0]["name"], "Current")
+
     def test_manager_is_not_used_before_the_thursday_of_its_release(self):
         catalog, releases = {"1": "Early", "2": "Released"}, {"1": "2026-12-31"}
         for day, expected in ((datetime(2026, 12, 30, 12), {"2"}), (datetime(2027, 1, 1, 12), {"1", "2"})):

@@ -40,14 +40,18 @@ def special_wildcard(t, sim):
     return occ if occ is not None and not compare.is_standard_occupant(occ) else None
 
 
+def _wildcard(t, sq):
+    i = int(t["slot"][4:]) - 1
+    return i, sq["wildcards"] or [], i < 1 + compare.vacancies(sq)
+
+
 def still_worse(t, sim):
     sq = _squad(sim, t["squad"])
     if sq is None:
         return False
     if t["section"] == "wildcard":
-        i = int(t["slot"][4:]) - 1
-        cur = sq["wildcards"] or []
-        if i >= 1 + compare.vacancies(sq):
+        i, cur, exists = _wildcard(t, sq)
+        if not exists:
             return False
         return i >= len(cur) or cur[i]["rating"] < t["before"]["rating"]
     if t["section"] == "starters":
@@ -75,9 +79,8 @@ def still_open(t, sim):
         return False
     b = t["before"]
     if t["section"] == "wildcard":
-        i = int(t["slot"][4:]) - 1
-        cur = sq["wildcards"] or []
-        if i >= 1 + compare.vacancies(sq):
+        i, cur, exists = _wildcard(t, sq)
+        if not exists:
             return False
         return _same(cur[i] if i < len(cur) else None, b)
     slots = [s for s in sq[t["section"]] or [] if s["slot"] == t["slot"]]

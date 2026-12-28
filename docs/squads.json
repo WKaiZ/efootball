@@ -5188,7 +5188,7 @@
       {
        "name": "Diagonal Long Pass B",
        "center": "Cristian Pavón",
-       "key": "Milton Casco"
+       "key": "Gonzalo Montiel"
       }
      ],
      "boosters": {
@@ -5200,7 +5200,7 @@
       {
        "name": "Diagonal Long Pass B",
        "center": "Cristian Pavón",
-       "key": "Milton Casco"
+       "key": "Gonzalo Montiel"
       }
      ]
     },
@@ -13451,13 +13451,7 @@
      "name": "Michael Skibbe",
      "playstyle": "Long Ball Counter",
      "proficiency": 88,
-     "links": [
-      {
-       "name": "Diagonal Long Pass B",
-       "center": "Kerim Alajbegovic",
-       "key": "Emir Karić"
-      }
-     ],
+     "links": [],
      "boosters": {
       "defensiveEngagement": 1,
       "physicalContact": 1
@@ -13467,7 +13461,7 @@
       {
        "name": "Diagonal Long Pass B",
        "center": "Kerim Alajbegovic",
-       "key": "Emir Karić"
+       "key": null
       },
       {
        "name": "Over-the-Top Pass B",
@@ -59276,7 +59270,7 @@
       {
        "name": "Diagonal Long Pass B",
        "center": "Ahmed Qasem",
-       "key": "Mohanad Jeahze"
+       "key": "Ahmed Zero"
       }
      ],
      "boosters": {
@@ -59288,7 +59282,7 @@
       {
        "name": "Diagonal Long Pass B",
        "center": "Ahmed Qasem",
-       "key": "Mohanad Jeahze"
+       "key": "Ahmed Zero"
       },
       {
        "name": "Over-the-Top Pass B",
@@ -78227,7 +78221,7 @@
       {
        "name": "Diagonal Long Pass B",
        "center": "Brahim Díaz",
-       "key": "Hamza El Moussaoui"
+       "key": "Ayoub El Amloud"
       }
      ],
      "boosters": {
@@ -78239,7 +78233,7 @@
       {
        "name": "Diagonal Long Pass B",
        "center": "Brahim Díaz",
-       "key": "Hamza El Moussaoui"
+       "key": "Ayoub El Amloud"
       },
       {
        "name": "Over-the-Top Pass B",
@@ -82459,7 +82453,7 @@
       {
        "name": "Diagonal Long Pass B",
        "center": "Jesse Randall",
-       "key": "Liberato Cacace"
+       "key": "Tim Payne"
       },
       {
        "name": "Over-the-Top Pass B",
@@ -82476,7 +82470,7 @@
       {
        "name": "Diagonal Long Pass B",
        "center": "Jesse Randall",
-       "key": "Liberato Cacace"
+       "key": "Tim Payne"
       },
       {
        "name": "Over-the-Top Pass B",
@@ -108304,27 +108298,26 @@
      ]
     },
     "fourth": {
-     "id": "17606144688129",
-     "name": "R. Martínez",
-     "playstyle": "Quick Counter",
+     "id": "17609634349155",
+     "name": "Arsène Wenger",
+     "playstyle": "Possession Game",
      "proficiency": 90,
-     "links": [
-      {
-       "name": "Diagonal Long Pass B",
-       "center": "Andrés Iniesta",
-       "key": "Fran García"
-      }
-     ],
+     "links": [],
      "boosters": {
-      "finishing": 1,
-      "offensiveAwareness": 1
+      "kickingPower": 1,
+      "lowPass": 1
      },
      "unknownStarters": 0,
      "linkUps": [
       {
-       "name": "Diagonal Long Pass B",
-       "center": "Andrés Iniesta",
-       "key": "Fran García"
+       "name": "Breakthrough Pass B",
+       "center": "Fabián Ruiz",
+       "key": null
+      },
+      {
+       "name": "Shadow Link C",
+       "center": null,
+       "key": "Ansu Fati"
       }
      ]
     }
@@ -127722,17 +127715,11 @@
    },
    "managers": {
     "first": {
-     "id": "17606144688129",
-     "name": "R. Martínez",
+     "id": "17610976628416",
+     "name": "Hansi Flick",
      "playstyle": "Quick Counter",
      "proficiency": 90,
-     "links": [
-      {
-       "name": "Diagonal Long Pass B",
-       "center": "Yeferson Soteldo",
-       "key": "Miguel Navarro"
-      }
-     ],
+     "links": [],
      "boosters": {
       "finishing": 1,
       "offensiveAwareness": 1
@@ -127740,9 +127727,14 @@
      "unknownStarters": 0,
      "linkUps": [
       {
-       "name": "Diagonal Long Pass B",
+       "name": "Over-the-Top Pass C",
+       "center": null,
+       "key": null
+      },
+      {
+       "name": "Breakthrough Pass D",
        "center": "Yeferson Soteldo",
-       "key": "Miguel Navarro"
+       "key": null
       }
      ]
     },

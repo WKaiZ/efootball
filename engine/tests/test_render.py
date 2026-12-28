@@ -3,8 +3,8 @@ import unittest
 from common import squadfile
 from gameplan.compare import worse_slots
 from gameplan.render import squad_rows
-from gameplan.snapshot import snapshot_from_rows, snapshot_from_squads, snapshot_squads
-from tests.support import Roster
+from gameplan.snapshot import snapshot_from_rows, snapshot_from_squads
+from tests.support import Roster, snapshot_squads
 
 EXPECTED_RESERVE = """FIRST SQUAD ═════════════════════════════════════════════════════════════════════
 

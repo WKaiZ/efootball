@@ -3,12 +3,12 @@ from datetime import date
 import cardfetch
 import efhub
 from common import runlock
-from common.files import read_bytes, write_atomic
+from common.files import json_bytes, read_bytes, write_atomic
 from common.paths import CARD_CACHE_PATH, CARD_NAMES_PATH
 from jersey_fetch.names import player_name_alias_variants
 from jersey_fetch.players_file import local_position_role
 from standard.cards import cached_data_only, current_cards, efhub_entry
-from standard.write import json_bytes, update_card_cache, update_card_names
+from standard.write import report_cached, update_card_cache, update_card_names
 
 
 ESPN_TIERS = (
@@ -23,8 +23,7 @@ def _full_tokens_match(want, got):
     a, b = cardfetch.norm(want).split(), cardfetch.norm(got).split()
     if not a or not b or any(len(t) == 1 for t in a + b):
         return False
-    short, long = (a, b) if len(a) <= len(b) else (b, a)
-    return cardfetch._tokens_match(short, long)
+    return cardfetch._tokens_match(a, b)
 
 
 def espn_match_names(aliases):
@@ -144,9 +143,6 @@ def _seed_espn_caches(country, added, out=print):
     write_atomic(CARD_CACHE_PATH, json_bytes(cache, bool(raw_cache) and raw_cache.endswith(b"\n")))
     if alias_added:
         write_atomic(CARD_NAMES_PATH, json_bytes(names, raw_names is None or raw_names.endswith(b"\n")))
-    for key, entry, how in seeded:
-        out(f"  {'cache':<10} {how} {key} #{entry['id']} {entry['rating']}")
-    for a in alias_added:
-        out(f"  {'names':<10} added {a}")
+    report_cached(out, seeded, alias_added)
     for note in notes:
         out(f"  {'names':<10} {note}")

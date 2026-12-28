@@ -7,9 +7,13 @@ import time
 import urllib.error
 import urllib.request
 from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import cachedb
 import gamever
+from common.pace import wait_until
 
 BASE_URL = "https://efhub.com"
 PLAYER_URL = BASE_URL + "/players/{id}"
@@ -171,20 +175,24 @@ def club_name(team):
     return "" if not team or team.startswith("$") or not any(c.isalpha() for c in team) else team
 
 
+def flight(page):
+    return "".join(json.loads(s) for s in _PUSH_RE.findall(page))
+
+
 def parse_player_props(page, card_id=None):
-    flight = "".join(json.loads(s) for s in _PUSH_RE.findall(page))
-    idx = flight.find('{"baseStats":')
+    payload = flight(page)
+    idx = payload.find('{"baseStats":')
     if idx < 0:
         raise EfhubError("player data not found in page")
     try:
-        props, _ = json.JSONDecoder().raw_decode(flight, idx)
+        props, _ = json.JSONDecoder().raw_decode(payload, idx)
     except ValueError as e:
         raise EfhubError(f"player data unreadable: {e}") from e
     for key in ("baseStats", "position", "height", "weakFootAccuracy"):
         if key not in props:
             raise EfhubError(f"player data lacks {key}")
     if card_id is not None:
-        player = _card_player(flight, card_id)
+        player = _card_player(payload, card_id)
         ovr = player.get("overallRating")
         if "overallRating" not in props and isinstance(ovr, (int, float)):
             props["overallRating"] = int(ovr)
@@ -202,9 +210,7 @@ def parse_player_props(page, card_id=None):
 
 def _pace():
     if REQUEST_LOG:
-        wait = REQUEST_LOG[-1] + MIN_INTERVAL - time.time()
-        if wait > 0:
-            time.sleep(wait)
+        wait_until(REQUEST_LOG[-1] + MIN_INTERVAL)
 
 
 def _fetch(url, timeout=30, retries=1):
@@ -340,6 +346,10 @@ def status_unknown(entry):
     return bool(entry) and entry.get("club") == "" and ("gp" not in entry or "cap" not in entry)
 
 
+def has_positions(entry):
+    return isinstance(entry.get("prof"), list) and isinstance(entry.get("semi"), list)
+
+
 def cached_entry(card_id, ovr=None, refresh=False, need_positions=False, need_club=False, need_identity=False,
                  pos=None, need_fingerprint=False, need_status=False):
     key = str(int(card_id))
@@ -349,7 +359,7 @@ def cached_entry(card_id, ovr=None, refresh=False, need_positions=False, need_cl
     changes = list_change(entry, ovr, pos)
     due = refresh or _entry_due(entry, ovr, today, pos)
     if not due and need_positions:
-        due = not (isinstance(entry.get("prof"), list) and isinstance(entry.get("semi"), list))
+        due = not has_positions(entry)
     if not due and need_club:
         due = "club" not in entry
     if not due and need_identity:

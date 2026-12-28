@@ -7,7 +7,6 @@ from contextlib import ExitStack, closing
 from pathlib import Path
 from unittest import mock
 
-from common.db import create_tables
 from jersey_fetch import run as fetch_run
 from jersey_fetch import storage
 from jersey_fetch.espn import espn_seed_entry
@@ -16,6 +15,7 @@ import reserve
 import standard_numbers
 from standard import search as search_module
 from standard import write
+from tests.support import create_tables
 from tests.test_standard_search import SearchCase
 
 

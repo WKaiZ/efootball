@@ -1,5 +1,4 @@
 import json
-import os
 import re
 import unicodedata
 from datetime import date
@@ -7,6 +6,7 @@ from pathlib import Path
 
 import cachedb
 from common import runlock
+from common.files import read_optional_json, write_json
 
 ALIASES_PATH = Path(__file__).resolve().parents[1] / "data" / "club_aliases.json"
 ALIAS_MIN_PLAYERS = 2
@@ -96,10 +96,15 @@ def _covered(short, long):
     return used
 
 
-def made_up(club):
+def _without_reserve_suffix(club):
     words = (club or "").split()
     while len(words) >= 3 and fold(words[-1]) in REAL_SUFFIX and fold(words[-1]) in RESERVE:
         words = words[:-1]
+    return words
+
+
+def made_up(club):
+    words = _without_reserve_suffix(club)
     return len(words) >= 2 and bool(COLOUR_CODE.fullmatch(words[-1])) and fold(words[-1]) not in REAL_SUFFIX
 
 
@@ -121,11 +126,7 @@ _aliases = None
 def aliases():
     global _aliases
     if _aliases is None:
-        try:
-            with open(ALIASES_PATH, encoding="utf-8") as f:
-                _aliases = {fold(k): v for k, v in json.load(f).items()}
-        except (OSError, ValueError):
-            _aliases = {}
+        _aliases = {fold(k): v for k, v in read_optional_json(ALIASES_PATH).items()}
     return _aliases
 
 
@@ -154,21 +155,17 @@ def save_alias(card_club, tm_club):
         return _save_alias(card_club, tm_club)
 
 
+def by_folded_name(items):
+    return dict(sorted(items.items(), key=lambda kv: fold(kv[0])))
+
+
 def _save_alias(card_club, tm_club):
     global _aliases
-    try:
-        with open(ALIASES_PATH, encoding="utf-8") as f:
-            data = json.load(f)
-    except (OSError, ValueError):
-        data = {}
+    data = read_optional_json(ALIASES_PATH)
     if any(fold(k) == fold(card_club) for k in data):
         return False
     data[card_club] = tm_club
-    tmp = str(ALIASES_PATH) + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(dict(sorted(data.items(), key=lambda kv: fold(kv[0]))), f, ensure_ascii=False, indent=1)
-        f.write("\n")
-    os.replace(tmp, ALIASES_PATH)
+    write_json(ALIASES_PATH, by_folded_name(data), newline=True)
     _aliases = None
     return True
 
@@ -272,9 +269,7 @@ def place_part(club):
 
 
 def _home(club):
-    words = (club or "").split()
-    while len(words) >= 3 and fold(words[-1]) in REAL_SUFFIX and fold(words[-1]) in RESERVE:
-        words = words[:-1]
+    words = _without_reserve_suffix(club)
     return fold(" ".join(words[:-1]))
 
 
@@ -294,7 +289,7 @@ def _load_candidates():
 
 
 def _write_candidates(data):
-    cachedb.alias_candidates_replace(dict(sorted(data.items(), key=lambda kv: fold(kv[0]))))
+    cachedb.alias_candidates_replace(by_folded_name(data))
 
 
 def _club_groups(players):

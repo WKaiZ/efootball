@@ -47,19 +47,34 @@ def _text(node):
     return re.sub(r"\s+", " ", node.get_text(" ", strip=True)).strip() if node is not None else ""
 
 
-def parse_roster(html):
+def player_rows(html):
     from bs4 import BeautifulSoup
     table = BeautifulSoup(html or "", "html.parser").select_one("table.items")
     body = table.find("tbody") if table else None
     if body is None:
         return None
+    links = ((tr, tr.select_one("td.hauptlink a[href*='/profil/spieler/']"))
+             for tr in body.find_all("tr", recursive=False))
+    return [(tr, link, m.group(1)) for tr, link in links
+            if link and (m := re.search(r"/spieler/(\d+)", link.get("href", "")))]
+
+
+def centimetres(match):
+    return int(match.group(1)) * 100 + int(match.group(2))
+
+
+def row_height(text):
+    tall = re.fullmatch(r"(\d)[,.](\d{2})\s*m", text)
+    return centimetres(tall) if tall else None
+
+
+def parse_roster(html):
+    players = player_rows(html)
+    if players is None:
+        return None
     out = []
-    for tr in body.find_all("tr", recursive=False):
-        link = tr.select_one("td.hauptlink a[href*='/profil/spieler/']")
-        m = re.search(r"/spieler/(\d+)", link.get("href", "")) if link else None
-        if not m:
-            continue
-        p = {"pid": m.group(1), "name": _text(link)}
+    for tr, link, pid in players:
+        p = {"pid": pid, "name": _text(link)}
         rows = tr.select("table.inline-table tr")
         if len(rows) > 1:
             p["pos"] = _text(rows[1])
@@ -72,9 +87,9 @@ def parse_roster(html):
             born = re.match(r"^(\d{2})/(\d{2})/(\d{4})", text) or re.match(r"^([A-Z][a-z]{2}) (\d{1,2}), (\d{4})", text)
             if born and "born" not in p:
                 p["born"] = _iso(born)
-            tall = re.fullmatch(r"(\d)[,.](\d{2})\s*m", text)
-            if tall:
-                p["height"] = int(tall.group(1)) * 100 + int(tall.group(2))
+            tall = row_height(text)
+            if tall is not None:
+                p["height"] = tall
             if text in ("right", "left", "both"):
                 p["foot"] = text
         club = tr.select_one("a[href*='/startseite/verein/'][title]")
@@ -129,7 +144,7 @@ def merge_rosters(pages):
 
 
 def names_fit(names, tm_name):
-    return any(cardfetch.name_score(n, tm_name) >= 2 or cardfetch.loose_score(n, tm_name) == 3 for n in names)
+    return any(cardfetch.names_match(n, tm_name) for n in names)
 
 
 def by_name(roster, names, card_age=None, ref_year=None):

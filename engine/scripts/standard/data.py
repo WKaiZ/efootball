@@ -1,9 +1,9 @@
-import json
 import sqlite3
 from collections import Counter
 
 import cachedb
 from common import nations, playerfile
+from common.files import read_optional_json
 from common.paths import CARD_CACHE_PATH, CARD_NAMES_PATH, DB_PATH
 from jersey_fetch.names import normalize_name
 
@@ -21,20 +21,11 @@ def file_names(country, fallback=()):
 
 
 def load_card_cache():
-    try:
-        with open(CARD_CACHE_PATH, encoding="utf-8") as fh:
-            return json.load(fh).get("cards", {})
-    except (OSError, ValueError):
-        return {}
+    return read_optional_json(CARD_CACHE_PATH).get("cards", {})
 
 
 def load_aliases(country):
-    try:
-        with open(CARD_NAMES_PATH, encoding="utf-8") as fh:
-            data = json.load(fh)
-    except (OSError, ValueError):
-        return {}
-    return {normalize_name(k): v for k, v in (data.get(country) or {}).items()}
+    return {normalize_name(k): v for k, v in (read_optional_json(CARD_NAMES_PATH).get(country) or {}).items()}
 
 
 def set_player_name(pid, name):

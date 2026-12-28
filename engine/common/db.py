@@ -38,8 +38,3 @@ def create_player_tables(conn):
 
 def create_game_data_table(conn):
     conn.execute(GAME_DATA_TABLE)
-
-
-def create_tables(conn):
-    create_player_tables(conn)
-    create_game_data_table(conn)

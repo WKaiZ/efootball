@@ -101,8 +101,7 @@ class Releases:
 
     def load_clubs(self, ids):
         missing = sorted({i for i in ids if i and i != "0" and not cachedb.get(STORE, f"club|{i}")}, key=int)
-        for i in range(0, len(missing), tmfetch.API_BATCH):
-            batch = missing[i:i + tmfetch.API_BATCH]
+        for batch in tmfetch.batches(missing):
             found = self.ask("Transfermarkt", lambda: tmfetch.api_by_id("clubs", batch))
             for club_id, club in found.items():
                 base = club.get("baseDetails") or {}

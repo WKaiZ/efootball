@@ -17,7 +17,6 @@ from jersey_fetch.espn import espn_seed_entry
 from jersey_fetch.lineup import alt_names, evidence, file_flags, file_pids, latest_lineup, match_recent, report
 from jersey_fetch.names import (
     invalid_transfermarkt_title,
-    nation_country_names_for_filter,
     nation_labels_equivalent,
     normalize_name,
 )
@@ -31,6 +30,7 @@ from jersey_fetch.players_file import (
     rewrite_rows,
 )
 from jersey_fetch.storage import (
+    country_filter_values,
     entry_keys,
     get_manual_override,
     get_official_name,
@@ -485,8 +485,7 @@ async def main():
                 continue
             if rescrape and pid not in fetched_player_ids:
                 cur = conn.cursor()
-                country_names = nation_country_names_for_filter(country_label)
-                placeholders = ", ".join("?" * len(country_names))
+                country_names, placeholders = country_filter_values(country_label)
                 cur.execute(
                     f"""
                     DELETE FROM jersey

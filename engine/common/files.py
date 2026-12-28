@@ -12,6 +12,19 @@ def read_optional_json(path):
         return {}
 
 
+def read_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except FileNotFoundError:
+        return default
+
+
+def json_bytes(data, newline=False, compact=False):
+    layout = {"separators": (",", ":")} if compact else {"indent": 1}
+    return (json.dumps(data, ensure_ascii=False, **layout) + ("\n" if newline else "")).encode("utf-8")
+
+
 def read_bytes(path):
     try:
         with open(path, "rb") as fh:
@@ -37,6 +50,10 @@ def write_atomic(path, data):
         except FileNotFoundError:
             pass
         raise
+
+
+def write_json(path, data, newline=False, compact=False):
+    write_atomic(path, json_bytes(data, newline, compact))
 
 
 def restore(path, data):

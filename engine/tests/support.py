@@ -1,13 +1,19 @@
 import sqlite3
 import weakref
 
-from common.db import create_tables
+from common.db import create_game_data_table, create_player_tables
 from gameplan.data import load_roles
 from common import squadfile
+from gameplan.models import Assignment, PlayerRole
 from gameplan.render import squad_rows
 from gameplan.squads import draft_squads
 
 COUNTRY = "testland"
+
+
+def create_tables(conn):
+    create_player_tables(conn)
+    create_game_data_table(conn)
 
 
 class Roster:
@@ -69,3 +75,28 @@ def names_at(section, slot):
 
 def vacant_slots(formation, section):
     return [slot for slot, a in zip(formation, section) if a is None]
+
+
+def assignment_from_occupant(slot, occ):
+    if occ is None:
+        return None
+    role = PlayerRole(
+        player_id=occ["player_id"], name=occ["name"], position=occ["position"],
+        rating=occ["rating"], recent=occ["recent"], card_type=occ["card_type"],
+        proficient_positions=set(occ["proficient_positions"]),
+        semiproficient_positions=set(occ["semiproficient_positions"]),
+    )
+    return Assignment(slot=slot, player=role, jersey=occ["jersey"])
+
+
+def snapshot_squads(sim):
+    squads = []
+    for sq in sim["squads"]:
+        st = [assignment_from_occupant(s["slot"], s["occupant"]) for s in sq["starters"]]
+        if sq["substitutes"] is None:
+            sb = [None] * len(st)
+        else:
+            sb = [assignment_from_occupant(s["slot"], s["occupant"]) for s in sq["substitutes"]]
+        wc = [assignment_from_occupant("WILD", o) for o in (sq["wildcards"] or [])]
+        squads.append((sq["formation"], st, sb, wc))
+    return squads

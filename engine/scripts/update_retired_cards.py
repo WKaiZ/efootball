@@ -57,11 +57,11 @@ def judge(row, player, club_names):
 
 def fetch(pids):
     players, names = {}, {}
-    for i in range(0, len(pids), tmfetch.API_BATCH):
-        players.update(tmfetch.api_by_id("players", pids[i:i + tmfetch.API_BATCH]))
+    for batch in tmfetch.batches(pids):
+        players.update(tmfetch.api_by_id("players", batch))
     ids = sorted({siteclubs.current_club(player) for player in players.values()} - {""}, key=int)
-    for i in range(0, len(ids), tmfetch.API_BATCH):
-        found = tmfetch.api_by_id("clubs", ids[i:i + tmfetch.API_BATCH])
+    for batch in tmfetch.batches(ids):
+        found = tmfetch.api_by_id("clubs", batch)
         names.update({club: item.get("name") or "" for club, item in found.items()})
     return players, names
 

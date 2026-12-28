@@ -103,8 +103,7 @@ class Sources(Releases):
 
     def current_players(self, pids):
         out = {}
-        for i in range(0, len(pids), tmfetch.API_BATCH):
-            batch = pids[i:i + tmfetch.API_BATCH]
+        for batch in tmfetch.batches(pids):
             found = self.ask("Transfermarkt", lambda: tmfetch.api_by_id("players", batch))
             out.update(found)
         return out
