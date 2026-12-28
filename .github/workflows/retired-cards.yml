@@ -1,0 +1,63 @@
+name: Monthly retirement check of special cards
+
+on:
+  schedule:
+    - cron: "17 14 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: retired-cards
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requirements
+        run: python -m pip install -q -r engine/requirements.txt
+
+      - name: Route Transfermarkt requests around the runner IP block
+        uses: ./.github/actions/warp-proxy
+
+      - name: Check retirements and push the changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout --force --detach FETCH_HEAD
+            status=0
+            python engine/scripts/update_retired_cards.py > report.txt 2>&1 || status=$?
+            cat report.txt
+            git add players squads engine/pes.db engine/cache/reserve.jsonl
+            if git diff --cached --quiet; then
+              cat report.txt >> "$GITHUB_STEP_SUMMARY"
+              exit "$status"
+            fi
+            git commit -m "chore: update cards of retired players"
+            if git push origin HEAD:main; then
+              cat report.txt >> "$GITHUB_STEP_SUMMARY"
+              gh workflow run site.yml --ref main
+              exit "$status"
+            fi
+            echo "main changed during the check (attempt $attempt); starting again"
+            sleep $((attempt * 10))
+          done
+          echo "::error::could not push the card changes"
+          exit 1

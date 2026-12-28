@@ -256,6 +256,18 @@ A row stays, listed as not decided, when:
 
 Review auto-learned club aliases in `data/club_aliases.json` and correct any wrong mappings there.
 
+## Special cards of retired players
+
+`.github/workflows/retired-cards.yml` runs `scripts/update_retired_cards.py` on the 1st of each month at 14:17 UTC, and on manual dispatch. It asks Transfermarkt's JSON API for the current status of every player with a Showtime, BigTime or Epic card, in the nations and on the reserve list:
+
+- **Showtime**, player retired: the row is removed.
+- **BigTime**, player retired: the row becomes Epic.
+- **Epic**, player no longer retired: the row becomes BigTime.
+
+A player who has died counts as retired, and one without a club does not. When Transfermarkt gives no clear status, the row stays and is listed as not checked. Changed nations are loaded into `pes.db` and drafted again; if that fails, the nation keeps its old rows and the run is marked as failed. If Transfermarkt does not answer, nothing changes and the run fails; start it again by hand.
+
+`pes.db` cannot be merged, so when `main` moves during the check, the job starts again from the new `main`. After a push it starts `site.yml`. `--dry-run` lists the changes without saving them.
+
 ## Reserve list
 
 `players/_reserve.csv` holds special cards of players no national team has called up yet, without a nation. After the lineup step of every run (not with `--lineup-only`), `scripts/reserve.py` compares the nation's latest ESPN squad with the list.
