@@ -65,6 +65,7 @@ MANUAL_ID_OVERRIDES = {
         "pedro": {"player_id": "432895", "preserve_name": True},
         "murilo": {"player_id": "458710", "preserve_name": True},
         "allan": {"player_id": "126422", "preserve_name": True},
+        "allan elias": {"player_id": "1082631", "preserve_name": True},
         "leo pereira": {"player_id": "288431", "preserve_name": True},
         "igor thiago": {"player_id": "739443", "preserve_name": True},
         "douglas luiz": {"player_id": "447661", "preserve_name": True},
@@ -212,10 +213,8 @@ MANUAL_ID_OVERRIDES = {
         "pape sakho": {"player_id": "847308", "preserve_name": True},
         "mouhamadou diop": {"player_id": None, "espn_id": "3132730"},
         "pape fall": {"player_id": "1176295", "preserve_name": True},
-        "idrissa gueye": {
-            "CF": {"player_id": "1178488", "preserve_name": True},
-            "DMF": {"player_id": "126665", "preserve_name": True},
-        },
+        "idrissa gueye": {"player_id": "1178488", "preserve_name": True},
+        "idrissa gana gueye": {"player_id": "126665", "preserve_name": True},
         "souleymane basse": {"player_id": "1111045", "preserve_name": True},
         "el hadji malick diouf": {"player_id": "1111589", "preserve_name": True},
         "formose mendy": {"player_id": "649023", "preserve_name": True},
@@ -333,10 +332,8 @@ MANUAL_ID_OVERRIDES = {
         "noh gyeong-ho": {"player_id": "842229", "preserve_name": True},
         "bong-soo kim": {"player_id": "782763", "preserve_name": True},
         "tae-hwan kim": {"player_id": "156009", "preserve_name": True},
-        "tae-hyeon kim": {
-            "CB": {"player_id": "645847", "preserve_name": True},
-            "RB": {"player_id": "508366", "preserve_name": True},
-        },
+        "tae-hyeon kim": {"player_id": "645847", "preserve_name": True},
+        "tae-hyun kim": {"player_id": "508366", "preserve_name": True},
     },
     "kosovo": {
         "ermal krasniqi": {"player_id": "606893", "preserve_name": True},
@@ -483,6 +480,9 @@ PLAYER_NAME_ALIASES = {
     ],
     "scotland": [
         ("Andrew Robertson", "Andy Robertson"),
+    ],
+    "senegal": [
+        ("Idrissa Gana Gueye", "Idrissa Gueye"),
     ],
     "uruguay": [
         ("Juan Rodríguez Vega", "Juan Rodríguez"),

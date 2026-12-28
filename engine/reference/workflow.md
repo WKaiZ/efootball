@@ -140,7 +140,7 @@ Each squad page shows a manager recommendation based on the published starters a
 
 When the recommendations are refreshed:
 
-- **Locally.** After drafting, `./run_workflow.sh` rebuilds the site once for the whole run, then refreshes managers, starter card details and formations. `--lineup-only` skips this. To refresh by hand, run `python engine/scripts/squad_managers.py --refresh 85 --starter-details 85`.
+- **Locally.** After drafting, `./run_workflow.sh` refreshes managers, starter card details and formations for the nations it ran, and nothing else. The recommendation is based on the squad in `docs/squads.json`, so `efootball_build.py --nations <nation> ...` first puts the new squads of those nations there. `players.json` and `history.json` are left for the site workflow on GitHub. `--lineup-only` skips this. To refresh by hand, run `python engine/scripts/squad_managers.py --refresh 85 --starter-details 85 [<nation> ...]`; without a nation it covers all of them.
 - **On GitHub.** After a push to `main` or a manual run, the site workflow reads missing starter card details and updates the recommendations. Matchday jobs start the site workflow after processing all due nations.
 
 Where the data comes from:
@@ -291,6 +291,8 @@ Except for the first case, cached Transfermarkt data must confirm the player: th
 
 **Hints.** A squad player with the same first name, position group, surname initial and a Transfermarkt number of an unmatched row is reported as a hint and left `false`. If it is the same player, add a `PLAYER_NAME_ALIASES` entry. `EXCLUDE_FROM_ESPN_RECENT` forces a name to `false`.
 
+**Players who share a name.** Flags and squad history are kept by name, so two players of one nation must not have the same name in the players file. Give one of them a longer or different real name ("Allan Elias" beside "Allan", "Idrissa Gana Gueye" beside "Idrissa Gueye"), pin both ids in `MANUAL_ID_OVERRIDES`, add the name on the card to `data/card_names.json`, and rename the row's key in `data/card_cache.json`. If the renamed player was already in a squad, add the old name and position to `SPLIT_NAMES` in `scripts/efootball_build.py` so the history moves along.
+
 **Numbers.** A `recent` player gets the shirt number of that match as jersey row 0 in `pes.db`, above the Transfermarkt history, because the draft locks a recent player's first number. It replaces the row of an older match. If ESPN lists no number, the Transfermarkt numbers stay as they are. Only `--refetch` removes the row of a player who is no longer `recent`.
 
 **Standard search.** Rows it adds get `recent` and the shirt number the same way. It remembers no verdicts between runs, so a flag change that opens or closes a slot is picked up on the next run. Squad players with no row are looked up on pesdb only with `--refetch`.
@@ -323,7 +325,7 @@ Setup: `conda create -n pes python=3.12 -y && conda activate pes && pip install 
 ./run_workflow.sh --refetch france      # refetch the lineup + reseed numbers; scrape new players
 ./run_workflow.sh --rescrape france     # full Transfermarkt re-scrape (slow)
 python3 engine/scripts/draft_gameplan.py france     # redraft from existing pes.db data
-python3 engine/scripts/efootball_build.py           # rebuild the site JSON
+python3 engine/scripts/efootball_build.py           # rebuild the site JSON (not done by run_workflow.sh)
 ```
 
 Each run is written to `logs/workflow-*.log` (kept for three days). The terminal shows only Highlight cards removed, reserve cards called up and changed squad places with their before and after values.
@@ -389,14 +391,14 @@ To preview the site, run `python3 -m http.server -d docs 8000` and open http://l
 | `EFOOTBALL_WINDOW_TTL_DAYS` | `14` | Days a FIFA association's transfer window dates are reused |
 | `EFOOTBALL_UNDATED_RETRY_DAYS` | `14` | Days before a Highlight card pesdb does not list is dated again |
 | `EFOOTBALL_WORKFLOW_REPORT` | set by `run_workflow.sh` | File that collects the removed and called-up cards shown in the terminal (`common/report.py`) |
-| `EFOOTBALL_SKIP_SITE_BUILD` | `0` | `1` makes `run_workflow.sh` skip the site and manager refresh at the end (set by `matchday.yml`) |
+| `EFOOTBALL_SKIP_SITE_BUILD` | `0` | `1` makes `run_workflow.sh` skip the manager refresh at the end (set by `matchday.yml`) |
 | `EFOOTBALL_WORKFLOW_LOCK_HELD` | set by `run_workflow.sh` | Tells the scripts not to hold `.workflow.lock` until they end (see [Locks](#locks)) |
 | `JINA_API_KEY` | unset | Key for the r.jina.ai reader used for Transfermarkt profile pages (a repository secret on GitHub) |
 | `SQUAD_SIM_DB` | `pes.db` | Database used by `scripts/squad_sim.py` when run directly |
 
 ## Scripts
 
-- `scripts/efootball_build.py`: builds the site JSON, photos, card images, and squad history. `--history-only` recalculates the dates and drop-outs in `docs/squads.json` and `docs/history.json` from git, offline; it stops if the squad files differ from the published ones.
+- `scripts/efootball_build.py`: builds the site JSON, photos, card images, and squad history. `--nations <nation> ...` updates only those nations in `docs/squads.json`. `--history-only` recalculates the dates and drop-outs in `docs/squads.json` and `docs/history.json` from git, offline; it stops if the squad files differ from the published ones.
 - `scripts/card_server.py`: a local page at http://localhost:8000 (`--port`) for confirming or replacing card images (`card_review.html`); the site itself is at `/index.html`.
 - `scripts/print_squad_changes.py`: the squad changes `run_workflow.sh` shows in the terminal.
 - `scripts/draft_gameplan.py`: drafts a nation's squad(s) into `squads/<country>.txt`.
@@ -515,6 +517,8 @@ Two workflow runs (for example `backup` and `contender` in two terminals) run at
 | `test_site_vacant.py` | empty starting places of every squad, and the same history rows from old and new files |
 | `test_site_serving.py` | the day a player took a position or shirt number |
 | `test_card_details.py` | card details: reading efHUB pages, choosing the build, corrected Highlight ratings, and the files CI commits |
-| `test_squad_managers.py` | the manager ranking and the weekly check for new manager cards |
+| `test_squad_managers.py` | the manager ranking, updating single nations and the weekly check for new manager cards |
+| `test_nation_build.py` | a build of single nations keeps every other saved card and looks up no confirmed one |
+| `test_shared_names.py` | no two pinned players of a nation share a name, and squad history follows a renamed one |
 | `test_squad_tactics.py` | captains, left/right placement and defensive formation mappings |
 | `test_refresh_national_caps.py` | which careers are read for senior caps, and known caps kept when a career is unavailable |

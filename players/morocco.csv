@@ -15,6 +15,7 @@ Abdelhamid Sabiri, AMF, 93.18, false, Highlight, AMF CMF LMF, CF SS
 Abde Ezzalzouli, LMF, 94.31, true, Highlight, LWF LMF RWF,
 Osame Sahraoui, LMF, 92.97, false, Highlight, LMF LWF, AMF RWF
 Brahim Díaz, RMF, 94.98, true, Highlight, AMF RWF RMF LWF LMF, CF SS
+Ayyoub Bouaddi, CMF, 94.22, true, Highlight, CMF AMF, SS DMF RB
 Ayyoub Bouaddi, DMF, 97.43, true, Showtime, CMF AMF DMF, SS
 Nayef Aguerd, CB, 95.28, true, Highlight, CB, LB
 Medhi Benatia, CB, 94.38, false, Epic, CB,
@@ -38,6 +39,7 @@ Amine Adli, LWF, 74.79, false, Standard, LWF LMF AMF RWF RMF, CF SS CMF
 Sofiane Diop, LWF, 74.11, false, Standard, LWF LMF AMF RWF RMF, CF SS CMF
 Ilias Chair, LWF, 73.18, false, Standard, LWF SS LMF AMF, CF RWF RMF CMF
 Anass Zaroury, LWF, 72.35, false, Standard, LWF LMF, CF SS RMF
+Soufiane Rahimi, LWF, 72.24, false, Standard, LWF, CF RWF LMF
 Hakim Ziyech, RWF, 74.64, false, Standard, RWF AMF RMF, LWF SS LMF CMF
 Gessime Yassine, RWF, 73.64, true, Standard, RWF RMF, LWF LMF
 Ilias Akhomach, RWF, 73.46, false, Standard, RWF RMF,
@@ -52,11 +54,8 @@ Aymane El Hassouni, AMF, 68.37, false, Standard, AMF CMF RWF, SS RMF
 Khalid Aït Ouarkhane, AMF, 67.90, false, Standard, AMF CMF SS, CF DMF
 Abdellah Ouazane, AMF, 67.59, true, Standard, AMF LWF CMF, CF SS RWF LMF RMF
 Rayane Bounida, AMF, 67.10, false, Standard, LWF AMF CMF, SS DMF
-Sabir Bougrine, AMF, 66.36, false, Standard, AMF CMF, SS LMF DMF
-Mohsine Moutaouali, AMF, 65.89, false, Standard, AMF RWF, LWF SS RMF CMF
 Amine Sbaï, LMF, 71.47, true, Standard, LWF LMF, CF SS AMF RWF RMF
 Chemsdine Talbi, RMF, 71.75, false, Standard, RMF RWF AMF, LWF SS LMF CMF
-Ayyoub Bouaddi, CMF, 75.26, true, Standard, CMF AMF, SS DMF RB
 Azzedine Ounahi, CMF, 74.60, false, Standard, CMF AMF DMF, LWF RWF LMF RMF
 Samir El Mourabet, CMF, 74.25, true, Standard, CMF LMF, AMF DMF LWF
 Neil El Aynaoui, CMF, 73.76, false, Standard, CMF DMF, LMF AMF

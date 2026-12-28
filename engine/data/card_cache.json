@@ -6970,15 +6970,6 @@
    "type": "Epic",
    "rating": "98.68"
   },
-  "brazil|adryelson|CB|Standard|72": {
-   "id": "16885726",
-   "type": "Standard",
-   "ovr": 72,
-   "max": 72,
-   "rating": "72.50",
-   "status": "confirmed",
-   "t": "2026-12-24"
-  },
   "brazil|alex sandro|LB|Highlight|94": {
    "asof": "2026-07-26",
    "id": "105859401165777",
@@ -7038,6 +7029,25 @@
    "t": "2026-11-22",
    "type": "Pinned",
    "rating": "95.99"
+  },
+  "brazil|allan elias|LMF|Highlight|93": {
+   "id": "105878191772782",
+   "type": "Highlight",
+   "ovr": 79,
+   "max": 79,
+   "rating": "93.35",
+   "status": "likely",
+   "t": "2026-12-28",
+   "asof": "2026-12-28"
+  },
+  "brazil|allan elias|RWF|Standard|72": {
+   "id": "169070",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.48",
+   "status": "confirmed",
+   "t": "2026-12-27"
   },
   "brazil|allan|DMF|Highlight|93": {
    "asof": "2026-03-22",
@@ -7196,15 +7206,6 @@
    "t": "2026-11-23",
    "type": "Epic",
    "rating": "97.15"
-  },
-  "brazil|caio henrique|LB|Standard|75": {
-   "id": "113969",
-   "type": "Standard",
-   "ovr": 75,
-   "max": 89,
-   "rating": "75.56",
-   "status": "confirmed",
-   "t": "2026-12-24"
   },
   "brazil|carlos augusto|LB|Highlight|93": {
    "asof": "2026-03-22",
@@ -7697,15 +7698,6 @@
    "t": "2026-12-24",
    "asof": "2026-12-24"
   },
-  "brazil|luiz gustavo|DMF|Standard|73": {
-   "id": "43133",
-   "type": "Standard",
-   "ovr": 73,
-   "max": 73,
-   "rating": "73.91",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
   "brazil|luiz henrique|RWF|Highlight|95": {
    "asof": "2026-12-23",
    "id": "105850811325688",
@@ -7735,15 +7727,6 @@
    "t": "2026-11-22",
    "type": "Pinned",
    "rating": "97.92"
-  },
-  "brazil|marcos rocha|RB|Standard|72": {
-   "id": "46029",
-   "type": "Standard",
-   "ovr": 72,
-   "max": 72,
-   "rating": "72.61",
-   "status": "confirmed",
-   "t": "2026-12-24"
   },
   "brazil|marquinhos|CB|Showtime|": {
    "asof": "2026-03-22",
@@ -8314,15 +8297,6 @@
    "asof": "2026-08-13",
    "rating": "94.45"
   },
-  "brazil|wendell|LB|Standard|76": {
-   "id": "60763",
-   "type": "Standard",
-   "ovr": 76,
-   "max": 76,
-   "rating": "76.15",
-   "status": "confirmed",
-   "t": "2026-12-24"
-  },
   "brazil|wesley|LB|Showtime|": {
    "asof": "2026-10-15",
    "id": "106800535982322",
@@ -8362,15 +8336,6 @@
    "status": "confirmed",
    "t": "2026-12-17",
    "asof": "2026-12-17"
-  },
-  "brazil|willian arao|DMF|Standard|73": {
-   "id": "46237",
-   "type": "Standard",
-   "ovr": 73,
-   "max": 73,
-   "rating": "73.45",
-   "status": "confirmed",
-   "t": "2026-12-13"
   },
   "brazil|yan couto|RB|Highlight|93": {
    "id": "52905675722601",
@@ -29764,7 +29729,7 @@
    "t": "2026-11-23",
    "rating": "72.47"
   },
-  "korea-republic|tae-hyeon kim|RB|Standard|69": {
+  "korea-republic|tae-hyun kim|RB|Standard|69": {
    "id": "16932017",
    "type": "Standard",
    "ovr": 69,
@@ -32861,6 +32826,16 @@
    "status": "confirmed",
    "t": "2026-12-13"
   },
+  "morocco|ayyoub bouaddi|CMF|Highlight|94": {
+   "id": "105878191769966",
+   "type": "Highlight",
+   "ovr": 81,
+   "max": 81,
+   "rating": "94.22",
+   "status": "likely",
+   "t": "2026-12-28",
+   "asof": "2026-12-28"
+  },
   "morocco|ayyoub bouaddi|CMF|Standard|75": {
    "id": "166254",
    "type": "Standard",
@@ -33483,6 +33458,15 @@
    "t": "2026-12-09",
    "type": "Trending",
    "rating": "93.00"
+  },
+  "morocco|soufiane rahimi|LWF|Standard|72": {
+   "id": "84030916",
+   "type": "Standard",
+   "ovr": 72,
+   "max": 72,
+   "rating": "72.24",
+   "status": "confirmed",
+   "t": "2026-12-27"
   },
   "morocco|tawfik bentayeb|CF|Standard|72": {
    "id": "172419",
@@ -42192,6 +42176,15 @@
    "t": "2026-11-24",
    "rating": "73.55"
   },
+  "senegal|idrissa gana gueye|DMF|Standard|75": {
+   "id": "83928655",
+   "type": "Standard",
+   "ovr": 75,
+   "max": 75,
+   "status": "confirmed",
+   "t": "2026-11-23",
+   "rating": "75.44"
+  },
   "senegal|idrissa gueye|CF|Standard|68": {
    "id": "174403",
    "type": "Standard",
@@ -42200,15 +42193,6 @@
    "rating": "68.76",
    "status": "confirmed",
    "t": "2026-12-09"
-  },
-  "senegal|idrissa gueye|DMF|Standard|75": {
-   "id": "83928655",
-   "type": "Standard",
-   "ovr": 75,
-   "max": 75,
-   "status": "confirmed",
-   "t": "2026-11-23",
-   "rating": "75.44"
   },
   "senegal|ilay camara|RB|Standard|69": {
    "id": "165800",
@@ -42219,14 +42203,15 @@
    "t": "2026-11-25",
    "rating": "69.71"
   },
-  "senegal|iliman ndiaye|RMF|Standard|77": {
-   "id": "142846",
-   "type": "Standard",
-   "ovr": 77,
-   "max": 77,
-   "status": "confirmed",
-   "t": "2026-11-24",
-   "rating": "77.30"
+  "senegal|iliman ndiaye|RMF|Highlight|95": {
+   "id": "105878191746558",
+   "type": "Highlight",
+   "ovr": 82,
+   "max": 82,
+   "rating": "95.39",
+   "status": "likely",
+   "t": "2026-12-28",
+   "asof": "2026-12-28"
   },
   "senegal|ismail jakobs|LB|Standard|73": {
    "id": "84028302",

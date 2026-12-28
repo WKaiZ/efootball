@@ -25,9 +25,9 @@ SECOND SQUAD ══════════════════════�
   CF    Oussama Lamlioui        CF    92.43  #9   │  CF    Youssef En-Nesyri       CF    77.34  #19
   LWF   Mounir Chouiar          AMF   93.25  #17  │  LWF   Amine Adli              LWF   74.79  #21
   RWF   Brahim Díaz             RWF   93.36  #10  │  RWF   Hakim Ziyech            RWF   74.64  #7
-  AMF   Bilal El Khannouss      AMF   94.21  #23  │  AMF   Khalid Aït Ouarkhane    AMF   67.90  #8
-  CMF   Ismael Saibari          AMF   93.24  #11  │  CMF   Ayyoub Bouaddi          CMF   75.26  #6
-  DMF   Oussama El Azzouzi      DMF   70.78  #16  │  DMF   Youssef Aït Bennasser   DMF   70.48  #15
+  AMF   Bilal El Khannouss      AMF   94.21  #23  │  AMF   Ismael Saibari          AMF   93.24  #11
+  CMF   Ayyoub Bouaddi          CMF   94.22  #6   │  CMF   Samir El Mourabet       CMF   74.25  #15
+  DMF   Oussama El Azzouzi      DMF   70.78  #16  │  DMF   Larbi Naji              DMF   70.20  #8
   LB    Yahia Attiyat Allah     LB    72.80  #25  │  LB    Anass Salah-Eddine      LB    71.36  #26
   CB    Medhi Benatia           CB    94.38  #5   │  CB    Marwane Saadane         CB    72.27  #4
   CB    Chadi Riad              CB    74.06  #18  │  CB    Abdelhamid Ait Boudlal  CB    71.92  #27
@@ -44,10 +44,10 @@ THIRD SQUAD ══════════════════════�
   SLOT  PLAYER                  POS  RATING  NO.  │  SLOT  PLAYER                  POS  RATING  NO.
   CF    Brahim Díaz             CF    93.21  #10  │  CF    Hamza Igamane           CF    74.23  #21
   LWF   Abde Ezzalzouli         LWF   76.50  #17  │  LWF   Sofiane Diop            LWF   74.11  #16
-  RWF   Ilias Akhomach          RWF   73.46  #7   │  RWF   Munir El Haddadi        RWF   71.65  #12
-  AMF   Abdelhamid Sabiri       AMF   93.18  #11  │  AMF   Amine Harit             AMF   73.85  #18
-  CMF   Samir El Mourabet       CMF   74.25  #15  │  CMF   Neil El Aynaoui         CMF   73.76  #24
-  DMF   Larbi Naji              DMF   70.20  #9   │  DMF   Yahya Jabrane           DMF   69.92  #26
+  RWF   Ilias Akhomach          RWF   73.46  #7   │  RWF   Munir El Haddadi        RWF   71.65  #9
+  AMF   Abdelhamid Sabiri       AMF   93.18  #11  │  AMF   Khalid Aït Ouarkhane    AMF   67.90  #8
+  CMF   Neil El Aynaoui         CMF   73.76  #24  │  CMF   Oussama Targhalline     CMF   73.46  #18
+  DMF   Youssef Aït Bennasser   DMF   70.48  #15  │  DMF   Yahya Jabrane           DMF   69.92  #26
   LB    Youssef Belammari       LB    71.11  #19  │  LB    Abdelkarim Baadi        LB    70.81  #23
   CB    Adam Masina             CB    73.22  #3   │  CB    Redouane Halhal         CB    71.72  #25
   CB    Abdel Abqar             CB    72.06  #6   │  CB    Ismaël Kandouss         CB    71.18  #4
@@ -55,7 +55,7 @@ THIRD SQUAD ══════════════════════�
   GK    Salaheddine Chihab      GK    71.54  #1   │  GK    Ahmed Reda Tagnaouti    GK    70.99  #22
 
   WILDCARD
-  WILD  Oussama Targhalline     CMF   73.46  #14
+  WILD  Soufiane Rahimi         LWF   72.24  #27
 
 
 FOURTH SQUAD ══════════════════════════════════════════════════════════════════════════════════════
@@ -65,9 +65,9 @@ FOURTH SQUAD ══════════════════════�
   CF    Walid Cheddira          CF    72.30  #21  │  CF    Tawfik Bentayeb         CF    72.20  #29
   LWF   Brahim Díaz             RMF   94.98  #10  │  LWF   Ilias Chair             LWF   73.18  #13
   RWF   Nordin Amrabat          RWF   69.57  #8   │  RWF   Ayoub Oufkir            RWF   68.20  #9
-  AMF   Abdellah Ouazane        AMF   67.59  #20  │  AMF   Fayçal Fajr             CMF   71.10  #11
+  AMF   Amine Harit             AMF   73.85  #18  │  AMF   Abdellah Ouazane        AMF   67.59  #20
   CMF   Yassine Kechta          CMF   72.03  #27  │  CMF   Youssef Maleh           CMF   71.99  #7
-  DMF   Amir Richardson         CMF   71.86  #24  │  DMF   Anuar                   CMF   71.09  #6
+  DMF   Amir Richardson         CMF   71.86  #24  │  DMF   Fayçal Fajr             CMF   71.10  #11
   LB    Hamza El Moussaoui      LB    70.57  #19  │  LB    Adam Aznou              LB    69.53  #26
   CB    Jamal Harkass           CB    71.66  #16  │  CB    Badr Benoun             CB    69.76  #5
   CB    Soufiane Bouftini       CB    71.07  #4   │  CB    Abdelhak Assal          CB    68.57  #15

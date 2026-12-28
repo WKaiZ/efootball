@@ -371,6 +371,15 @@ def detect_renames(squad_texts, pool_texts, squad_now, pool_now, today):
             renames[old] = renames[renames[old]]
     return renames
 
+SPLIT_NAMES = {
+    "korea-republic": {("Tae-hyeon Kim", "RB"): "Tae-hyun Kim"},
+    "senegal": {("Idrissa Gueye", "DMF"): "Idrissa Gana Gueye"},
+}
+
+def split_shared_names(country, rows):
+    names = SPLIT_NAMES.get(country, {})
+    return [{**row, "name": names.get((row["name"], row["pos"]), row["name"])} for row in rows]
+
 def apply_renames(rows, renames):
     return [{**row, "name": renames.get(row["name"], row["name"])} for row in rows]
 
@@ -710,6 +719,9 @@ def nation_history_inputs(country, squad_now, pool_now, today, after=None, saved
         pool_versions.update(history_texts(REPO, f"players/{country}.csv",
                                            old_paths(country, "_players.txt"), after))
         pool_texts = [(d, history_files.pool_rows(pool_versions[d])) for d in sorted(pool_versions, reverse=True)]
+    if country in SPLIT_NAMES:
+        texts = [(d, split_shared_names(country, t)) for d, t in texts]
+        pool_texts = [(d, split_shared_names(country, t)) for d, t in pool_texts]
     renames = detect_renames(texts, pool_texts, squad_now, pool_now, today)
     if renames:
         log(f"  {country}: treating renames as one player: "
@@ -782,7 +794,7 @@ def seed_reserve_cards(pool, cache, since, today):
                 "asof": since(e["name"], pos, card_type, rating)}
 
 
-def build():
+def build(only=()):
     os.makedirs(DATA_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(SQUADS_PATH), exist_ok=True)
     cache = load_cache()
@@ -790,7 +802,7 @@ def build():
     fm_cache, tm_cache = cache["fotmob"], cache["transfermarkt"]
     overrides = json.load(open(OVERRIDES_PATH)) if os.path.exists(OVERRIDES_PATH) else {}
 
-    prev_ids, art = set(), {}
+    previous, prev_ids, art = {}, set(), {}
     if os.path.exists(SQUADS_PATH):
         try:
             previous = json.load(open(SQUADS_PATH))
@@ -807,7 +819,7 @@ def build():
     art = {**saved_art, **art}
     nation_groups = groups()
     for group in GROUPS:
-        for c in sorted(nation for nation, its_group in nation_groups.items() if its_group == group):
+        for c in sorted(nation for nation, its_group in nation_groups.items() if its_group == group and (not only or nation in only)):
             squad_now, pool_now = nation_now(c)
             if not squad_now and pool_now is None:
                 continue
@@ -847,7 +859,7 @@ def build():
                           for e in pools[c])
             log(f"  {group}/{c}: {len(players)} players")
 
-    _, reserve_now = nation_now(RESERVE)
+    reserve_now = None if only else nation_now(RESERVE)[1]
     if reserve_now:
         _, reserve_texts = nation_history_inputs(RESERVE, [], reserve_now, today, root, versions.get(RESERVE, ((), ())))
         card_since[RESERVE] = card_rows_since(reserve_texts, today)
@@ -858,7 +870,7 @@ def build():
     out_countries.sort(key=lambda c: c["name"].lower())
 
     curr_ids = {c["id"] for c in out_countries}
-    if prev_ids:
+    if prev_ids and not only:
         added = sorted(curr_ids - prev_ids)
         removed = sorted(prev_ids - curr_ids)
         if added:
@@ -868,22 +880,23 @@ def build():
         if not added and not removed:
             log("Nations unchanged.")
 
-    _backfill_transfermarkt(all_players + extras, cache)
+    _backfill_transfermarkt(all_players + ([] if only else extras), cache)
 
-    club_cache = siteclubs.refresh([e["tm_id"] for pool in pools.values() for e in pool], today, log)
+    club_cache = {} if only else siteclubs.refresh([e["tm_id"] for pool in pools.values() for e in pool], today, log)
 
     card_cache = load_card_cache()
     if RESERVE in pools:
         seed_reserve_cards(pools[RESERVE], card_cache, card_since[RESERVE], today)
     card_wants = [(c, p["name"], p["pos"], p["card_type"], p["rating"], p.get("days") or 0)
                   for c, p in all_players]
-    card_wants += [(c, e["name"], r[0], r[2], r[1], None) for c, pool in pools.items()
-                   for e in pool for r in e["rows"]]
+    if not only:
+        card_wants += [(c, e["name"], r[0], r[2], r[1], None) for c, pool in pools.items()
+                       for e in pool for r in e["rows"]]
     listed = {(c, norm(e["name"]), r[0], r[2]): r[3].split(",")[0] for c, pool in pools.items()
               for e in pool for r in e["rows"]}
     card_wants = [(*w[:5], card_since[w[0]](*w[1:5]), w[5], listed.get((w[0], norm(w[1]), w[2], w[3])))
                   for w in card_wants]
-    _backfill_cards(card_wants, card_cache, today)
+    _backfill_cards(card_wants, card_cache, today, prune=not only)
 
     def card_img(c, name, pos, card_type, rating):
         hit = card_cache["cards"].get(card_key(c, name, pos, card_type, rating))
@@ -915,6 +928,13 @@ def build():
         out_countries, carddetails.load(),
         read_optional_json(squad_managers.CACHE_PATH),
     )
+
+    if only:
+        kept = [c for c in previous.get("countries", []) if c["id"] not in curr_ids]
+        previous["countries"] = sorted(kept + out_countries, key=lambda c: c["name"].lower())
+        json.dump(previous, open(SQUADS_PATH, "w"), ensure_ascii=False, indent=1)
+        save_cache(cache)
+        return
 
     out = {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -1041,7 +1061,7 @@ def load_card_names():
     return {(c, norm(k)): v for c, names in data.items() if not c.startswith("_")
             for k, v in names.items()}
 
-def _backfill_cards(wants, cache, today):
+def _backfill_cards(wants, cache, today, prune=True):
     cards, miss = cache["cards"], cache["miss"]
     aliases = load_card_names()
     queue, seen = [], set()
@@ -1073,9 +1093,10 @@ def _backfill_cards(wants, cache, today):
             queue.append((prio, key, name, pos, card_type, rating, as_of, alt_pos, newest, False))
         elif _card_due(miss.get(key), today, CARD_TTL_DAYS):
             queue.append((prio, key, name, pos, card_type, rating, as_of, alt_pos, newest, False))
-    for store in (cards, miss):
-        for key in [k for k in store if k not in seen]:
-            del store[key]
+    if prune:
+        for store in (cards, miss):
+            for key in [k for k in store if k not in seen]:
+                del store[key]
     queue.sort(key=lambda q: q[0])
     if not queue:
         save_card_cache(cache)
@@ -1246,5 +1267,7 @@ def _backfill_transfermarkt(all_players, cache):
 if __name__ == "__main__":
     if sys.argv[1:] == ["--history-only"]:
         refresh_history()
+    elif sys.argv[1:2] == ["--nations"]:
+        build(only=set(sys.argv[2:]))
     else:
         build()

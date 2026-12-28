@@ -390,6 +390,9 @@
 {"k": "card|105877923301080", "v": {"team": "Madrid Rosas RB"}}
 {"k": "card|105877923311084", "v": {"team": "Madrid Rosas RB"}}
 {"k": "card|105877923320103", "v": {"team": "Madrid Rosas RB"}}
+{"k": "card|105878191746558", "v": {"team": "Manchester B"}}
+{"k": "card|105878191769966", "v": {"team": "Manchester B"}}
+{"k": "card|105878191772782", "v": {"team": "Manchester B"}}
 {"k": "card|105880339188475", "v": {"team": "Everton B"}}
 {"k": "card|105880691523462", "v": {"released": "418", "team": "Morocco"}}
 {"k": "card|105880691550364", "v": {"released": "27", "team": "Morocco"}}
@@ -403,6 +406,7 @@
 {"k": "card|105887855326501", "v": {"team": "EC Bahia"}}
 {"k": "card|105887855424771", "v": {"team": "Sao Paulo F.C."}}
 {"k": "card|105887855453877", "v": {"team": "Cruzeiro EC"}}
+{"k": "card|105888392270149", "v": {"team": "Cruzeiro EC"}}
 {"k": "card|105890808184099", "v": {"team": "Internazionale Milano"}}
 {"k": "card|105891076644042", "v": {"team": "Borussia Dortmund"}}
 {"k": "card|105891076647663", "v": {"team": "Borussia Dortmund"}}
@@ -720,6 +724,7 @@
 {"k": "card|52897354196397", "v": {"team": "Piemonte BN"}}
 {"k": "card|52897354207979", "v": {"team": "Manchester United"}}
 {"k": "card|52897354230359", "v": {"team": "Como 1907"}}
+{"k": "card|52897354255615", "v": {"team": "Chelsea B"}}
 {"k": "card|52897622626144", "v": {"team": "Borussia Dortmund"}}
 {"k": "card|52897891097516", "v": {"team": "Chelsea B"}}
 {"k": "card|52898159428914", "v": {"team": "AC Milan"}}
@@ -876,6 +881,11 @@
 {"k": "card|55073023569803", "v": {"team": "CR Flamengo"}}
 {"k": "card|55073023574386", "v": {"team": "CR Flamengo"}}
 {"k": "card|55073292009845", "v": {"team": "SE Palmeiras"}}
+{"k": "card|55073828813423", "v": {"team": "Botafogo FR"}}
+{"k": "card|55073828898601", "v": {"team": "CR Flamengo"}}
+{"k": "card|55073828900844", "v": {"team": "EC Bahia"}}
+{"k": "card|55073828918918", "v": {"team": "CR Vasco da Gama"}}
+{"k": "card|55073828919042", "v": {"team": "Cruzeiro EC"}}
 {"k": "card|56160992488841", "v": {"released": "533", "team": "Czechia"}}
 {"k": "card|56161260910022", "v": {"released": "405", "team": "Scotland"}}
 {"k": "card|56161260912518", "v": {"released": "418", "team": "Morocco"}}
@@ -2076,6 +2086,7 @@
 {"k": "club|97", "v": {"country": 40, "main": "97", "name": "SG Wattenscheid 09"}}
 {"k": "club|9715", "v": {"country": 122, "main": "383", "name": "PSV Eindhoven U21"}}
 {"k": "club|9746", "v": {"country": 184, "main": "9746", "name": "Georgetown Hoyas (Georgetown University)"}}
+{"k": "club|978", "v": {"country": 26, "main": "978", "name": "Clube de Regatas Vasco da Gama"}}
 {"k": "club|982", "v": {"country": 136, "main": "982", "name": "CD Nacional"}}
 {"k": "club|983", "v": {"country": 40, "main": "533", "name": "TSG 1899 Hoffenheim II"}}
 {"k": "club|984", "v": {"country": 189, "main": "984", "name": "West Bromwich Albion"}}

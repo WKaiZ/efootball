@@ -124,3 +124,15 @@ class SquadManagerTests(unittest.TestCase):
             squad_managers.refresh(85, cache_path, fetch, log=lambda _: None,
                                    now=datetime(2026, 12, 24, 12).timestamp())
             self.assertEqual(requests, ["https://efhub.com/sitemap.xml"] * 2)
+
+    def test_only_the_named_nations_are_updated(self):
+        def nation(name):
+            return {"id": name, "players": [], "managers": "old"}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            squads, catalog = Path(tmp) / "squads.json", Path(tmp) / "manager_cards.json"
+            catalog.write_text("{}", encoding="utf-8")
+            squads.write_text(json.dumps({"countries": [nation("brazil"), nation("senegal")]}), encoding="utf-8")
+            squad_managers.publish(squads, catalog, nations=["senegal"])
+            managers = {c["id"]: c["managers"] for c in json.loads(squads.read_text(encoding="utf-8"))["countries"]}
+            self.assertEqual(managers, {"brazil": "old", "senegal": {}})

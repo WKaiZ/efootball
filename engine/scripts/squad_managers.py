@@ -222,19 +222,20 @@ def attach_recommendations(countries, details, catalog):
                 tactics["defense"] = defense
 
 
-def publish(squads_path=SQUADS_PATH, cache_path=CACHE_PATH, style_limit=0):
+def publish(squads_path=SQUADS_PATH, cache_path=CACHE_PATH, style_limit=0, nations=()):
     data = read_optional_json(squads_path)
+    countries = [c for c in data["countries"] if not nations or c["id"] in nations]
     details = carddetails.load()
     if style_limit:
         print("Checking for missing starter card details.")
-        updated = refresh_starter_details(data["countries"], details, style_limit)
+        updated = refresh_starter_details(countries, details, style_limit)
         if updated != details:
             carddetails.publish(carddetails.site_cards(), updated)
         details = updated
     print("Recalculating squad managers and formations.")
-    attach_recommendations(data["countries"], details, read_optional_json(cache_path))
+    attach_recommendations(countries, details, read_optional_json(cache_path))
     write_atomic(squads_path, json.dumps(data, ensure_ascii=False, indent=1))
-    print(f"Updated recommendations for {len(data['countries'])} nations.")
+    print(f"Updated recommendations for {len(countries)} nation(s).")
 
 
 def main():
@@ -243,11 +244,12 @@ def main():
     parser.add_argument("--starter-details", "--starter-styles", dest="starter_details", type=int, default=0,
                         help="read full details for up to this many starter cards")
     parser.add_argument("--catalog-only", action="store_true", help="skip updating the published squads")
+    parser.add_argument("nations", nargs="*", help="nations to update (default: all)")
     args = parser.parse_args()
     if args.refresh:
         refresh(args.refresh)
     if not args.catalog_only:
-        publish(style_limit=args.starter_details)
+        publish(style_limit=args.starter_details, nations=args.nations)
 
 
 if __name__ == "__main__":

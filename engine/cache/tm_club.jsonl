@@ -4528,6 +4528,7 @@
 {"k": "21821", "v": {"club": "", "name": "Luis Jiménez", "t": "2026-12-09"}}
 {"k": "218247", "v": {"age": 33, "club": "Shanghai Shenhua", "height": 179, "name": "Pengfei Xie", "profile": true, "t": "2026-12-03"}}
 {"k": "218278", "v": {"club": "San Diego FC", "name": "Amahl Pellegrino", "t": "2026-12-04"}}
+{"k": "218834", "v": {"club": "", "name": "Alesson Fernandes", "t": "2026-12-27"}}
 {"k": "219428", "v": {"club": "Career break", "history": [{"club": "", "club_id": "10435", "left": "2012-07-01", "type": "STANDARD"}, {"club": "", "club_id": "26457", "left": "2008-07-01", "type": "STANDARD"}], "history_t": "2026-12-09", "name": "Gökhan Gül", "profile": true, "t": "2026-12-09"}}
 {"k": "219685", "v": {"club": "Unknown", "history": [{"club": "", "club_id": "7458", "left": "2012-01-01", "type": "STANDARD"}], "history_t": "2026-12-13", "name": "Mehmet Yesilova", "pos": "Defender", "profile": true, "t": "2026-12-13"}}
 {"k": "220266", "v": {"club": "Unknown", "name": "Patrick Silva", "t": "2026-12-13"}}
@@ -6938,6 +6939,7 @@
 {"k": "479683", "v": {"age": 30, "club": "Al-Najma SC", "height": 179, "name": "Nabil Dunga", "profile": true, "t": "2026-12-09"}}
 {"k": "479718", "v": {"club": "Melbourne Victory", "name": "Guillermo May", "t": "2026-12-04"}}
 {"k": "480116", "v": {"club": "Juventus FC", "name": "Lloyd Kelly", "t": "2026-12-13"}}
+{"k": "480225", "v": {"club": "Mirassol Futebol Clube (SP)", "name": "Alesson", "t": "2026-12-27"}}
 {"k": "480250", "v": {"age": 28, "club": "Selangor FC", "height": 158, "name": "Faisal Halim", "profile": true, "t": "2026-12-12"}}
 {"k": "480258", "v": {"age": 32, "club": "Johor Darul Ta'zim", "height": 179, "name": "Mohamadou Sumareh", "profile": true, "t": "2026-12-12"}}
 {"k": "480274", "v": {"club": "Mirassol Futebol Clube (SP)", "name": "Shaylon", "t": "2026-12-17"}}
@@ -8193,6 +8195,7 @@
 {"k": "597201", "v": {"age": 28, "club": "Académico Viseu FC", "full_name": "Rúben Filipe Gomes Pereira", "height": 193, "name": "Rúben Pereira", "profile": true, "t": "2026-12-02"}}
 {"k": "597289", "v": {"age": 28, "club": "Zulte Waregem", "height": 190, "name": "Serxho Ujka", "profile": true, "t": "2026-12-09"}}
 {"k": "598486", "v": {"age": 29, "club": "CA Petróleos Luanda", "height": 174, "name": "Mário Balbúrdia", "profile": true, "t": "2026-12-09"}}
+{"k": "598506", "v": {"age": 30, "club": "Al-Ain FC", "full_name": "سفيان رحيمي", "height": 180, "name": "Soufiane Rahimi", "pos": "Centre-Forward", "profile": true, "t": "2026-12-27"}}
 {"k": "59872", "v": {"club": "Without Club", "name": "Valery Nahayo", "t": "2026-12-20"}}
 {"k": "598765", "v": {"age": 27, "club": "Coritiba Foot Ball Club", "height": 172, "name": "Brian Ocampo", "pos": "Left Winger", "profile": true, "t": "2026-12-18"}}
 {"k": "598769", "v": {"club": "Racing Club", "name": "Adrián Martínez", "t": "2026-12-13"}}
@@ -10038,6 +10041,7 @@
 {"k": "782935", "v": {"age": 25, "club": "FC Nantes", "height": 181, "loan_from": "Göztepe", "name": "Amin Cherni", "profile": true, "t": "2026-12-13"}}
 {"k": "783234", "v": {"club": "", "name": "Juan Gutiérrez", "t": "2026-12-04"}}
 {"k": "783373", "v": {"age": 22, "club": "Sevilla FC", "height": 189, "name": "Robbie Ure", "profile": true, "t": "2026-12-09"}}
+{"k": "783503", "v": {"club": "Toledo Esporte Clube (PR)", "name": "Alesson Brotto", "t": "2026-12-27"}}
 {"k": "783526", "v": {"age": 27, "club": "Junior FC", "full_name": "Jermein Zidane Peña Maiguel", "height": 187, "name": "Jermein Peña", "profile": true, "t": "2026-12-03"}}
 {"k": "783604", "v": {"club": "", "name": "Andrés Herrera", "t": "2026-12-08"}}
 {"k": "784134", "v": {"club": "Without Club", "name": "Patrick Williams Ntamack", "t": "2026-12-17"}}
@@ -11465,6 +11469,7 @@
 {"k": "957461", "v": {"age": 24, "club": "Clube de Regatas Vasco da Gama", "height": 170, "name": "Andrés Gómez", "profile": true, "t": "2026-12-04"}}
 {"k": "95749", "v": {"club": "", "name": "Carrasco", "t": "2026-12-17"}}
 {"k": "957540", "v": {"club": "CD Hernán Cortés", "name": "Mohamed Bamba", "t": "2026-12-13"}}
+{"k": "957644", "v": {"club": "Without Club", "name": "Alesson", "t": "2026-12-27"}}
 {"k": "957740", "v": {"club": "Moreirense FC", "name": "Tiago Andrade", "t": "2026-12-09"}}
 {"k": "95810", "v": {"age": 36, "club": "Wolverhampton Wanderers", "height": 173, "name": "Kieran Trippier", "profile": true, "t": "2026-12-09"}}
 {"k": "958457", "v": {"club": "Atlético Bucaramanga", "name": "José García", "t": "2026-12-08"}}

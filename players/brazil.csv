@@ -59,6 +59,7 @@ Matheus Cunha, LMF, 96.14, false, Highlight, AMF SS CF LWF LMF, RWF RMF CMF
 Samuel Lino, LMF, 96.00, false, Highlight, LMF LWF LB CF CMF SS AMF, RWF RMF DMF
 Rodrygo, LMF, 95.18, false, Highlight, LWF CF RWF LMF, SS AMF RMF
 Wesley, LMF, 93.98, true, Highlight, RB LB LMF, LWF RMF
+Allan Elias, LMF, 93.35, true, Highlight, LMF LWF AMF RWF RMF, SS CMF
 Cafu, RMF, 97.15, false, Epic, RMF RB, RWF
 Rodrygo, RMF, 96.03, false, Highlight, LWF CF RWF RMF, SS AMF LMF
 Lucas Moura, RMF, 95.06, false, Showtime, LWF CF RWF SS RMF, AMF
@@ -122,26 +123,21 @@ Weverton, GK, 93.93, false, Highlight, GK,
 Otavio, GK, 92.97, false, Highlight, GK,
 Rafael, GK, 91.99, false, Highlight, GK,
 Endrick, CF, 76.42, true, Standard, CF SS, LWF RWF
+Allan Elias, RWF, 72.48, true, Standard, RWF LMF AMF RMF, LWF SS CMF
 Gabriel Bontempo, AMF, 72.17, true, Standard, AMF CMF RMF, DMF SS
 João Gomes, CMF, 77.74, true, Standard, CMF DMF, AMF
 Fabinho, DMF, 77.35, false, Standard, DMF CB, CMF
 André, DMF, 76.21, true, Standard, DMF CMF, CB
-Luiz Gustavo, DMF, 73.91, false, Standard, DMF CMF CB, LMF LB
-Willian Arão, DMF, 73.45, false, Standard, DMF CMF, CB
 Danilo, CB, 78.01, false, Standard, CB LB RB, RMF DMF
 Diego Carlos, CB, 76.42, false, Standard, CB,
 Lucas Veríssimo, CB, 75.98, false, Standard, CB, RB
 Juan Jesus, CB, 74.74, false, Standard, CB LB, LMF RB
 Matheus Dória, CB, 73.55, false, Standard, CB, LB
 Jair Cunha, CB, 73.50, true, Standard, CB,
-Adryelson, CB, 72.50, false, Standard, CB,
 Vitor Reis, CB, 71.67, true, Standard, CB,
 Arthur Dias, CB, 66.80, true, Standard, CB, LB
-Wendell, LB, 76.15, false, Standard, LB, LWF LMF CB
-Caio Henrique, LB, 75.56, false, Standard, LB LMF, AMF CMF DMF CB
 Emerson Royal, RB, 75.94, false, Standard, RB RMF, LB CB
 Paulo Henrique, RB, 74.99, false, Standard, RB, RWF RMF DMF
-Marcos Rocha, RB, 72.61, false, Standard, RB, RMF CB
 Ederson Moraes, GK, 78.44, false, Standard, GK,
 Lucas Perri, GK, 75.19, true, Standard, GK,
 Pedro Morisco, GK, 71.79, true, Standard, GK,
