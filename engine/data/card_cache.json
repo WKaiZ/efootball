@@ -35437,14 +35437,14 @@
    "t": "2026-12-09"
   },
   "nigeria|fisayo dele-bashiru|CMF|Highlight|93": {
-   "asof": "2026-08-20",
+   "asof": "2026-12-28",
    "id": "105869148824016",
    "max": 93,
    "ovr": 78,
    "status": "confirmed",
    "t": "2026-11-23",
    "type": "Highlight",
-   "rating": "93.09"
+   "rating": "93.13"
   },
   "nigeria|francis uzoho|GK|Standard|70": {
    "id": "84004810",
@@ -52309,15 +52309,15 @@
    "t": "2026-11-24",
    "rating": "71.39"
   },
-  "uzbekistan|abdukodir khusanov|CB|Highlight|94": {
-   "asof": "2026-09-06",
-   "id": "105750684926988",
-   "max": 94,
-   "ovr": 80,
-   "status": "confirmed",
-   "t": "2026-11-23",
+  "uzbekistan|abdukodir khusanov|CB|Highlight|95": {
+   "id": "105878191768588",
    "type": "Highlight",
-   "rating": "94.13"
+   "ovr": 82,
+   "max": 82,
+   "rating": "95.51",
+   "status": "likely",
+   "t": "2026-12-28",
+   "asof": "2026-12-27"
   },
   "uzbekistan|abdulla abdullaev|DMF|Standard|67": {
    "id": "16925368",
@@ -54159,16 +54159,6 @@
    "rating": "66.02",
    "status": "confirmed",
    "t": "2026-12-12"
-  },
-  "uzbekistan|abdukodir khusanov|CB|Highlight|95": {
-   "id": "105878191768588",
-   "type": "Highlight",
-   "ovr": 82,
-   "max": 82,
-   "rating": "95.51",
-   "status": "likely",
-   "t": "2026-12-28",
-   "asof": "2026-12-28"
   }
  },
  "miss": {}

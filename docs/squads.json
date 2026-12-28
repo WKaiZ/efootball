@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 02:55 UTC",
+ "updated": "2026-12-28 03:26 UTC",
  "source": "https://github.com/WKaiZ/efootball",
  "countries": [
   {
@@ -80662,7 +80662,7 @@
      "slot": "CMF",
      "name": "Fisayo Dele-Bashiru",
      "pos": "CMF",
-     "rating": 93.09,
+     "rating": 93.13,
      "number": 14,
      "card_type": "Highlight",
      "since": "2026-08-20",
@@ -122385,8 +122385,8 @@
      "rating": 95.51,
      "number": 2,
      "card_type": "Highlight",
-     "since": "2026-12-28",
-     "days": 0,
+     "since": "2026-12-27",
+     "days": 1,
      "tenureRank": 0,
      "callups": 1,
      "joined": "2026-09-06",
