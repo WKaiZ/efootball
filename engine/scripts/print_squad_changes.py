@@ -10,6 +10,7 @@ from common.squadfile import display_width
 from gameplan.snapshot import snapshot_from_rows
 
 SECTIONS = (("starters", "Starters"), ("substitutes", "Substitutes"), ("wildcards", "Wildcard"))
+NONE = "none"
 RED, GREEN, RESET = "\033[1;31m", "\033[1;32m", "\033[0m"
 
 
@@ -73,9 +74,24 @@ def squad_changes(previous, current):
     return changes
 
 
+def tactic_changes(previous, current):
+    old_squads, new_squads = squadfile.tactics(previous), squadfile.tactics(current)
+    squads = list(dict.fromkeys([*new_squads, *old_squads]))
+    changes = []
+    for squad in squads:
+        rows = []
+        for label in squadfile.TACTICS:
+            old, new = ([value for name, value in found.get(squad, ()) if name == label and value != NONE]
+                        for found in (old_squads, new_squads))
+            rows += [(label, was, now) for was, now in zip_longest(old, new, fillvalue=NONE) if was != now]
+        if rows:
+            changes.append((f"{squad.title()} Squad · Tactics" if len(squads) > 1 else "Tactics", rows))
+    return changes
+
+
 def format_changes(changes, color=False):
     def paint(text, code):
-        return f"{code}{text}{RESET}" if color and text != "VACANT" else text
+        return f"{code}{text}{RESET}" if color and text not in ("VACANT", NONE) else text
 
     rows = [row for _title, section in changes for row in section]
     slot_width = max((len(slot) for slot, _was, _now in rows), default=0)
@@ -91,8 +107,13 @@ def format_changes(changes, color=False):
 
 def main():
     previous, current = (Path(path).read_text(encoding="utf-8") for path in sys.argv[1:3])
+    color = sys.stdout.isatty()
     changes = squad_changes(previous, current)
-    print("\n".join(format_changes(changes, sys.stdout.isatty())) if changes else "  No squad changes.")
+    print("\n".join(format_changes(changes, color)) if changes else "  No squad changes.")
+    if "--squads-only" in sys.argv:
+        return
+    tactics = tactic_changes(previous, current)
+    print("\n".join(format_changes(tactics, color)) if tactics else "  No manager, captain or Link-Up changes.")
 
 
 if __name__ == "__main__":

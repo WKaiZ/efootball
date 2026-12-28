@@ -185,11 +185,19 @@ def set_github_output(values):
             stream.write(f"{key}={value}\n")
 
 
+def is_due(saved, now):
+    return "next_update" not in saved or now >= datetime.fromisoformat(saved["next_update"])
+
+
 def main():
     current = json.loads(RANKING_PATH.read_text(encoding="utf-8"))
     ranking_date, schedule_id, next_update = latest_schedule()
     next_date = next_update.date().isoformat()
+    moved = current.get("next_update") != next_update.isoformat()
+    current["next_update"] = next_update.isoformat()
     if ranking_date <= current["ranking_date"]:
+        if moved:
+            write_ranking(current)
         print(
             f"FIFA ranking is unchanged ({current['ranking_date']}); "
             f"page reports {ranking_date}. Next FIFA update: {next_date}"
@@ -228,6 +236,10 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--due"]:
+        saved = json.loads(RANKING_PATH.read_text(encoding="utf-8"))
+        print("true" if is_due(saved, datetime.now(timezone.utc)) else "false")
+        raise SystemExit(0)
     try:
         main()
     except Exception as exc:

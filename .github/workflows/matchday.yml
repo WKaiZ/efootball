@@ -57,6 +57,15 @@ jobs:
           echo "nations=$picked" >> "$GITHUB_OUTPUT"
           echo "Nations to refetch: ${picked:-none}" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Start the ranking update once FIFA's release date has come
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(python3 engine/scripts/update_ranking.py --due)" = "true" ]; then
+            gh workflow run ranking.yml --ref main
+          fi
+
       - name: Save the match schedule when nothing is due
         if: steps.due.outputs.nations == ''
         run: git add engine/cache/espn_schedule.jsonl

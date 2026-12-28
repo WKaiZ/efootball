@@ -1,10 +1,12 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import squad_tactics
+from common import squadfile
 
 
 def player(name, slot, card_id, rating=80):
@@ -25,9 +27,19 @@ class SquadTacticsTests(unittest.TestCase):
     def test_captain_uses_highest_known_senior_caps(self):
         former = player("Former captain", "CMF", 3, 100)
         senior = player("Senior", "CB", 4)
-        caps = {"Former captain": 2, "Senior": 100}
-        self.assertEqual(squad_tactics.captain([former, senior], caps), ("Senior", "100 known senior caps"))
-        self.assertIsNone(squad_tactics.captain([former], {"Former captain": 0})[0])
+        caps = {"Former captain": (2, False, None), "Senior": (100, False, None)}
+        self.assertEqual(squad_tactics.captain([former, senior], caps), ("Senior", "100 senior caps on Transfermarkt"))
+        self.assertIsNone(squad_tactics.captain([former], {"Former captain": (0, False, None)})[0])
+        self.assertEqual(squad_tactics.captain([former, senior], {**caps, "Former captain": (2, True, None)}),
+                         ("Former captain", "National team captain, 2 senior caps on Transfermarkt"))
+
+
+class CaptainTieTests(unittest.TestCase):
+    def test_older_player_is_captain_when_caps_are_equal(self):
+        starters = [player("Young", "CF", 1, 99), player("Old", "CB", 2, 70), player("Unknown age", "GK", 3, 100)]
+        records = {"Young": (50, False, "2000-01-01"), "Old": (50, False, "1990-01-01"), "Unknown age": (50, False, None)}
+        self.assertEqual(squad_tactics.captain(starters, records)[0], "Old")
+        self.assertEqual(squad_tactics.captain(starters, {**records, "Young": (51, False, "2000-01-01")})[0], "Young")
 
 
 class DefensiveFormationTests(unittest.TestCase):
@@ -266,6 +278,27 @@ class DefensiveFormationTests(unittest.TestCase):
                 players = defense.map_preset(roles, preset, "4-2-3-1")
                 mapped = {name: (slot, x) for name, _, slot, x, _, _ in players}
                 self.assertEqual({name: mapped[name] for name in expected}, expected)
+
+
+class SquadFileTacticsTests(unittest.TestCase):
+    def test_only_squads_that_match_the_published_starters_are_updated(self):
+        def place(squad, name):
+            return {"squad": squad, "section": "starters", "slot": "CF", "player": name, "position": "CF",
+                    "rating": 80.0, "number": 9}
+
+        manager = {"name": "Mikel Arteta", "playstyle": "Overload", "proficiency": 90,
+                   "links": [{"name": "Pass C", "center": "Ten", "key": "Nine"}]}
+        country = {"id": "spain", "managers": {"first": manager, "second": manager},
+                   "tactics": {"first": {"captain": "Nine"}, "second": {"captain": "Old"}},
+                   "players": [{"name": name, "slot": "CF", "squad": squad, "section": "starters"}
+                               for squad, name in (("first", "Nine"), ("second", "Old"))]}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "spain.txt"
+            path.write_text(squadfile.dump([place("first", "Nine"), place("second", "New")]), encoding="utf-8")
+            squad_tactics.save_to_squad_files([country], lambda _: path)
+            self.assertEqual(squadfile.tactics(path.read_text(encoding="utf-8")), {"first": [
+                ("MANAGER", "Mikel Arteta"), ("PLAYSTYLE", "Overload 90"), ("CAPTAIN", "Nine"),
+                ("LINK-UP", "Pass C: Ten → Nine")]})
 
 
 class AttackBaseTests(unittest.TestCase):

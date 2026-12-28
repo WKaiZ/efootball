@@ -1,0 +1,68 @@
+name: Daily Highlight check in transfer windows
+
+on:
+  schedule:
+    - cron: "50 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: transfer-window
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requirements
+        run: python -m pip install -q -r engine/requirements.txt
+
+      - name: Route Transfermarkt requests around the runner IP block
+        uses: ./.github/actions/warp-proxy
+
+      - name: Check the window and the Highlight cards
+        id: check
+        shell: bash
+        run: |
+          python engine/scripts/transfer_window.py | tee report.txt
+          cat report.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Stage the window dates and looked-up cards
+        run: git add engine/data/transfer_windows.json engine/cache/highlight_club.jsonl players/_reserve.csv
+
+      - name: Commit and push
+        uses: ./.github/actions/commit-push
+        with:
+          message: "chore: update transfer window check"
+
+      - name: Refetch the nations with moved Highlight cards
+        if: steps.check.outputs.nations != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIONS: ${{ steps.check.outputs.nations }}
+        run: gh workflow run matchday.yml --ref main -f nations="$NATIONS"
+
+      - name: Rebuild the site without the removed reserve cards
+        if: steps.check.outputs.reserve != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site.yml --ref main
+
+      - name: Report an incomplete check
+        if: steps.check.outputs.failed != ''
+        run: |
+          echo "::error::a source did not answer, so some Highlight cards were not checked; they are checked again tomorrow"
+          exit 1

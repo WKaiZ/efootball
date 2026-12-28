@@ -1,7 +1,7 @@
 import unittest
 
 from common import squadfile
-from scripts.print_squad_changes import format_changes, squad_changes
+from scripts.print_squad_changes import format_changes, squad_changes, tactic_changes
 
 VACANT = "VACANT"
 
@@ -63,6 +63,26 @@ class SquadChangesTest(unittest.TestCase):
     def test_arrows_line_up(self):
         lines = format_changes([("Starters", [("CF", VACANT, "Şamämmet (CF 70.00) #1"), ("WILD", "Ağa (GK 70.00) #2", VACANT)])])
         self.assertEqual(len({line.index("→") for line in lines[1:]}), 1)
+
+    def test_tactics_are_saved_read_back_and_compared(self):
+        first = squad([row("CF", "Nine")])
+        second = squad([row("CF", "Ten")], title="Second")
+        links = [("LINK-UP", "Pass C: Ten → Nine"), ("LINK-UP", "Pass D: Six → Nine")]
+        old = {"first": [("MANAGER", "Mikel Arteta"), ("PLAYSTYLE", "Overload 90"), ("CAPTAIN", "Nine"), *links],
+               "second": [("MANAGER", "Hansi Flick"), ("PLAYSTYLE", "Quick Counter 90"), ("CAPTAIN", "none"),
+                          ("LINK-UP", "none")]}
+        new = {"first": [("MANAGER", "Hansi Flick"), ("PLAYSTYLE", "Overload 90"), ("CAPTAIN", "Ten"), links[0], ("LINK-UP", "Pass D: none → Nine")],
+               "second": [*old["second"][:3], ("LINK-UP", "Pass C: Ten → Nine")]}
+        before, after = squadfile.dump(first + second, old), squadfile.dump(first + second, new)
+        self.assertEqual(squadfile.tactics(before), old)
+        self.assertEqual(squadfile.parse(before), first + second)
+        self.assertEqual(squad_changes(before, after), [])
+        self.assertEqual(tactic_changes(before, before), [])
+        self.assertEqual(tactic_changes(before, after), [
+            ("First Squad · Tactics", [("MANAGER", "Mikel Arteta", "Hansi Flick"), ("CAPTAIN", "Nine", "Ten"),
+                                       ("LINK-UP", "Pass D: Six → Nine", "Pass D: none → Nine")]),
+            ("Second Squad · Tactics", [("LINK-UP", "none", "Pass C: Ten → Nine")]),
+        ])
 
 
 if __name__ == "__main__":

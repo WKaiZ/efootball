@@ -1,11 +1,11 @@
 from collections import defaultdict
-from pathlib import Path
 
 import cachedb
 import carddetails
-from common.files import read_optional_json
+from common import nations, squadfile
+from common.files import write_atomic
 
-CAPS_PATH = Path(__file__).resolve().parents[1] / "data" / "national_caps.json"
+ACTIVE_STATES = {"CURRENT_NATIONAL_PLAYER", "RECENT_NATIONAL_PLAYER"}
 FOOT_USAGE = {"almost never": 0, "rarely": 1, "occasionally": 2, "regularly": 3}
 FOOT_ACCURACY = {"low": 0, "medium": 1, "high": 2, "very high": 3}
 
@@ -50,16 +50,20 @@ def attack_base(starters):
     return "4-2-3-1" if {"LMF", "RMF"} <= slots else "4-2-1-3"
 
 
-def captain(starters, caps):
-    verified = [p for p in starters if caps.get(p["name"], 0) > 0]
-    if verified:
-        player = max(verified, key=lambda p: (caps[p["name"]], p["rating"], p["name"]))
-        return player["name"], f"{caps[player['name']]} known senior caps"
-    return None, "No verified senior caps"
+def captain(starters, records):
+    known = [(p, *records[p["name"]]) for p in starters if p["name"] in records]
+    marked = [entry for entry in known if entry[2]]
+    capped = marked or [entry for entry in known if entry[1] > 0]
+    if not capped:
+        return None, "No senior caps on Transfermarkt"
+    player, caps, _marked, _born = min(capped, key=lambda entry: (
+        -entry[1], entry[3] or "9999", -entry[0]["rating"], entry[0]["name"]))
+    basis = f"{caps} senior caps on Transfermarkt"
+    return player["name"], f"National team captain, {basis}" if marked else basis
 
 
 def caps_context():
-    return (read_optional_json(CAPS_PATH), cachedb.all_entries("tm_nation"), cachedb.all_entries("tm_career"))
+    return cachedb.all_entries("tm_nation"), cachedb.all_entries("tm_career")
 
 
 def starter_groups(country):
@@ -70,34 +74,54 @@ def starter_groups(country):
     return groups
 
 
-def senior_caps(country, inputs):
-    records, nations, careers = inputs
-    country_id = country["id"]
-    record = records.get(country_id, {})
-    team = nations.get(country_id, {}).get("id")
-    caps = {}
+def senior_records(country, inputs):
+    nation_teams, careers = inputs
+    team = (nation_teams.get(country["id"]) or {}).get("id")
+    records = {}
     for player in country["players"]:
-        if player["section"] != "starters":
+        career = careers.get((player.get("tm") or "").rsplit("/", 1)[-1])
+        if team and career and player["section"] == "starters":
+            rows = [row for row in career["clubs"] if str(row.get("club_id")) == str(team)]
+            records[player["name"]] = (max((row.get("games") or 0 for row in rows), default=0),
+                                       any(row.get("captain") and row.get("state") in ACTIVE_STATES for row in rows), career.get("born"))
+    return records
+
+
+def tactic_lines(country, squad):
+    manager = country.get("managers", {}).get(squad) or {}
+    tactics = country.get("tactics", {}).get(squad) or {}
+    links = manager.get("linkUps") or manager.get("links") or ()
+    playstyle = f"{manager['playstyle']} {manager['proficiency']}" if manager else "none"
+    return [("MANAGER", manager.get("name") or "none"), ("PLAYSTYLE", playstyle),
+            ("CAPTAIN", tactics.get("captain") or "none"),
+            *([("LINK-UP", f"{link['name']}: {link['center'] or 'none'} → {link['key'] or 'none'}") for link in links]
+              or [("LINK-UP", "none")])]
+
+
+def save_to_squad_files(countries, path_of=nations.squad_path):
+    for country in countries:
+        path = path_of(country["id"])
+        if not path.is_file():
             continue
-        pid = (player.get("tm") or "").rsplit("/", 1)[-1]
-        career = careers.get(pid, {})
-        local = [row["games"] for row in career.get("clubs", [])
-                 if team and str(row.get("club_id")) == str(team) and isinstance(row.get("games"), int)]
-        saved = record.get(pid)
-        if isinstance(saved, list) and isinstance(saved[0], int):
-            caps[player["name"]] = max(local) if local and career.get("t", "") > saved[1] else saved[0]
-        elif local:
-            caps[player["name"]] = max([*local, saved] if isinstance(saved, int) else local)
-        elif isinstance(saved, int):
-            caps[player["name"]] = saved
-    return caps
+        text = path.read_text(encoding="utf-8")
+        rows, tactics = squadfile.parse(text), squadfile.tactics(text)
+        published = {squad: sorted((p["name"], p["slot"]) for p in starters)
+                     for squad, starters in starter_groups(country).items()}
+        for squad in dict.fromkeys(row["squad"] for row in rows):
+            drafted = sorted((row["player"], row["slot"]) for row in rows
+                             if row["squad"] == squad and row["section"] == "starters" and row["player"])
+            if drafted == published.get(squad, []):
+                tactics[squad] = tactic_lines(country, squad)
+        updated = squadfile.dump(rows, tactics)
+        if updated != text:
+            write_atomic(path, updated)
 
 
 def attach(country, details, inputs):
-    caps = senior_caps(country, inputs)
+    records = senior_records(country, inputs)
     result = {}
     for squad, starters in starter_groups(country).items():
-        name, basis = captain(starters, caps)
+        name, basis = captain(starters, records)
         result[squad] = {"captain": name, "captainBasis": basis,
                          "attackBase": attack_base(starters), "attackSides": attack_sides(starters, details)}
     country["tactics"] = result

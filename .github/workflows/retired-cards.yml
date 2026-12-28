@@ -2,7 +2,7 @@ name: Monthly retirement check of special cards
 
 on:
   schedule:
-    - cron: "17 14 1 * *"
+    - cron: "50 18 1 * *"
   workflow_dispatch:
 
 permissions:

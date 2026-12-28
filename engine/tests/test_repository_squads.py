@@ -31,9 +31,12 @@ class RepositoryFilesTest(unittest.TestCase):
             shutil.copy(DB, copy)
             conn = sqlite3.connect(f"file:{copy}?mode=ro", uri=True)
             try:
-                mismatched = [nation for nation, group in nations.groups().items()
-                              if squadfile.dump(squad_rows(draft_squads(conn, load_roles(conn, nation), group)))
-                              != nations.squad_path(nation).read_text(encoding="utf-8")]
+                mismatched = []
+                for nation, group in nations.groups().items():
+                    text = nations.squad_path(nation).read_text(encoding="utf-8")
+                    rows = squad_rows(draft_squads(conn, load_roles(conn, nation), group))
+                    if squadfile.dump(rows, squadfile.tactics(text)) != text:
+                        mismatched.append(nation)
             finally:
                 conn.close()
         self.assertEqual(mismatched, [])

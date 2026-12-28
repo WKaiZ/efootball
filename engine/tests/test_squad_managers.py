@@ -35,7 +35,35 @@ class SquadManagerTests(unittest.TestCase):
         result = squad_managers.recommend(starters, choices)
         self.assertEqual(result["name"], "Double")
         self.assertEqual(len(result["links"]), 2)
-        self.assertEqual(squad_managers.recommend(starters[:-1], choices)["name"], "Single")
+        lone = squad_managers.recommend(starters[:-1], choices)
+        self.assertEqual((lone["name"], [link["name"] for link in lone["links"]]), ("Double", [PASS["name"]]))
+
+    def test_link_up_names_whoever_fills_one_end(self):
+        winger, striker = ("Winger", "RWF", {"creativeplaymaker"}), ("Striker", "CF", {"goalpoacher"})
+        for starters, expected in (([winger, striker], ("Winger", "Striker")), ([winger], ("Winger", None)),
+                                   ([striker], (None, "Striker")), ([], (None, None))):
+            with self.subTest(expected=expected):
+                link = squad_managers.link_up(PASS, starters)
+                self.assertEqual((link["center"], link["key"]), expected)
+        lone = squad_managers.link_up(PRESS, [("Destroyer", "CMF", {"destroyer"})])
+        self.assertEqual((lone["center"], lone["key"]), ("Destroyer", None))
+
+    def test_half_filled_link_up_counts_half(self):
+        def rule(center, key):
+            return {"name": "Rule", "center": [center, ["RWF"]], "key": [key, ["CF"]]}
+
+        starters = [("Winger", "RWF", {"creativeplaymaker"}), ("Striker", "CF", {"goalpoacher"})]
+        half, other_half, empty = rule("Other", "Goal Poacher"), rule("Creative Playmaker", "Other"), rule("Other", "Other")
+        choices = {"1.5": manager("1.5", [PASS, half], overload=80), "1": manager("1", [PASS, empty], overload=90),
+                   "two halves": manager("two halves", [half, other_half], overload=95),
+                   "2": manager("2", [PASS, PASS], overload=70)}
+
+        def best(*names):
+            return squad_managers.recommend(starters, [(str(i), choices[name]) for i, name in enumerate(names)])["name"]
+
+        self.assertEqual(best("1", "1.5"), "1.5")
+        self.assertEqual(best("1.5", "2"), "2")
+        self.assertEqual(best("two halves", "1"), "1")
 
     def test_equal_proficiency_favors_quick_counter(self):
         starters = [("Winger", "RWF", {"creativeplaymaker"}), ("Striker", "CF", {"goalpoacher"})]

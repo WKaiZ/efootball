@@ -146,18 +146,20 @@ def style_key(style):
     }.get(words, words)
 
 
+def link_up(rule, starters):
+    (center_style, center_slots), (key_style, key_slots) = rule["center"], rule["key"]
+    center_style, key_style = style_key(center_style), style_key(key_style)
+    centers = [name for name, slot, styles in starters if slot in center_slots and center_style in styles]
+    keys = [name for name, slot, styles in starters if slot in key_slots and key_style in styles]
+    center = centers[0] if centers else None
+    pair = next(((center, key) for center in centers for key in keys if center != key),
+                (center, None if center else next(iter(keys), None)))
+    return {"name": rule["name"], "center": pair[0], "key": pair[1]}
+
+
 def active_links(manager, starters):
-    links = []
-    for rule in manager["links"]:
-        center_style, center_slots = rule["center"]
-        key_style, key_slots = rule["key"]
-        center_style, key_style = style_key(center_style), style_key(key_style)
-        centers = [name for name, slot, styles in starters if slot in center_slots and center_style in styles]
-        keys = [name for name, slot, styles in starters if slot in key_slots and key_style in styles]
-        pair = next(((center, key) for center in centers for key in keys if center != key), None)
-        if pair:
-            links.append({"name": rule["name"], "center": pair[0], "key": pair[1]})
-    return links
+    links = [link_up(rule, starters) for rule in manager["links"]]
+    return [link for link in links if link["center"] and link["key"]]
 
 
 def recommend(starters, managers):
@@ -165,11 +167,13 @@ def recommend(starters, managers):
         return None
     best, best_score = None, None
     for card_id, manager in managers:
-        links = active_links(manager, starters)
+        found = [link_up(rule, starters) for rule in manager["links"]]
+        links = [link for link in found if link["center"] and link["key"]]
+        filled = sum(bool(link["center"]) + bool(link["key"]) for link in found) / 2
         index, (playstyle, label) = max(enumerate(PLAYSTYLES),
                                         key=lambda item: manager["proficiency"].get(item[1][0], -1))
         proficiency = manager["proficiency"][playstyle]
-        score = (len(links), proficiency, -index, int(card_id))
+        score = (filled, len(links), proficiency, -index, int(card_id))
         if best_score is None or score > best_score:
             best_score = score
             best = {"id": card_id, "name": manager["name"], "playstyle": label,
@@ -205,7 +209,9 @@ def attach_recommendations(countries, details, catalog):
         for squad, lineup in starters.items():
             manager = recommend(lineup, managers)
             if manager:
-                recommendations[squad] = {**manager, "unknownStarters": unresolved[squad]}
+                recommendations[squad] = {**manager, "unknownStarters": unresolved[squad],
+                                          "linkUps": [link_up(rule, [] if defensive_rule(rule) else lineup)
+                                                      for rule in catalog[manager["id"]]["links"]]}
         country["managers"] = recommendations
         squad_tactics.attach(country, details, caps_inputs)
         pool = defensive_formation.position_pool(country["id"])
@@ -220,6 +226,11 @@ def attach_recommendations(countries, details, catalog):
                 roles, lambda mapped: active_links({"links": rules}, mapped), tactics["attackBase"])
             if defense:
                 tactics["defense"] = defense
+            if defense and rules:
+                styles = {role[0]: {role[3]} for role in roles.values()}
+                mapped = [(p["name"], p["slot"], styles[p["name"]]) for p in defense["players"]]
+                manager["linkUps"] = [link_up(rule, mapped) if defensive_rule(rule) else link
+                                      for rule, link in zip(catalog[manager["id"]]["links"], manager["linkUps"])]
 
 
 def publish(squads_path=SQUADS_PATH, cache_path=CACHE_PATH, style_limit=0, nations=()):
@@ -236,6 +247,7 @@ def publish(squads_path=SQUADS_PATH, cache_path=CACHE_PATH, style_limit=0, natio
     attach_recommendations(countries, details, read_optional_json(cache_path))
     write_atomic(squads_path, json.dumps(data, ensure_ascii=False, indent=1))
     print(f"Updated recommendations for {len(countries)} nation(s).")
+    return countries
 
 
 def main():
@@ -249,7 +261,7 @@ def main():
     if args.refresh:
         refresh(args.refresh)
     if not args.catalog_only:
-        publish(style_limit=args.starter_details, nations=args.nations)
+        squad_tactics.save_to_squad_files(publish(style_limit=args.starter_details, nations=args.nations))
 
 
 if __name__ == "__main__":

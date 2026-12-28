@@ -17,6 +17,7 @@ import cardfetch
 import efhub
 import prune_moved_highlights as moved
 import reserve_store
+import siteclubs
 import standard_numbers
 import tmfetch
 from common import playerfile, runlock
@@ -203,14 +204,32 @@ def confirmed_cards():
             if key.startswith(f"{RESERVE}|") and card.get("status") == "confirmed"}
 
 
+def highlight_card(row, entry, country):
+    return {"line": row["line"], "country": country, "name": entry["name"], "pos": row["position"],
+            "rating": row["rating"], "pid": entry["pid"], "card": str(entry["card"]["id"]),
+            "ovr": entry["card"].get("ovr"), "asof": None, "query": entry["card"]["name"]}
+
+
 def moved_away(row, entry, country, sources, nations):
     if row["card_type"] != "Highlight":
         return None
-    card = {"line": row["line"], "country": country, "name": entry["name"], "pos": row["position"],
-            "rating": row["rating"], "pid": entry["pid"], "card": str(entry["card"]["id"]),
-            "ovr": entry["card"].get("ovr"), "asof": None, "query": entry["card"]["name"]}
-    _row, verdict, why = moved.check([card], sources, nations)[0]
+    _row, verdict, why = moved.check([highlight_card(row, entry, country)], sources, nations)[0]
     return why if verdict == "remove" else None
+
+
+def check_highlights(today):
+    rows = [row for row in load() if row["card_type"] == "Highlight"]
+    card_nations = siteclubs.load()["nations"]
+    cards, unknown = [], []
+    for row in rows:
+        entry = known(row)
+        if entry:
+            cards.append(highlight_card(row, entry, card_nations.get(str(entry["card"]["id"]), "")))
+        else:
+            unknown.append(row)
+    results = moved.check(cards, moved.Sources(today), moved.nation_names()) if cards else []
+    by_line = {row["line"]: row for row in rows}
+    return [(by_line[card["line"]], verdict, why) for card, verdict, why in results], unknown
 
 
 async def call_up(session, country, nation_rows, row_ids, rows, pairs, event_id, out=print):

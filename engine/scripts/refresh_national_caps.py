@@ -1,99 +1,94 @@
 import argparse
-import json
+import sqlite3
 import sys
-import time
-from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-import squad_tactics
-from common.files import read_optional_json, write_atomic
-from jersey_fetch.transfermarkt import fetch_national_career_history
+import cachedb
+import standard_numbers
+import tmfetch
+from common import nations, squadfile
+from common.paths import DB_PATH
 
-SQUADS_PATH = ROOT.parent / "docs" / "squads.json"
-POOLS_PATH = SQUADS_PATH.with_name("players.json")
-INTERVAL = 1.2
+MAX_AGE_DAYS = 21
 
 
-def refresh(countries, pools, records, nations, limit, today, fetch=fetch_national_career_history, pause=time.sleep):
-    candidates = defaultdict(dict)
-    for country in countries:
-        cid = country["id"]
-        team = nations.get(cid, {}).get("id")
-        if not team:
-            continue
-        recent = {p["name"] for p in pools.get(cid, []) if p.get("recent")}
-        for lineup in squad_tactics.starter_groups(country).values():
-            for player in lineup:
-                pid = (player.get("tm") or "").rsplit("/", 1)[-1]
-                if pid.isdigit():
-                    candidates[pid][cid] = (str(team), player["name"] in recent)
+def starters_of(country, conn):
+    path = nations.squad_path(country)
+    if not path.is_file():
+        return {}
+    known = {(name, position): (str(pid), bool(recent)) for name, position, pid, recent in conn.execute(
+        "SELECT name, position, player_id, recent FROM game_data JOIN players USING (player_id) WHERE country = ?",
+        (country,))}
+    rows = [row for row in squadfile.parse(path.read_text(encoding="utf-8"))
+            if row["section"] == "starters" and row["player"]]
+    return dict(known[key] for row in rows if (key := (row["player"], row["position"])) in known)
 
-    due = []
-    for pid, entries in candidates.items():
-        priority = []
-        for cid, (_, recent) in entries.items():
-            saved = records.get(cid, {}).get(pid)
-            checked = saved[1] if isinstance(saved, list) else ""
-            known = saved[0] if isinstance(saved, list) else saved
-            cutoff = today - timedelta(days=21 if recent else 180)
-            if not checked or checked <= cutoff.isoformat():
-                priority.append((not recent, known is not None, checked))
-        if priority:
-            due.append((min(priority), pid))
-    due.sort()
+
+def due(starters, careers, today, max_age=MAX_AGE_DAYS):
+    queue = []
+    for pid, recent in starters.items():
+        career = careers.get(pid) or {"clubs": []}
+        checked = career.get("t") if all("captain" in row for row in career["clubs"]) else None
+        age = (today - date.fromisoformat(checked)).days if checked else None
+        if age is None or max_age is not None and age >= max_age:
+            queue.append((age is not None, not recent, checked or "", pid))
+    return [pid for *_, pid in sorted(queue)]
+
+
+def refresh(pids, fetch=lambda pid: standard_numbers.national_career(pid, max_age=0)):
     failures = updated = 0
-    for i, (_, pid) in enumerate(due[:limit]):
-        if i:
-            pause(INTERVAL)
-        data = fetch(pid)
-        if not isinstance(data, dict) or not isinstance(data.get("history"), list):
+    for pid in pids:
+        if fetch(pid) is None:
             failures += 1
-            if failures >= 3:
-                print("Transfermarkt career history unavailable after three consecutive requests.")
+            if failures == 3:
+                print("Transfermarkt careers unavailable after three failed requests in a row.")
                 break
             continue
         failures = 0
-        rows = {str(r["clubId"]): r["gamesPlayed"] for r in data["history"]
-                if r.get("clubId") and type(r.get("gamesPlayed")) is int and r["gamesPlayed"] >= 0}
-        for cid, (team, _) in candidates[pid].items():
-            country = records.setdefault(cid, {})
-            previous = country.get(pid)
-            count = rows.get(team, previous[0] if isinstance(previous, list) else previous)
-            country[pid] = [count, today.isoformat()]
         updated += 1
-    print(f"Checked {updated} senior national careers out of {len(due)} due.")
+    print(f"Read {updated} national-team career(s) from Transfermarkt, {len(pids)} due.")
     return updated
 
 
-def update_captains(data, caps_inputs):
-    for country in data["countries"]:
-        caps = squad_tactics.senior_caps(country, caps_inputs)
-        for squad, starters in squad_tactics.starter_groups(country).items():
-            if tactics := country.get("tactics", {}).get(squad):
-                name, basis = squad_tactics.captain(starters, caps)
-                tactics["captain"] = name
-                tactics["captainBasis"] = basis
+def add_births(pids, fetch=lambda batch: tmfetch.api_by_id("players", batch)):
+    careers = cachedb.all_entries("tm_career")
+    missing = [pid for pid in pids if pid in careers and not careers[pid].get("born")]
+    for i in range(0, len(missing), tmfetch.API_BATCH):
+        try:
+            found = fetch(missing[i:i + tmfetch.API_BATCH])
+        except tmfetch.Blocked as exc:
+            print(f"Birth dates unavailable: {exc}")
+            return
+        for pid, player in found.items():
+            if born := ((player.get("lifeDates") or {}).get("dateOfBirth") or "")[:10]:
+                cachedb.put("tm_career", pid, {**careers[pid], "born": born})
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Refresh senior caps and squad captain selections.")
-    parser.add_argument("--limit", type=int, default=650)
+    parser = argparse.ArgumentParser(description="Read starters' senior caps and captain markers from Transfermarkt.")
+    parser.add_argument("nations", nargs="*", help="only read the missing careers of these nations' starters")
+    parser.add_argument("--limit", type=int, default=3000)
     args = parser.parse_args()
     if args.limit < 0:
         parser.error("--limit must be nonnegative")
-    data = read_optional_json(SQUADS_PATH)
-    pools = read_optional_json(POOLS_PATH)["countries"]
-    records, nations, careers = squad_tactics.caps_context()
-    if refresh(data["countries"], pools, records, nations, args.limit, date.today()):
-        lines = [f"{json.dumps(cid)}: {json.dumps(caps, separators=(',', ':'), sort_keys=True)}"
-                 for cid, caps in sorted(records.items())]
-        write_atomic(squad_tactics.CAPS_PATH, "{\n" + ",\n".join(lines) + "\n}\n")
-    update_captains(data, (records, nations, careers))
-    write_atomic(SQUADS_PATH, json.dumps(data, ensure_ascii=False, indent=1))
+    starters = {}
+    conn = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
+    try:
+        for country in args.nations or nations.groups():
+            for pid, recent in starters_of(country, conn).items():
+                starters[pid] = recent or starters.get(pid, False)
+    finally:
+        conn.close()
+    for country in args.nations:
+        if starters and not (cachedb.get("tm_nation", country) or {}).get("id"):
+            standard_numbers.nation_team(country)
+    queue = due(starters, cachedb.all_entries("tm_career"), date.today(), None if args.nations else MAX_AGE_DAYS)
+    refresh(queue[:args.limit])
+    add_births(sorted(starters))
 
 
 if __name__ == "__main__":

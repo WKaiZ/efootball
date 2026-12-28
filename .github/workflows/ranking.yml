@@ -2,7 +2,7 @@ name: Update FIFA nation ranking
 
 on:
   schedule:
-    - cron: "0 13 * * *"
+    - cron: "50 18 10 * *"
   workflow_dispatch:
 
 permissions:
@@ -30,12 +30,10 @@ jobs:
         id: ranking
         run: python3 engine/scripts/update_ranking.py
 
-      - name: Stage the new ranking
-        if: steps.ranking.outputs.updated == 'true'
+      - name: Stage the ranking and FIFA's next release date
         run: git add engine/data/ranking.json
 
-      - name: Commit the new ranking
-        if: steps.ranking.outputs.updated == 'true'
+      - name: Commit and push
         uses: ./.github/actions/commit-push
         with:
           message: "chore: update FIFA ranking (${{ steps.ranking.outputs.ranking_date }})"

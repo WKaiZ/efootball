@@ -1,24 +1,22 @@
-name: Refresh senior national caps
+name: Monthly captain and senior caps refresh
 
 on:
   schedule:
-    - cron: "17 14 5 4 *"
-    - cron: "17 14 24 7 *"
-    - cron: "17 14 14 10 *"
-    - cron: "17 14 25 11 *"
+    - cron: "50 18 20 * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
-  group: efootball-update
+  group: national-caps
   cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,13 +37,18 @@ jobs:
       - name: Connect Transfermarkt proxy
         uses: ./.github/actions/warp-proxy
 
-      - name: Refresh senior caps and captains
+      - name: Read senior caps and captain markers
         run: python engine/scripts/refresh_national_caps.py
 
-      - name: Stage caps and captain updates
-        run: git add engine/data/national_caps.json docs/squads.json
+      - name: Stage the careers
+        run: git add engine/cache/tm_career.jsonl
 
       - name: Commit and push
         uses: ./.github/actions/commit-push
         with:
           message: "chore: refresh senior national caps"
+
+      - name: Update the captains on the site and in the squad files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site.yml --ref main

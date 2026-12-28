@@ -21,7 +21,8 @@ def main():
         roles_by_pos = load_roles(conn, country)
         if not roles_by_pos:
             print(f"No game_data rows found for country '{country}'; every position will be VACANT.", file=sys.stderr)
-        text = squadfile.dump(squad_rows(draft_squads(conn, roles_by_pos, group)))
+        saved = squadfile.tactics(out_path.read_text(encoding="utf-8")) if out_path.is_file() else {}
+        text = squadfile.dump(squad_rows(draft_squads(conn, roles_by_pos, group)), saved)
     finally:
         conn.close()
     print(f"  {'squad':<10} {out_path.relative_to(nations.REPO)}")

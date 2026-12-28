@@ -98,6 +98,13 @@ find "$LOG_DIR" -type f \( -name 'workflow-*.log' -o -name 'workflow.log' \) -mm
 WORKFLOW_LOG="$LOG_DIR/workflow-$(date '+%Y%m%d-%H%M%S')-$$.log"
 printf 'Workflow started %s\n' "$(date '+%Y-%m-%dT%H:%M:%S%z')" >> "$WORKFLOW_LOG"
 
+UPDATE_TACTICS=1
+squads_only=()
+if [ -n "$LINEUP_ONLY_FLAG" ] || [ "${EFOOTBALL_SKIP_SITE_BUILD:-0}" = "1" ]; then
+  UPDATE_TACTICS=0
+  squads_only=(--squads-only)
+fi
+
 run_country() {
   local country="$1"
   exec 8>>"$ENGINE_DIR/.workflow.active"
@@ -114,6 +121,11 @@ run_country() {
     python scripts/fill_standard.py "$country"
     python scripts/prune_unconsidered_standard.py "$country"
     python scripts/draft_gameplan.py "$country"
+    python scripts/refresh_national_caps.py "$country"
+    if [ "$UPDATE_TACTICS" -eq 1 ]; then
+      python scripts/efootball_build.py --nations "$country"
+      python scripts/squad_managers.py --starter-details 85 "$country"
+    fi
   fi
   exec 8>&-
   if [ -z "$LINEUP_ONLY_FLAG" ]; then
@@ -134,6 +146,12 @@ finish() {
 }
 trap finish EXIT
 
+if [ "$UPDATE_TACTICS" -eq 1 ]; then
+  running="Manager list"
+  python scripts/squad_managers.py --refresh 85 --catalog-only >> "$WORKFLOW_LOG" 2>&1
+  running=""
+fi
+
 first_country=1
 while read -r country group <&3; do
   old_squad="$(mktemp)"
@@ -153,14 +171,6 @@ while read -r country group <&3; do
   printf '%s · %s\n' "$country" "$group"
   first_country=0
   cat "$EFOOTBALL_WORKFLOW_REPORT"
-  python scripts/print_squad_changes.py "$old_squad" "$squad_path"
+  python scripts/print_squad_changes.py "$old_squad" "$squad_path" ${squads_only[@]+"${squads_only[@]}"}
   rm -f "$old_squad" "$EFOOTBALL_WORKFLOW_REPORT"
 done 3<<< "$selected"
-
-if [ -z "$LINEUP_ONLY_FLAG" ] && [ "${EFOOTBALL_SKIP_SITE_BUILD:-0}" != "1" ]; then
-  running="Manager recommendation"
-  nations=($(awk '{print $1}' <<< "$selected"))
-  python scripts/efootball_build.py --nations "${nations[@]}" >> "$WORKFLOW_LOG" 2>&1
-  python scripts/squad_managers.py --refresh 85 --starter-details 85 "${nations[@]}" >> "$WORKFLOW_LOG" 2>&1
-  running=""
-fi

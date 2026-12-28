@@ -2,13 +2,19 @@
 {"k": "card|105692434371477", "v": {"released": "209", "team": "Argentina"}}
 {"k": "card|105692702746631", "v": {"released": "8023", "team": "Portugal"}}
 {"k": "card|105707466760106", "v": {"team": "Fulham W"}}
+{"k": "card|105707466810975", "v": {"team": "Tottenham WB"}}
+{"k": "card|105709882683640", "v": {"team": "Bilbao BR"}}
+{"k": "card|105715788284630", "v": {"team": "Sevilla Nervion BR"}}
+{"k": "card|105717130434362", "v": {"team": "Pamplona RA"}}
 {"k": "card|105723841358689", "v": {"released": "79", "team": "Germany"}}
+{"k": "card|105725183532121", "v": {"team": "Bilbao BR"}}
 {"k": "card|105727599427006", "v": {"team": "PSV"}}
 {"k": "card|105727599436617", "v": {"team": "Tottenham WB"}}
 {"k": "card|105727599453203", "v": {"team": "FC Porto"}}
 {"k": "card|105728404730026", "v": {"team": "Valencia BN"}}
 {"k": "card|105729746813018", "v": {"team": "Liverpool R"}}
 {"k": "card|105729746939740", "v": {"team": "Chelsea B"}}
+{"k": "card|105729746948374", "v": {"team": "Tottenham WB"}}
 {"k": "card|105730552145786", "v": {"released": "26069", "team": "Spain"}}
 {"k": "card|105735115639341", "v": {"team": "Manchester United"}}
 {"k": "card|105738336866520", "v": {"team": "OGC Nice"}}
@@ -33,9 +39,11 @@
 {"k": "card|105765448873424", "v": {"released": "1237", "team": "Paraguay"}}
 {"k": "card|105765448874797", "v": {"released": "681", "team": "Venezuela"}}
 {"k": "card|105765717190805", "v": {"team": "Vigo AB"}}
+{"k": "card|105765717208073", "v": {"team": "Vallecas BR"}}
 {"k": "card|105765717266779", "v": {"team": "Vasco Gipuzkoa AB"}}
 {"k": "card|105765717294938", "v": {"team": "Madrid Rosas RB"}}
 {"k": "card|105765985694050", "v": {"team": "Leeds W"}}
+{"k": "card|105765985697401", "v": {"team": "Villarreal A"}}
 {"k": "card|105766254151524", "v": {"team": "Como 1907"}}
 {"k": "card|105768133185903", "v": {"released": "800", "team": "Italy"}}
 {"k": "card|105768133208663", "v": {"released": "1047", "team": "Croatia"}}
@@ -46,11 +54,15 @@
 {"k": "card|105779944330646", "v": {"team": "Newcastle WB"}}
 {"k": "card|105779944353430", "v": {"team": "Tottenham WB"}}
 {"k": "card|105779944364807", "v": {"team": "Manchester B"}}
+{"k": "card|105780212719622", "v": {"team": "Pamplona RA"}}
 {"k": "card|105780212776308", "v": {"team": "Tottenham WB"}}
 {"k": "card|105780212782594", "v": {"team": "FC Porto"}}
 {"k": "card|105780212819265", "v": {"team": "Vigo AB"}}
+{"k": "card|105780481266541", "v": {"team": "Chelsea B"}}
 {"k": "card|105782628691248", "v": {"team": "AC Milan"}}
+{"k": "card|105782628696313", "v": {"team": "Piemonte BN"}}
 {"k": "card|105782628696474", "v": {"team": "Napoli A"}}
+{"k": "card|105782628708241", "v": {"team": "Cagliari RB"}}
 {"k": "card|105782628709854", "v": {"team": "S.S. Lazio"}}
 {"k": "card|105782628739319", "v": {"team": "Atalanta BC"}}
 {"k": "card|105783165511769", "v": {"team": "Sassuolo NV"}}
@@ -59,6 +71,7 @@
 {"k": "card|105784239255018", "v": {"team": "Olympique Lyonnais"}}
 {"k": "card|105785044617171", "v": {"team": "Villarreal A"}}
 {"k": "card|105785044642116", "v": {"team": "Llobregat AB"}}
+{"k": "card|105785313036963", "v": {"team": "Crystal Palace RB"}}
 {"k": "card|105785313045037", "v": {"team": "Bayer 04 Leverkusen"}}
 {"k": "card|105785849923497", "v": {"released": "23826", "team": "Hungary"}}
 {"k": "card|105791487063528", "v": {"team": "AC Milan"}}
@@ -71,6 +84,7 @@
 {"k": "card|105797124207809", "v": {"team": "Cruzeiro EC"}}
 {"k": "card|105799003277407", "v": {"team": "AS Monaco"}}
 {"k": "card|105799271724566", "v": {"team": "Liverpool R"}}
+{"k": "card|105799271742270", "v": {"team": "Liverpool R"}}
 {"k": "card|105799540125703", "v": {"team": "Madrid Rosas RB"}}
 {"k": "card|105799540146832", "v": {"team": "Tottenham WB"}}
 {"k": "card|105800077005709", "v": {"team": "Piemonte BN"}}
@@ -82,6 +96,8 @@
 {"k": "card|105800613901030", "v": {"released": "27", "team": "Croatia"}}
 {"k": "card|105801150744927", "v": {"team": "Chelsea B"}}
 {"k": "card|105801419173947", "v": {"team": "Napoli A"}}
+{"k": "card|105801419193983", "v": {"team": "Napoli A"}}
+{"k": "card|105801687636935", "v": {"team": "FC Barcelona"}}
 {"k": "card|105801687639335", "v": {"team": "Pamplona RA"}}
 {"k": "card|105801687641013", "v": {"team": "Bilbao BR"}}
 {"k": "card|105801956044205", "v": {"team": "Roma GR"}}
@@ -99,6 +115,8 @@
 {"k": "card|105802761407743", "v": {"team": "Chelsea B"}}
 {"k": "card|105803029822915", "v": {"team": "Eintracht Frankfurt"}}
 {"k": "card|105803029827845", "v": {"team": "Bayer 04 Leverkusen"}}
+{"k": "card|105803298215100", "v": {"team": "Bilbao BR"}}
+{"k": "card|105803298257275", "v": {"team": "Villarreal A"}}
 {"k": "card|105803835094504", "v": {"team": "AC Milan"}}
 {"k": "card|105803835123870", "v": {"team": "AC Milan"}}
 {"k": "card|105804640391294", "v": {"team": "Borussia Dortmund"}}
@@ -107,6 +125,8 @@
 {"k": "card|105804908857901", "v": {"team": "Manchester United"}}
 {"k": "card|105804908879113", "v": {"team": "Manchester United"}}
 {"k": "card|105806787897412", "v": {"team": "Bilbao BR"}}
+{"k": "card|105807324750779", "v": {"team": "Pamplona RA"}}
+{"k": "card|105807324796469", "v": {"team": "Elche BV"}}
 {"k": "card|105807593205944", "v": {"team": "Sevilla Triana VB"}}
 {"k": "card|105807861636245", "v": {"released": "399", "team": "Switzerland"}}
 {"k": "card|105808666925325", "v": {"team": "Paris Saint-Germain"}}
@@ -121,34 +141,52 @@
 {"k": "card|105813767251446", "v": {"team": "AC Milan"}}
 {"k": "card|105816451555441", "v": {"team": "CR Flamengo"}}
 {"k": "card|105816720015622", "v": {"team": "Sevilla Triana VB"}}
+{"k": "card|105816720019329", "v": {"team": "Fulham W"}}
 {"k": "card|105816988360530", "v": {"released": "703", "team": "New Zealand"}}
 {"k": "card|105816988478950", "v": {"released": "1148", "team": "Ukraine"}}
 {"k": "card|105817256814658", "v": {"team": "CR Flamengo"}}
+{"k": "card|105818062184295", "v": {"team": "Udinese Calcio"}}
 {"k": "card|105818062222700", "v": {"team": "Atalanta BC"}}
 {"k": "card|105818330540099", "v": {"team": "Olympique de Marseille"}}
 {"k": "card|105818330556620", "v": {"team": "Fulham W"}}
 {"k": "card|105818330558492", "v": {"team": "Cagliari RB"}}
 {"k": "card|105818330638643", "v": {"team": "AS Monaco"}}
+{"k": "card|105818867499548", "v": {"team": "Llobregat AB"}}
+{"k": "card|105819135947688", "v": {"team": "Elche BV"}}
 {"k": "card|105819404300031", "v": {"team": "LOSC Lille"}}
 {"k": "card|105819404342362", "v": {"team": "Everton B"}}
+{"k": "card|105819404350776", "v": {"team": "Vallecas BR"}}
 {"k": "card|105819404352559", "v": {"team": "PSV"}}
 {"k": "card|105819404356221", "v": {"team": "Roma GR"}}
 {"k": "card|105819404357987", "v": {"team": "FC Porto"}}
+{"k": "card|105819941218745", "v": {"team": "RC Lens"}}
 {"k": "card|105819941263085", "v": {"team": "Eintracht Frankfurt"}}
+{"k": "card|105820209671893", "v": {"team": "Leeds W"}}
+{"k": "card|105820209683232", "v": {"team": "Pamplona RA"}}
+{"k": "card|105821014970552", "v": {"team": "Valencia BN"}}
+{"k": "card|105821015006794", "v": {"team": "Getafe A"}}
 {"k": "card|105822441058657", "v": {"released": "1148", "team": "Burkina Faso"}}
 {"k": "card|105824504612940", "v": {"team": "Atalanta BC"}}
 {"k": "card|105824504650664", "v": {"team": "AC Milan"}}
 {"k": "card|105824504680979", "v": {"team": "Como 1907"}}
 {"k": "card|105826652105091", "v": {"team": "Fulham W"}}
+{"k": "card|105826652119880", "v": {"team": "Parma Calcio 1913"}}
+{"k": "card|105826652154737", "v": {"team": "AS Monaco"}}
 {"k": "card|105826920468722", "v": {"team": "Rosario AA"}}
+{"k": "card|105826920591404", "v": {"team": "Brighton WB"}}
+{"k": "card|105827188994387", "v": {"team": "Bournemouth RB"}}
+{"k": "card|105827188994791", "v": {"team": "Brentford RW"}}
 {"k": "card|105827189013094", "v": {"team": "Leeds W"}}
 {"k": "card|105827189021013", "v": {"team": "Sunderland RWB"}}
 {"k": "card|105827189026473", "v": {"team": "Chelsea B"}}
+{"k": "card|105827994220228", "v": {"team": "Bilbao BR"}}
 {"k": "card|105827994325287", "v": {"team": "Madrid Rosas RB"}}
 {"k": "card|105827994326194", "v": {"team": "Sevilla Triana VB"}}
 {"k": "card|105828799607548", "v": {"team": "Havre AC"}}
+{"k": "card|105828799639282", "v": {"team": "LOSC Lille"}}
 {"k": "card|105828799644734", "v": {"team": "Manchester United"}}
 {"k": "card|105829068082431", "v": {"team": "Chelsea B"}}
+{"k": "card|105829336515385", "v": {"team": "Eintracht Frankfurt"}}
 {"k": "card|105831215513059", "v": {"released": "416", "team": "Scotland"}}
 {"k": "card|105831752384205", "v": {"released": "1050", "team": "Argentina"}}
 {"k": "card|105832020767000", "v": {"team": "Atalanta BC"}}
@@ -171,6 +209,7 @@
 {"k": "card|105836047351928", "v": {"released": "281", "team": "England"}}
 {"k": "card|105836047359836", "v": {"released": "800", "team": "Italy"}}
 {"k": "card|105836047369179", "v": {"released": "273", "team": "Poland"}}
+{"k": "card|105837121090286", "v": {"team": "Alava AB"}}
 {"k": "card|105837121100258", "v": {"team": "Sevilla Triana VB"}}
 {"k": "card|105837926385942", "v": {"team": "Napoli A"}}
 {"k": "card|105837926400192", "v": {"team": "Aston RB"}}
@@ -185,7 +224,9 @@
 {"k": "card|105838731713986", "v": {"team": "Crystal Palace RB"}}
 {"k": "card|105839268585739", "v": {"released": "273", "team": "Poland"}}
 {"k": "card|105839536957595", "v": {"team": "Olympique de Marseille"}}
+{"k": "card|105839537046053", "v": {"team": "Olympique Lyonnais"}}
 {"k": "card|105839805390853", "v": {"team": "Villarreal A"}}
+{"k": "card|105839805463547", "v": {"team": "Olympique de Marseille"}}
 {"k": "card|105839805475630", "v": {"team": "Eintracht Frankfurt"}}
 {"k": "card|105840879187432", "v": {"team": "AC Milan"}}
 {"k": "card|105840879197592", "v": {"team": "AC Milan"}}
@@ -200,6 +241,8 @@
 {"k": "card|105845979496941", "v": {"team": "Roma GR"}}
 {"k": "card|105846516353374", "v": {"released": "800", "team": "Belgium"}}
 {"k": "card|105846784767375", "v": {"team": "Vasco Gipuzkoa AB"}}
+{"k": "card|105846784783510", "v": {"team": "Pamplona RA"}}
+{"k": "card|105847053218316", "v": {"team": "Sunderland RWB"}}
 {"k": "card|105847053224560", "v": {"team": "Nottingham RW"}}
 {"k": "card|105847053250386", "v": {"team": "Brentford RW"}}
 {"k": "card|105847321641389", "v": {"team": "Atalanta BC"}}
@@ -279,10 +322,12 @@
 {"k": "card|105860558880165", "v": {"released": "417", "team": "Algeria"}}
 {"k": "card|105860558903021", "v": {"released": "24", "team": "Algeria"}}
 {"k": "card|105860558923477", "v": {"released": "15", "team": "Algeria"}}
+{"k": "card|105861280331812", "v": {"team": "Everton B"}}
 {"k": "card|105861548620873", "v": {"team": "Los Angeles WBY"}}
 {"k": "card|105861548621914", "v": {"team": "Liverpool R"}}
 {"k": "card|105861548740954", "v": {"team": "AZ"}}
 {"k": "card|105861817154804", "v": {"team": "Berkane ONB"}}
+{"k": "card|105861817205535", "v": {"team": "Casablanca RB"}}
 {"k": "card|105861817208648", "v": {"team": "Casablanca RB"}}
 {"k": "card|105861817219813", "v": {"team": "Casablanca VB"}}
 {"k": "card|105861817219819", "v": {"team": "Rabat VNR"}}
@@ -323,8 +368,15 @@
 {"k": "card|105868259661734", "v": {"released": "1041", "team": "Czechia"}}
 {"k": "card|105868259665891", "v": {"released": "23826", "team": "Germany"}}
 {"k": "card|105868528074316", "v": {"team": "Chelsea B"}}
+{"k": "card|105868528101388", "v": {"team": "Chelsea B"}}
 {"k": "card|105868796424025", "v": {"team": "Yokohama F. Marinos"}}
 {"k": "card|105868796426498", "v": {"team": "Nagoya Grampus"}}
+{"k": "card|105868796491055", "v": {"team": "Kashima Antlers"}}
+{"k": "card|105868796496369", "v": {"team": "Tokyo Verdy"}}
+{"k": "card|105868796496640", "v": {"team": "JEF United Chiba"}}
+{"k": "card|105868796505893", "v": {"team": "Mito Hollyhock"}}
+{"k": "card|105868796535912", "v": {"team": "Urawa Reds"}}
+{"k": "card|105868796537538", "v": {"team": "Shimizu S-Pulse"}}
 {"k": "card|105869148790698", "v": {"released": "931", "team": "Nigeria"}}
 {"k": "card|105869148794887", "v": {"released": "13", "team": "Nigeria"}}
 {"k": "card|105869148802861", "v": {"released": "337", "team": "Nigeria"}}
@@ -336,9 +388,12 @@
 {"k": "card|105869601732640", "v": {"released": "12", "team": "Italy"}}
 {"k": "card|105869601775791", "v": {"released": "12", "team": "Italy"}}
 {"k": "card|105869870218802", "v": {"team": "Sevilla Triana VB"}}
+{"k": "card|105869870234613", "v": {"team": "Pamplona RA"}}
 {"k": "card|105870138598685", "v": {"team": "Piemonte BN"}}
 {"k": "card|105870138640149", "v": {"team": "Bologna RB"}}
 {"k": "card|105870138673385", "v": {"team": "Venezia ANV"}}
+{"k": "card|105870138678037", "v": {"team": "Genova RB"}}
+{"k": "card|105870138684343", "v": {"team": "Napoli A"}}
 {"k": "card|105870675564081", "v": {"team": "Bournemouth RB"}}
 {"k": "card|105871212318483", "v": {"team": "Brugge BZ"}}
 {"k": "card|105871212322278", "v": {"team": "Basel RB"}}
@@ -373,12 +428,15 @@
 {"k": "card|105874702045074", "v": {"team": "Bilbao BR"}}
 {"k": "card|105874702069504", "v": {"team": "Sevilla Nervion BR"}}
 {"k": "card|105874702070355", "v": {"team": "Sevilla Triana VB"}}
+{"k": "card|105874702107755", "v": {"team": "Vasco Gipuzkoa AB"}}
+{"k": "card|105874702117498", "v": {"team": "Alava AB"}}
 {"k": "card|105874970438631", "v": {"team": "SL Benfica"}}
 {"k": "card|105874970439912", "v": {"team": "Ajax"}}
 {"k": "card|105874970486932", "v": {"team": "Borussia Dortmund"}}
 {"k": "card|105874970496075", "v": {"team": "Olympique de Marseille"}}
 {"k": "card|105874970541278", "v": {"team": "Brugge BZ"}}
 {"k": "card|105874970548180", "v": {"team": "Eintracht Frankfurt"}}
+{"k": "card|105877118030353", "v": {"team": "Madrid Chamartin B"}}
 {"k": "card|105877118037992", "v": {"team": "Madrid Chamartin B"}}
 {"k": "card|105877386413555", "v": {"team": "Piemonte BN"}}
 {"k": "card|105877386413826", "v": {"team": "Piemonte BN"}}
@@ -387,10 +445,12 @@
 {"k": "card|105877386437993", "v": {"team": "Piemonte BN"}}
 {"k": "card|105877654777889", "v": {"team": "Paris Saint-Germain"}}
 {"k": "card|105877654892004", "v": {"team": "Paris Saint-Germain"}}
+{"k": "card|105877654910937", "v": {"team": "Paris Saint-Germain"}}
 {"k": "card|105877923301080", "v": {"team": "Madrid Rosas RB"}}
 {"k": "card|105877923311084", "v": {"team": "Madrid Rosas RB"}}
 {"k": "card|105877923320103", "v": {"team": "Madrid Rosas RB"}}
 {"k": "card|105878191746558", "v": {"team": "Manchester B"}}
+{"k": "card|105878191768588", "v": {"team": "Manchester B"}}
 {"k": "card|105878191769966", "v": {"team": "Manchester B"}}
 {"k": "card|105878191772782", "v": {"team": "Manchester B"}}
 {"k": "card|105880339188475", "v": {"team": "Everton B"}}
@@ -398,25 +458,53 @@
 {"k": "card|105880691550364", "v": {"released": "27", "team": "Morocco"}}
 {"k": "card|105880876084074", "v": {"team": "Chelsea B"}}
 {"k": "card|105880876118884", "v": {"team": "Valencia BN"}}
+{"k": "card|105880876137536", "v": {"team": "Madrid Chamartin B"}}
 {"k": "card|105881144553165", "v": {"team": "Arsenal FC"}}
 {"k": "card|105881144562021", "v": {"team": "Fulham W"}}
 {"k": "card|105881144567873", "v": {"team": "Liverpool R"}}
+{"k": "card|105885976293272", "v": {"team": "Fagiano Okayama"}}
 {"k": "card|105885976340405", "v": {"team": "Gamba Osaka"}}
+{"k": "card|105885976353742", "v": {"team": "V-Varen Nagasaki"}}
+{"k": "card|105885976356065", "v": {"team": "Vissel Kobe"}}
+{"k": "card|105885976357268", "v": {"team": "Sanfrecce Hiroshima"}}
+{"k": "card|105885976360667", "v": {"team": "Nagoya Grampus"}}
+{"k": "card|105885976365317", "v": {"team": "Avispa Fukuoka"}}
+{"k": "card|105885976367500", "v": {"team": "Shimizu S-Pulse"}}
+{"k": "card|105885976371566", "v": {"team": "Cerezo Osaka"}}
+{"k": "card|105885976378149", "v": {"team": "Yokohama F. Marinos"}}
 {"k": "card|105886513221468", "v": {"team": "Caykur Rizespor"}}
+{"k": "card|105886513229179", "v": {"team": "Erzurumspor FK"}}
+{"k": "card|105886513244589", "v": {"team": "Gaziantep FK"}}
+{"k": "card|105886513272304", "v": {"team": "Kocaelispor"}}
+{"k": "card|105886781586177", "v": {"team": "Arca Corum FK"}}
 {"k": "card|105887855326501", "v": {"team": "EC Bahia"}}
+{"k": "card|105887855326756", "v": {"team": "Red Bull Bragantino"}}
+{"k": "card|105887855410234", "v": {"team": "Coritiba FBC"}}
 {"k": "card|105887855424771", "v": {"team": "Sao Paulo F.C."}}
+{"k": "card|105887855432612", "v": {"team": "Gremio FBPA"}}
+{"k": "card|105887855441080", "v": {"team": "Athletico Paranaense"}}
 {"k": "card|105887855453877", "v": {"team": "Cruzeiro EC"}}
+{"k": "card|105888392209796", "v": {"team": "Mirassol FC"}}
+{"k": "card|105888392267190", "v": {"team": "Chapecoense AF"}}
 {"k": "card|105888392270149", "v": {"team": "Cruzeiro EC"}}
+{"k": "card|105888392272388", "v": {"team": "SC Internacional"}}
+{"k": "card|105888392283717", "v": {"team": "CR Vasco da Gama"}}
+{"k": "card|105888392302185", "v": {"team": "Sao Paulo F.C."}}
 {"k": "card|105890808184099", "v": {"team": "Internazionale Milano"}}
+{"k": "card|105890808235204", "v": {"team": "Internazionale Milano"}}
 {"k": "card|105891076644042", "v": {"team": "Borussia Dortmund"}}
 {"k": "card|105891076647663", "v": {"team": "Borussia Dortmund"}}
 {"k": "card|105891076647836", "v": {"team": "Borussia Dortmund"}}
 {"k": "card|105891076652937", "v": {"team": "Borussia Dortmund"}}
+{"k": "card|105891076664168", "v": {"team": "Borussia Dortmund"}}
 {"k": "card|105891076665540", "v": {"team": "Borussia Dortmund"}}
+{"k": "card|105891076673336", "v": {"team": "Borussia Dortmund"}}
 {"k": "card|105891345051850", "v": {"team": "Arsenal FC"}}
 {"k": "card|105891345058105", "v": {"team": "Arsenal FC"}}
 {"k": "card|105891345079046", "v": {"team": "Arsenal FC"}}
+{"k": "card|105891613556231", "v": {"team": "FC Barcelona"}}
 {"k": "card|105892418806105", "v": {"team": "Internazionale Milano"}}
+{"k": "card|105892418811864", "v": {"team": "Internazionale Milano"}}
 {"k": "card|105892687165161", "v": {"team": "Borussia Dortmund"}}
 {"k": "card|105892687234354", "v": {"team": "Borussia Dortmund"}}
 {"k": "card|105892687260495", "v": {"team": "Borussia Dortmund"}}
@@ -426,64 +514,130 @@
 {"k": "card|105892955687091", "v": {"team": "Arsenal FC"}}
 {"k": "card|105892955701801", "v": {"team": "Arsenal FC"}}
 {"k": "card|105893224093093", "v": {"team": "FC Barcelona"}}
+{"k": "card|105893224127431", "v": {"team": "FC Barcelona"}}
 {"k": "card|105893224133686", "v": {"team": "FC Barcelona"}}
 {"k": "card|105893224150796", "v": {"team": "FC Barcelona"}}
+{"k": "card|105893224160858", "v": {"team": "FC Barcelona"}}
 {"k": "card|105894566270946", "v": {"team": "SL Benfica"}}
+{"k": "card|105894566299420", "v": {"team": "Bayer 04 Leverkusen"}}
+{"k": "card|105894566318879", "v": {"team": "AC Milan"}}
+{"k": "card|105894566321736", "v": {"team": "Fulham W"}}
 {"k": "card|105894566325156", "v": {"team": "Internazionale Milano"}}
 {"k": "card|105894566340165", "v": {"team": "Piemonte BN"}}
 {"k": "card|105895103052886", "v": {"team": "Jubilo Iwata"}}
+{"k": "card|105895103054021", "v": {"team": "TOCHIGI CITY"}}
+{"k": "card|105895103054207", "v": {"team": "Blaublitz Akita"}}
 {"k": "card|105895103082616", "v": {"team": "Sanfrecce Hiroshima"}}
 {"k": "card|105895103084857", "v": {"team": "Cerezo Osaka"}}
+{"k": "card|105895103153101", "v": {"team": "Yokohama F. Marinos"}}
+{"k": "card|105895103159137", "v": {"team": "Vissel Kobe"}}
+{"k": "card|105895103159203", "v": {"team": "Shonan Bellmare"}}
+{"k": "card|105895103159265", "v": {"team": "Albirex Niigata"}}
+{"k": "card|105895103159890", "v": {"team": "Vegalta Sendai"}}
 {"k": "card|105895103159977", "v": {"team": "Kawasaki Frontale"}}
 {"k": "card|105895103161566", "v": {"team": "Nagoya Grampus"}}
+{"k": "card|105895103164302", "v": {"team": "Tokyo Verdy"}}
 {"k": "card|105895103165790", "v": {"team": "Kashiwa Reysol"}}
+{"k": "card|105895103170623", "v": {"team": "Fagiano Okayama"}}
+{"k": "card|105895103171043", "v": {"team": "Urawa Reds"}}
+{"k": "card|105895103172907", "v": {"team": "RB Omiya Ardija"}}
+{"k": "card|105895103178226", "v": {"team": "Shimizu S-Pulse"}}
+{"k": "card|105895103178761", "v": {"team": "Tokushima Vortis"}}
+{"k": "card|105895103178927", "v": {"team": "JEF United Chiba"}}
+{"k": "card|105895103180673", "v": {"team": "Tegevajaro Miyazaki"}}
+{"k": "card|105895103181107", "v": {"released": "16032", "team": "Consadole Sapporo"}}
+{"k": "card|105895103188914", "v": {"team": "Ventforet Kofu"}}
+{"k": "card|105895103189605", "v": {"team": "Mito Hollyhock"}}
+{"k": "card|105895103192653", "v": {"team": "FC Imabari"}}
+{"k": "card|105895103197145", "v": {"team": "Avispa Fukuoka"}}
+{"k": "card|105895103198507", "v": {"team": "Sagan Tosu"}}
+{"k": "card|105895103200461", "v": {"team": "FC TOKYO"}}
+{"k": "card|105895103205665", "v": {"team": "Kashima Antlers"}}
+{"k": "card|105895103206681", "v": {"team": "IWAKI FC"}}
+{"k": "card|105895103210828", "v": {"team": "Kataller Toyama"}}
+{"k": "card|105895103212170", "v": {"team": "Montedio Yamagata"}}
+{"k": "card|105895103212370", "v": {"team": "Gamba Osaka"}}
+{"k": "card|105895103213208", "v": {"team": "Fujieda MYFC"}}
+{"k": "card|105895103213737", "v": {"team": "Kyoto Sanga F.C."}}
+{"k": "card|105895103213774", "v": {"team": "Yokohama FC"}}
+{"k": "card|105895103217981", "v": {"team": "Vanraure Hachinohe"}}
 {"k": "card|105895371580975", "v": {"team": "Aston RB"}}
 {"k": "card|105895371590812", "v": {"team": "Crystal Palace RB"}}
 {"k": "card|105895371591836", "v": {"team": "Leeds W"}}
 {"k": "card|105895371599510", "v": {"team": "Tottenham WB"}}
+{"k": "card|105895371608068", "v": {"team": "Everton B"}}
 {"k": "card|105895371618501", "v": {"team": "Newcastle WB"}}
 {"k": "card|105895371625019", "v": {"team": "Fulham W"}}
 {"k": "card|105895371646885", "v": {"team": "Liverpool R"}}
 {"k": "card|105895640018201", "v": {"team": "Napoli A"}}
+{"k": "card|105895640046646", "v": {"team": "Feyenoord"}}
 {"k": "card|105895640052973", "v": {"team": "OGC Nice"}}
 {"k": "card|105896176839655", "v": {"team": "SL Benfica"}}
 {"k": "card|105896176881795", "v": {"team": "Olympique de Marseille"}}
+{"k": "card|105896176886332", "v": {"team": "Genova RB"}}
 {"k": "card|105896176893674", "v": {"team": "Valencia BN"}}
 {"k": "card|105896176904634", "v": {"team": "Olympique Lyonnais"}}
 {"k": "card|105896176917926", "v": {"team": "Tottenham WB"}}
+{"k": "card|105896176926765", "v": {"team": "S.S. Lazio"}}
 {"k": "card|105896176957170", "v": {"team": "Borussia Dortmund"}}
 {"k": "card|105897519001670", "v": {"team": "Celtic FC"}}
 {"k": "card|105897519001688", "v": {"team": "Fulham W"}}
 {"k": "card|105897519003706", "v": {"team": "Atalanta BC"}}
+{"k": "card|105897519017437", "v": {"team": "Ipswich BW"}}
 {"k": "card|105897519057054", "v": {"team": "Sevilla Triana VB"}}
 {"k": "card|105897519057609", "v": {"team": "Alava AB"}}
 {"k": "card|105897519061254", "v": {"team": "Sevilla Triana VB"}}
 {"k": "card|105897519061264", "v": {"team": "Everton B"}}
 {"k": "card|105897519064260", "v": {"team": "Villarreal A"}}
 {"k": "card|105897519068613", "v": {"team": "Celtic FC"}}
+{"k": "card|105897519071112", "v": {"team": "Brentford RW"}}
+{"k": "card|105897519074461", "v": {"team": "Newcastle WB"}}
+{"k": "card|105897519074484", "v": {"team": "Feyenoord"}}
 {"k": "card|105897519082708", "v": {"team": "Fulham W"}}
 {"k": "card|105897519104250", "v": {"team": "FC Porto"}}
+{"k": "card|105898592806594", "v": {"team": "Getafe A"}}
 {"k": "card|105898592809711", "v": {"team": "Alava AB"}}
+{"k": "card|105899398117194", "v": {"team": "Vasco Gipuzkoa AB"}}
 {"k": "card|105900471864977", "v": {"team": "ikas Eyupspor"}}
+{"k": "card|105900471899709", "v": {"team": "Genclerbirligi SK"}}
 {"k": "card|105901008748199", "v": {"team": "Vallecas BR"}}
 {"k": "card|105901008751884", "v": {"team": "Bayer 04 Leverkusen"}}
+{"k": "card|105901008758042", "v": {"team": "Stade Rennais FC"}}
 {"k": "card|105901008761190", "v": {"team": "FC Lorient"}}
+{"k": "card|105901008785804", "v": {"team": "Lecce GR"}}
 {"k": "card|105901545526823", "v": {"team": "PSV"}}
 {"k": "card|105901545623251", "v": {"team": "Crystal Palace RB"}}
+{"k": "card|105901545632050", "v": {"team": "FC Arouca"}}
 {"k": "card|105901545640076", "v": {"team": "Llobregat AB"}}
 {"k": "card|105903424658357", "v": {"team": "Kashiwa Reysol"}}
 {"k": "card|105903424704710", "v": {"team": "Kashiwa Reysol"}}
+{"k": "card|105903693132150", "v": {"team": "Fujieda MYFC"}}
+{"k": "card|105903693154179", "v": {"team": "Fujieda MYFC"}}
 {"k": "card|105905303685844", "v": {"released": "631", "team": "Argentina"}}
 {"k": "card|105905303693773", "v": {"released": "27", "team": "Germany"}}
 {"k": "card|105905303696568", "v": {"released": "281", "team": "Portugal"}}
 {"k": "card|105905303696872", "v": {"released": "5", "team": "United States"}}
 {"k": "card|105905303716960", "v": {"released": "281", "team": "Croatia"}}
+{"k": "card|105905572133603", "v": {"team": "CR Flamengo"}}
+{"k": "card|105905840564482", "v": {"team": "Vissel Kobe"}}
+{"k": "card|105905840589450", "v": {"team": "Vissel Kobe"}}
+{"k": "card|105906109050945", "v": {"team": "Kataller Toyama"}}
+{"k": "card|105906109059275", "v": {"team": "Kataller Toyama"}}
+{"k": "card|105906645916227", "v": {"released": "16032", "team": "Consadole Sapporo"}}
+{"k": "card|105906645923130", "v": {"released": "16032", "team": "Consadole Sapporo"}}
+{"k": "card|105907451186413", "v": {"team": "FC TOKYO"}}
+{"k": "card|105907451230519", "v": {"team": "FC TOKYO"}}
 {"k": "card|105910940853468", "v": {"team": "Cagliari RB"}}
 {"k": "card|105910940857084", "v": {"team": "Havre AC"}}
 {"k": "card|105910940881551", "v": {"team": "Kobenhavn HB"}}
 {"k": "card|105910940881978", "v": {"team": "PSV"}}
 {"k": "card|105910940889956", "v": {"team": "Valencia BN"}}
+{"k": "card|105910940908791", "v": {"team": "Eintracht Frankfurt"}}
+{"k": "card|105931073496148", "v": {"team": "RC Lens"}}
 {"k": "card|105931073509820", "v": {"team": "Bournemouth RB"}}
+{"k": "card|105931073515366", "v": {"team": "Brighton WB"}}
+{"k": "card|105931073521719", "v": {"team": "FC Porto"}}
+{"k": "card|105931073521811", "v": {"team": "AJ Auxerre"}}
 {"k": "card|105931073561096", "v": {"team": "Como 1907"}}
 {"k": "card|105931073573277", "v": {"team": "Celtic FC"}}
 {"k": "card|105932415604682", "v": {"team": "Genova RB"}}
@@ -625,6 +779,7 @@
 {"k": "card|52886079860180", "v": {"team": "Munchen RW"}}
 {"k": "card|52886079910746", "v": {"team": "Crystal Palace RB"}}
 {"k": "card|52886348281895", "v": {"team": "Lecce GR"}}
+{"k": "card|52886348394344", "v": {"team": "Brighton WB"}}
 {"k": "card|52886885273401", "v": {"team": "Paris Saint-Germain"}}
 {"k": "card|52887422094115", "v": {"team": "SE Palmeiras"}}
 {"k": "card|52887958958354", "v": {"team": "Tottenham WB"}}
@@ -655,6 +810,7 @@
 {"k": "card|52890374870278", "v": {"team": "Internazionale Milano"}}
 {"k": "card|52890374875561", "v": {"team": "Sunderland RWB"}}
 {"k": "card|52890374875921", "v": {"team": "Manchester United"}}
+{"k": "card|52890374935405", "v": {"team": "Chelsea B"}}
 {"k": "card|52890643249227", "v": {"team": "Roma GR"}}
 {"k": "card|52890643310450", "v": {"team": "Napoli A"}}
 {"k": "card|52890643315573", "v": {"team": "Madrid Chamartin B"}}
@@ -666,12 +822,14 @@
 {"k": "card|52891717058727", "v": {"team": "Newcastle WB"}}
 {"k": "card|52891717095666", "v": {"team": "Roma GR"}}
 {"k": "card|52891717098089", "v": {"team": "Nottingham RW"}}
+{"k": "card|52891985396128", "v": {"team": "AS Monaco"}}
 {"k": "card|52891985492393", "v": {"team": "AC Milan"}}
 {"k": "card|52891985493661", "v": {"team": "Napoli A"}}
 {"k": "card|52891985494407", "v": {"team": "Liverpool R"}}
 {"k": "card|52891985503887", "v": {"team": "LOSC Lille"}}
 {"k": "card|52891985511544", "v": {"team": "Manchester United"}}
 {"k": "card|52891985515372", "v": {"team": "Newcastle WB"}}
+{"k": "card|52891985519680", "v": {"team": "Villarreal A"}}
 {"k": "card|52892253923997", "v": {"team": "Vigo AB"}}
 {"k": "card|52892253928813", "v": {"team": "Aston RB"}}
 {"k": "card|52892253966388", "v": {"team": "FC Barcelona"}}
@@ -694,11 +852,13 @@
 {"k": "card|52894401416045", "v": {"team": "Piemonte BN"}}
 {"k": "card|52894669797362", "v": {"team": "Liverpool R"}}
 {"k": "card|52894669855261", "v": {"team": "Chelsea B"}}
+{"k": "card|52894669861465", "v": {"team": "Bilbao BR"}}
 {"k": "card|52894938292576", "v": {"team": "Manchester B"}}
 {"k": "card|52895206707519", "v": {"team": "Bayer 04 Leverkusen"}}
 {"k": "card|52895475140684", "v": {"team": "Atalanta BC"}}
 {"k": "card|52895475165658", "v": {"team": "Newcastle WB"}}
 {"k": "card|52895475173080", "v": {"team": "Madrid Rosas RB"}}
+{"k": "card|52895743535509", "v": {"team": "Newcastle WB"}}
 {"k": "card|52895743589623", "v": {"team": "Madrid Chamartin B"}}
 {"k": "card|52895743595540", "v": {"team": "Tottenham WB"}}
 {"k": "card|52895743604432", "v": {"team": "Paris Saint-Germain"}}
@@ -726,12 +886,15 @@
 {"k": "card|52897354230359", "v": {"team": "Como 1907"}}
 {"k": "card|52897354255615", "v": {"team": "Chelsea B"}}
 {"k": "card|52897622626144", "v": {"team": "Borussia Dortmund"}}
+{"k": "card|52897891088344", "v": {"team": "Internazionale Milano"}}
 {"k": "card|52897891097516", "v": {"team": "Chelsea B"}}
+{"k": "card|52897891114346", "v": {"team": "Madrid Chamartin B"}}
 {"k": "card|52898159428914", "v": {"team": "AC Milan"}}
 {"k": "card|52898159511903", "v": {"team": "Chelsea B"}}
 {"k": "card|52898159537052", "v": {"team": "Borussia Dortmund"}}
 {"k": "card|52898427956609", "v": {"team": "FC Barcelona"}}
 {"k": "card|52898427963487", "v": {"team": "AS Monaco"}}
+{"k": "card|52898427963735", "v": {"team": "Pamplona RA"}}
 {"k": "card|52898696372138", "v": {"team": "Fulham W"}}
 {"k": "card|52898696383734", "v": {"team": "Sassuolo NV"}}
 {"k": "card|52898696404120", "v": {"team": "AC Milan"}}
@@ -747,17 +910,24 @@
 {"k": "card|52900307021291", "v": {"team": "Olympique Lyonnais"}}
 {"k": "card|52900575428855", "v": {"team": "Nottingham RW"}}
 {"k": "card|52901112349371", "v": {"team": "Internazionale Milano"}}
+{"k": "card|52901380664392", "v": {"team": "Madrid Rosas RB"}}
 {"k": "card|52901380730932", "v": {"team": "FC Barcelona"}}
 {"k": "card|52901649102231", "v": {"team": "RC Lens"}}
+{"k": "card|52901649163645", "v": {"team": "Getafe A"}}
 {"k": "card|52901649188708", "v": {"team": "Como 1907"}}
 {"k": "card|52901917537687", "v": {"team": "RC Lens"}}
+{"k": "card|52901917601141", "v": {"team": "Cagliari RB"}}
 {"k": "card|52901917619222", "v": {"team": "SL Benfica"}}
 {"k": "card|52902186041249", "v": {"team": "Piemonte BN"}}
 {"k": "card|52902186057942", "v": {"team": "Manchester B"}}
 {"k": "card|52902186060334", "v": {"team": "Arsenal FC"}}
 {"k": "card|52902454409543", "v": {"team": "AS Monaco"}}
+{"k": "card|52902454478853", "v": {"team": "Alava AB"}}
 {"k": "card|52902454496870", "v": {"team": "Madrid Rosas RB"}}
+{"k": "card|52902454504023", "v": {"team": "Como 1907"}}
+{"k": "card|52902722923366", "v": {"team": "Sevilla Triana VB"}}
 {"k": "card|52902991333270", "v": {"team": "Brighton WB"}}
+{"k": "card|52902991363734", "v": {"team": "PSV"}}
 {"k": "card|52903528230854", "v": {"released": "11", "team": "Sweden"}}
 {"k": "card|52903528233305", "v": {"released": "27", "team": "France"}}
 {"k": "card|52903796579394", "v": {"released": "432", "team": "Poland"}}
@@ -773,6 +943,7 @@
 {"k": "card|52904333546402", "v": {"team": "Paris Saint-Germain"}}
 {"k": "card|52904601946818", "v": {"team": "Madrid Rosas RB"}}
 {"k": "card|52904601990379", "v": {"team": "Internazionale Milano"}}
+{"k": "card|52904601993215", "v": {"team": "Tottenham WB"}}
 {"k": "card|52904870384358", "v": {"team": "FC Twente"}}
 {"k": "card|52904870408141", "v": {"team": "Chelsea B"}}
 {"k": "card|52904870408433", "v": {"team": "Tottenham WB"}}
@@ -791,19 +962,25 @@
 {"k": "card|52905675705516", "v": {"team": "Roma GR"}}
 {"k": "card|52905675722601", "v": {"team": "Como 1907"}}
 {"k": "card|52905675739356", "v": {"team": "Paris FC"}}
+{"k": "card|52905675748482", "v": {"team": "Bayer 04 Leverkusen"}}
 {"k": "card|52905944166753", "v": {"team": "Brentford RW"}}
 {"k": "card|52905944170989", "v": {"team": "Roma GR"}}
 {"k": "card|52905944175082", "v": {"team": "S.S. Lazio"}}
+{"k": "card|52906212586518", "v": {"team": "SL Benfica"}}
 {"k": "card|52906212600733", "v": {"team": "Borussia Dortmund"}}
 {"k": "card|52906212606446", "v": {"team": "Besiktas JK"}}
 {"k": "card|52906480997356", "v": {"team": "Arsenal FC"}}
 {"k": "card|52906481008529", "v": {"team": "Crystal Palace RB"}}
 {"k": "card|52906481059801", "v": {"team": "Stade Rennais FC"}}
+{"k": "card|52906749432416", "v": {"team": "Madrid Rosas RB"}}
+{"k": "card|52906749444263", "v": {"team": "Newcastle WB"}}
+{"k": "card|52906749457886", "v": {"team": "S.S. Lazio"}}
 {"k": "card|52912386516852", "v": {"team": "Sevilla Triana VB"}}
 {"k": "card|52912386590735", "v": {"team": "Paris Saint-Germain"}}
 {"k": "card|52912655014117", "v": {"team": "Madrid Chamartin B"}}
 {"k": "card|52912655073911", "v": {"team": "Feyenoord"}}
 {"k": "card|52912655074031", "v": {"team": "Villarreal A"}}
+{"k": "card|52912655086762", "v": {"team": "Brugge BZ"}}
 {"k": "card|52912923389598", "v": {"team": "Aston RB"}}
 {"k": "card|52912923449122", "v": {"team": "Madrid Chamartin B"}}
 {"k": "card|52912923519041", "v": {"team": "Liverpool R"}}
@@ -839,7 +1016,9 @@
 {"k": "card|55068460162986", "v": {"team": "Fulham W"}}
 {"k": "card|55068460171421", "v": {"team": "Bournemouth RB"}}
 {"k": "card|55068460194657", "v": {"team": "Everton B"}}
+{"k": "card|55068728539556", "v": {"team": "Vallecas BR"}}
 {"k": "card|55068728625084", "v": {"team": "Bilbao BR"}}
+{"k": "card|55068728644230", "v": {"team": "Valencia BN"}}
 {"k": "card|55068728663652", "v": {"team": "Madrid Chamartin B"}}
 {"k": "card|55068997036751", "v": {"team": "S.S. Lazio"}}
 {"k": "card|55068997037051", "v": {"team": "Lecce GR"}}
@@ -853,18 +1032,25 @@
 {"k": "card|55069533925462", "v": {"team": "Cruzeiro EC"}}
 {"k": "card|55069802348765", "v": {"team": "Udinese Calcio"}}
 {"k": "card|55069802352350", "v": {"team": "Torino FC"}}
+{"k": "card|55069802357576", "v": {"team": "Parma Calcio 1913"}}
 {"k": "card|55069802359885", "v": {"team": "ACF Fiorentina"}}
 {"k": "card|55069802361877", "v": {"team": "Atalanta BC"}}
 {"k": "card|55069802375077", "v": {"team": "Napoli A"}}
 {"k": "card|55069802378853", "v": {"team": "Como 1907"}}
+{"k": "card|55069802390795", "v": {"team": "Lecce GR"}}
 {"k": "card|55069802398749", "v": {"team": "Piemonte BN"}}
 {"k": "card|55070339147925", "v": {"team": "Vigo AB"}}
 {"k": "card|55070339165826", "v": {"team": "Valencia BN"}}
+{"k": "card|55070339204992", "v": {"team": "Bilbao BR"}}
 {"k": "card|55070339207776", "v": {"team": "Madrid Rosas RB"}}
 {"k": "card|55070339208350", "v": {"team": "Alava AB"}}
 {"k": "card|55070339215207", "v": {"team": "Sevilla Triana VB"}}
+{"k": "card|55070339220817", "v": {"team": "Llobregat AB"}}
 {"k": "card|55070339221612", "v": {"team": "Vallecas BR"}}
+{"k": "card|55070339223299", "v": {"team": "Levante RA"}}
+{"k": "card|55070339231952", "v": {"team": "Sevilla Nervion BR"}}
 {"k": "card|55070339239313", "v": {"team": "Villarreal A"}}
+{"k": "card|55070339239525", "v": {"team": "Elche BV"}}
 {"k": "card|55070607581343", "v": {"team": "Burnley RB"}}
 {"k": "card|55070607587294", "v": {"team": "Manchester United"}}
 {"k": "card|55070607652807", "v": {"team": "Nottingham RW"}}
@@ -876,16 +1062,32 @@
 {"k": "card|55070607676904", "v": {"team": "Sunderland RWB"}}
 {"k": "card|55070607683713", "v": {"team": "Bournemouth RB"}}
 {"k": "card|55071949764878", "v": {"team": "Internazionale Milano"}}
+{"k": "card|55072755148138", "v": {"team": "Manchester B"}}
 {"k": "card|55072755156027", "v": {"team": "Arsenal FC"}}
 {"k": "card|55072755157525", "v": {"team": "Manchester B"}}
 {"k": "card|55073023569803", "v": {"team": "CR Flamengo"}}
 {"k": "card|55073023574386", "v": {"team": "CR Flamengo"}}
+{"k": "card|55073291953549", "v": {"team": "SE Palmeiras"}}
 {"k": "card|55073292009845", "v": {"team": "SE Palmeiras"}}
+{"k": "card|55073828808098", "v": {"team": "Coritiba FBC"}}
+{"k": "card|55073828811452", "v": {"team": "SE Palmeiras"}}
 {"k": "card|55073828813423", "v": {"team": "Botafogo FR"}}
+{"k": "card|55073828826353", "v": {"team": "Sao Paulo F.C."}}
+{"k": "card|55073828871329", "v": {"team": "Gremio FBPA"}}
+{"k": "card|55073828872325", "v": {"team": "SC Internacional"}}
+{"k": "card|55073828878777", "v": {"team": "Santos FC"}}
+{"k": "card|55073828880784", "v": {"team": "Minas Gerais PB"}}
+{"k": "card|55073828882753", "v": {"team": "Mirassol FC"}}
+{"k": "card|55073828885781", "v": {"team": "Athletico Paranaense"}}
 {"k": "card|55073828898601", "v": {"team": "CR Flamengo"}}
 {"k": "card|55073828900844", "v": {"team": "EC Bahia"}}
+{"k": "card|55073828907560", "v": {"team": "SC Corinthians Paulista"}}
+{"k": "card|55073828918019", "v": {"team": "Red Bull Bragantino"}}
 {"k": "card|55073828918918", "v": {"team": "CR Vasco da Gama"}}
 {"k": "card|55073828919042", "v": {"team": "Cruzeiro EC"}}
+{"k": "card|55073828919143", "v": {"team": "Fluminense FC"}}
+{"k": "card|55073828919927", "v": {"team": "Chapecoense AF"}}
+{"k": "card|55073828920766", "v": {"team": "EC Vitoria"}}
 {"k": "card|56160992488841", "v": {"released": "533", "team": "Czechia"}}
 {"k": "card|56161260910022", "v": {"released": "405", "team": "Scotland"}}
 {"k": "card|56161260912518", "v": {"released": "418", "team": "Morocco"}}
@@ -974,6 +1176,7 @@
 {"k": "club|10522", "v": {"country": 19, "main": "5026", "name": "Lommel SK U19"}}
 {"k": "club|105342", "v": {"country": 136, "main": "3271", "name": "FC Maia Sub-15"}}
 {"k": "club|1054", "v": {"country": 40, "main": "1054", "name": "Concordia Hamburg"}}
+{"k": "club|10560", "v": {"country": 26, "main": "10560", "name": "Grêmio Esportivo Brasil (RS)"}}
 {"k": "club|1061", "v": {"country": 184, "main": "1061", "name": "Los Angeles Galaxy"}}
 {"k": "club|106105", "v": {"country": 135, "main": "46916", "name": "UKS Varsovia Youth"}}
 {"k": "club|1062", "v": {"country": 77, "main": "1062", "name": "Shimizu S-Pulse"}}
@@ -994,6 +1197,7 @@
 {"k": "club|10825", "v": {"country": 50, "main": "750", "name": "FC Sochaux-Montbéliard B"}}
 {"k": "club|108280", "v": {"country": 50, "main": "738", "name": "AC Le Havre Youth"}}
 {"k": "club|1084", "v": {"country": 157, "main": "1084", "name": "Málaga CF"}}
+{"k": "club|10856", "v": {"country": 26, "main": "10856", "name": "Esportivo"}}
 {"k": "club|10867", "v": {"country": 50, "main": "10867", "name": "AS Béziers"}}
 {"k": "club|10872", "v": {"country": 50, "main": "40", "name": "FC Girondins Bordeaux B"}}
 {"k": "club|10873", "v": {"country": 50, "main": "40", "name": "FC Girondins Bordeaux U19"}}
@@ -1214,7 +1418,9 @@
 {"k": "club|15887", "v": {"country": 9, "main": "288", "name": "Club Estudiantes de La Plata II"}}
 {"k": "club|16", "v": {"country": 40, "main": "16", "name": "Borussia Dortmund"}}
 {"k": "club|16020", "v": {"country": 120, "main": "16020", "name": "WaiBOP United (2004 - 2016)"}}
+{"k": "club|16032", "v": {"country": 77, "main": "16032", "name": "Hokkaido Consadole Sapporo"}}
 {"k": "club|16179", "v": {"country": 9, "main": "1030", "name": "AA Argentinos Juniors II"}}
+{"k": "club|16190", "v": {"country": 77, "main": "16190", "name": "Montedio Yamagata"}}
 {"k": "club|162", "v": {"country": 113, "main": "162", "name": "AS Monaco"}}
 {"k": "club|16200", "v": {"country": 157, "main": "1049", "name": "Valencia CF Youth"}}
 {"k": "club|164", "v": {"country": 189, "main": "164", "name": "Blackburn Rovers"}}
@@ -1226,6 +1432,7 @@
 {"k": "club|16676", "v": {"country": 50, "main": "7042", "name": "US Boulogne B"}}
 {"k": "club|167", "v": {"country": 40, "main": "167", "name": "FC Augsburg"}}
 {"k": "club|16795", "v": {"country": 157, "main": "16795", "name": "Granada CF"}}
+{"k": "club|16869", "v": {"country": 26, "main": "16869", "name": "Ypiranga FC"}}
 {"k": "club|16873", "v": {"country": 80, "main": "6321", "name": " Whitecaps FC Academy"}}
 {"k": "club|17", "v": {"country": 40, "main": "16", "name": "Borussia Dortmund II"}}
 {"k": "club|170", "v": {"country": 127, "main": "170", "name": "Rapid Vienna"}}
@@ -1237,6 +1444,8 @@
 {"k": "club|17474", "v": {"country": 40, "main": "533", "name": "TSG 1899 Hoffenheim Youth"}}
 {"k": "club|17661", "v": {"country": 26, "main": "2035", "name": "Avaí FC U20"}}
 {"k": "club|1767", "v": {"country": 40, "main": "1767", "name": "SC Fürstenfeldbruck"}}
+{"k": "club|17776", "v": {"country": 26, "main": "17776", "name": "Associação Chapecoense de Futebol"}}
+{"k": "club|17832", "v": {"country": 77, "main": "17832", "name": "Tokushima Vortis"}}
 {"k": "club|17930", "v": {"country": 147, "main": "17930", "name": "Kristianstad FC"}}
 {"k": "club|17958", "v": {"country": 40, "main": "25", "name": "FC Energie Cottbus Youth"}}
 {"k": "club|18", "v": {"country": 40, "main": "18", "name": "Borussia Mönchengladbach"}}
@@ -1310,6 +1519,7 @@
 {"k": "club|21082", "v": {"country": 40, "main": "533", "name": "TSG 1899 Hoffenheim U17"}}
 {"k": "club|21084", "v": {"country": 40, "main": "79", "name": "VfB Stuttgart U17"}}
 {"k": "club|21218", "v": {"country": 177, "main": "338", "name": "Dynamo Kyiv U21"}}
+{"k": "club|2125", "v": {"country": 26, "main": "2125", "name": "Esporte Clube Vitória"}}
 {"k": "club|21349", "v": {"country": 157, "main": "1531", "name": "Elche CF Youth"}}
 {"k": "club|21457", "v": {"country": 122, "main": "21457", "name": "ESA Rijkerswoerd Arnhem"}}
 {"k": "club|2150", "v": {"country": 183, "main": "2150", "name": "Al-Ain FC"}}
@@ -1321,6 +1531,7 @@
 {"k": "club|21975", "v": {"country": 77, "main": "21975", "name": "Mito HollyHock"}}
 {"k": "club|221", "v": {"country": 26, "main": "221", "name": "Santos FC"}}
 {"k": "club|22171", "v": {"country": 77, "main": "22171", "name": "Fagiano Okayama"}}
+{"k": "club|22173", "v": {"country": 77, "main": "22173", "name": "Kataller Toyama"}}
 {"k": "club|22177", "v": {"country": 77, "main": "22177", "name": "Sagan Tosu"}}
 {"k": "club|2241", "v": {"country": 77, "main": "2241", "name": "Kashima Antlers"}}
 {"k": "club|22419", "v": {"country": 149, "main": "22419", "name": "Casa Sports"}}
@@ -1336,14 +1547,18 @@
 {"k": "club|234", "v": {"country": 122, "main": "234", "name": "Feyenoord Rotterdam"}}
 {"k": "club|2352", "v": {"country": 83, "main": "2352", "name": "CD América de Cali"}}
 {"k": "club|23541", "v": {"country": 147, "main": "5202", "name": "Västerås SK U19"}}
+{"k": "club|23546", "v": {"country": 77, "main": "23546", "name": "Osaka University of H&SS"}}
 {"k": "club|23568", "v": {"country": 77, "main": "23568", "name": "Machida Zelvia"}}
 {"k": "club|23575", "v": {"country": 77, "main": "23575", "name": "Giravanz Kitakyushu"}}
+{"k": "club|23580", "v": {"country": 77, "main": "23580", "name": "Blaublitz Akita"}}
+{"k": "club|23581", "v": {"country": 77, "main": "23581", "name": "V-Varen Nagasaki"}}
 {"k": "club|237", "v": {"country": 157, "main": "237", "name": "RCD Mallorca"}}
 {"k": "club|2371", "v": {"country": 40, "main": "2", "name": "1.FC Kaiserslautern U19"}}
 {"k": "club|23797", "v": {"country": 40, "main": "1263", "name": "SC Weyhe U17 (- 2025)"}}
 {"k": "club|238", "v": {"country": 135, "main": "238", "name": "Lech Poznań"}}
 {"k": "club|23800", "v": {"country": 77, "main": "23800", "name": "Higashi Fukuoka High School"}}
 {"k": "club|23826", "v": {"country": 40, "main": "23826", "name": "RB Leipzig"}}
+{"k": "club|23838", "v": {"country": 26, "main": "23838", "name": "Clube Atlético Tubarão (SC)"}}
 {"k": "club|23896", "v": {"country": 77, "main": "23896", "name": "Hosei University"}}
 {"k": "club|24", "v": {"country": 40, "main": "24", "name": "Eintracht Frankfurt"}}
 {"k": "club|2402", "v": {"country": 9, "main": "2402", "name": "Defensa y Justicia"}}
@@ -1401,6 +1616,8 @@
 {"k": "club|2566", "v": {"country": 37, "main": "2566", "name": "HNK Zadar"}}
 {"k": "club|25681", "v": {"country": 157, "main": "25681", "name": "CD Tháder"}}
 {"k": "club|25687", "v": {"country": 77, "main": "25687", "name": "Toko Gakuen High School"}}
+{"k": "club|25716", "v": {"country": 77, "main": "25716", "name": "Fujieda MYFC"}}
+{"k": "club|2573", "v": {"country": 24, "main": "2573", "name": "FK Zeljeznicar Sarajevo"}}
 {"k": "club|25804", "v": {"country": 75, "main": "130", "name": "Parma FC Youth"}}
 {"k": "club|25828", "v": {"country": 75, "main": "5", "name": "AC Milan Youth"}}
 {"k": "club|25952", "v": {"country": 44, "main": "25952", "name": "CS Norte América"}}
@@ -1416,6 +1633,7 @@
 {"k": "club|26591", "v": {"country": 2, "main": "26591", "name": "Ala'ab Damanhour"}}
 {"k": "club|26709", "v": {"country": 122, "main": "26709", "name": "Alphense Boys"}}
 {"k": "club|2671", "v": {"country": 56, "main": "2671", "name": "PAS Giannina"}}
+{"k": "club|26732", "v": {"country": 77, "main": "16032", "name": "Hokkaido Consadole Sapporo U18"}}
 {"k": "club|26855", "v": {"country": 50, "main": "26855", "name": "Sporting Union Agen"}}
 {"k": "club|26871", "v": {"country": 50, "main": "26871", "name": "US Avranches"}}
 {"k": "club|269", "v": {"country": 40, "main": "269", "name": "Holstein Kiel"}}
@@ -1424,7 +1642,9 @@
 {"k": "club|27042", "v": {"country": 77, "main": "27042", "name": "Kanagawa University"}}
 {"k": "club|272", "v": {"country": 147, "main": "272", "name": "AIK"}}
 {"k": "club|2727", "v": {"country": 19, "main": "2727", "name": "Oud-Heverlee Leuven"}}
+{"k": "club|27288", "v": {"country": 26, "main": "27288", "name": "EC Pelotas"}}
 {"k": "club|273", "v": {"country": 50, "main": "273", "name": "Stade Rennais FC"}}
+{"k": "club|27355", "v": {"country": 26, "main": "27355", "name": "EC São Luiz"}}
 {"k": "club|27448", "v": {"country": 157, "main": "27448", "name": "CD Roda"}}
 {"k": "club|276", "v": {"country": 75, "main": "276", "name": "Hellas Verona"}}
 {"k": "club|27779", "v": {"country": 179, "main": "3829", "name": "CA Fénix U19"}}
@@ -1439,6 +1659,8 @@
 {"k": "club|2824", "v": {"country": 122, "main": "610", "name": "Ajax Amsterdam U19"}}
 {"k": "club|28252", "v": {"country": 127, "main": "28252", "name": "SC Lilienfeld"}}
 {"k": "club|2827", "v": {"country": 40, "main": "44", "name": "Hertha BSC U19"}}
+{"k": "club|2832", "v": {"country": 174, "main": "2832", "name": "Gaziantep FK"}}
+{"k": "club|28522", "v": {"country": 77, "main": "28522", "name": "Kamatamare Sanuki"}}
 {"k": "club|2861", "v": {"country": 19, "main": "2861", "name": "KV Oostende (-2024)"}}
 {"k": "club|2862", "v": {"country": 122, "main": "234", "name": "Feyenoord U19"}}
 {"k": "club|2863", "v": {"country": 26, "main": "2863", "name": "América Futebol Clube (MG)"}}
@@ -1453,8 +1675,10 @@
 {"k": "club|289", "v": {"country": 189, "main": "289", "name": "Sunderland AFC"}}
 {"k": "club|28993", "v": {"country": 120, "main": "16020", "name": "WaiBOP United Youth (2004 - 2016)"}}
 {"k": "club|29", "v": {"country": 189, "main": "29", "name": "Everton FC"}}
+{"k": "club|290", "v": {"country": 50, "main": "290", "name": "AJ Auxerre"}}
 {"k": "club|29177", "v": {"country": 40, "main": "85", "name": "SV Waldhof Mannheim U17"}}
 {"k": "club|2921", "v": {"country": 75, "main": "2921", "name": "Delfino Pescara 1936"}}
+{"k": "club|29307", "v": {"country": 77, "main": "29307", "name": "Tochigi City"}}
 {"k": "club|29344", "v": {"country": 75, "main": "800", "name": "Atalanta Youth"}}
 {"k": "club|294", "v": {"country": 136, "main": "294", "name": "SL Benfica"}}
 {"k": "club|29404", "v": {"country": 172, "main": "8684", "name": "FC Hlucin U19"}}
@@ -1487,6 +1711,7 @@
 {"k": "club|31036", "v": {"country": 190, "main": "465", "name": "St. Mirren FC U17"}}
 {"k": "club|3140", "v": {"country": 215, "main": "3140", "name": "FK Hajduk 1912"}}
 {"k": "club|31506", "v": {"country": 157, "main": "13", "name": "Atlético Madrid U19"}}
+{"k": "club|31534", "v": {"country": 26, "main": "31534", "name": "Concórdia AC"}}
 {"k": "club|316", "v": {"country": 127, "main": "316", "name": "Grazer AK 1902"}}
 {"k": "club|3166", "v": {"country": 50, "main": "3166", "name": "Pau FC"}}
 {"k": "club|317", "v": {"country": 122, "main": "317", "name": "FC Twente Enschede"}}
@@ -1534,6 +1759,7 @@
 {"k": "club|3494", "v": {"country": 19, "main": "1184", "name": "KRC Genk U19"}}
 {"k": "club|35", "v": {"country": 40, "main": "35", "name": "FC St. Pauli"}}
 {"k": "club|350", "v": {"country": 189, "main": "350", "name": "Sheffield United"}}
+{"k": "club|35000", "v": {"country": 77, "main": "35000", "name": "Vanraure Hachinohe"}}
 {"k": "club|35001", "v": {"country": 77, "main": "35001", "name": "Yonago Kita High School"}}
 {"k": "club|35050", "v": {"country": 87, "main": "35050", "name": "Haksung High School"}}
 {"k": "club|3508", "v": {"country": 19, "main": "3508", "name": "Zulte Waregem"}}
@@ -1567,12 +1793,15 @@
 {"k": "club|3709", "v": {"country": 157, "main": "3709", "name": "Getafe CF"}}
 {"k": "club|371", "v": {"country": 190, "main": "371", "name": "Celtic FC"}}
 {"k": "club|37176", "v": {"country": 107, "main": "37176", "name": "Renaissance de Berkane"}}
+{"k": "club|3734", "v": {"country": 77, "main": "3734", "name": "Tokyo Verdy"}}
 {"k": "club|37485", "v": {"country": 107, "main": "6603", "name": "Wydad Athletic Club Casablanca Reserve"}}
 {"k": "club|37546", "v": {"country": 107, "main": "37546", "name": "Mohammed VI Football Academy"}}
+{"k": "club|37689", "v": {"country": 77, "main": "37689", "name": "FC Imabari"}}
 {"k": "club|37693", "v": {"country": 77, "main": "37693", "name": "Kumamoto Ozu High School"}}
 {"k": "club|377", "v": {"country": 172, "main": "377", "name": "FC Banik Ostrava"}}
 {"k": "club|37894", "v": {"country": 50, "main": "667", "name": "Racing Strasbourg Youth"}}
 {"k": "club|379", "v": {"country": 189, "main": "379", "name": "West Ham United"}}
+{"k": "club|37951", "v": {"country": 174, "main": "37951", "name": "Corum FK"}}
 {"k": "club|38", "v": {"country": 40, "main": "38", "name": "Fortuna Düsseldorf"}}
 {"k": "club|38138", "v": {"country": 107, "main": "2068", "name": "Raja Club Athletic Reserves"}}
 {"k": "club|3828", "v": {"country": 77, "main": "3828", "name": "Yokohama F. Marinos"}}
@@ -1581,6 +1810,7 @@
 {"k": "club|38628", "v": {"country": 83, "main": "38628", "name": "Llaneros FC"}}
 {"k": "club|38668", "v": {"country": 107, "main": "38668", "name": "Racing Casablanca"}}
 {"k": "club|38759", "v": {"country": 40, "main": "298", "name": "Altona 93 Youth"}}
+{"k": "club|3876", "v": {"country": 26, "main": "3876", "name": "Mirassol Futebol Clube (SP)"}}
 {"k": "club|38777", "v": {"country": 147, "main": "17930", "name": "Kristianstad FC U19"}}
 {"k": "club|3892", "v": {"country": 122, "main": "3892", "name": "FC Eindhoven"}}
 {"k": "club|39", "v": {"country": 40, "main": "39", "name": "1.FSV Mainz 05"}}
@@ -1592,7 +1822,9 @@
 {"k": "club|3938", "v": {"country": 9, "main": "3938", "name": "CA Talleres"}}
 {"k": "club|39452", "v": {"country": 157, "main": "16795", "name": "Granada CF U19"}}
 {"k": "club|3948", "v": {"country": 19, "main": "3948", "name": "Union Saint-Gilloise"}}
+{"k": "club|3958", "v": {"country": 77, "main": "3958", "name": "Vissel Kobe"}}
 {"k": "club|39646", "v": {"country": 40, "main": "6309", "name": "FC Bad Krozingen Youth"}}
+{"k": "club|39722", "v": {"country": 174, "main": "39722", "name": "Erzurumspor FK"}}
 {"k": "club|398", "v": {"country": 75, "main": "398", "name": "SS Lazio"}}
 {"k": "club|39813", "v": {"country": 157, "main": "131", "name": "FC Barcelona U18"}}
 {"k": "club|39822", "v": {"country": 157, "main": "418", "name": "Real Madrid U18"}}
@@ -1733,6 +1965,7 @@
 {"k": "club|506", "v": {"country": 75, "main": "506", "name": "Juventus FC"}}
 {"k": "club|50659", "v": {"country": 167, "main": "50659", "name": "PT Prachuap FC"}}
 {"k": "club|50672", "v": {"country": 189, "main": "985", "name": "Manchester United Youth"}}
+{"k": "club|50673", "v": {"country": 77, "main": "50673", "name": "Tegevajaro Miyazaki"}}
 {"k": "club|50677", "v": {"country": 189, "main": "631", "name": "Chelsea FC Youth"}}
 {"k": "club|50678", "v": {"country": 189, "main": "281", "name": "Manchester City Youth"}}
 {"k": "club|50683", "v": {"country": 189, "main": "11", "name": "Arsenal FC Youth"}}
@@ -1769,6 +2002,7 @@
 {"k": "club|53397", "v": {"country": 157, "main": "2502", "name": "CD Castellón U19"}}
 {"k": "club|53494", "v": {"country": 77, "main": "53494", "name": "Kokugakuin Kugayama HS"}}
 {"k": "club|53604", "v": {"country": 40, "main": "4922", "name": "Polizei-Sportverein Mannheim Youth"}}
+{"k": "club|53668", "v": {"country": 77, "main": "53668", "name": "Iwaki FC"}}
 {"k": "club|537", "v": {"country": 26, "main": "537", "name": "Botafogo de Futebol e Regatas"}}
 {"k": "club|5370", "v": {"country": 40, "main": "48", "name": "Karlsruher SC U19"}}
 {"k": "club|5380", "v": {"country": 75, "main": "46", "name": "Inter Milan Primavera"}}
@@ -1809,6 +2043,7 @@
 {"k": "club|58235", "v": {"country": 189, "main": "289", "name": "AFC Sunderland Youth"}}
 {"k": "club|583", "v": {"country": 50, "main": "583", "name": "Paris Saint-Germain"}}
 {"k": "club|585", "v": {"country": 26, "main": "585", "name": "São Paulo Futebol Clube"}}
+{"k": "club|593", "v": {"country": 77, "main": "593", "name": "Kyoto Sanga"}}
 {"k": "club|59386", "v": {"country": 182, "main": "26468", "name": "Deportivo La Guaira U20"}}
 {"k": "club|59552", "v": {"country": 148, "main": "504", "name": "Grasshopper Club Zürich Youth"}}
 {"k": "club|596", "v": {"country": 77, "main": "596", "name": "Gamba Osaka"}}
@@ -1854,6 +2089,7 @@
 {"k": "club|6344", "v": {"country": 19, "main": "6344", "name": "Bocholt VV"}}
 {"k": "club|63583", "v": {"country": 40, "main": "305", "name": "1.SC Feucht Youth"}}
 {"k": "club|6371", "v": {"country": 107, "main": "6371", "name": "FUS Rabat"}}
+{"k": "club|6395", "v": {"country": 77, "main": "6395", "name": "Vegalta Sendai"}}
 {"k": "club|63954", "v": {"country": 157, "main": "131", "name": "FC Barcelona C (- 2007)"}}
 {"k": "club|63969", "v": {"country": 157, "main": "27448", "name": "CD Roda Youth"}}
 {"k": "club|64", "v": {"country": 40, "main": "64", "name": "SV 07 Elversberg"}}
@@ -1868,6 +2104,7 @@
 {"k": "club|656", "v": {"country": 137, "main": "656", "name": "Al-Sadd SC"}}
 {"k": "club|657", "v": {"country": 40, "main": "657", "name": "SV Linx"}}
 {"k": "club|6574", "v": {"country": 75, "main": "6574", "name": "US Sassuolo"}}
+{"k": "club|6600", "v": {"country": 26, "main": "6600", "name": "Sport Club Internacional"}}
 {"k": "club|6603", "v": {"country": 107, "main": "6603", "name": "Wydad Casablanca"}}
 {"k": "club|6611", "v": {"country": 127, "main": "14", "name": "AKA Austria Wien U18"}}
 {"k": "club|6628", "v": {"country": 135, "main": "255", "name": "Legia Warsaw II"}}
@@ -1883,6 +2120,7 @@
 {"k": "club|667", "v": {"country": 50, "main": "667", "name": "RC Strasbourg Alsace"}}
 {"k": "club|66845", "v": {"country": 172, "main": "66845", "name": "SK Touzim"}}
 {"k": "club|6688", "v": {"country": 157, "main": "621", "name": "Bilbao Athletic"}}
+{"k": "club|672", "v": {"country": 77, "main": "672", "name": "JEF United Chiba"}}
 {"k": "club|67605", "v": {"country": 50, "main": "738", "name": "AC Le Havre U17"}}
 {"k": "club|67607", "v": {"country": 50, "main": "67607", "name": "Le Havre Caucriauville"}}
 {"k": "club|6767", "v": {"country": 157, "main": "418", "name": "Real Madrid Castilla"}}
@@ -1945,6 +2183,7 @@
 {"k": "club|73759", "v": {"country": 184, "main": "73759", "name": "Black Rock FC"}}
 {"k": "club|738", "v": {"country": 50, "main": "738", "name": "Le Havre AC"}}
 {"k": "club|74468", "v": {"country": 178, "main": "74468", "name": "Főnix FC"}}
+{"k": "club|7452", "v": {"country": 77, "main": "7452", "name": "RB Omiya Ardija"}}
 {"k": "club|7460", "v": {"country": 122, "main": "1090", "name": "AZ Alkmaar U19"}}
 {"k": "club|7465", "v": {"country": 122, "main": "499", "name": "Vitesse Arnhem U19"}}
 {"k": "club|749", "v": {"country": 75, "main": "749", "name": "FC Empoli"}}
@@ -1976,6 +2215,7 @@
 {"k": "club|8", "v": {"country": 40, "main": "8", "name": "Alemannia Aachen"}}
 {"k": "club|800", "v": {"country": 75, "main": "800", "name": "Atalanta BC"}}
 {"k": "club|8023", "v": {"country": 146, "main": "8023", "name": "Al-Ittihad Club"}}
+{"k": "club|8024", "v": {"country": 136, "main": "8024", "name": "FC Arouca"}}
 {"k": "club|80768", "v": {"country": 122, "main": "3892", "name": "FC Eindhoven U17"}}
 {"k": "club|8152", "v": {"country": 50, "main": "826", "name": "RC Lens B"}}
 {"k": "club|8154", "v": {"country": 50, "main": "273", "name": "Stade Rennais FC B"}}
@@ -1994,6 +2234,7 @@
 {"k": "club|83013", "v": {"country": 50, "main": "7878", "name": "Évreux Football Club 27 Youth"}}
 {"k": "club|83018", "v": {"country": 50, "main": "10004", "name": "Paris FC Youth"}}
 {"k": "club|83019", "v": {"country": 50, "main": "2067", "name": "US Créteil-Lusitanos Youth"}}
+{"k": "club|8344", "v": {"country": 77, "main": "8344", "name": "Albirex Niigata"}}
 {"k": "club|83461", "v": {"country": 178, "main": "30022", "name": "Hódmezövásárhely FC Youth"}}
 {"k": "club|83743", "v": {"country": 184, "main": "73759", "name": "Black Rock FC Academy"}}
 {"k": "club|839", "v": {"country": 75, "main": "839", "name": "AC Perugia Calcio"}}
@@ -2024,6 +2265,8 @@
 {"k": "club|8751", "v": {"country": 172, "main": "941", "name": "FC Viktoria Plzen B"}}
 {"k": "club|87553", "v": {"country": 190, "main": "371", "name": "Celtic FC Youth"}}
 {"k": "club|87911", "v": {"country": 83, "main": "18127", "name": "Barranquilla FC U20"}}
+{"k": "club|8793", "v": {"country": 26, "main": "8793", "name": "Red Bull Bragantino"}}
+{"k": "club|8794", "v": {"country": 26, "main": "8794", "name": "EC Novo Hamburgo"}}
 {"k": "club|88140", "v": {"country": 26, "main": "88140", "name": "Pituaçu Futebol Clube Cajazeiras (BA) (-2021)"}}
 {"k": "club|8817", "v": {"country": 122, "main": "610", "name": "Ajax Amsterdam U21"}}
 {"k": "club|88173", "v": {"country": 87, "main": "88173", "name": "Haksung Middle School U15"}}
@@ -2064,6 +2307,7 @@
 {"k": "club|92856", "v": {"country": 136, "main": "2431", "name": "CF Estrela Amadora Youth"}}
 {"k": "club|931", "v": {"country": 189, "main": "931", "name": "Fulham FC"}}
 {"k": "club|935", "v": {"country": 127, "main": "413", "name": "LASK Amateure OÖ"}}
+{"k": "club|93588", "v": {"country": 26, "main": "93588", "name": "Barcelona FC (BA)"}}
 {"k": "club|937", "v": {"country": 77, "main": "937", "name": "Júbilo Iwata"}}
 {"k": "club|9371", "v": {"country": 50, "main": "415", "name": "Toulouse FC B"}}
 {"k": "club|9372", "v": {"country": 50, "main": "415", "name": "Toulouse FC U19"}}
@@ -2075,6 +2319,7 @@
 {"k": "club|95360", "v": {"country": 167, "main": "95360", "name": "Debsirin School"}}
 {"k": "club|9540", "v": {"country": 26, "main": "221", "name": "Santos FC U20"}}
 {"k": "club|9583", "v": {"country": 24, "main": "9583", "name": "NK Iskra Bugojno"}}
+{"k": "club|9597", "v": {"country": 77, "main": "9597", "name": "Avispa Fukuoka"}}
 {"k": "club|9598", "v": {"country": 77, "main": "9598", "name": "Kawasaki Frontale"}}
 {"k": "club|96131", "v": {"country": 136, "main": "47794", "name": "FC Maia Lidador U19"}}
 {"k": "club|96299", "v": {"country": 136, "main": "47794", "name": "FC Maia Lidador U17"}}

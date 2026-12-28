@@ -1453,10 +1453,10 @@ def _fresh_days(day, ttl):
     return age is not None and age < ttl
 
 
-def national_career(pid):
+def national_career(pid, max_age=CLUB_TTL_DAYS):
     pid = str(pid)
     hit = cachedb.get("tm_career", pid)
-    if hit and _fresh_days(hit.get("t"), CLUB_TTL_DAYS):
+    if hit and _fresh_days(hit.get("t"), max_age):
         return hit["clubs"]
     wait = _TMAPI_LAST[0] + TMAPI_MIN_INTERVAL - time.time()
     if wait > 0:
@@ -1468,8 +1468,9 @@ def national_career(pid):
     if data is None:
         return None
     rows = [{"club_id": str(h.get("clubId")), "games": h.get("gamesPlayed"), "number": h.get("shirtNumber"),
-             "state": h.get("careerState")} for h in data.get("history") or [] if h.get("clubId")]
-    cachedb.put("tm_career", pid, {"clubs": rows, "t": date.today().isoformat()})
+             "state": h.get("careerState"), "captain": bool(h.get("isCaptain"))} for h in data.get("history") or [] if h.get("clubId")]
+    born = {"born": hit["born"]} if hit and hit.get("born") else {}
+    cachedb.put("tm_career", pid, {"clubs": rows, **born, "t": date.today().isoformat()})
     return rows
 
 

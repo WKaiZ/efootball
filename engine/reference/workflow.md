@@ -12,7 +12,7 @@ players/_reserve.csv         cards of players no nation has called up yet (by ha
 squads/<country>.txt         a nation's drafted squads (generated)
 docs/                        static site: index.html, squads.json, players.json, history.json, cards.json (card details), icons/ (efHUB and Transfermarkt logos for the player page links)
 .github/README.md            the README GitHub shows on the repo page
-.github/workflows/           site.yml (build and manager refresh on push to main), matchday.yml (hourly: ESPN schedule, refetch nations whose match ended or group changed), ranking.yml (daily: FIFA ranking), national-caps.yml (after international windows: senior caps), tm-probe.yml (diagnostic)
+.github/workflows/           site.yml (build and manager refresh on push to main), matchday.yml (hourly: ESPN schedule, refetch nations whose match ended or group changed), ranking.yml (on FIFA's release dates: FIFA ranking), national-caps.yml (monthly: captains and senior caps), retired-cards.yml (monthly: special cards of retired players), transfer-window.yml (daily in transfer windows: moved Highlight cards), tm-probe.yml (diagnostic)
 run_workflow.sh              local workflow wrapper
 engine/                      everything below:
   scripts/                     command-line entry points and site build
@@ -29,6 +29,7 @@ engine/                      everything below:
     tm_img_cache.json          Transfermarkt photo URLs (written by CI)
     site_clubs.json            club on each special card and current club of each player, for the site's Players page (written by CI)
     card_details.json          stats, skills, boosters and body of each card read so far, from efHUB (also written by CI)
+    transfer_windows.json      transfer windows of the top five leagues (written by transfer-window.yml)
     builds.csv                 builds of the special cards in the players files, one row per time vearwu shows one; rows without a video were added by hand
     overrides.json             hand-edited Transfermarkt id overrides for the site build, and for reserve-list cards (_reserve)
     card_names.json            hand-edited players-file name -> pesdb name
@@ -37,7 +38,6 @@ engine/                      everything below:
     defensive_presets.json     slots and pitch coordinates of the 15 default formations, for the defensive formations
     manager_cards.json         manager cards read from efHUB, null for an id already checked that is not used (also written by CI)
     manager_cards_refresh.json week of the last check for new manager cards (also written by CI)
-    national_caps.json         senior caps by nation and Transfermarkt player id (written by national-caps.yml)
     squad_history_baseline.json.gz   dated squad and players-file versions from before the history reset
   pes.db                       SQLite with the drafting data only: players, jersey history, game_data
   cache/                       scraper caches (scripts/cachedb.py), one JSON-lines file per kind, sorted by key
@@ -105,6 +105,11 @@ Drafted by `scripts/draft_gameplan.py`; do not edit it by hand. Contender nation
 ```
 FIRST SQUAD ═══════════════════════════════════════════════════════════════════════════
 
+  MANAGER    Mikel Arteta
+  PLAYSTYLE  Overload 90
+  CAPTAIN    Ronaldinho
+  LINK-UP    Breakthrough Pass C: Ronaldinho → Adriano
+
   STARTERS                                  │  SUBSTITUTES
   SLOT  PLAYER            POS  RATING  NO.  │  SLOT  PLAYER            POS  RATING  NO.
   CF    Adriano           CF    98.68  #9   │  CF    Romário           CF    98.28  #19
@@ -114,7 +119,9 @@ FIRST SQUAD ══════════════════════�
   WILD  Bebeto            CF    97.56  #16
 ```
 
-`common/squadfile.py` is the only writer and reader. The formation, selection and numbering rules are in [draft_gameplan_rules.txt](draft_gameplan_rules.txt).
+The lines above the starters are the squad's [manager](#squad-managers), the manager's best playstyle with its proficiency, the captain, and one line per Link-Up Play of the manager (center piece → key man). An end that no starter fills says `none`, so a Link-Up Play is active only when both ends name a player. `scripts/squad_managers.py` writes them, only for squads whose starters are the published ones; a redraft keeps the old lines until then.
+
+`common/squadfile.py` formats and parses the file. The formation, selection and numbering rules are in [draft_gameplan_rules.txt](draft_gameplan_rules.txt).
 
 ## Site pipeline
 
@@ -136,11 +143,11 @@ The site build checks 15 [default formation layouts](https://thewinningxi.com/en
 
 ### Squad managers
 
-Each squad page shows a manager recommendation based on the published starters and their assigned slots. The selector ranks manager cards by compatible Link-Up Plays, then by their highest proficiency among the preferred team playstyles. Equal proficiencies favor Quick Counter, Overload, Possession Game, Long Ball Counter, Long Ball, then Out Wide. Both roles of a Link-Up need different starters with the required card playstyle and slot. The page reports starter playstyles still pending, so recommendations can improve as more card data comes in.
+Each squad page shows a manager recommendation based on the published starters and their assigned slots. The selector ranks manager cards by their Link-Up Plays: 1 when starters fill both ends, 0.5 when they fill one, so 1.5 beats 1. On equal totals, more complete Link-Up Plays win, then the highest proficiency among the preferred team playstyles. Equal proficiencies favor Quick Counter, Overload, Possession Game, Long Ball Counter, Long Ball, then Out Wide. Both roles of a Link-Up need different starters with the required card playstyle and slot. The page reports starter playstyles still pending, so recommendations can improve as more card data comes in.
 
 When the recommendations are refreshed:
 
-- **Locally.** After drafting, `./run_workflow.sh` refreshes managers, starter card details and formations for the nations it ran, and nothing else. The recommendation is based on the squad in `docs/squads.json`, so `efootball_build.py --nations <nation> ...` first puts the new squads of those nations there. `players.json` and `history.json` are left for the site workflow on GitHub. `--lineup-only` skips this. To refresh by hand, run `python engine/scripts/squad_managers.py --refresh 85 --starter-details 85 [<nation> ...]`; without a nation it covers all of them.
+- **Locally.** After drafting, `./run_workflow.sh` refreshes managers, starter card details and formations for the nations it ran, and nothing else. The recommendation is based on the squad in `docs/squads.json`, so after each draft `efootball_build.py --nations <nation>` first puts the new squads of that nation there. The terminal then lists the squad changes, followed by changes of manager, playstyle, captain or Link-Up Plays. The manager catalog is checked once, before the first nation. `players.json` and `history.json` are left for the site workflow on GitHub. `--lineup-only` skips this. To refresh by hand, run `python engine/scripts/squad_managers.py --refresh 85 --starter-details 85 [<nation> ...]`; without a nation it covers all of them.
 - **On GitHub.** After a push to `main` or a manual run, the site workflow reads missing starter card details and updates the recommendations. Matchday jobs start the site workflow after processing all due nations.
 
 Where the data comes from:
@@ -153,9 +160,9 @@ Where the data comes from:
 
 The manager refresh publishes the caps-based captain and left/right placement for the attacking formation. Player details opened from a squad apply the selected Team Playstyle proficiency before named manager and unconditional player boosters. [Manager stat mechanics](https://efootballexplained.com/playing-styles/manager-team-playstyle-proficiency/)
 
-`data/national_caps.json` stores senior international appearances by nation and Transfermarkt player ID. The captain is the starter with the most known caps. A squad rating breaks a caps tie. A squad with no verified positive caps leaves the role unassigned. The [caps snapshot](https://github.com/salimt/football-datasets) and the locally cached Transfermarkt careers provide initial coverage.
+The captain is the starter Transfermarkt marks as the captain of the national team (the red C next to the nation in the "National team career" table of the player's profile). The data also keeps the marker of some former captains; the website does not show it, and it does not count. In a squad without that player, it is the starter with the most senior caps for the nation; the older player wins a tie, and a squad without a capped starter has no captain. Transfermarkt's record of the player (`cache/tm_career.jsonl`) is the only source. Youth and Olympic teams do not count. A starter whose record has not been read yet is left out.
 
-The senior caps workflow runs after the men's international windows in April, July, October, and November, with manual dispatch for tournaments outside those dates. It checks up to 650 due starters, prioritizing players in the latest senior squad and those missing caps, then publishes only cap totals and captain choices. The manager and site refresh still runs on push or manual dispatch.
+`national-caps.yml` runs `scripts/refresh_national_caps.py` on the 20th of each month at 18:50 UTC. It reads the record of every starter again, about 1.4 seconds each, and then starts `site.yml`, which picks the captains and writes them to the site and the squad files. `run_workflow.sh` reads only the missing records of each nation after its draft.
 
 ### Player search
 
@@ -218,6 +225,20 @@ Builds are added to `data/builds.csv` by hand, under the card's number: the leve
 
 Every drop-out in `docs/squads.json` keeps the type (`card_type`), positions (`prof`, `semi`) and art (`card`) of the card the player left the squad with, also after the row leaves the players file. The type and positions come from the file's history, the art from `card_cache.json` or else the previously published `squads.json`. A current pool card of the same position replaces the historical card on the player page, whatever its type, using the current rating and art when available. A card of the same type is preferred. The historical card is shown only when the pool has no card at that position. The feed links to the drop-out view (`#/player/<nation>/<player>/<POS>/dropped`). Without saved art the page shows the player's photo.
 
+## GitHub schedule
+
+All times are UTC. The jobs start at different times so that they do not compete for Transfermarkt or for pushes to `main`:
+
+| Job | When |
+|---|---|
+| `matchday.yml` | every hour at :20 |
+| `transfer-window.yml` | daily at 07:50; does nothing outside a transfer window |
+| `ranking.yml` | when FIFA releases a ranking, and the 10th of the month at 18:50 |
+| `retired-cards.yml` | the 1st of the month at 18:50 |
+| `national-caps.yml` | the 20th of the month at 18:50, after the usual international breaks |
+
+`site.yml` has no fixed time. It runs after a push to `main` and when another job starts it. Each run of a job makes at most one commit and one push.
+
 ## Match schedule
 
 `.github/workflows/matchday.yml` keeps `cache/espn_schedule.jsonl` current and refetches squads after matches. It runs every hour at :20 and on manual dispatch, which takes an optional list of nation slugs to refetch now. Schedule and refetches share one workflow because both write the schedule file, and GitHub could drop one of two workflows in a shared concurrency group.
@@ -234,7 +255,7 @@ The job commits `pes.db`, which git cannot merge, so pull before running `run_wo
 
 ### Group changes
 
-`.github/workflows/ranking.yml` runs `scripts/update_ranking.py` once a day. When FIFA has published a new ranking, it commits `data/ranking.json`, rebuilds the site and starts `matchday.yml`. It does not draft squads itself, so only one workflow on GitHub refetches nations and writes `pes.db`.
+`.github/workflows/ranking.yml` runs `scripts/update_ranking.py`. FIFA's page names the next release, which is kept in `data/ranking.json` (`next_update`). Once that time has passed, the hourly `matchday.yml` starts `ranking.yml`, every hour until the new ranking is out. A run on the 10th of each month catches a release date FIFA has moved. When FIFA has published a new ranking, it commits `data/ranking.json`, rebuilds the site and starts `matchday.yml`. It does not draft squads itself, so only one workflow on GitHub refetches nations and writes `pes.db`.
 
 `fetch_next_matches.py --due` finds the nations to redraft by comparing the number of squads in `squads/<country>.txt` with the number the nation's group gets. A nation therefore stays due until its redraft is committed, also when a run fails or is dropped. Nations without cards are included.
 
@@ -256,9 +277,18 @@ A row stays, listed as not decided, when:
 
 Review auto-learned club aliases in `data/club_aliases.json` and correct any wrong mappings there.
 
+### Daily check in transfer windows
+
+`.github/workflows/transfer-window.yml` runs `scripts/transfer_window.py` every day at 07:50 UTC. While a transfer window is open in the Premier League, LaLiga, the Bundesliga, Serie A or Ligue 1, it applies the rules above to every nation's Highlight cards. For the nations it only lists the cards to remove; the job then starts `matchday.yml` for the affected nations, which removes the cards, looks for replacements, redrafts the squads and rebuilds the site.
+
+- **Window.** From the first of the five leagues to open until the day after the last one closes, because deadline-day transfers appear late and cards of players back from a loan are removed only once the window has closed. Outside it the job does nothing.
+- **Dates.** They come from FIFA's calendar on inside.fifa.com and are kept in `data/transfer_windows.json`. On a league's last day the job reads its next window. FIFA often publishes a new season's dates later, so it asks again every day until they are there.
+- **No answer.** When a site does not answer for three nations in a row, the check stops, the cards found so far are still handed over, and the run is marked as failed. The next day checks everything again.
+- **Reserve list.** Its Highlight cards follow the same rules, and the job removes them from `players/_reserve.csv` itself. A card not yet matched to a Transfermarkt player is listed as not checked; `scripts/reserve.py` matches it.
+
 ## Special cards of retired players
 
-`.github/workflows/retired-cards.yml` runs `scripts/update_retired_cards.py` on the 1st of each month at 14:17 UTC, and on manual dispatch. It asks Transfermarkt's JSON API for the current status of every player with a Showtime, BigTime or Epic card, in the nations and on the reserve list:
+`.github/workflows/retired-cards.yml` runs `scripts/update_retired_cards.py` on the 1st of each month at 18:50 UTC, and on manual dispatch. It asks Transfermarkt's JSON API for the current status of every player with a Showtime, BigTime or Epic card, in the nations and on the reserve list:
 
 - **Showtime**, player retired: the row is removed.
 - **BigTime**, player retired: the row becomes Epic.
@@ -412,7 +442,7 @@ To preview the site, run `python3 -m http.server -d docs 8000` and open http://l
 
 - `scripts/efootball_build.py`: builds the site JSON, photos, card images, and squad history. `--nations <nation> ...` updates only those nations in `docs/squads.json`. `--history-only` recalculates the dates and drop-outs in `docs/squads.json` and `docs/history.json` from git, offline; it stops if the squad files differ from the published ones.
 - `scripts/card_server.py`: a local page at http://localhost:8000 (`--port`) for confirming or replacing card images (`card_review.html`); the site itself is at `/index.html`.
-- `scripts/print_squad_changes.py`: the squad changes `run_workflow.sh` shows in the terminal.
+- `scripts/print_squad_changes.py`: the squad, manager, captain and Link-Up changes `run_workflow.sh` shows in the terminal (`--squads-only` leaves out all but the squad).
 - `scripts/draft_gameplan.py`: drafts a nation's squad(s) into `squads/<country>.txt`.
 - `scripts/fetch_number.py`: refreshes the `recent` column from the latest ESPN squad and loads Transfermarkt jersey history into `pes.db`.
 - `scripts/fetch_next_matches.py`: records each nation's latest played and scheduled ESPN matches for every nation or the given slugs; `--due`, `--next-due`, `--complete` and `--retry` are for `matchday.yml` (see [Match schedule](#match-schedule)).
@@ -420,7 +450,9 @@ To preview the site, run `python3 -m http.server -d docs 8000` and open http://l
 - `scripts/reserve.py`: the [reserve list](#reserve-list); called by `fetch_number.py`.
 - `scripts/reserve_store.py`: the card and player saved for each reserve card, shared by `reserve.py`, the site build and `card_server.py`.
 - `scripts/history_files.py`: reads players and squad files of any age, old text formats included, for the site build.
-- `scripts/update_ranking.py`: updates `data/ranking.json` from FIFA and prints the nations whose group changed (run daily by `ranking.yml`).
+- `scripts/update_ranking.py`: updates `data/ranking.json` from FIFA and prints the nations whose group changed (run by `ranking.yml`; `--due` tells whether the next release date has come).
+- `scripts/transfer_window.py`: the [daily Highlight check](#daily-check-in-transfer-windows) and the transfer window dates (`--dry-run`, `--windows-only`).
+- `scripts/update_retired_cards.py`: the monthly [retirement check](#special-cards-of-retired-players) (`--dry-run`).
 - `scripts/prune_moved_highlights.py`: removes Highlight rows of players who left the club on the card (`--dry-run` only lists them).
 - `scripts/prune_unconsidered_standard.py`: removes Standard rows that can never be selected.
 - `scripts/fill_standard.py`: the [Standard auto-fill](standard_autofill.md).
@@ -440,7 +472,7 @@ To preview the site, run `python3 -m http.server -d docs 8000` and open http://l
 - `scripts/squad_managers.py`: reads manager cards and starter card details from efHUB and publishes the [manager](#squad-managers), formation and captain of each squad (`--refresh <limit>`, `--starter-details <limit>`, `--catalog-only`).
 - `scripts/defensive_formation.py`: picks the [defensive formation](#defensive-formations); used by `squad_managers.py`.
 - `scripts/squad_tactics.py`: the captain and the left/right placement of paired starters; used by `squad_managers.py` and `refresh_national_caps.py`.
-- `scripts/refresh_national_caps.py`: updates `data/national_caps.json` and the captains from Transfermarkt (`--limit`, 650 starters by default); run by `national-caps.yml`.
+- `scripts/refresh_national_caps.py`: reads starters' senior caps and captain markers from Transfermarkt (`--limit`; with nations it only reads their missing starters); run by `national-caps.yml` and `run_workflow.sh`.
 - `scripts/import_starter_details.py <bundle>`: imports starter card details from a downloaded card bundle.
 - `scripts/sort_players.py`, `scripts/prune_db.py`, `scripts/merge_json_conflict.py`: maintenance (sort player files, drop orphaned DB rows, merge JSON conflicts).
 
@@ -516,6 +548,9 @@ Two workflow runs (for example `backup` and `contender` in two terminals) run at
 | `test_espn_card_alias.py` | `PLAYER_NAME_ALIASES` when looking up the card of a player without a row |
 | `test_reserve.py` | who is called up from the reserve list, and which cards are kept |
 | `test_reserve_cards.py` | reserve cards on the site: images start as likely, and confirming or replacing one |
+| `test_update_ranking.py` | when a ranking is due, and saving a release date FIFA has moved |
+| `test_transfer_window.py` | the combined window, reading the next one on the last day, and which nations and reserve cards are affected |
+| `test_retired_cards.py` | which special cards are removed or change type, and nations left unchanged on failure |
 | `test_moved_highlights.py` | which Highlight rows go: transfers, loans, the window deadline, national-team cards, missing answers |
 | `test_standard_search.py` | the Standard search with faked sites: knock-ons, rounds, pending targets, GK tiers |
 | `test_other_nationality.py` | cards of squad players listed under another nationality |
@@ -533,4 +568,4 @@ Two workflow runs (for example `backup` and `contender` in two terminals) run at
 | `test_nation_build.py` | a build of single nations keeps every other saved card and looks up no confirmed one |
 | `test_shared_names.py` | no two pinned players of a nation share a name, and squad history follows a renamed one |
 | `test_squad_tactics.py` | captains, left/right placement and defensive formation mappings |
-| `test_refresh_national_caps.py` | which careers are read for senior caps, and known caps kept when a career is unavailable |
+| `test_refresh_national_caps.py` | which appearances count as senior caps, and which careers are read first |
