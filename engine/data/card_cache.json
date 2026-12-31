@@ -3271,7 +3271,7 @@
    "type": "Highlight",
    "ovr": 81,
    "max": 94,
-   "rating": "94.08",
+   "rating": "94.29",
    "status": "likely",
    "t": "2026-12-31",
    "asof": "2026-12-31"
@@ -5428,7 +5428,7 @@
    "type": "Highlight",
    "ovr": 82,
    "max": 95,
-   "rating": "95.07",
+   "rating": "95.17",
    "status": "confirmed",
    "t": "2026-12-31",
    "asof": "2026-12-31"
@@ -12607,7 +12607,7 @@
    "type": "Highlight",
    "ovr": 80,
    "max": 93,
-   "rating": "93.04",
+   "rating": "93.18",
    "status": "likely",
    "t": "2026-12-31",
    "asof": "2026-12-31",
@@ -15768,7 +15768,7 @@
    "type": "Highlight",
    "ovr": 81,
    "max": 94,
-   "rating": "94.26",
+   "rating": "94.37",
    "status": "likely",
    "t": "2026-12-31",
    "asof": "2026-12-31"
@@ -26613,7 +26613,7 @@
    "type": "Highlight",
    "ovr": 79,
    "max": 92,
-   "rating": "92.06",
+   "rating": "92.25",
    "status": "likely",
    "t": "2026-12-31",
    "asof": "2026-12-31"
@@ -34837,14 +34837,14 @@
    "rating": "93.99"
   },
   "netherlands|teun koopmeiners|DMF|Highlight|94": {
-   "asof": "2026-06-11",
    "id": "105850005999148",
-   "max": 94,
-   "ovr": 82,
-   "status": "confirmed",
-   "t": "2026-11-23",
    "type": "Highlight",
-   "rating": "94.18"
+   "ovr": 82,
+   "max": 94,
+   "rating": "94.18",
+   "status": "confirmed",
+   "t": "2026-12-31",
+   "asof": "2026-12-31"
   },
   "netherlands|tijjani reijnders|CMF|Standard|78": {
    "id": "16895490",
@@ -36637,12 +36637,12 @@
    "status": "confirmed",
    "t": "2026-12-02"
   },
-  "norway|leo østigard|CB|Highlight|93": {
+  "norway|leo østigard|CB|Highlight|92": {
    "id": "105752563939044",
    "type": "Highlight",
    "ovr": 79,
    "max": 92,
-   "rating": "93.09",
+   "rating": "92.54",
    "status": "likely",
    "t": "2026-12-31",
    "asof": "2026-12-31"
@@ -39194,7 +39194,7 @@
    "type": "Trending",
    "ovr": 94,
    "max": 96,
-   "rating": "94.10",
+   "rating": "94.81",
    "status": "likely",
    "t": "2026-12-31",
    "asof": "2026-12-31"
@@ -41699,7 +41699,7 @@
    "type": "Highlight",
    "ovr": 80,
    "max": 94,
-   "rating": "94.20",
+   "rating": "94.37",
    "status": "confirmed",
    "t": "2026-12-31",
    "asof": "2026-12-31"
@@ -45560,7 +45560,7 @@
    "type": "Highlight",
    "ovr": 83,
    "max": 95,
-   "rating": "95.18",
+   "rating": "95.33",
    "status": "confirmed",
    "t": "2026-12-31",
    "asof": "2026-12-31"
@@ -51287,12 +51287,12 @@
    "status": "confirmed",
    "t": "2026-12-13"
   },
-  "usa|antonee robinson|LB|Highlight|94": {
+  "usa|antonee robinson|LB|Highlight|95": {
    "id": "105826652105091",
    "type": "Highlight",
    "ovr": 82,
    "max": 95,
-   "rating": "94.18",
+   "rating": "95.01",
    "status": "likely",
    "t": "2026-12-31",
    "asof": "2026-12-31"
