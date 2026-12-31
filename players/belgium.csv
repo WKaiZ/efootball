@@ -23,6 +23,7 @@ Brandon Mechele, CB, 94.19, true, Highlight, CB,
 Zeno Debast, CB, 93.95, false, Highlight, CB, DMF
 Joaquin Seys, LB, 94.43, true, Highlight, LB RB, LMF
 Timothy Castagne, RB, 94.09, true, Highlight, RB RMF, LMF LB
+Thomas Meunier, RB, 93.42, false, Highlight, RB RMF, CB RWF
 Thibaut Courtois, GK, 98.91, false, Showtime, GK,
 Matz Sels, GK, 95.14, false, Highlight, GK,
 Senne Lammens, GK, 93.92, true, Highlight, GK,
@@ -62,7 +63,6 @@ Matte Smets, CB, 73.53, false, Standard, CB, CMF DMF
 Siebe Van der Heyden, CB, 72.53, false, Standard, LB CB, DMF
 Jorne Spileers, CB, 71.30, false, Standard, CB, RB
 Josué Kongolo, CB, 70.42, false, Standard, CB, RB
-Thomas Meunier, RB, 74.37, false, Standard, RB RMF, CB RWF
 Killian Sardella, RB, 72.57, false, Standard, LB CB RB, LMF RMF
 Kyriani Sabbe, RB, 72.40, true, Standard, RB, LB RMF
 Hugo Siquet, RB, 71.92, false, Standard, RB RMF,

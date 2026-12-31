@@ -423,7 +423,7 @@
 {"k": "card|105874433622582", "v": {"team": "Piemonte BN"}}
 {"k": "card|105874433631452", "v": {"team": "Cagliari RB"}}
 {"k": "card|105874433645929", "v": {"team": "Bologna RB"}}
-{"k": "card|105874433654900", "v": {"team": "Napoli A"}}
+{"k": "card|105874433654900", "v": {"released": "6195", "team": "Napoli A"}}
 {"k": "card|105874433675325", "v": {"team": "ACF Fiorentina"}}
 {"k": "card|105874702045074", "v": {"team": "Bilbao BR"}}
 {"k": "card|105874702069504", "v": {"team": "Sevilla Nervion BR"}}
@@ -1276,6 +1276,7 @@
 {"k": "club|121", "v": {"country": 141, "main": "121", "name": "Dynamo Moscow"}}
 {"k": "club|1212", "v": {"country": 40, "main": "23", "name": "Eintracht Braunschweig II"}}
 {"k": "club|12122", "v": {"country": 40, "main": "12122", "name": "GSV Hemmingen"}}
+{"k": "club|12130", "v": {"country": 75, "main": "416", "name": "Torino Primavera"}}
 {"k": "club|1214", "v": {"country": 132, "main": "1214", "name": "Club Cerro Porteño"}}
 {"k": "club|121719", "v": {"country": 9, "main": "1029", "name": "CA Vélez Sarsfield Youth"}}
 {"k": "club|122337", "v": {"country": 122, "main": "49910", "name": "Mifano Youth"}}
@@ -1380,14 +1381,17 @@
 {"k": "club|14740", "v": {"country": 157, "main": "1050", "name": "FC Villarreal Youth"}}
 {"k": "club|148", "v": {"country": 189, "main": "148", "name": "Tottenham Hotspur"}}
 {"k": "club|14807", "v": {"country": 26, "main": "1023", "name": "SE Palmeiras São Paulo U20"}}
+{"k": "club|14829", "v": {"country": 75, "main": "19", "name": "Brescia Primavera"}}
 {"k": "club|14830", "v": {"country": 9, "main": "830", "name": "CA Banfield II"}}
 {"k": "club|14831", "v": {"country": 9, "main": "189", "name": "CA Boca Juniors II"}}
 {"k": "club|14836", "v": {"country": 9, "main": "1286", "name": "CA Newell's Old Boys II"}}
 {"k": "club|14837", "v": {"country": 9, "main": "209", "name": "CA River Plate II"}}
 {"k": "club|1484", "v": {"country": 40, "main": "1484", "name": "SV Alemannia Mariadorf"}}
 {"k": "club|14842", "v": {"country": 9, "main": "1029", "name": "CA Vélez Sarsfield II"}}
+{"k": "club|14876", "v": {"country": 26, "main": "199", "name": "SC Corinthians U20"}}
 {"k": "club|14880", "v": {"country": 26, "main": "1023", "name": "SE Palmeiras U17"}}
 {"k": "club|14909", "v": {"country": 75, "main": "408", "name": "Ascoli Picchio Primavera"}}
+{"k": "club|14925", "v": {"country": 75, "main": "2655", "name": "Vicenza Primavera"}}
 {"k": "club|14938", "v": {"country": 122, "main": "3892", "name": "FC Eindhoven U19"}}
 {"k": "club|14967", "v": {"country": 157, "main": "681", "name": "Real Sociedad Youth"}}
 {"k": "club|15", "v": {"country": 40, "main": "15", "name": "Bayer 04 Leverkusen"}}
@@ -1466,6 +1470,7 @@
 {"k": "club|18929", "v": {"country": 40, "main": "72", "name": "TSV 1860 München Youth"}}
 {"k": "club|18936", "v": {"country": 40, "main": "27", "name": "FC Bayern München Youth"}}
 {"k": "club|18950", "v": {"country": 75, "main": "18950", "name": "Matera 1933"}}
+{"k": "club|19", "v": {"country": 75, "main": "19", "name": "Brescia Calcio (- 2025)"}}
 {"k": "club|190", "v": {"country": 39, "main": "190", "name": "FC Copenhagen"}}
 {"k": "club|19114", "v": {"country": 75, "main": "6574", "name": "Sassuolo Primavera"}}
 {"k": "club|192", "v": {"country": 122, "main": "192", "name": "Roda JC Kerkrade"}}
@@ -1631,6 +1636,7 @@
 {"k": "club|26447", "v": {"country": 148, "main": "5507", "name": "FC Stade Nyonnais Youth"}}
 {"k": "club|26468", "v": {"country": 182, "main": "26468", "name": "Deportivo La Guaira"}}
 {"k": "club|26528", "v": {"country": 110, "main": "10091", "name": "Dorados de Sinaloa U20"}}
+{"k": "club|2655", "v": {"country": 75, "main": "2655", "name": "LR Vicenza"}}
 {"k": "club|26591", "v": {"country": 2, "main": "26591", "name": "Ala'ab Damanhour"}}
 {"k": "club|26709", "v": {"country": 122, "main": "26709", "name": "Alphense Boys"}}
 {"k": "club|2671", "v": {"country": 56, "main": "2671", "name": "PAS Giannina"}}
@@ -1645,6 +1651,8 @@
 {"k": "club|2727", "v": {"country": 19, "main": "2727", "name": "Oud-Heverlee Leuven"}}
 {"k": "club|27288", "v": {"country": 26, "main": "27288", "name": "EC Pelotas"}}
 {"k": "club|273", "v": {"country": 50, "main": "273", "name": "Stade Rennais FC"}}
+{"k": "club|27349", "v": {"country": 75, "main": "27349", "name": "ASD Chieri Calcio"}}
+{"k": "club|27350", "v": {"country": 75, "main": "27349", "name": "ASD Chieri Youth"}}
 {"k": "club|27355", "v": {"country": 26, "main": "27355", "name": "EC São Luiz"}}
 {"k": "club|27448", "v": {"country": 157, "main": "27448", "name": "CD Roda"}}
 {"k": "club|276", "v": {"country": 75, "main": "276", "name": "Hellas Verona"}}
@@ -1681,6 +1689,7 @@
 {"k": "club|2921", "v": {"country": 75, "main": "2921", "name": "Delfino Pescara 1936"}}
 {"k": "club|29307", "v": {"country": 77, "main": "29307", "name": "Tochigi City"}}
 {"k": "club|29344", "v": {"country": 75, "main": "800", "name": "Atalanta Youth"}}
+{"k": "club|29351", "v": {"country": 75, "main": "416", "name": "Torino FC Youth"}}
 {"k": "club|294", "v": {"country": 136, "main": "294", "name": "SL Benfica"}}
 {"k": "club|29404", "v": {"country": 172, "main": "8684", "name": "FC Hlucin U19"}}
 {"k": "club|2943", "v": {"country": 40, "main": "2943", "name": "FC Hertha 03 Zehlendorf"}}
@@ -1856,6 +1865,7 @@
 {"k": "club|4150", "v": {"country": 75, "main": "4150", "name": "AC Cuneo 1905 Olmo"}}
 {"k": "club|416", "v": {"country": 75, "main": "416", "name": "Torino FC"}}
 {"k": "club|417", "v": {"country": 50, "main": "417", "name": "OGC Nice"}}
+{"k": "club|4172", "v": {"country": 75, "main": "4172", "name": "Pisa Sporting Club"}}
 {"k": "club|418", "v": {"country": 157, "main": "418", "name": "Real Madrid"}}
 {"k": "club|41854", "v": {"country": 174, "main": "36", "name": "Fenerbahce U19"}}
 {"k": "club|41878", "v": {"country": 75, "main": "41878", "name": "SCD Progresso Calcio"}}
@@ -2052,6 +2062,7 @@
 {"k": "club|59856", "v": {"country": 50, "main": "1082", "name": "LOSC Lille Youth"}}
 {"k": "club|59937", "v": {"country": 136, "main": "3271", "name": "FC Maia Youth"}}
 {"k": "club|60", "v": {"country": 40, "main": "60", "name": "SC Freiburg"}}
+{"k": "club|60075", "v": {"country": 75, "main": "60075", "name": "Atletico Torino"}}
 {"k": "club|601", "v": {"country": 19, "main": "601", "name": "KV Kortrijk"}}
 {"k": "club|605", "v": {"country": 56, "main": "605", "name": "Aris Thessaloniki"}}
 {"k": "club|60529", "v": {"country": 183, "main": "60529", "name": "Shabab Al-Ahli Club"}}
@@ -2063,6 +2074,7 @@
 {"k": "club|609", "v": {"country": 26, "main": "609", "name": "Cruzeiro Esporte Clube"}}
 {"k": "club|61", "v": {"country": 148, "main": "61", "name": "Servette FC"}}
 {"k": "club|610", "v": {"country": 122, "main": "610", "name": "Ajax Amsterdam"}}
+{"k": "club|61015", "v": {"country": 75, "main": "61015", "name": "CBS Scuola Calcio"}}
 {"k": "club|61067", "v": {"country": 184, "main": "116264", "name": "Weston FC Academy"}}
 {"k": "club|61165", "v": {"country": 136, "main": "11085", "name": "Real SC U17"}}
 {"k": "club|61166", "v": {"country": 136, "main": "61166", "name": "Real SC U15"}}
@@ -2336,6 +2348,7 @@
 {"k": "club|982", "v": {"country": 136, "main": "982", "name": "CD Nacional"}}
 {"k": "club|983", "v": {"country": 40, "main": "533", "name": "TSG 1899 Hoffenheim II"}}
 {"k": "club|984", "v": {"country": 189, "main": "984", "name": "West Bromwich Albion"}}
+{"k": "club|9840", "v": {"country": 146, "main": "9840", "name": "Al-Shabab FC"}}
 {"k": "club|9844", "v": {"country": 136, "main": "720", "name": "FC Porto U19"}}
 {"k": "club|985", "v": {"country": 189, "main": "985", "name": "Manchester United"}}
 {"k": "club|9855", "v": {"country": 44, "main": "9855", "name": "LDU Quito"}}

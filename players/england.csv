@@ -86,8 +86,8 @@ Michael Keane, CB, 93.41, false, Highlight, CB,
 Nico O'Reilly, LB, 96.94, false, Showtime, LB AMF CMF, LMF SS CF
 Luke Shaw, LB, 95.99, false, Highlight, LB LMF CB,
 Djed Spence, LB, 95.41, true, Highlight, RB LB RMF, LMF
+Lewis Hall, LB, 94.92, true, Highlight, LB LMF, LWF
 Tyrick Mitchell, LB, 94.43, false, Highlight, LB LMF,
-Lewis Hall, LB, 94.08, true, Highlight, LB CMF LMF DMF, AMF
 Dan Burn, LB, 93.26, true, Highlight, LB CB, LMF
 Myles Lewis-Skelly, LB, 92.94, true, Highlight, LB CMF DMF, LMF
 Ben White, RB, 96.04, true, Showtime, RB CB, RMF
@@ -101,23 +101,16 @@ Jordan Pickford, GK, 94.98, true, Highlight, GK,
 Nick Pope, GK, 94.44, false, Highlight, GK,
 Dean Henderson, GK, 93.08, false, Highlight, GK,
 Ollie Watkins, CF, 79.13, false, Standard, CF, LWF SS RWF LMF RMF
-Danny Welbeck, CF, 78.58, false, Standard, CF, LWF SS
-Dominic Solanke, CF, 77.36, false, Standard, CF, SS
-Tammy Abraham, CF, 76.33, false, Standard, CF, SS
 Marcus Rashford, LWF, 78.13, false, Standard, LWF CF RWF LMF RMF, SS
-Callum Hudson-Odoi, LWF, 76.38, false, Standard, LWF RWF LMF RMF, AMF
 Mason Greenwood, RWF, 79.89, false, Standard, RWF LWF CF SS RMF, LMF AMF
 Jarrod Bowen, RWF, 78.97, false, Standard, RWF CF SS RMF,
 Morgan Rogers, AMF, 80.64, true, Standard, AMF LWF LMF, CF CMF SS RWF RMF
-Lewis Cook, DMF, 76.45, false, Standard, DMF CMF,
-Trevoh Chalobah, CB, 77.40, false, Standard, CB, RB
-Chris Smalling, CB, 76.94, false, Standard, CB RB,
+Joe Gomez, CB, 75.98, false, Standard, CB LB RB,
 James Hill, CB, 73.88, true, Standard, CB RB,
 Ben Chilwell, LB, 75.17, false, Standard, LB LMF,
+Aaron Cresswell, LB, 73.01, false, Standard, LB LMF CB,
 James Justin, RB, 75.07, false, Standard, RB LB, LMF RMF CB
 Kieran Trippier, RB, 74.68, false, Standard, RB RMF LB,
-Rico Lewis, RB, 73.91, false, Standard, RB DMF, RMF CMF LB
-Kyle Walker-Peters, RB, 73.40, false, Standard, RB LMF RMF LB, RWF
 James Trafford, GK, 76.13, true, Standard, GK,
 Aaron Ramsdale, GK, 75.40, false, Standard, GK,
 Jack Butland, GK, 74.61, false, Standard, GK,
