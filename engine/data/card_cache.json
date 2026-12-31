@@ -3273,7 +3273,8 @@
    "max": null,
    "rating": "94.29",
    "status": "confirmed",
-   "t": "2026-12-31"
+   "t": "2026-12-31",
+   "asof": "2026-12-31"
   },
   "argentina|fabricio bustos|RB|Standard|73": {
    "id": "114366",
@@ -4527,7 +4528,8 @@
    "max": null,
    "status": "confirmed",
    "t": "2026-12-31",
-   "rating": "93.04"
+   "rating": "93.04",
+   "asof": "2026-12-31"
   },
   "australia|nishan velupillay|LWF|Standard|70": {
    "id": "167435",
@@ -10623,7 +10625,8 @@
    "max": null,
    "rating": "93.34",
    "status": "confirmed",
-   "t": "2026-12-31"
+   "t": "2026-12-31",
+   "asof": "2026-12-31"
   },
   "canada|sam adekugbe|LB|Standard|71": {
    "id": "114168",
@@ -12616,7 +12619,8 @@
    "max": null,
    "rating": "93.18",
    "status": "confirmed",
-   "t": "2026-12-31"
+   "t": "2026-12-31",
+   "asof": "2026-12-31"
   },
   "colombia|marino hinestroza|RWF|Standard|71": {
    "id": "130196",
@@ -15775,7 +15779,8 @@
    "max": null,
    "rating": "94.37",
    "status": "confirmed",
-   "t": "2026-12-31"
+   "t": "2026-12-31",
+   "asof": "2026-12-31"
   },
   "czechia|vaclav cerny|RWF|Standard|75": {
    "id": "109534",
@@ -17743,7 +17748,8 @@
    "status": "confirmed",
    "t": "2026-12-31",
    "type": "Highlight",
-   "rating": "95.41"
+   "rating": "95.41",
+   "asof": "2026-09-10"
   },
   "england|djed spence|RMF|Highlight|94": {
    "asof": "2026-11-12",
@@ -22026,7 +22032,8 @@
    "max": null,
    "status": "confirmed",
    "t": "2026-12-31",
-   "rating": "93.20"
+   "rating": "93.20",
+   "asof": "2026-12-31"
   },
   "ghana|gideon mensah|LB|Standard|72": {
    "id": "133418",
@@ -26627,7 +26634,8 @@
    "max": null,
    "rating": "92.25",
    "status": "confirmed",
-   "t": "2026-12-31"
+   "t": "2026-12-31",
+   "asof": "2026-12-31"
   },
   "italy|ivan provedel|GK|Standard|78": {
    "id": "103120",
@@ -36655,7 +36663,8 @@
    "max": null,
    "rating": "92.54",
    "status": "confirmed",
-   "t": "2026-12-31"
+   "t": "2026-12-31",
+   "asof": "2026-12-31"
   },
   "norway|mads hedenstad|GK|Standard|69": {
    "id": "182102",
@@ -39206,7 +39215,8 @@
    "max": null,
    "rating": "94.81",
    "status": "confirmed",
-   "t": "2026-12-31"
+   "t": "2026-12-31",
+   "asof": "2026-12-31"
   },
   "portugal|jose sa|GK|Standard|75": {
    "id": "60709",
@@ -46034,7 +46044,8 @@
    "max": null,
    "rating": "94.09",
    "status": "confirmed",
-   "t": "2026-12-31"
+   "t": "2026-12-31",
+   "asof": "2026-12-31"
   },
   "sweden|besfort zeneli|CMF|Standard|71": {
    "id": "181946",
@@ -51100,7 +51111,8 @@
    "max": null,
    "rating": "94.25",
    "status": "confirmed",
-   "t": "2026-12-31"
+   "t": "2026-12-31",
+   "asof": "2026-12-31"
   },
   "uruguay|rodrigo zalazar|AMF|Standard|76": {
    "id": "146776",
@@ -51301,7 +51313,8 @@
    "max": null,
    "rating": "95.01",
    "status": "confirmed",
-   "t": "2026-12-31"
+   "t": "2026-12-31",
+   "asof": "2026-04-12"
   },
   "usa|auston trusty|CB|Highlight|93": {
    "asof": "2026-11-19",
