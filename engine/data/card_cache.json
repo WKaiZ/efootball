@@ -3267,14 +3267,13 @@
    "t": "2026-12-13"
   },
   "argentina|exequiel palacios|CMF|Highlight|94": {
-   "id": "105833094557712",
+   "id": "105871480827920",
    "type": "Highlight",
    "ovr": 81,
-   "max": 94,
+   "max": null,
    "rating": "94.29",
-   "status": "likely",
-   "t": "2026-12-31",
-   "asof": "2026-12-31"
+   "status": "confirmed",
+   "t": "2026-12-31"
   },
   "argentina|fabricio bustos|RB|Standard|73": {
    "id": "114366",
@@ -4520,6 +4519,15 @@
    "rating": "71.97",
    "status": "confirmed",
    "t": "2026-12-03"
+  },
+  "australia|nestory irankunda|RWF|Highlight|93": {
+   "id": "105871480887682",
+   "type": "Highlight",
+   "ovr": 80,
+   "max": null,
+   "status": "confirmed",
+   "t": "2026-12-31",
+   "rating": "93.04"
   },
   "australia|nishan velupillay|LWF|Standard|70": {
    "id": "167435",
@@ -10609,14 +10617,13 @@
    "t": "2026-12-09"
   },
   "canada|richie laryea|RB|Highlight|93": {
-   "id": "105854837862087",
+   "id": "105871480860359",
    "type": "Highlight",
    "ovr": 80,
-   "max": 94,
+   "max": null,
    "rating": "93.34",
-   "status": "likely",
-   "t": "2026-12-31",
-   "asof": "2026-12-31"
+   "status": "confirmed",
+   "t": "2026-12-31"
   },
   "canada|sam adekugbe|LB|Standard|71": {
    "id": "114168",
@@ -12603,15 +12610,13 @@
    "rating": "73.05"
   },
   "colombia|luis suarez|CF|Highlight|93": {
-   "id": "105839805457253",
+   "id": "105871480841061",
    "type": "Highlight",
    "ovr": 80,
-   "max": 93,
+   "max": null,
    "rating": "93.18",
-   "status": "likely",
-   "t": "2026-12-31",
-   "asof": "2026-12-31",
-   "approx": true
+   "status": "confirmed",
+   "t": "2026-12-31"
   },
   "colombia|marino hinestroza|RWF|Standard|71": {
    "id": "130196",
@@ -15764,14 +15769,13 @@
    "rating": "97.98"
   },
   "czechia|tomas soucek|DMF|Highlight|94": {
-   "id": "105826652114181",
+   "id": "105871480835333",
    "type": "Highlight",
    "ovr": 81,
-   "max": 94,
+   "max": null,
    "rating": "94.37",
-   "status": "likely",
-   "t": "2026-12-31",
-   "asof": "2026-12-31"
+   "status": "confirmed",
+   "t": "2026-12-31"
   },
   "czechia|vaclav cerny|RWF|Standard|75": {
    "id": "109534",
@@ -17733,12 +17737,11 @@
    "rating": "96.87"
   },
   "england|djed spence|LB|Highlight|95": {
-   "asof": "2026-09-10",
-   "id": "105874165198697",
-   "max": 95,
+   "id": "105871480844137",
+   "max": null,
    "ovr": 82,
-   "status": "likely",
-   "t": "2026-11-23",
+   "status": "confirmed",
+   "t": "2026-12-31",
    "type": "Highlight",
    "rating": "95.41"
   },
@@ -22015,6 +22018,15 @@
    "rating": "73.29",
    "status": "confirmed",
    "t": "2026-12-09"
+  },
+  "ghana|ernest nuamah|RWF|Highlight|93": {
+   "id": "105871480869449",
+   "type": "Highlight",
+   "ovr": 80,
+   "max": null,
+   "status": "confirmed",
+   "t": "2026-12-31",
+   "rating": "93.20"
   },
   "ghana|gideon mensah|LB|Standard|72": {
    "id": "133418",
@@ -26609,14 +26621,13 @@
    "t": "2026-12-02"
   },
   "italy|issa doumbia|CMF|Highlight|92": {
-   "id": "105870675581415",
+   "id": "105871480887783",
    "type": "Highlight",
-   "ovr": 79,
-   "max": 92,
+   "ovr": 80,
+   "max": null,
    "rating": "92.25",
-   "status": "likely",
-   "t": "2026-12-31",
-   "asof": "2026-12-31"
+   "status": "confirmed",
+   "t": "2026-12-31"
   },
   "italy|ivan provedel|GK|Standard|78": {
    "id": "103120",
@@ -34505,7 +34516,7 @@
    "ovr": 84,
    "max": 99,
    "rating": "96.29",
-   "status": "likely",
+   "status": "confirmed",
    "t": "2026-12-31",
    "asof": "2026-12-30"
   },
@@ -36638,14 +36649,13 @@
    "t": "2026-12-02"
   },
   "norway|leo østigard|CB|Highlight|92": {
-   "id": "105752563939044",
+   "id": "105871480846052",
    "type": "Highlight",
-   "ovr": 79,
-   "max": 92,
+   "ovr": 80,
+   "max": null,
    "rating": "92.54",
-   "status": "likely",
-   "t": "2026-12-31",
-   "asof": "2026-12-31"
+   "status": "confirmed",
+   "t": "2026-12-31"
   },
   "norway|mads hedenstad|GK|Standard|69": {
    "id": "182102",
@@ -39190,14 +39200,13 @@
    "rating": "95.62"
   },
   "portugal|joao palhinha|DMF|Highlight|94": {
-   "id": "52901649165284",
-   "type": "Trending",
-   "ovr": 94,
-   "max": 96,
+   "id": "105871480826852",
+   "type": "Highlight",
+   "ovr": 80,
+   "max": null,
    "rating": "94.81",
-   "status": "likely",
-   "t": "2026-12-31",
-   "asof": "2026-12-31"
+   "status": "confirmed",
+   "t": "2026-12-31"
   },
   "portugal|jose sa|GK|Standard|75": {
    "id": "60709",
@@ -46019,14 +46028,13 @@
    "t": "2026-12-05"
   },
   "sweden|benjamin nygren|AMF|Highlight|94": {
-   "id": "105836047369187",
+   "id": "105871480849379",
    "type": "Highlight",
-   "ovr": 79,
-   "max": 93,
+   "ovr": 81,
+   "max": null,
    "rating": "94.09",
-   "status": "likely",
-   "t": "2026-12-31",
-   "asof": "2026-12-31"
+   "status": "confirmed",
+   "t": "2026-12-31"
   },
   "sweden|besfort zeneli|CMF|Standard|71": {
    "id": "181946",
@@ -51086,14 +51094,13 @@
    "t": "2026-12-02"
   },
   "uruguay|rodrigo bentancur|DMF|Highlight|94": {
-   "id": "105870407080785",
+   "id": "105871480822609",
    "type": "Highlight",
    "ovr": 81,
-   "max": 94,
+   "max": null,
    "rating": "94.25",
-   "status": "likely",
-   "t": "2026-12-31",
-   "asof": "2026-12-31"
+   "status": "confirmed",
+   "t": "2026-12-31"
   },
   "uruguay|rodrigo zalazar|AMF|Standard|76": {
    "id": "146776",
@@ -51288,14 +51295,13 @@
    "t": "2026-12-13"
   },
   "usa|antonee robinson|LB|Highlight|95": {
-   "id": "105826652105091",
+   "id": "105871480826243",
    "type": "Highlight",
-   "ovr": 82,
-   "max": 95,
+   "ovr": 81,
+   "max": null,
    "rating": "95.01",
-   "status": "likely",
-   "t": "2026-12-31",
-   "asof": "2026-12-31"
+   "status": "confirmed",
+   "t": "2026-12-31"
   },
   "usa|auston trusty|CB|Highlight|93": {
    "asof": "2026-11-19",
@@ -54228,16 +54234,5 @@
    "t": "2026-12-12"
   }
  },
- "miss": {
-  "australia|nestory irankunda|RWF|Highlight|93": {
-   "n": 1,
-   "t": "2026-12-31",
-   "asof": "2026-12-31"
-  },
-  "ghana|ernest nuamah|RWF|Highlight|93": {
-   "n": 1,
-   "t": "2026-12-31",
-   "asof": "2026-12-31"
-  }
- }
+ "miss": {}
 }

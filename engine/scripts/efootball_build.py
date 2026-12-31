@@ -6,6 +6,7 @@ import sqlite3
 import subprocess
 import sys
 import time
+from collections import defaultdict
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -13,6 +14,7 @@ ROOT = os.path.dirname(HERE)
 REPO = os.path.dirname(ROOT)
 sys.path.insert(0, ROOT)
 
+from common import playerfile
 from common.files import read_json, read_optional_json, write_json
 from common.nations import GROUPS, RESERVE, groups, players_path, squad_path as squad_file
 from common.paths import CARD_CACHE_PATH, CARD_NAMES_PATH
@@ -1062,6 +1064,31 @@ def load_card_names():
     return {(c, norm(k)): v for c, names in data.items() if not c.startswith("_")
             for k, v in names.items()}
 
+def _efhub_build_cards():
+    by_rating = defaultdict(dict)
+    details = carddetails.load()
+    try:
+        rows = carddetails._rows(carddetails.BUILDS_PATH)
+    except FileNotFoundError:
+        return by_rating
+    for row in rows:
+        card_id = row["card_id"]
+        entry = details.get(card_id)
+        kind = playerfile.CARD_TYPES.get(row["type"].lower().replace(" ", ""))
+        if not kind or not carddetails.has_full_details(entry) or entry.get("ovr") is None:
+            continue
+        if entry.get("pos") != row["card_position"]:
+            continue
+        try:
+            stats = carddetails.trained(carddetails._untrained(entry), carddetails._levels(row))
+            rating = f"{carddetails.rate(entry, stats):.2f}"
+        except (KeyError, TypeError, ValueError):
+            continue
+        key = norm(row["player"]), row["card_position"], cardfetch.card_group(kind), rating
+        by_rating[key][card_id] = {"id": card_id, "type": kind, "ovr": entry["ovr"], "max": None}
+    return by_rating
+
+
 def _backfill_cards(wants, cache, today, prune=True):
     cards, miss = cache["cards"], cache["miss"]
     aliases = load_card_names()
@@ -1105,7 +1132,31 @@ def _backfill_cards(wants, cache, today, prune=True):
         return
     log(f"Cards: {len(queue)} card(s) due, request budget {CARD_LIMIT}.")
     used = blocked = found = missed = done = 0
-    for _prio, key, name, pos, card_type, rating, as_of, alt_pos, newest, rerated in queue:
+    verified = _efhub_build_cards()
+    remaining = []
+    stamp = today.isoformat()
+    for item in queue:
+        _, key, name, pos, card_type, rating, as_of, _, _, rerated = item
+        match_key = norm(name), pos, cardfetch.card_group(card_type), f"{float(rating):.2f}"
+        prev = cards.get(key) or miss.get(key) or {}
+        bad = [] if rerated else prev.get("bad", [])
+        matches = [card for id, card in verified.get(match_key, {}).items() if id not in bad]
+        if len(matches) != 1:
+            remaining.append(item)
+            continue
+        match = matches[0]
+        entry = {**match, "rating": match_key[3], "status": "confirmed", "t": stamp}
+        if prev.get("id") == match["id"]:
+            entry["max"] = prev.get("max")
+        if as_of:
+            entry["asof"] = as_of
+        if bad:
+            entry["bad"] = bad
+        cards[key] = entry
+        miss.pop(key, None)
+        found += 1
+        log(f"  efHUB      {name} ({pos}, {card_type} {rating:g}, #{match['id']})")
+    for _prio, key, name, pos, card_type, rating, as_of, alt_pos, newest, rerated in remaining:
         prev = cards.get(key) or miss.get(key) or {}
         bad = [] if rerated else prev.get("bad", [])
         if used >= CARD_LIMIT:
