@@ -52132,7 +52132,8 @@
    "max": 95,
    "status": "confirmed",
    "t": "2026-12-30",
-   "rating": "94.37"
+   "rating": "94.00",
+   "asof": "2026-12-31"
   },
   "usa|shaq moore|RB|Standard|71": {
    "id": "118705",

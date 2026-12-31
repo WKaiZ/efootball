@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 03:53 UTC",
+ "updated": "2026-12-31 04:01 UTC",
  "source": "https://github.com/WKaiZ/efootball",
  "countries": [
   {
@@ -124079,7 +124079,7 @@
      "slot": "RB",
      "name": "Sergiño Dest",
      "pos": "RB",
-     "rating": 94.37,
+     "rating": 94.0,
      "number": 2,
      "card_type": "Highlight",
      "since": "2026-11-26",
