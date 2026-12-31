@@ -61,41 +61,41 @@ THIRD SQUAD ══════════════════════�
   SLOT  PLAYER                    POS  RATING  NO.  │  SLOT  PLAYER                    POS  RATING  NO.
   SS    Dennis Bergkamp           SS   100.68  #10  │  SS    Joshua Zirkzee            SS    73.59  #9
   LWF   Memphis Depay             CF    94.60  #17  │  LWF   Ruben van Bommel          LWF   73.88  #19
-  RWF   Steven Berghuis           RWF   93.93  #11  │  RWF   Donyell Malen             CF    94.55  #15
+  RWF   Steven Berghuis           RWF   93.93  #11  │  RWF   Calvin Stengs             RWF   72.96  #16
   SS    Ruud Gullit               SS    90.61  #7   │  SS    Steven Bergwijn           AMF   73.34  #25
-  CMF   Gjivai Zechiël            CMF   93.99  #21  │  CMF   Joey Veerman              CMF   93.82  #18
-  DMF   Ryan Gravenberch          DMF   95.68  #8   │  DMF   Jerdy Schouten            DMF   94.44  #16
+  CMF   Gjivai Zechiël            CMF   93.99  #21  │  CMF   Joey Veerman              CMF   93.82  #8
+  DMF   Mark van Bommel           DMF   96.29  #6   │  DMF   Ryan Gravenberch          DMF   95.68  #26
   LB    Quilindschy Hartman       LB    74.16  #12  │  LB    Tyrell Malacia            LB    72.39  #5
   CB    Sven Botman               CB    94.99  #14  │  CB    Sepp van den Berg         CB    75.42  #4
-  CB    Teun Koopmeiners          CB    93.99  #20  │  CB    Daley Blind               CB    74.72  #6
+  CB    Teun Koopmeiners          CB    93.99  #20  │  CB    Youri Baas                CB    74.45  #22
   RB    Jordan Teze               RB    92.13  #3   │  RB    Lutsharel Geertruida      RB    76.55  #2
   GK    Nick Olij                 GK    75.46  #13  │  GK    Marco Bizot               GK    74.87  #23
 
   WILDCARD
-  WILD  Quinten Timber            CMF   75.56  #26
+  WILD  Donyell Malen             CF    94.55  #18
 
 
 FOURTH SQUAD ══════════════════════════════════════════════════════════════════════════════════════════
 
-  MANAGER    Hansi Flick
+  MANAGER    Antonio Conte
   PLAYSTYLE  Quick Counter 90
   CAPTAIN    Memphis Depay
-  LINK-UP    Over-the-Top Pass C: Youri Baas → Noa Lang
-  LINK-UP    Breakthrough Pass D: Calvin Stengs → none
+  LINK-UP    Over-the-Top Pass C: Daley Blind → Noa Lang
+  LINK-UP    1-2 Cut-in B: Noa Lang → none
 
   STARTERS                                          │  SUBSTITUTES
   SLOT  PLAYER                    POS  RATING  NO.  │  SLOT  PLAYER                    POS  RATING  NO.
   CF    Wout Weghorst             CF    93.99  #9   │  CF    Brian Brobbey             CF    93.50  #19
-  LWF   Noa Lang                  LWF   76.26  #17  │  LWF   Georginio Wijnaldum       CMF   75.76  #7
-  RWF   Calvin Stengs             RWF   72.96  #11  │  RWF   Guus Til                  AMF   94.35  #16
-  AMF   Memphis Depay             AMF   94.47  #10  │  AMF   Teun Koopmeiners          AMF   94.35  #8
+  LWF   Noa Lang                  LWF   76.26  #17  │  LWF   Luciano Valente           CMF   75.26  #22
+  RWF   Jens Toornstra            CMF   69.33  #18  │  RWF   Georginio Wijnaldum       CMF   75.76  #7
+  AMF   Memphis Depay             AMF   94.47  #10  │  AMF   Teun Koopmeiners          AMF   94.35  #24
   CMF   Donny van de Beek         CMF   93.18  #20  │  CMF   Davy Klaassen             CMF   92.97  #6
-  DMF   Frenkie de Jong           DMF   94.90  #21  │  DMF   Marten de Roon            DMF   78.25  #3
-  LB    Owen Wijndal              LB    70.41  #5   │  LB    Tonny Vilhena             CMF   71.04  #18
-  CB    Youri Baas                CB    74.45  #22  │  CB    Wesley Hoedt              CB    72.71  #4
+  DMF   Frenkie de Jong           DMF   94.90  #21  │  DMF   Jerdy Schouten            DMF   94.44  #8
+  LB    Owen Wijndal              LB    70.41  #5   │  LB    Tonny Vilhena             CMF   71.04  #11
+  CB    Daley Blind               CB    74.72  #3   │  CB    Wesley Hoedt              CB    72.71  #4
   CB    Perr Schuurs              CB    73.04  #14  │  CB    Nick Viergever            CB    72.38  #15
   RB    Mats Wieffer              RB    74.25  #12  │  RB    Hans Hateboer             RB    72.27  #2
   GK    Jasper Cillessen          GK    74.45  #1   │  GK    Kjell Scherpen            GK    74.43  #23
 
   WILDCARD
-  WILD  Kenneth Taylor            CMF   75.27  #24
+  WILD  Guus Til                  AMF   94.35  #16

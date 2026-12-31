@@ -227,6 +227,20 @@ A site build in `site.yml` runs `scripts/update_card_details.py 23` to read the 
 
 Builds are added to `data/builds.csv` by hand, under the card's number: the levels, `points_available` and `rating` are enough.
 
+To collect new Vearwu builds, run the following from the repo root. Discovery and Bilibili downloads use `yt-dlp`. Frame extraction uses `ffmpeg`.
+
+```sh
+python3 engine/scripts/vearwu_builds.py discover > /tmp/vearwu-videos.csv
+python3 engine/scripts/vearwu_builds.py frames '<Bilibili URL>' /tmp/vearwu-review --every 10
+python3 engine/scripts/vearwu_builds.py frames '<Bilibili URL>' /tmp/vearwu-review --at 123
+python3 engine/scripts/vearwu_builds.py import /tmp/vearwu-reviewed.csv
+python3 engine/scripts/vearwu_builds.py import /tmp/vearwu-reviewed.csv --apply
+```
+
+Discovery covers the main channel and Vear的日常. Check multipart uploads and extended cuts, and select a part with `?p=2`. If Bilibili blocks channel discovery, open the channel directly and pass the video URL or a local video file to `frames`. Review one or two videos at a time. With Tesseract and the corresponding language data installed, add `--ocr eng+chi_sim` to an `--at` command for a text file beside each frame. Verify the extracted numbers against the image.
+
+For an older card, first check `git show b056bf8:engine/data/vearwu_builds.csv`. Copy only reviewed rows for the intended card IDs into the import CSV. Use the header from `engine/data/builds.csv`. Record the card ID, video timestamp and link, point allocation and budget, and the rating with boosters off. Keep each distinct build shown in the source. The import preview checks point costs, filters to players with the same name and card type on the roster, and reports the lowest source rating per imported card. Confirm the exact card edition during review. Update the player CSV rating separately where the source minimum differs.
+
 ### Drop-outs
 
 Every drop-out in `docs/squads.json` keeps the type (`card_type`), positions (`prof`, `semi`) and art (`card`) of the card the player left the squad with, also after the row leaves the players file. The type and positions come from the file's history, the art from `card_cache.json` or else the previously published `squads.json`. A current pool card of the same position replaces the historical card on the player page, whatever its type, using the current rating and art when available. A card of the same type is preferred. The historical card is shown only when the pool has no card at that position. The feed links to the drop-out view (`#/player/<nation>/<player>/<POS>/dropped`). Without saved art the page shows the player's photo.
