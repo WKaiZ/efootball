@@ -33885,15 +33885,6 @@
    "type": "Highlight",
    "rating": "93.17"
   },
-  "netherlands|bart ramselaar|AMF|Standard|71": {
-   "id": "16885614",
-   "type": "Standard",
-   "ovr": 71,
-   "max": 71,
-   "rating": "71.08",
-   "status": "confirmed",
-   "t": "2026-12-20"
-  },
   "netherlands|bart verbruggen|GK|Highlight|94": {
    "asof": "2026-11-08",
    "id": "52904870417884",
@@ -34362,15 +34353,6 @@
    "type": "Pinned",
    "rating": "94.92"
   },
-  "netherlands|kenneth taylor|CMF|Standard|75": {
-   "id": "132790",
-   "type": "Standard",
-   "ovr": 75,
-   "max": 75,
-   "rating": "75.27",
-   "status": "confirmed",
-   "t": "2026-12-13"
-  },
   "netherlands|kenny tete|RB|Highlight|94": {
    "asof": "2026-03-20",
    "id": "105818330556620",
@@ -34454,16 +34436,7 @@
    "rating": "96.29",
    "status": "likely",
    "t": "2026-12-31",
-   "asof": "2026-12-31"
-  },
-  "netherlands|marten de roon|DMF|Standard|78": {
-   "id": "46866",
-   "type": "Standard",
-   "ovr": 78,
-   "max": 90,
-   "rating": "78.25",
-   "status": "confirmed",
-   "t": "2026-12-13"
+   "asof": "2026-12-30"
   },
   "netherlands|mats wieffer|RB|Standard|74": {
    "id": "153932",
@@ -34541,15 +34514,6 @@
    "rating": "72.34",
    "status": "confirmed",
    "t": "2026-12-13"
-  },
-  "netherlands|myron boadu|CF|Standard|71": {
-   "id": "117832",
-   "type": "Standard",
-   "ovr": 71,
-   "max": 71,
-   "rating": "71.83",
-   "status": "confirmed",
-   "t": "2026-12-20"
   },
   "netherlands|nathan ake|CB|Showtime|": {
    "asof": "2026-11-16",
