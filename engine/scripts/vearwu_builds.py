@@ -1,5 +1,3 @@
-"""Find Vearwu videos, extract review frames, and import reviewed builds."""
-
 import argparse
 import csv
 import io
@@ -109,10 +107,6 @@ def read_rows(path):
         return reader.fieldnames, list(reader)
 
 
-def identity(row):
-    return row["card_id"], row["link"], tuple(int(row[key]) for key in TRAINING)
-
-
 def normalize_type(kind):
     return kind.replace(" ", "").casefold()
 
@@ -151,29 +145,34 @@ def import_rows(args):
     if not required <= set(incoming_fields or []):
         raise ValueError("Reviewed CSV must use the builds.csv column names.")
 
-    seen = {identity(row) for row in existing if row["link"]}
-    touched = set()
-    additions = []
+    known = {}
+    for row in existing:
+        if row["link"]:
+            key = row["card_id"]
+            rating = Decimal(row["rating"])
+            known[key] = min(known.get(key, rating), rating)
+
+    lowest_incoming = {}
     for row in incoming:
         player = row["player"].strip().casefold(), normalize_type(row["type"])
         if player not in roster or not row["link"]:
             continue
         validate(row)
-        key = identity(row)
-        if key not in seen:
-            seen.add(key)
-            additions.append(row)
-            touched.add(row["card_id"])
+        key = row["card_id"]
+        rating = Decimal(row["rating"])
+        prior = lowest_incoming.get(key)
+        if prior is None or rating < Decimal(prior["rating"]):
+            lowest_incoming[key] = row
 
-    by_card = defaultdict(list)
-    for row in existing + additions:
-        if row["card_id"] in touched and row["link"]:
-            by_card[row["card_id"]].append(row)
-    for card_id, rows in sorted(by_card.items()):
-        lowest = min(rows, key=lambda row: Decimal(row["rating"]))
-        ratings = roster[lowest["player"].strip().casefold(), normalize_type(lowest["type"])]
-        mismatch = " (review roster rating)" if Decimal(lowest["rating"]) not in ratings else ""
-        print(f"{lowest['player']} #{card_id}: lowest source rating {lowest['rating']}{mismatch}")
+    additions = []
+    for card_id, row in lowest_incoming.items():
+        rating = Decimal(row["rating"])
+        if card_id in known and known[card_id] <= rating:
+            continue
+        additions.append(row)
+        ratings = roster[row["player"].strip().casefold(), normalize_type(row["type"])]
+        mismatch = " (review roster rating)" if rating not in ratings else ""
+        print(f"{row['player']} #{card_id}: lowest source rating {row['rating']}{mismatch}")
 
     print(f"{len(additions)} reviewed build(s) {'added' if args.apply else 'to add'}.")
     if args.apply and additions:
@@ -201,7 +200,7 @@ def nonnegative(value):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Find Vearwu videos, extract review frames, and import reviewed builds.")
     commands = parser.add_subparsers(dest="command", required=True)
     listing = commands.add_parser("discover", help="List recent uploads from both channels as CSV.")
     listing.add_argument("--limit", type=positive, default=12, help="Maximum uploads per channel.")
