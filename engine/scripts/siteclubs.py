@@ -15,6 +15,7 @@ from common.nations import groups
 
 CACHE_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "site_clubs.json")
 CLUB_LIMIT = int(os.environ.get("EFOOTBALL_SITE_CLUB_LIMIT") or "1500")
+LEAGUE_TTL_DAYS = 30
 CLUB_TTL_DAYS = int(os.environ.get("EFOOTBALL_SITE_CLUB_TTL_DAYS") or "14")
 CARD_LIMIT = int(os.environ.get("EFOOTBALL_SITE_CARD_LIMIT") or "20")
 CARD_PAGE = "https://pesdb.net/efootball/players/card-{id}"
@@ -31,7 +32,7 @@ RESERVE_TEAM_RE = re.compile(r"\bU\d\d\b")
 
 def load(path=CACHE_PATH):
     data = read_optional_json(path)
-    return {k: data.get(k) or {} for k in ("clubs", "players", "cards", "nations", "released", "past")}
+    return {k: data.get(k) or {} for k in ("clubs", "players", "cards", "nations", "released", "past", "leagues")}
 
 
 def by_id(items):
@@ -48,6 +49,7 @@ def save(cache, path=CACHE_PATH):
         "nations": by_id(cache["nations"]),
         "released": by_id(cache["released"]),
         "past": by_id(cache["past"]),
+        "leagues": by_id(cache.get("leagues", {})),
     }
     write_atomic(path, json.dumps(data, ensure_ascii=False, indent=0, separators=(",", ":")) + "\n")
 
@@ -95,6 +97,39 @@ def refresh(pids, today, log, limit=CLUB_LIMIT, path=CACHE_PATH):
         save(cache, path)
     log(f"Clubs: {done} player(s) updated.")
     return cache
+
+
+
+def club_leagues(club_ids, cache, today, log, path=CACHE_PATH):
+    leagues = cache.setdefault("leagues", {})
+    ids = sorted((club for club in club_ids if club.isascii() and club.isdigit()), key=int)
+    queue = [club for club in ids if club not in leagues
+             or (today - date.fromisoformat(leagues[club][2])).days >= LEAGUE_TTL_DAYS]
+    found = {}
+    try:
+        for batch in tmfetch.batches(queue):
+            for club, row in tmfetch.api_by_id("clubs", batch).items():
+                base = row.get("baseDetails") or {}
+                found[club] = "" if base.get("isNationalTeam") else base.get("primaryCompetitionId") or ""
+    except tmfetch.Blocked as e:
+        log(f"Club leagues: Transfermarkt did not answer ({e}). Keeping saved leagues.")
+
+    names = {code: name for code, name, _ in leagues.values() if code and name}
+    codes = sorted(set(found.values()) - {""})
+    try:
+        for batch in tmfetch.batches(codes):
+            names.update({code: row["name"] for code, row in tmfetch.api_by_id("competitions", batch).items()
+                          if row.get("name")})
+    except tmfetch.Blocked as e:
+        log(f"League names: Transfermarkt did not answer ({e}). Keeping saved names.")
+
+    updated = {club: [code, names.get(code, ""), today.isoformat()]
+               for club, code in found.items() if not code or code in names}
+    if updated:
+        leagues.update(updated)
+        save(cache, path)
+        log(f"Club leagues: {len(updated)} club(s) updated.")
+    return {club: leagues[club][:2] for club in ids if club in leagues and leagues[club][0]}
 
 
 def _known(cache, club):

@@ -231,7 +231,7 @@ To collect new Vearwu builds, run the following from the repo root. Discovery an
 
 ```sh
 python3 engine/scripts/vearwu_builds.py discover > /tmp/vearwu-videos.csv
-python3 engine/scripts/vearwu_builds.py frames '<Bilibili URL>' /tmp/vearwu-review --every 10
+python3 engine/scripts/vearwu_builds.py frames '<Bilibili URL>' /tmp/vearwu-review --every 1
 python3 engine/scripts/vearwu_builds.py frames '<Bilibili URL>' /tmp/vearwu-review --at 123
 python3 engine/scripts/vearwu_builds.py import /tmp/vearwu-reviewed.csv
 python3 engine/scripts/vearwu_builds.py import /tmp/vearwu-reviewed.csv --apply

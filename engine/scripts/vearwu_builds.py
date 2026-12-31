@@ -208,7 +208,7 @@ def main():
     review = commands.add_parser("frames", help="Sample a local video or one Bilibili video part.")
     review.add_argument("source")
     review.add_argument("output", type=Path)
-    review.add_argument("--every", type=positive, default=10)
+    review.add_argument("--every", type=positive, default=1)
     review.add_argument("--at", type=nonnegative, nargs="+", help="Exact timestamps in seconds.")
     review.add_argument("--ocr", metavar="LANG", help="Save Tesseract text for --at frames, e.g. eng+chi_sim.")
     ingest = commands.add_parser("import", help="Preview or append reviewed CSV rows.")

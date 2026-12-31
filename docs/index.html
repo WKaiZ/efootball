@@ -1436,21 +1436,23 @@
   const CARD_TYPES = ["Epic", "BigTime", "Showtime", "Highlight", "Standard"];
   const PLAYERS_PER_PAGE = 48;
   const SPECIAL_TYPES = ["Epic", "BigTime", "Showtime"];
-  const SEARCH_LISTS = ["pos", "alt", "semi", "club", "nation", "type", "skill"];
-  const SINGLE_LISTS = ["club", "nation"];
+  const SEARCH_LISTS = ["pos", "alt", "semi", "club", "league", "nation", "type", "skill"];
+  const SINGLE_LISTS = ["club", "league", "nation"];
   let playersReturn = null, specialSkills = null;
 
   const PLAIN_LETTERS = { "ø":"o", "ł":"l", "ı":"i", "đ":"d", "æ":"ae", "œ":"oe", "ß":"ss" };
   const searchText = (str) => String(str).normalize("NFD").replace(/[\u0300-\u036f'’`]/g, "").toLowerCase()
     .replace(/[øłıđæœß]/g, ch => PLAIN_LETTERS[ch]).replace(/[^a-z0-9]+/g, " ").trim();
 
-  function searchableCards(index) {
+  function searchableCards(index, clubNames, clubLeagues) {
     const out = [];
     const besides = (pos, list) => new Set(list.split(",").filter(x => x && x !== pos));
     for (const e of index.values()) {
       if (!e.pool) continue;
       for (const [pos, rating, type, prof, semi, , image, club] of e.pool.rows) {
-        out.push({ e, pos, rating, type, image, img: e.pool.img, club: club || "", name: searchText(e.pool.name),
+        const [league, leagueName] = clubLeagues[club] || [];
+        out.push({ e, pos, rating, type, image, img: e.pool.img, club: club || "", league,
+                   name: searchText(e.pool.name), search: searchText([e.pool.name, clubNames[club], leagueName].join(" ")),
                    alt: besides(pos, prof), semi: besides(pos, semi) });
       }
     }
@@ -1489,10 +1491,11 @@
       && [...state.alt].every(p => x.alt.has(p))
       && [...state.semi].every(p => x.semi.has(p))
       && (!state.club.size || state.club.has(x.club))
+      && (!state.league.size || state.league.has(x.league))
       && (!state.nation.size || state.nation.has(x.e.c.id))
       && (!state.type.size || state.type.has(x.type))
       && [...state.skill].every(skill => x.skills.has(skill))
-      && terms.every(t => x.name.includes(t)));
+      && terms.every(t => x.search.includes(t)));
   }
 
   const crestHTML = (id) => !/^\d+$/.test(id) ? `<span class="fx-crest"></span>` : `<img class="fx-crest" loading="lazy" alt="" src="https://tmssl.akamaized.net/images/wappen/small/${esc(id)}.png">`;
@@ -1530,20 +1533,22 @@
     if (open) { closeFilters(); open.focus(); }
   });
 
-  function renderPlayers(countries, cards, clubs, query) {
+  function renderPlayers(countries, cards, clubs, clubLeagues, query) {
     const state = readSearch(query);
     const playersIn = new Map();
-    for (const x of cards) for (const id of [x.club, x.e.c.id]) {
+    for (const x of cards) for (const id of [x.club, x.league, x.e.c.id]) {
       if (!playersIn.has(id)) playersIn.set(id, new Set());
       playersIn.get(id).add(x.e.key);
     }
     const countIn = (o) => playersIn.has(o.id) ? playersIn.get(o.id).size : 0;
     const byPlayers = (a, b) => countIn(b) - countIn(a) || a.name.localeCompare(b.name);
+    const leagueNames = Object.fromEntries(Object.values(clubLeagues));
     const options = {
+      league: Object.entries(leagueNames).filter(([id]) => playersIn.has(id)).map(([id, name]) => ({ id, name, icon: "✓" })).sort(byPlayers),
       club: Object.entries(clubs).map(([id, name]) => ({ id, name, icon: crestHTML(id) })).sort(byPlayers),
       nation: [...countries, NO_NATION].filter(c => playersIn.has(c.id)).map(c => ({ id: c.id, name: c.name, icon: `<span>${flagHTML(c)}</span>` })).sort(byPlayers),
     };
-    const names = { club: clubs, nation: Object.fromEntries(options.nation.map(o => [o.id, o.name])) };
+    const names = { club: clubs, league: leagueNames, nation: Object.fromEntries(options.nation.map(o => [o.id, o.name])) };
     SEARCH_LISTS.filter(k => k !== "skill").forEach(k => {
       const valid = { pos: new Set(POSITION_ORDER), alt: new Set(POSITION_ORDER), semi: new Set(POSITION_ORDER), type: new Set(CARD_TYPES) }[k];
       state[k] = new Set([...state[k]].filter(v => valid ? valid.has(v) : names[k][v]));
@@ -1559,11 +1564,12 @@
     root().innerHTML = `
       <div class="fx-bar">
         <label class="nation-search fx-search"><span>&gt;</span>
-          <input type="search" data-search placeholder="search players…" aria-label="Search players by name" autocomplete="off" spellcheck="false" value="${esc(state.q)}"></label>
+          <input type="search" data-search placeholder="search players, clubs, leagues…" aria-label="Search players by name, club or league" autocomplete="off" spellcheck="false" value="${esc(state.q)}"></label>
         ${filter("pos alt semi", "Position", `<p class="fx-label">Main position</p>${chips("pos", positions)}
           <p class="fx-label">Proficient</p>${chips("alt", positions)}
           <p class="fx-label">Semi-proficient</p>${chips("semi", positions)}`)}
         ${filter("club", "Club", finder("club", "clubs"))}
+        ${filter("league", "League", finder("league", "leagues"))}
         ${filter("nation", "Nation", finder("nation", "nations"))}
         ${filter("type", "Card type", chips("type", CARD_TYPES, true))}
         ${filter("skill", "Skill", `<div data-skills><p class="fx-note">Loading skills…</p></div>`)}
@@ -2875,7 +2881,7 @@
   const VIEWS = {
     overview: ["Overview", "Where complete starter squads stand today."],
     nations: ["Nations", "Search or pick a nation to see its squad."],
-    players: ["Players", "Search every card by position, club, nation and skill."],
+    players: ["Players", "Search every card by position, club, league, nation and skill."],
     records: ["Records", "Player records by position, attribute, jersey number, and squad tenure."],
     player: ["Player", ""],
   };
@@ -2902,7 +2908,8 @@
 
       const index = buildIndex(countries, poolData && poolData.countries);
       bindPlayerSearch(index, countries);
-      const cards = searchableCards(index), clubNames = (poolData && poolData.clubs) || {};
+      const clubNames = poolData?.clubs || {}, clubLeagues = poolData?.clubLeagues || {};
+      const cards = searchableCards(index, clubNames, clubLeagues);
       bindPlayerPreview(index, cards, clubNames);
 
       const known = GROUPS.map(([g]) => g);
@@ -2984,7 +2991,7 @@
           renderPlayer(player, index, cardKey.join("/"), clubNames, params.get("squad"));
         }
         else if (view === "records") renderRecords(countries);
-        else if (view === "players") renderPlayers(countries, cards, clubNames, query);
+        else if (view === "players") renderPlayers(countries, cards, clubNames, clubLeagues, query);
         else renderOverview(countries);
         const samePlayer = player && player === lastPlayer;
         lastPlayer = player;

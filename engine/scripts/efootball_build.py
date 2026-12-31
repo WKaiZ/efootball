@@ -958,6 +958,7 @@ def build(only=()):
     write_json(PLAYERS_PATH, {
         "updated": out["updated"],
         "clubs": club_names,
+        "clubLeagues": siteclubs.club_leagues(club_names, club_cache, today, log),
         "countries": {c: [{"name": e["name"], "recent": e["recent"],
                            "rows": [r + [card_img(c, e["name"], r[0], r[2], r[1]), club]
                                     for r, club in zip(e["rows"], e["clubs"])],
