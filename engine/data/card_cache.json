@@ -5890,8 +5890,8 @@
    "ovr": 80,
    "max": 80,
    "rating": "93.42",
-   "status": "likely",
-   "t": "2026-12-31",
+   "status": "confirmed",
+   "t": "2026-12-30",
    "asof": "2026-12-31"
   },
   "belgium|thomas meunier|RB|Standard|74": {
@@ -22454,14 +22454,13 @@
    "rating": "70.57"
   },
   "greece|christos tzolis|LWF|Highlight|93": {
-   "id": "105891345079046",
-   "type": "Highlight",
-   "ovr": 81,
-   "max": 94,
-   "rating": "93.93",
-   "status": "likely",
-   "t": "2026-12-31",
-   "asof": "2026-12-31"
+   "id": "52901917629190",
+   "type": "Trending",
+   "ovr": 93,
+   "max": 95,
+   "status": "confirmed",
+   "t": "2026-12-30",
+   "rating": "93.93"
   },
   "greece|christos tzolis|LWF|Highlight|94": {
    "asof": "2026-11-12",
@@ -49075,14 +49074,13 @@
    "rating": "97.17"
   },
   "turkiye|hakan calhanoglu|DMF|Highlight|94": {
-   "id": "105890808171241",
-   "type": "Highlight",
-   "ovr": 83,
-   "max": 96,
-   "rating": "94.74",
-   "status": "likely",
-   "t": "2026-12-31",
-   "asof": "2026-12-31"
+   "id": "52902186027753",
+   "type": "Trending",
+   "ovr": 94,
+   "max": 95,
+   "status": "confirmed",
+   "t": "2026-12-30",
+   "rating": "94.74"
   },
   "turkiye|hakan calhanoglu|DMF|Highlight|95": {
    "asof": "2026-06-13",

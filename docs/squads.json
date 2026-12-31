@@ -50677,7 +50677,7 @@
      "numberSince": "2026-07-04",
      "img": "https://img.a.transfermarkt.technology/portrait/big/451677-1754510866.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/451677",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/105891345079046_l.png"
+     "card": "https://efimg.com/efootballhub22/images/player_cards/52901917629190_l.png"
     },
     {
      "squad": "first",
@@ -51392,36 +51392,31 @@
    },
    "managers": {
     "first": {
-     "id": "17608829042904",
-     "name": "Pep Guardiola",
-     "playstyle": "Overload",
+     "id": "17610439655559",
+     "name": "Niko Kovač",
+     "playstyle": "Possession Game",
      "proficiency": 90,
      "links": [
       {
-       "name": "Breakthrough Pass C",
-       "center": "Konstantinos Karetsas",
-       "key": "Christos Tzolis"
-      },
-      {
-       "name": "1-2 Cut-in B",
-       "center": "Christos Tzolis",
+       "name": "Aggressive Centring B",
+       "center": "Konstantinos Tsimikas",
        "key": "Vangelis Pavlidis"
       }
      ],
      "boosters": {
       "ballControl": 1,
-      "tightPossession": 1
+      "defensiveEngagement": 1
      },
      "unknownStarters": 0,
      "linkUps": [
       {
-       "name": "Breakthrough Pass C",
-       "center": "Konstantinos Karetsas",
-       "key": "Christos Tzolis"
+       "name": "Aggressive Centring B",
+       "center": "Konstantinos Tsimikas",
+       "key": "Vangelis Pavlidis"
       },
       {
-       "name": "1-2 Cut-in B",
-       "center": "Christos Tzolis",
+       "name": "Shadow Link B",
+       "center": null,
        "key": "Vangelis Pavlidis"
       }
      ]
@@ -117949,7 +117944,7 @@
      "numberSince": "2026-11-12",
      "img": "https://img.a.transfermarkt.technology/portrait/big/126414-1709035146.jpg",
      "tm": "https://www.transfermarkt.com/x/profil/spieler/126414",
-     "card": "https://efimg.com/efootballhub22/images/player_cards/105890808171241_l.png"
+     "card": "https://efimg.com/efootballhub22/images/player_cards/52902186027753_l.png"
     },
     {
      "squad": "first",
