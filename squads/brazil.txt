@@ -1,15 +1,15 @@
 FIRST SQUAD ═══════════════════════════════════════════════════════════════════════════
 
-  MANAGER    Hansi Flick
-  PLAYSTYLE  Quick Counter 90
+  MANAGER    R. Rodríguez
+  PLAYSTYLE  Possession Game 88
   CAPTAIN    Cafu
-  LINK-UP    Over-the-Top Pass C: Marquinhos → Ronaldinho
-  LINK-UP    Breakthrough Pass D: none → Adriano
+  LINK-UP    Over-the-Top Pass A: Bruno Guimarães → Adriano
+  LINK-UP    Breakthrough Pass A: none → Adriano
 
   STARTERS                                  │  SUBSTITUTES
   SLOT  PLAYER            POS  RATING  NO.  │  SLOT  PLAYER            POS  RATING  NO.
   CF    Adriano           CF    98.68  #9   │  CF    Romário           CF    98.28  #19
-  LWF   Ronaldinho        LWF   99.95  #10  │  LWF   Vinicius Junior   LWF   99.34  #18
+  LWF   Zico              LWF  100.72  #10  │  LWF   Ronaldinho        LWF   99.95  #16
   RMF   Rodrygo           RMF   96.03  #11  │  RMF   Lucas Moura       RMF   95.06  #21
   AMF   Kaká              AMF   99.41  #7   │  AMF   Rivaldo           AMF   97.70  #20
   CMF   Danilo Santos     CMF   95.18  #5   │  CMF   Ederson           CMF   94.97  #24
@@ -21,7 +21,7 @@ FIRST SQUAD ══════════════════════�
   GK    Dida              GK    97.90  #1   │  GK    Alisson           GK    95.99  #23
 
   WILDCARD
-  WILD  Bebeto            CF    97.56  #16
+  WILD  Vinicius Junior   LWF   99.34  #18
 
 
 SECOND SQUAD ══════════════════════════════════════════════════════════════════════════
@@ -56,14 +56,14 @@ THIRD SQUAD ══════════════════════�
   PLAYSTYLE  Quick Counter 90
   CAPTAIN    Raphinha
   LINK-UP    Over-the-Top Pass C: Léo Pereira → Savinho
-  LINK-UP    1-2 Cut-in B: Savinho → none
+  LINK-UP    1-2 Cut-in B: Savinho → Bebeto
 
   STARTERS                                  │  SUBSTITUTES
   SLOT  PLAYER            POS  RATING  NO.  │  SLOT  PLAYER            POS  RATING  NO.
-  SS    Pelé              SS   101.49  #10  │  SS    Matheus Cunha     SS    96.99  #9
+  CF    Bebeto            CF    97.56  #7   │  CF    Igor Thiago       CF    95.90  #25
   LWF   Denilson          LWF   95.65  #17  │  LWF   Rodrygo           LWF   95.46  #23
   RWF   Savinho           RWF   95.45  #20  │  RWF   Luiz Henrique     RWF   95.39  #21
-  AMF   Raphinha          AMF   97.23  #11  │  AMF   Alex              AMF   96.90  #7
+  AMF   Raphinha          AMF   97.23  #10  │  AMF   Alex              AMF   96.90  #11
   CMF   Andreas Pereira   CMF   94.95  #24  │  CMF   Joelinton         CMF   94.78  #18
   DMF   Danilo Santos     DMF   94.01  #5   │  DMF   Pablo Maia        DMF   93.04  #26
   LB    Alex Telles       LB    94.99  #6   │  LB    Carlos Augusto    LB    93.88  #16
@@ -73,30 +73,30 @@ THIRD SQUAD ══════════════════════�
   GK    Gabriel Brazão    GK    94.33  #22  │  GK    Fábio             GK    93.98  #12
 
   WILDCARD
-  WILD  Igor Thiago       CF    95.90  #25
+  WILD  Zé Roberto        LMF   97.06  #9
 
 
 FOURTH SQUAD ══════════════════════════════════════════════════════════════════════════
 
-  MANAGER    R. Rodríguez
-  PLAYSTYLE  Possession Game 88
+  MANAGER    Mikel Arteta
+  PLAYSTYLE  Overload 90
   CAPTAIN    Raphinha
-  LINK-UP    Over-the-Top Pass A: none → Raphinha
-  LINK-UP    Breakthrough Pass A: Matheus Cunha → Raphinha
+  LINK-UP    Breakthrough Pass C: Matheus Cunha → Raphinha
+  LINK-UP    1-2 Cut-in C: Raphinha → none
 
   STARTERS                                  │  SUBSTITUTES
   SLOT  PLAYER            POS  RATING  NO.  │  SLOT  PLAYER            POS  RATING  NO.
-  CF    Raphinha          CF    97.26  #7   │  CF    Pedro             CF    95.75  #19
-  LMF   Neymar            LMF   99.62  #10  │  LMF   Zé Roberto        LMF   97.06  #17
-  RWF   Estêvão           RWF   94.39  #11  │  RWF   Rayan             RWF   94.04  #26
-  AMF   Matheus Cunha     AMF   96.23  #9   │  AMF   Lucas Paquetá     AMF   94.98  #20
+  SS    Pelé              SS   101.34  #10  │  SS    Paulinho          SS    93.99  #19
+  LMF   Neymar            LMF   99.62  #11  │  LMF   Vinicius Junior   LMF   97.48  #20
+  RWF   Raphinha          RWF   96.99  #7   │  RWF   Estêvão           RWF   94.39  #22
+  AMF   Matheus Cunha     AMF   96.23  #9   │  AMF   Lucas Paquetá     AMF   94.98  #8
   CMF   Andrey Santos     CMF   94.21  #21  │  CMF   Douglas Luiz      CMF   94.12  #18
-  DMF   Allan             DMF   93.02  #5   │  DMF   Fabinho           DMF   77.35  #15
+  DMF   Allan             DMF   93.02  #5   │  DMF   Fabinho           DMF   77.35  #17
   LB    Alex Sandro       LB    94.21  #6   │  LB    Ayrton Lucas      LB    93.98  #16
-  CB    Roger Ibañez      CB    94.31  #24  │  CB    Diego Carlos      CB    76.42  #14
-  CB    Alexsandro        CB    94.26  #3   │  CB    Lucas Veríssimo   CB    75.98  #22
+  CB    Roger Ibañez      CB    94.31  #24  │  CB    Vitor Reis        CB    71.67  #14
+  CB    Alexsandro        CB    94.26  #3   │  CB    Arthur Dias       CB    66.80  #15
   RB    Danilo            RB    94.04  #13  │  RB    Vanderson         RB    94.01  #2
   GK    Weverton          GK    93.93  #12  │  GK    Rafael            GK    91.99  #23
 
   WILDCARD
-  WILD  Ederson Moraes    GK    78.44  #1
+  WILD  Pedro             CF    95.75  #25

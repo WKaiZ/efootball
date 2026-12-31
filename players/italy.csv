@@ -37,6 +37,7 @@ Davide Frattesi, CMF, 94.09, false, Highlight, CMF, AMF DMF RMF
 Tommaso Pobega, CMF, 93.26, false, Highlight, CMF, SS AMF RWF DMF
 Fabio Miretti, CMF, 92.86, false, Highlight, CMF AMF, SS LMF DMF
 Niccolò Pisilli, CMF, 92.12, true, Highlight, CMF, AMF DMF
+Issa Doumbia, CMF, 92.06, true, Highlight, CMF, AMF DMF
 Andrea Pirlo, DMF, 99.04, false, Epic, DMF CMF,
 Gennaro Gattuso, DMF, 98.45, false, Epic, DMF CMF, AMF RMF
 Daniele De Rossi, DMF, 98.15, false, Epic, DMF CMF, CB
@@ -97,8 +98,14 @@ Wladimiro Falcone, GK, 93.27, false, Highlight, GK,
 Moise Kean, CF, 77.92, false, Standard, CF LWF, SS RWF LMF
 Andrea Pinamonti, CF, 76.10, false, Standard, CF, SS
 Lorenzo Lucca, CF, 75.32, false, Standard, CF, SS
+Andrea Belotti, CF, 74.23, false, Standard, CF, SS
+Andrea Petagna, CF, 73.51, false, Standard, CF, SS
 Patrick Cutrone, CF, 73.07, false, Standard, CF, LWF SS
+Sebastiano Esposito, CF, 72.61, false, Standard, CF SS, RWF LMF AMF
+Roberto Piccoli, CF, 72.58, false, Standard, CF, SS
 Kevin Lasagna, CF, 71.38, false, Standard, CF SS, LWF LMF AMF
+Jeff Ekhator, CF, 68.94, false, Standard, CF, SS
+Francesco Camarda, CF, 65.36, false, Standard, CF, SS
 Nicolò Zaniolo, SS, 77.08, false, Standard, SS LWF RWF LMF AMF RMF, CF CMF
 Gianluca Caprari, SS, 74.22, false, Standard, SS LWF CF RWF AMF RMF, LMF
 Mattia Liberali, SS, 67.69, true, Standard, SS CF RWF AMF,
@@ -113,9 +120,10 @@ Seydou Fini, RWF, 63.57, false, Standard, RWF SS RMF, CF AMF
 Simone Verdi, AMF, 73.23, false, Standard, AMF LWF SS RWF RMF, CF LMF CMF
 Simone Pafundi, AMF, 70.70, false, Standard, AMF, LWF SS RWF LMF RMF CMF
 Antonio Vergara, AMF, 70.43, true, Standard, AMF RWF RMF, LWF SS CMF
+Costantino Favasuli, LMF, 68.24, false, Standard, LMF CMF LB, LWF RMF RB
 Nicolò Fagioli, CMF, 76.40, true, Standard, CMF AMF, SS DMF
 Jorginho, CMF, 76.35, false, Standard, CMF DMF, AMF
-Issa Doumbia, CMF, 68.27, true, Standard, CMF, AMF DMF
+Michael Folorunsho, CMF, 73.27, false, Standard, CMF AMF, CF SS RWF RMF DMF
 Alessandro Romano, DMF, 71.05, true, Standard, CMF DMF, AMF
 Daniele Ghilardi, CB, 72.75, true, Standard, CB,
 Honest Ahanor, CB, 70.65, true, Standard, CB, LB

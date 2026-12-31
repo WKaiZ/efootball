@@ -106,10 +106,12 @@ def rate(entry, stats, pos=None):
     return efhub.compute_rating_decimal(pos or entry["pos"], entry["height"], entry["wf"], stats)
 
 
-def max_levels(entry):
+def max_levels(entry, starting_levels=None):
     column, size = efhub.POSITION_COLUMN[entry["pos"]], len(efhub.POSITION_COLUMN)
     weight = {term: efhub.WEIGHTS[row * size + column] for row, term in enumerate(efhub.TERMS)}
-    stats, levels, left = dict(zip(STAT_KEYS, entry["stats"])), [0] * len(TRAINING), points(entry["cap"])
+    levels = list(starting_levels) if starting_levels is not None else [0] * len(TRAINING)
+    stats = trained(_untrained(entry), levels)
+    left = points(entry["cap"]) - sum(map(cost, levels))
     for rank in range(len(TRAINING)):
         while left > 0:
             gains = [0 if level >= MAX_LEVEL else

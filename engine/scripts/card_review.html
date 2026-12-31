@@ -90,7 +90,7 @@ function row(c) {
       </div>
     </div>
     <div class="picker">
-      <div class="bar"><input placeholder="search another name on pesdb"><button class="go">Search</button></div>
+      <div class="bar"><input placeholder="Player name, eFHUB URL or card ID"><button class="go">Search</button></div>
       <div class="msg"></div><div class="grid"></div>
     </div>`;
   const picker = $(".picker", el), msg = $(".msg", el), grid = $(".grid", el);
@@ -104,15 +104,23 @@ function row(c) {
   };
 
   const load = async (search) => {
-    msg.textContent = "Loading cards from pesdb...";
+    msg.textContent = "Loading card images...";
     grid.innerHTML = "";
     try {
       const { cards: found } = await post("/api/candidates", { ...c, search });
-      msg.textContent = found.length ? `${found.length} card(s). Click the correct one.` : "No cards found. Try another name.";
+      msg.textContent = found.length ? `${found.length} card(s). Click the correct one.` : "No cards found. Try a player name or an eFHUB link.";
       for (const f of found) {
         const it = document.createElement("div");
         it.className = "item" + (String(f.id) === String(c.id) ? " cur" : "");
-        it.innerHTML = `<img loading="lazy" src="${f.img}"><small>${f.name}<br>${f.type} · ${f.pos} · OVR ${f.ovr}/${f.max}<br>#${f.id}</small>`;
+        const img = document.createElement("img");
+        img.loading = "lazy";
+        img.alt = "";
+        img.src = f.img;
+        const detail = document.createElement("small");
+        detail.append(f.name, document.createElement("br"),
+          `${f.type} · ${f.pos} · OVR ${f.ovr}/${f.max ?? "?"}`,
+          document.createElement("br"), `#${f.id}`);
+        it.append(img, detail);
         it.onclick = async () => {
           msg.textContent = "Saving...";
           try {

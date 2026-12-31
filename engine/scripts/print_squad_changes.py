@@ -113,7 +113,8 @@ def main():
     if "--squads-only" in sys.argv:
         return
     tactics = tactic_changes(previous, current)
-    print("\n".join(format_changes(tactics, color)) if tactics else "  No manager, captain or Link-Up changes.")
+    if tactics:
+        print("\n".join(format_changes(tactics, color)))
 
 
 if __name__ == "__main__":

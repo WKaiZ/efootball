@@ -244,6 +244,19 @@ def get_boosts():
     return _boosts
 
 
+def card_versions(card_id):
+    payload = flight(_fetch(PLAYER_URL.format(id=int(card_id)), timeout=10, retries=0))
+    player = _card_player(payload, card_id)
+    if not player:
+        raise EfhubError("card not found on its own page")
+    match = re.search(r'"versions":(?=\[)', payload)
+    try:
+        versions = json.JSONDecoder().raw_decode(payload, match.end())[0] if match else []
+    except ValueError:
+        versions = []
+    return [player, *versions]
+
+
 def fetch_player_props(card_id):
     return parse_player_props(_fetch(PLAYER_URL.format(id=int(card_id))), card_id)
 

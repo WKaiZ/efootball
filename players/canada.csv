@@ -2,6 +2,7 @@ name, position, rating, recent, card, proficient, semiproficient
 Jonathan David, CF, 97.91, true, Showtime, CF SS AMF, LWF RWF CMF RMF
 Tajon Buchanan, RMF, 92.04, true, Highlight, LMF RWF RMF RB, LWF LB
 Alphonso Davies, LB, 95.43, false, Highlight, LB LMF LWF, RWF AMF
+Richie Laryea, RB, 93.34, true, Highlight, LB LMF RMF RB, CB
 Promise David, CF, 75.22, true, Standard, CF, SS
 Cyle Larin, CF, 74.61, false, Standard, LWF CF, SS LMF RWF RMF
 Tani Oluwaseyi, CF, 72.47, true, Standard, CF, SS
@@ -44,7 +45,6 @@ Raheem Edwards, LB, 70.11, false, Standard, LB LWF LMF, RWF RMF
 Cristián Gutiérrez, LB, 68.61, false, Standard, LB LMF, LWF CB
 Richard Chukwu, LB, 65.16, true, Standard, LB CB, LMF
 Alistair Johnston, RB, 74.77, false, Standard, RB RMF, CB
-Richie Laryea, RB, 73.49, true, Standard, LB LMF RMF RB, CB
 Jahkeele Marshall-Rutty, RB, 71.87, false, Standard, RB RWF RMF,
 Niko Sigur, RB, 71.46, true, Standard, RB CMF DMF, RMF
 Maxime Crépeau, GK, 74.82, true, Standard, GK,

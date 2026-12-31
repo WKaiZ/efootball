@@ -1,4 +1,5 @@
 name, position, rating, recent, card, proficient, semiproficient
+Nestory Irankunda, RWF, 93.04, true, Highlight, RWF LWF CF LMF RMF,
 Jackson Irvine, CMF, 92.21, false, Highlight, CMF DMF, AMF
 Jordan Bos, LB, 93.03, false, Highlight, LMF LB, RB
 Mathew Ryan, GK, 93.92, false, Highlight, GK,
@@ -15,7 +16,6 @@ Mathew Leckie, LWF, 72.19, false, Standard, LWF LMF CF, RWF RMF SS AMF CMF
 Awer Mabil, LWF, 71.50, false, Standard, LWF RWF LMF RMF, CF SS AMF
 Nishan Velupillay, LWF, 70.26, false, Standard, LWF RWF LMF RMF, CF
 Chris Ikonomidis, LWF, 70.22, false, Standard, LWF CF SS RWF LMF RMF,
-Nestory Irankunda, RWF, 73.36, true, Standard, RWF LWF CF LMF RMF,
 Cristian Volpato, RWF, 71.27, false, Standard, RWF AMF RMF, SS CMF
 Marcus Younis, RWF, 65.60, true, Standard, RWF LWF LMF RMF, CF
 Anthony Cáceres, AMF, 70.53, false, Standard, LWF RWF SS AMF LMF RMF CMF DMF,

@@ -369,6 +369,8 @@
     .fx-list button[aria-pressed="true"]::after { content:"✓"; font-size:.8rem; }
     .fx-list .nm { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .fx-crest { width:18px; height:18px; object-fit:contain; justify-self:center; }
+    .fx-league-logo { box-sizing:border-box; width:22px; height:22px; padding:2px; border-radius:4px; background:#f3f5f8; }
+    .fx-toggle .fx-league-logo { width:18px; height:18px; }
     .fx-status { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem; min-height:2rem; margin:1rem 0; padding-bottom:1rem; border-bottom:1px solid var(--line); }
     .fx-count { margin-right:.4rem; font-size:.9rem; font-weight:600; }
     .fx-tag { display:inline-flex; align-items:center; gap:.4rem; min-height:28px; padding:0 .6rem; border:1px solid var(--line-2); border-radius:999px;
@@ -1444,15 +1446,28 @@
   const searchText = (str) => String(str).normalize("NFD").replace(/[\u0300-\u036f'’`]/g, "").toLowerCase()
     .replace(/[øłıđæœß]/g, ch => PLAIN_LETTERS[ch]).replace(/[^a-z0-9]+/g, " ").trim();
 
-  function searchableCards(index, clubNames, clubLeagues) {
+  function leagueLabels(clubLeagues) {
+    const labels = Object.fromEntries(Object.values(clubLeagues));
+    const counts = new Map();
+    for (const name of Object.values(labels)) counts.set(name, (counts.get(name) || 0) + 1);
+    const markets = {
+      A1: "Austria", L1: "Germany", ARM1: "Armenia", GB1: "England",
+      C1: "Switzerland", IN1L: "India", KAS1: "Kazakhstan", RU1: "Russia", UKR1: "Ukraine",
+      ALG1: "Algeria", FR1: "France", TUN1: "Tunisia", DK2: "Denmark", RU2: "Russia",
+    };
+    return Object.fromEntries(Object.entries(labels).map(([id, name]) =>
+      [id, counts.get(name) > 1 ? `${name} · ${markets[id] || id}` : name]));
+  }
+
+  function searchableCards(index, clubNames, clubLeagues, leagueNames) {
     const out = [];
     const besides = (pos, list) => new Set(list.split(",").filter(x => x && x !== pos));
     for (const e of index.values()) {
       if (!e.pool) continue;
       for (const [pos, rating, type, prof, semi, , image, club] of e.pool.rows) {
-        const [league, leagueName] = clubLeagues[club] || [];
+        const [league] = clubLeagues[club] || [];
         out.push({ e, pos, rating, type, image, img: e.pool.img, club: club || "", league,
-                   name: searchText(e.pool.name), search: searchText([e.pool.name, clubNames[club], leagueName].join(" ")),
+                   name: searchText(e.pool.name), search: searchText([e.pool.name, clubNames[club], leagueNames[league]].join(" ")),
                    alt: besides(pos, prof), semi: besides(pos, semi) });
       }
     }
@@ -1500,6 +1515,8 @@
 
   const crestHTML = (id) => !/^\d+$/.test(id) ? `<span class="fx-crest"></span>` : `<img class="fx-crest" loading="lazy" alt="" src="https://tmssl.akamaized.net/images/wappen/small/${esc(id)}.png">`;
 
+  const leagueLogoHTML = (id) => `<img class="fx-crest fx-league-logo" loading="lazy" alt="" src="https://img.a.transfermarkt.technology/logo/medium/${encodeURIComponent(id.toLowerCase())}.png">`;
+
   const clubHTML = (id, clubs) => id ? `${crestHTML(id)}<span title="${esc(clubs[id])}">${esc(clubs[id])}</span>` : "<span>No club</span>";
 
   function searchTile(x, clubs) {
@@ -1533,7 +1550,7 @@
     if (open) { closeFilters(); open.focus(); }
   });
 
-  function renderPlayers(countries, cards, clubs, clubLeagues, query) {
+  function renderPlayers(countries, cards, clubs, leagueNames, query) {
     const state = readSearch(query);
     const playersIn = new Map();
     for (const x of cards) for (const id of [x.club, x.league, x.e.c.id]) {
@@ -1542,9 +1559,8 @@
     }
     const countIn = (o) => playersIn.has(o.id) ? playersIn.get(o.id).size : 0;
     const byPlayers = (a, b) => countIn(b) - countIn(a) || a.name.localeCompare(b.name);
-    const leagueNames = Object.fromEntries(Object.values(clubLeagues));
     const options = {
-      league: Object.entries(leagueNames).filter(([id]) => playersIn.has(id)).map(([id, name]) => ({ id, name, icon: "✓" })).sort(byPlayers),
+      league: Object.entries(leagueNames).filter(([id]) => playersIn.has(id)).map(([id, name]) => ({ id, name, icon: leagueLogoHTML(id) })).sort(byPlayers),
       club: Object.entries(clubs).map(([id, name]) => ({ id, name, icon: crestHTML(id) })).sort(byPlayers),
       nation: [...countries, NO_NATION].filter(c => playersIn.has(c.id)).map(c => ({ id: c.id, name: c.name, icon: `<span>${flagHTML(c)}</span>` })).sort(byPlayers),
     };
@@ -1581,7 +1597,7 @@
 
     const fillList = (k) => {
       const term = searchText(bar.querySelector(`[data-find="${k}"]`).value);
-      const shown = options[k].filter(o => searchText(o.name).includes(term));
+      const shown = options[k].filter(o => searchText(o.name).replaceAll(" ", "").includes(term.replaceAll(" ", "")));
       bar.querySelector(`[data-list="${k}"]`).innerHTML = shown.length ? shown.map(o =>
         `<button type="button" data-set="${k}" data-value="${esc(o.id)}" aria-pressed="${state[k].has(o.id)}">${o.icon}<span class="nm">${esc(o.name)}</span></button>`).join("")
         : `<div class="no-match">nothing matches.</div>`;
@@ -2909,7 +2925,8 @@
       const index = buildIndex(countries, poolData && poolData.countries);
       bindPlayerSearch(index, countries);
       const clubNames = poolData?.clubs || {}, clubLeagues = poolData?.clubLeagues || {};
-      const cards = searchableCards(index, clubNames, clubLeagues);
+      const leagueNames = leagueLabels(clubLeagues);
+      const cards = searchableCards(index, clubNames, clubLeagues, leagueNames);
       bindPlayerPreview(index, cards, clubNames);
 
       const known = GROUPS.map(([g]) => g);
@@ -2991,7 +3008,7 @@
           renderPlayer(player, index, cardKey.join("/"), clubNames, params.get("squad"));
         }
         else if (view === "records") renderRecords(countries);
-        else if (view === "players") renderPlayers(countries, cards, clubNames, clubLeagues, query);
+        else if (view === "players") renderPlayers(countries, cards, clubNames, leagueNames, query);
         else renderOverview(countries);
         const samePlayer = player && player === lastPlayer;
         lastPlayer = player;

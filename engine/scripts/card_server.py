@@ -1,5 +1,6 @@
 import argparse
 import json
+import re
 import sys
 import threading
 from datetime import date
@@ -13,6 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import carddetails
 import cardfetch
+import efhub
 import reserve_store
 import squad_managers
 from common import runlock
@@ -27,6 +29,9 @@ SQUADS = DOCS / "squads.json"
 PLAYERS = DOCS / "players.json"
 PAGES_PER_TERM = 3
 SEARCH_LOCK = threading.Lock()
+EFHUB_TYPES = {1: "Standard", 2: "Highlight", 3: "Trending", 4: "Legendary",
+               5: "Epic", 6: "Highlight", 7: "BigTime", 8: "Showtime"}
+EFHUB_CARD = re.compile(r"(?:https://efhub\.com/players/)?([0-9]+)/?(?:[?#][^\s]*)?")
 
 
 def search_names(country, name):
@@ -43,32 +48,72 @@ def alias_table():
             for k, v in names.items()}
 
 
-def candidates(country, name, pos, card_type, extra=""):
-    tokens = set()
-    terms = []
-    for n in [*search_names(country, name), *([extra] if extra else [])]:
-        terms += cardfetch.search_terms(n)
-        tokens |= {t for t in cardfetch.norm(n).split() if len(t) >= 3}
-    seen, found = set(), []
-    with SEARCH_LOCK:
-        for term in dict.fromkeys(terms):
-            for page in range(1, PAGES_PER_TERM + 1):
-                cards, has_next = cardfetch.search(term, None, page)
-                for c in cards:
-                    if c["id"] in seen:
-                        continue
-                    seen.add(c["id"])
-                    if tokens & set(cardfetch.norm(c["name"]).split()):
-                        found.append(c)
-                if not has_next:
-                    break
+def efhub_candidates(card_id):
+    found = {}
+    for player in efhub.card_versions(card_id):
+        id = str(player.get("id", ""))
+        kind = EFHUB_TYPES.get(player.get("playerType"))
+        if not id.isascii() or not id.isdigit() or not kind or not isinstance(player.get("overallRating"), int):
+            continue
+        img = player.get("imageUrl", "")
+        if not isinstance(img, str) or not re.fullmatch(
+                rf"https://efimg\.com/efootballhub22/images/player_cards/{id}_(?:l|s)\.png", img):
+            img = cardfetch.card_image(id)
+        found[id] = {"id": id, "name": player["name"], "pos": player["position"], "type": kind,
+                     "ovr": player["overallRating"], "max": player.get("maxOverallRating"),
+                     "img": img}
+    return found
+
+
+def pesdb_candidates(names):
+    terms = dict.fromkeys(term for name in names for term in cardfetch.search_terms(name))
+    tokens = {token for name in names for token in cardfetch.norm(name).split() if len(token) >= 3}
+    found = {}
+    for term in terms:
+        for page in range(1, PAGES_PER_TERM + 1):
+            cards, has_next = cardfetch.search(term, None, page)
+            for card in cards:
+                if tokens & set(cardfetch.norm(card["name"]).split()):
+                    id = card["id"]
+                    found.setdefault(id, {**card, "img": cardfetch.card_image(id)})
+            if not has_next:
+                break
+    return found
+
+
+def candidates(country, name, pos, card_type, extra="", current_id=None):
+    match = EFHUB_CARD.fullmatch(extra.strip())
     group = cardfetch.card_group(card_type)
 
-    def rank(c):
-        return (c["pos"] != pos, cardfetch.card_group(c["type"]) != group, -int(c["id"]) if c["id"].isdigit() else 0)
+    def rank(card):
+        return (bool(match and card["id"] != match[1]), card["pos"] != pos,
+                cardfetch.card_group(card["type"]) != group, -int(card["id"]))
 
-    found.sort(key=rank)
-    return [{**c, "img": cardfetch.card_image(c["id"])} for c in found]
+    with SEARCH_LOCK:
+        if match:
+            return sorted(efhub_candidates(match[1]).values(), key=rank)
+        names = search_names(country, name)
+        if not extra and current_id and str(current_id).isdigit():
+            try:
+                found = efhub_candidates(current_id)
+                name_tokens = {t for n in names for t in cardfetch.norm(n).split() if len(t) >= 3}
+                if found and any(name_tokens.intersection(cardfetch.norm(c["name"]).split()) for c in found.values()):
+                    return sorted(found.values(), key=rank)
+            except efhub.EfhubError:
+                pass
+
+        found = pesdb_candidates([*names, *([extra] if extra else [])])
+        if found:
+            preferred = cardfetch.norm(extra or name)
+            seed = min(found.values(), key=lambda card: (cardfetch.norm(card["name"]) != preferred, rank(card)))
+            try:
+                for id, card in efhub_candidates(seed["id"]).items():
+                    if card["max"] is None and id in found:
+                        card["max"] = found[id]["max"]
+                    found[id] = card
+            except efhub.EfhubError:
+                pass
+    return sorted(found.values(), key=rank)
 
 
 def patch_site(country, name, pos, card_type, rating, url):
@@ -176,7 +221,11 @@ def pick(body):
         entry["asof"] = date.today().isoformat()
     with runlock.section("card picker"):
         data = read_json(CARD_CACHE_PATH, {})
-        data.setdefault("cards", {})[key] = entry
+        cards = data.setdefault("cards", {})
+        previous = cards.get(key, {})
+        if entry["max"] is None and str(previous.get("id")) == entry["id"]:
+            entry["max"] = previous.get("max")
+        cards[key] = entry
         data.setdefault("miss", {}).pop(key, None)
         write_json(CARD_CACHE_PATH, data)
         if country == RESERVE:
@@ -221,7 +270,7 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
             if path == "/api/candidates":
-                found = candidates(body["country"], body["name"], body["pos"], body["type"], body.get("search", ""))
+                found = candidates(body["country"], body["name"], body["pos"], body["type"], body.get("search", ""), body.get("id"))
                 return self.reply(200, {"cards": found})
             if path == "/api/confirm":
                 return self.reply(200, confirm(body))

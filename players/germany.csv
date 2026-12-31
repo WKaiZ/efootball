@@ -1,6 +1,6 @@
 name, position, rating, recent, card, proficient, semiproficient
-Karl-Heinz Rummenigge, CF, 99.39, false, Epic, CF SS LWF RWF AMF,
-Gerd Müller, CF, 99.05, false, Epic, CF, SS
+Karl-Heinz Rummenigge, CF, 100.75, false, Epic, CF SS LWF RWF AMF,
+Gerd Müller, CF, 100.10, false, Epic, CF, SS
 Miroslav Klose, CF, 97.85, false, Epic, CF, SS
 Mario Götze, CF, 97.60, false, BigTime, CF SS AMF LWF, LMF CMF RWF RMF
 Nick Woltemade, CF, 97.41, false, Showtime, CF SS, AMF
@@ -38,10 +38,10 @@ Pascal Groß, CMF, 94.22, false, Highlight, AMF CMF DMF RMF RB,
 Assan Ouédraogo, CMF, 94.02, false, Highlight, AMF CMF, LMF SS DMF
 Leon Goretzka, CMF, 94.00, false, Highlight, AMF CMF DMF, CB
 Nadiem Amiri, CMF, 93.48, false, Highlight, CMF AMF, LMF RMF DMF
+Franz Beckenbauer, DMF, 99.84, false, Epic, CB DMF, CMF AMF
 Bastian Schweinsteiger, DMF, 98.08, false, Epic, CMF DMF, LMF AMF RMF
 Felix Nmecha, DMF, 97.61, true, Showtime, DMF CMF, AMF
 Lothar Matthäus, DMF, 96.95, false, Epic, DMF CMF CB, AMF
-Franz Beckenbauer, DMF, 96.90, false, Epic, CB DMF, CMF AMF
 Angelo Stiller, DMF, 95.29, false, Highlight, DMF CMF,
 Robert Andrich, DMF, 95.11, false, Highlight, DMF CMF, CB
 Vitaly Janelt, DMF, 94.27, false, Highlight, CMF DMF, CB LB

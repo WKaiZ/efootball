@@ -194,6 +194,8 @@
 {"k": "card|yamada riku|DMF|Highlight|90.27", "v": {"born": "1998-04-15", "card": {"id": "105885976353742", "max": 90, "name": "Yamada Riku", "ovr": 74, "pos": "DMF", "type": "Highlight"}, "full_name": "山田 陸", "name": "Riku Yamada", "pid": "489077"}}
 {"k": "card|yoon sung jun|CMF|Highlight|91.20", "v": {"born": "2007-05-04", "card": {"id": "105895103213737", "max": 91, "name": "Yoon Sung-Jun", "ovr": 78, "pos": "CMF", "type": "Highlight"}, "full_name": "윤성준 尹 星俊", "name": "Sung-jun Yoon", "pid": "1308893"}}
 {"k": "card|yuri berchiche|LB|Highlight|94.99", "v": {"born": "1990-02-10", "card": {"id": "55070339204992", "max": 94, "name": "Yuri Berchiche", "ovr": 94, "pos": "LB", "type": "Trending"}, "full_name": "Yuri Berchiche Izeta", "name": "Yuri Berchiche", "pid": "61812"}}
+{"k": "career|292731|australia", "v": {"event": "401919974", "listed": false}}
+{"k": "career|292731|canada", "v": {"event": "401929770", "listed": false}}
 {"k": "career|292731|colombia", "v": {"event": "401921304", "listed": false}}
 {"k": "career|292731|dominican-republic", "v": {"event": "401932215", "listed": false}}
 {"k": "career|376155|belgium", "v": {"event": "401861176", "listed": false}}
@@ -223,6 +225,7 @@
 {"k": "espn|192278", "v": {"born": "2003-03-27", "t": "2026-12-20"}}
 {"k": "espn|221332", "v": {"born": "1997-12-23", "t": "2026-12-20"}}
 {"k": "espn|223219", "v": {"born": "2001-08-31", "t": "2026-12-20"}}
+{"k": "espn|225510", "v": {"born": "1999-01-04", "t": "2026-12-31"}}
 {"k": "espn|232803", "v": {"born": "1997-10-16", "t": "2026-12-20"}}
 {"k": "espn|236424", "v": {"born": "1999-10-20", "t": "2026-12-24"}}
 {"k": "espn|238902", "v": {"born": "1999-03-18", "t": "2026-12-20"}}
@@ -233,6 +236,7 @@
 {"k": "espn|290889", "v": {"born": "2001-10-19", "t": "2026-12-20"}}
 {"k": "espn|3097050", "v": {"born": null, "t": "2026-12-20"}}
 {"k": "espn|310692", "v": {"born": "2000-11-01", "t": "2026-12-20"}}
+{"k": "espn|312182", "v": {"born": "2003-08-13", "t": "2026-12-31"}}
 {"k": "espn|313043", "v": {"born": "2003-11-21", "t": "2026-12-20"}}
 {"k": "espn|315530", "v": {"born": "2002-02-11", "t": "2026-12-20"}}
 {"k": "espn|317509", "v": {"born": "2002-03-16", "t": "2026-12-24"}}
