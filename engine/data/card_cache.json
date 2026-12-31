@@ -796,8 +796,8 @@
    "ovr": 93,
    "max": 95,
    "rating": "93.93",
-   "status": "likely",
-   "t": "2026-12-31",
+   "status": "confirmed",
+   "t": "2026-12-30",
    "asof": "2026-12-30"
   },
   "_reserve|jack hinshelwood|CF|Highlight|92": {
@@ -1356,8 +1356,8 @@
    "ovr": 78,
    "max": 78,
    "rating": "91.44",
-   "status": "likely",
-   "t": "2026-12-31",
+   "status": "confirmed",
+   "t": "2026-12-30",
    "asof": "2026-12-30"
   },
   "_reserve|nicolo tresoldi|CF|Highlight|93": {
@@ -1626,8 +1626,8 @@
    "ovr": 78,
    "max": 78,
    "rating": "91.33",
-   "status": "likely",
-   "t": "2026-12-31",
+   "status": "confirmed",
+   "t": "2026-12-30",
    "asof": "2026-12-30"
   },
   "_reserve|shimamoto yudai|CMF|Highlight|90": {
@@ -1726,8 +1726,8 @@
    "ovr": 78,
    "max": 78,
    "rating": "91.42",
-   "status": "likely",
-   "t": "2026-12-31",
+   "status": "confirmed",
+   "t": "2026-12-30",
    "asof": "2026-12-31"
   },
   "_reserve|thiago pitarch|CMF|Highlight|91": {
@@ -1816,8 +1816,8 @@
    "ovr": 92,
    "max": 93,
    "rating": "92.13",
-   "status": "likely",
-   "t": "2026-12-31",
+   "status": "confirmed",
+   "t": "2026-12-30",
    "asof": "2026-12-31"
   },
   "_reserve|tyler morton|DMF|Highlight|94": {
@@ -1846,8 +1846,8 @@
    "ovr": 78,
    "max": 78,
    "rating": "91.38",
-   "status": "likely",
-   "t": "2026-12-31",
+   "status": "confirmed",
+   "t": "2026-12-30",
    "asof": "2026-12-30"
   },
   "_reserve|walter|GK|Highlight|93": {
@@ -8152,8 +8152,8 @@
    "ovr": 81,
    "max": 81,
    "rating": "94.25",
-   "status": "likely",
-   "t": "2026-12-31",
+   "status": "confirmed",
+   "t": "2026-12-30",
    "asof": "2026-12-30"
   },
   "brazil|roberto firmino|CF|Highlight|94": {
@@ -17265,8 +17265,8 @@
    "ovr": 95,
    "max": 97,
    "rating": "95.93",
-   "status": "likely",
-   "t": "2026-12-31",
+   "status": "confirmed",
+   "t": "2026-12-30",
    "asof": "2026-12-30"
   },
   "egypt|mohamed shehata|CMF|Standard|70": {
@@ -52126,14 +52126,13 @@
    "t": "2026-12-02"
   },
   "usa|sergino dest|RB|Highlight|94": {
-   "id": "105932415697977",
-   "type": "Highlight",
-   "ovr": 80,
-   "max": 94,
-   "rating": "94.37",
+   "id": "52901917623353",
+   "type": "Trending",
+   "ovr": 93,
+   "max": 95,
    "status": "confirmed",
-   "t": "2026-12-31",
-   "asof": "2026-12-31"
+   "t": "2026-12-30",
+   "rating": "94.37"
   },
   "usa|shaq moore|RB|Standard|71": {
    "id": "118705",

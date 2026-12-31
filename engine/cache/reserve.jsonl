@@ -244,3 +244,9 @@
 {"k": "espn|5333006", "v": {"born": null, "t": "2026-12-20"}}
 {"k": "espn|5335186", "v": {"born": "2000-01-12", "t": "2026-12-20"}}
 {"k": "espn|98512", "v": {"born": "1989-02-25", "t": "2026-12-20"}}
+{"k": "card|jack hinshelwood|AMF|Highlight|93.93", "v": {"card": {"id": "52902186086248", "max": 95, "name": "Jack Hinshelwood", "ovr": 93, "pos": "AMF", "type": "Trending"}}}
+{"k": "card|tommaso baldanzi|CMF|Highlight|92.13", "v": {"card": {"id": "52901917632640", "max": 93, "name": "Tommaso Baldanzi", "ovr": 92, "pos": "CMF", "type": "Trending"}}}
+{"k": "card|nemoto ryo|CF|Highlight|91.44", "v": {"card": {"id": "105906914337176", "max": 78, "name": "Nemoto Ryo", "ovr": 78, "pos": "CF", "type": "Highlight"}}}
+{"k": "card|shimabuku kazuyoshi|LWF|Highlight|91.33", "v": {"card": {"id": "105907182779041", "max": 78, "name": "Shimabuku Kazuyoshi", "ovr": 78, "pos": "LWF", "type": "Highlight"}}}
+{"k": "card|tamura yuri|RMF|Highlight|91.42", "v": {"card": {"id": "105906914383408", "max": 78, "name": "Tamura Yuri", "ovr": 78, "pos": "RMF", "type": "Highlight"}}}
+{"k": "card|wakatsuki yamato|CF|Highlight|91.38", "v": {"card": {"id": "105907182763502", "max": 78, "name": "Wakatsuki Yamato", "ovr": 78, "pos": "CF", "type": "Highlight"}}}
