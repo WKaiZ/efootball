@@ -34446,6 +34446,16 @@
    "type": "Epic",
    "rating": "96.65"
   },
+  "netherlands|mark van bommel|DMF|EpicBigTime|": {
+   "id": "88045755828296",
+   "type": "Epic",
+   "ovr": 84,
+   "max": 99,
+   "rating": "96.29",
+   "status": "likely",
+   "t": "2026-12-31",
+   "asof": "2026-12-31"
+  },
   "netherlands|marten de roon|DMF|Standard|78": {
    "id": "46866",
    "type": "Standard",
