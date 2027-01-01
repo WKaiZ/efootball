@@ -559,6 +559,7 @@
 "6676":"Asteras Aktor",
 "6711":"Deportivo Guadalajara",
 "6731":"Tampines Rovers",
+"6758":"Hoang Anh Gia Lai FC",
 "6759":"Singha Chiangrai United",
 "6772":"USM Alger",
 "6878":"Bolívar La Paz",
@@ -24622,7 +24623,7 @@
 ],
 "88045219096844":[
 "Thailand 2007",
-"123"
+"6758"
 ],
 "88045487392207":[
 "Nigeria 1998",
@@ -24640,6 +24641,14 @@
 "Netherlands 2010",
 "27"
 ],
+"88045755828959":[
+"National Teams Selection 1 Jan '27",
+"506"
+],
+"88045755829380":[
+"National Teams Selection 1 Jan '27",
+"709"
+],
 "88045755960770":[
 "Italy 2000",
 "5"
@@ -24648,12 +24657,28 @@
 "Czechia 2006",
 "16"
 ],
+"88045755960813":[
+"National Teams Selection 1 Jan '27",
+"46"
+],
+"88045755960814":[
+"National Teams Selection 1 Jan '27",
+"614"
+],
 "88045755964140":[
 "Nigeria 1998",
 "46"
 ],
 "88046024308919":[
 "World Player of the Year 2026",
+"27"
+],
+"88046292699498":[
+"National Teams Selection 1 Jan '27",
+"27"
+],
+"88046292831724":[
+"National Teams Selection 1 Jan '27",
 "27"
 ],
 "88046561133102":[
@@ -24735,6 +24760,10 @@
 "89138556701095":[
 "Big Time Norway 5 Jul '26",
 "281"
+],
+"89139630311815":[
+"National Teams Selection 1 Jan '27",
+"221"
 ],
 "89139630444046":[
 "Big Time Italy 19 Jun '00",
@@ -27505,6 +27534,11 @@
 "SIN1",
 "Singapore Premier League",
 "2026-12-30"
+],
+"6758":[
+"VIE1",
+"V.League 1",
+"2027-01-01"
 ],
 "6759":[
 "THA1",
