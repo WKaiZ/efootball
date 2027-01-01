@@ -8108,16 +8108,6 @@
    "type": "Highlight",
    "rating": "94.04"
   },
-  "brazil|richarlison|CF|Highlight|93": {
-   "asof": "2026-03-22",
-   "id": "52887958958354",
-   "max": 95,
-   "ovr": 93,
-   "status": "confirmed",
-   "t": "2026-11-23",
-   "type": "Trending",
-   "rating": "93.88"
-  },
   "brazil|rivaldo|AMF|EpicBigTime|": {
    "asof": "2026-03-22",
    "id": "89072253144526",
@@ -27957,16 +27947,6 @@
    "type": "Epic",
    "rating": "96.18"
   },
-  "japan|maya yoshida|CB|Highlight|93": {
-   "asof": "2026-06-04",
-   "id": "105861548620873",
-   "max": 93,
-   "ovr": 79,
-   "status": "confirmed",
-   "t": "2026-11-23",
-   "type": "Highlight",
-   "rating": "93.28"
-  },
   "japan|maya yoshida|CB|Standard|74": {
    "id": "15433",
    "type": "Standard",
@@ -27984,15 +27964,6 @@
    "t": "2026-11-23",
    "type": "Standard",
    "rating": "74.13"
-  },
-  "japan|naomichi ueda|CB|Standard|73": {
-   "id": "16794039",
-   "type": "Standard",
-   "ovr": 73,
-   "max": 73,
-   "rating": "73.10",
-   "status": "confirmed",
-   "t": "2026-12-09"
   },
   "japan|reo hatate|CMF|Standard|75": {
    "id": "126859",
