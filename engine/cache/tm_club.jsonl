@@ -4660,6 +4660,7 @@
 {"k": "229736", "v": {"club": "Fluminense Football Club", "name": "Alisson", "t": "2026-12-17"}}
 {"k": "229949", "v": {"age": 32, "club": "Al-Akhdar SC", "height": 188, "name": "Ary Papel", "profile": true, "t": "2026-12-12"}}
 {"k": "230014", "v": {"age": 34, "club": "Esporte Clube Bahia", "height": 187, "name": "Guido Herrera", "pos": "Goalkeeper", "profile": true, "t": "2026-12-13"}}
+{"k": "230541", "v": {"age": 34, "club": "Vissel Kobe", "height": 179, "name": "Yoshinori Muto", "pos": "Centre-Forward", "profile": true, "t": "2027-01-01"}}
 {"k": "231022", "v": {"club": "", "name": "Javi Guerra", "t": "2026-12-19"}}
 {"k": "231025", "v": {"club": "Dijon FCO", "name": "Jordan Marié", "t": "2026-12-09"}}
 {"k": "231282", "v": {"club": "Retired", "history": [{"club": "", "club_id": "37135", "left": "2014-07-01", "type": "STANDARD"}, {"club": "", "club_id": "35372", "left": "2013-07-01", "type": "STANDARD"}, {"club": "", "club_id": "35371", "left": "2013-02-01", "type": "INTERNAL_TRANSFER"}, {"club": "", "club_id": "21019", "left": "2012-07-01", "type": "STANDARD"}, {"club": "", "club_id": "75", "left": "2011-07-01", "type": "STANDARD"}], "history_t": "2026-12-09", "name": "Benjamin Andreä", "profile": true, "t": "2026-12-09"}}
@@ -10424,6 +10425,7 @@
 {"k": "817510", "v": {"club": "Ayutthaya United", "name": "Warinthon Jamnongwat", "t": "2026-12-13"}}
 {"k": "817665", "v": {"club": "West Ham United", "name": "Pablo", "t": "2026-12-20"}}
 {"k": "817675", "v": {"age": 25, "club": "GD Prado", "full_name": "Tiago Filipe Machado Gonçalves", "height": 175, "name": "Tiago Gonçalves", "profile": true, "t": "2026-12-03"}}
+{"k": "81789", "v": {"club": "", "history": [{"club": "Los Angeles Galaxy", "club_id": "1061", "left": "2027-01-01", "type": "STANDARD"}, {"club": "", "club_id": "33", "left": "2023-08-02", "type": "STANDARD"}, {"club": "", "club_id": "1038", "left": "2022-07-05", "type": "STANDARD"}, {"club": "", "club_id": "180", "left": "2020-09-01", "type": "STANDARD"}, {"club": "", "club_id": "1038", "left": "2020-08-31", "type": "RETURNED_FROM_PREVIOUS_LOAN"}, {"club": "", "club_id": "180", "left": "2020-01-31", "type": "ACTIVE_LOAN_TRANSFER"}, {"club": "", "club_id": "1426", "left": "2012-08-30", "type": "STANDARD"}, {"club": "", "club_id": "1066", "left": "2010-01-01", "type": "UNKNOWN_FEE_TRANSFER"}, {"club": "", "club_id": "24045", "left": "2007-02-01", "type": "INTERNAL_TRANSFER"}], "history_t": "2027-01-01", "t": ""}}
 {"k": "81794", "v": {"age": 39, "club": "Pohang Steelers", "height": 178, "name": "Kwang-hoon Shin", "profile": true, "t": "2026-12-13"}}
 {"k": "81796", "v": {"age": 37, "club": "Pohang Steelers", "full_name": "기성용", "height": 188, "name": "Sung-yueng Ki", "profile": true, "t": "2026-12-03"}}
 {"k": "81801", "v": {"age": 38, "club": "Incheon United", "height": 180, "name": "Chung-yong Lee", "profile": true, "t": "2026-12-13"}}
@@ -10735,6 +10737,7 @@
 {"k": "861184", "v": {"club": "Retired", "name": "Antonio Castillo", "profile": true, "t": "2026-12-09"}}
 {"k": "861289", "v": {"club": "Parvaz Simorgh", "name": "Mohammadreza Abbasi Qadi", "t": "2026-12-09"}}
 {"k": "861366", "v": {"club": "Olympique Khouribga", "history": [{"club": "Moghreb Atlético Tétouan", "club_id": "9100", "left": "2026-09-24", "type": "STANDARD"}, {"club": "", "club_id": "21904", "left": "2021-01-01", "type": "STANDARD"}, {"club": "", "club_id": "30625", "left": "2019-07-31", "type": "STANDARD"}, {"club": "", "club_id": "102590", "left": "2017-07-01", "type": "STANDARD"}, {"club": "", "club_id": "37727", "left": "2016-07-01", "type": "STANDARD"}], "history_t": "2026-12-13", "name": "Roshdi Wahabi", "t": "2026-12-13"}}
+{"k": "86167", "v": {"age": 40, "club": "Kawasaki Frontale", "height": 175, "name": "Akihiro Ienaga", "pos": "Right Winger", "profile": true, "t": "2027-01-01"}}
 {"k": "861852", "v": {"age": 25, "club": "São Paulo Futebol Clube", "height": 181, "name": "Damián Bobadilla", "profile": true, "t": "2026-12-09"}}
 {"k": "862094", "v": {"age": 25, "club": "Gimcheon Sangmu", "full_name": "송준석", "height": 176, "loan_from": "Gangwon FC", "name": "Jun-seok Song", "pos": "Left-Back", "profile": true, "t": "2026-12-13"}}
 {"k": "862204", "v": {"club": "Rio Ave FC", "name": "Julien Lomboto", "t": "2026-12-09"}}

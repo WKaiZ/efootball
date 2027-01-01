@@ -7792,6 +7792,15 @@
    "type": "Pinned",
    "rating": "97.92"
   },
+  "brazil|marlon|LB|Standard|73": {
+   "id": "110565",
+   "type": "Standard",
+   "ovr": 73,
+   "max": 73,
+   "rating": "73.84",
+   "status": "confirmed",
+   "t": "2027-01-01"
+  },
   "brazil|marquinhos|CB|Showtime|": {
    "asof": "2026-03-22",
    "id": "106745506608041",
@@ -27482,6 +27491,15 @@
    "status": "confirmed",
    "t": "2026-11-27"
   },
+  "japan|akihiro ienaga|RWF|Standard|71": {
+   "id": "15075",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.98",
+   "status": "confirmed",
+   "t": "2027-01-01"
+  },
   "japan|ao tanaka|CMF|Standard|74": {
    "id": "115662",
    "type": "Standard",
@@ -27948,6 +27966,15 @@
    "t": "2026-11-23",
    "type": "Highlight",
    "rating": "93.28"
+  },
+  "japan|maya yoshida|CB|Standard|74": {
+   "id": "15433",
+   "type": "Standard",
+   "ovr": 74,
+   "max": 74,
+   "rating": "74.24",
+   "status": "confirmed",
+   "t": "2027-01-01"
   },
   "japan|miki yamane|RB|Standard|74": {
    "id": "121716",
@@ -28443,6 +28470,15 @@
    "status": "confirmed",
    "t": "2026-12-21",
    "asof": "2026-12-21"
+  },
+  "japan|yoshinori muto|RWF|Standard|71": {
+   "id": "16838483",
+   "type": "Standard",
+   "ovr": 71,
+   "max": 71,
+   "rating": "71.85",
+   "status": "confirmed",
+   "t": "2027-01-01"
   },
   "japan|yu kobayashi|CF|EpicBigTime|": {
    "asof": "2026-11-01",

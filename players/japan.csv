@@ -58,7 +58,6 @@ Masato Morishige, CB, 96.18, false, BigTime, CB,
 Tsuyoshi Watanabe, CB, 96.07, true, Showtime, CB, DMF RB
 Wataru Endo, CB, 93.56, false, Highlight, CB DMF CMF, RB
 Ayumu Seko, CB, 93.46, true, Highlight, CB DMF, CMF
-Maya Yoshida, CB, 93.28, false, Highlight, CB, RB
 Junnosuke Suzuki, CB, 93.04, true, Highlight, CB RB, DMF RMF LB
 Shuto Nakano, CB, 92.99, true, Highlight, RMF RB CB, RWF
 Yugo Tatsuta, CB, 91.98, false, Highlight, CB, RB
@@ -86,6 +85,8 @@ Kaoru Mitoma, LWF, 79.16, false, Standard, LWF LMF, AMF
 Daizen Maeda, LWF, 76.15, true, Standard, LWF CF LMF, SS RWF RMF AMF
 Ritsu Doan, RWF, 78.22, true, Standard, RWF RMF, RB LWF LMF CF SS AMF CMF
 Takefusa Kubo, RWF, 76.24, true, Standard, RWF RMF SS AMF, LWF LMF CF
+Akihiro Ienaga, RWF, 71.98, false, Standard, RWF AMF RMF, LWF CF SS LMF CMF
+Yoshinori Muto, RWF, 71.85, false, Standard, RWF LWF CF SS LMF AMF RMF, CMF
 Kuryu Matsuki, AMF, 70.51, true, Standard, AMF CMF DMF, SS CF
 Daiki Suga, LMF, 71.04, false, Standard, LMF LB, LWF CB
 Shuto Nakano, RMF, 70.32, true, Standard, RMF, RWF RB CB
@@ -96,7 +97,7 @@ Hayao Kawabe, CMF, 72.57, false, Standard, CMF AMF DMF, LMF RMF
 Sho Inagaki, CMF, 72.22, false, Standard, CMF DMF, AMF CB
 Hidemasa Morita, DMF, 75.27, false, Standard, DMF CMF,
 Ko Itakura, CB, 75.28, true, Standard, CB DMF, CMF
-Naomichi Ueda, CB, 73.10, false, Standard, CB,
+Maya Yoshida, CB, 74.24, false, Standard, CB, RB
 Sota Miura, LB, 71.67, false, Standard, LB, LMF CB
 Ryoya Ogawa, LB, 70.73, false, Standard, LB LMF, CB RB
 Koki Anzai, LB, 70.36, false, Standard, LB RB, LMF
