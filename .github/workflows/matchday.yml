@@ -9,6 +9,13 @@ on:
         description: "Nation slugs to refetch now, space separated (blank = every nation whose match has ended)"
         required: false
         default: ""
+      reason:
+        description: "Why the named nations are refetched, for the commit message"
+        type: choice
+        options:
+          - on request
+          - after transfers
+        default: on request
 
 permissions:
   contents: write
@@ -36,10 +43,12 @@ jobs:
         id: due
         env:
           REQUESTED: ${{ inputs.nations }}
+          REASON: ${{ inputs.reason }}
         run: |
           pip install -q requests
           echo "checked=$(date +%s)" >> "$GITHUB_OUTPUT"
           if [ -n "$REQUESTED" ]; then
+            reason="${REASON:-on request}"
             picked=""
             read -ra asked <<< "$REQUESTED"
             for nation in "${asked[@]}"; do
@@ -50,12 +59,19 @@ jobs:
               fi
             done
           else
-            picked="$(python3 engine/scripts/fetch_next_matches.py --due)"
+            reason="after matches"
+            due_log="$RUNNER_TEMP/due.log"
+            picked="$(python3 engine/scripts/fetch_next_matches.py --due 2> "$due_log")" || { cat "$due_log" >&2; exit 1; }
+            cat "$due_log" >&2
+            if grep -q "group changed since the last draft" "$due_log"; then
+              reason="after matches or ranking changes"
+            fi
           fi
           read -ra list <<< "$picked"
           picked="${list[*]}"
           echo "nations=$picked" >> "$GITHUB_OUTPUT"
-          echo "Nations to refetch: ${picked:-none}" >> "$GITHUB_STEP_SUMMARY"
+          echo "reason=$reason" >> "$GITHUB_OUTPUT"
+          echo "Nations to refetch: ${picked:-none}${picked:+ ($reason)}" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Start the ranking update once FIFA's release date has come
         continue-on-error: true
@@ -134,7 +150,7 @@ jobs:
         if: steps.due.outputs.nations != ''
         uses: ./.github/actions/commit-push
         with:
-          message: "chore: refetch squads after matches (${{ steps.due.outputs.nations }})"
+          message: "chore: refetch squads ${{ steps.due.outputs.reason }} (${{ steps.due.outputs.nations }})"
 
       - name: Rebuild the site
         if: steps.due.outputs.nations != ''

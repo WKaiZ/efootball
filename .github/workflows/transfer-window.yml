@@ -53,7 +53,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           NATIONS: ${{ steps.check.outputs.nations }}
-        run: gh workflow run matchday.yml --ref main -f nations="$NATIONS"
+        run: gh workflow run matchday.yml --ref main -f nations="$NATIONS" -f reason="after transfers"
 
       - name: Rebuild the site without the removed reserve cards
         if: steps.check.outputs.reserve != ''
