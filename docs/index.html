@@ -902,7 +902,7 @@
   window.addEventListener("resize", sizeFlags);
 
   function flagHTML(country) {
-    const subdivisions = { england: "gb-eng", scotland: "gb-sct", wales: "gb-wls" };
+    const subdivisions = { england: "gb-eng", scotland: "gb-sct", wales: "gb-wls", "northern-ireland": "gb-nir" };
     const emoji = country.flag || "";
     let code = subdivisions[country.id];
     if (!code && /^[🇦-🇿]{2}$/u.test(emoji)) {
