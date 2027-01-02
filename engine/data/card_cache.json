@@ -45582,14 +45582,13 @@
    "rating": "95.10"
   },
   "spain|yeremy pino|SS|Highlight|95": {
-   "id": "105859132827344",
+   "id": "105871480858320",
    "type": "Highlight",
-   "ovr": 83,
-   "max": 95,
-   "rating": "95.33",
+   "ovr": 82,
+   "max": null,
    "status": "confirmed",
-   "t": "2026-12-31",
-   "asof": "2026-12-31"
+   "t": "2027-01-01",
+   "rating": "95.33"
   },
   "st-kitts-and-nevis|jayden richardson|RB|Standard|67": {
    "id": "132942",
