@@ -45588,7 +45588,8 @@
    "max": null,
    "status": "confirmed",
    "t": "2027-01-01",
-   "rating": "95.33"
+   "rating": "95.33",
+   "asof": "2026-07-16"
   },
   "st-kitts-and-nevis|jayden richardson|RB|Standard|67": {
    "id": "132942",
